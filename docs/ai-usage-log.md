@@ -5,3 +5,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 시간 | 도구 | 파일 |
 |---|---|---|
 | 2026-12-02 00:04 | Claude Code (Write) | `Assets/_Project/Editor/PixelArtImporter.cs` |
+| 2026-12-02 00:17 | Claude Code (Write) | `Assets/_Project/Scripts/Core/Direction8.cs` |
