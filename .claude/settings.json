@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-ai-usage.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "enabledMcpjsonServers": ["unity-mcp"]
+}

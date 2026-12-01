@@ -103,9 +103,32 @@ Assets/_Project/
 - 새 스크립트를 추가하면 에디터에서 컴파일 에러가 없는지 확인한다. 가능하면 배치 모드로 확인:
   `"C:\Program Files\Unity\Hub\Editor\6000.6.11f1\Editor\Unity.exe" -batchmode -quit -projectPath . -logFile -`
 
-## Git
+## 작업 관리 (노션 테스크) — 반드시 지킨다
 
-- 기본 브랜치 `main`. 원격: https://github.com/wooj22/AI_Unity_InnovationGameJam_2026
+개발 작업은 노션 "작업 테스크 관리" DB(`collection://4296c921-e70a-80aa-ad7f-000b99ab0944`)로 관리한다.
+
+1. 새 작업을 시작하기 전에 해당 테스크가 없으면 만든다 (직군: 개발).
+2. 시작할 때 상태를 **진행 중**으로 바꾸고 "구현 계획"을 적는다.
+3. 끝나면 테스크 본문을 채우고 상태를 **완료**로 바꾼다.
+   - **구현 내용**: 무엇을 어떻게 구현했는지 (파일, 핵심 구조)
+   - **문제와 해결**: 막혔던 점과 해결 방법. 없으면 "없음"
+   - **결과 / 검증**: 어떻게 확인했는지 (컴파일, 플레이 테스트 등)
+4. 테스크 본문은 AI 활용 내역서의 근거가 되므로 사실대로 적는다.
+
+## 하네스
+
+- `.claude/settings.json`: Write/Edit 후 `docs/ai-usage-log.md`에 파일 변경을 자동 기록하는 훅.
+- `.mcp.json`: Unity 에디터 MCP(`unity-mcp`). 에디터가 열려 있어야 동작하고, 처음 연결 시 Project Settings > AI > Unity MCP에서 승인해야 한다. 에디터가 열려 있으면 배치 모드 컴파일 대신 MCP로 콘솔을 읽어 에러를 확인한다.
+- `Assets/_Project/Editor/PixelArtImporter.cs`: `Assets/_Project/Art/`에 새로 들어오는 이미지에 픽셀 아트 임포트 설정(Sprite, PPU 32, Point, 압축 없음, 밉맵 끔)을 자동 적용.
+
+## Git (노션 "컨벤션" 페이지 기준)
+
+- 원격: https://github.com/wooj22/AI_Unity_InnovationGameJam_2026
+- 브랜치: `main`(잘 병합된 작업물만) ← `Dev_Main`(병합용) ← 개인 브랜치 `woo`(개발), `bin`(아트)
+- 개발 작업은 `woo` 브랜치에서 한다. 병합 순서: `Dev_Main` → `woo`로 받아 병합 → `woo` → `Dev_Main`으로 병합. PR은 쓰지 않는다.
+- 커밋 메시지는 `<필드> | <내용>` 형식, 내용은 한국어로 짧게. 필드:
+  `Feat`(기능 추가·수정), `Fix`(버그 수정), `Update`(직전 커밋 실수 보완), `Chore`(빌드 설정, 폴더 구조, 프로젝트 세팅), `Refactor`(기능 변화 없는 개선), `Add`(문서, 에셋, 설정 추가), `Remove`(삭제), `Bug`(오류 상태 공유), `Design`(아트 전용)
+  - 예: `Feat | 플레이어 8방향 이동과 대시 구현`
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/` 등은 `.gitignore`로 제외되어 있다. 커밋하지 않는다.
 - 씬과 프리팹은 두 사람이 동시에 수정하지 않는다 (병합 충돌 방지). 아트는 `Assets/_Project/Art/` 아래에만 추가하고, 씬 배치는 개발이 맡는다.
 - `.meta` 파일은 항상 에셋과 함께 커밋한다.
