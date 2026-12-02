@@ -15,6 +15,7 @@ namespace NightmareTeddy.Combat
         private struct Bullet
         {
             public WeaponSpec Spec;
+            public int Damage;
             public Vector2 Position;
             public Vector2 Direction;     // 화면 좌표 단위 벡터
             public Vector2 GroundAim;     // 바닥 좌표 단위 벡터 (피격 방향)
@@ -44,7 +45,7 @@ namespace NightmareTeddy.Combat
         }
 
         /// <summary>speedScale·sizeScale은 산탄을 불규칙하게 보이게 하는 탄별 배율 (sizeScale은 보이는 크기만).</summary>
-        public void Launch(WeaponSpec spec, Vector2 origin, Vector2 groundAim, float muzzleDistance,
+        public void Launch(WeaponSpec spec, int damage, float groundRange, Vector2 origin, Vector2 groundAim, float muzzleDistance,
             float speedScale = 1f, float sizeScale = 1f)
         {
             Vector2 screenDirection = Direction8.ToScreen(groundAim);
@@ -52,11 +53,12 @@ namespace NightmareTeddy.Combat
             bullets.Add(new Bullet
             {
                 Spec = spec,
+                Damage = damage,
                 Position = origin,
                 Direction = screenDirection / screenScale,
                 GroundAim = groundAim,
                 Speed = spec.BulletSpeed * speedScale * screenScale,
-                Remaining = spec.GroundRange * screenScale,
+                Remaining = groundRange * screenScale,
                 HiddenFor = muzzleDistance,
                 Renderer = effects.AcquireBullet(spec.BulletSize * sizeScale, spec.BulletColor,
                     spec.BulletShape == BulletShape.Laser),
@@ -100,7 +102,7 @@ namespace NightmareTeddy.Combat
                 if (bullet.Spec.Explodes) Explode(bullet, point);
                 else
                 {
-                    target?.TakeDamage(new DamageInfo(bullet.Spec.Damage, bullet.GroundAim, 0f, AttackKind.Bullet));
+                    target?.TakeDamage(new DamageInfo(bullet.Damage, bullet.GroundAim, 0f, AttackKind.Bullet));
                     effects.Impact(point, bullet.Direction, wall);
                 }
                 return false;
@@ -141,7 +143,7 @@ namespace NightmareTeddy.Combat
                 var target = c.GetComponentInParent<IDamageable>();
                 if (target == null || !blasted.Add(target)) continue;
                 Vector2 away = HitQuery.GroundDirection(foot, c.transform.position, bullet.GroundAim);
-                target.TakeDamage(new DamageInfo(bullet.Spec.Damage, away, bullet.Spec.ExplosionKnockback,
+                target.TakeDamage(new DamageInfo(bullet.Damage, away, bullet.Spec.ExplosionKnockback,
                     AttackKind.Explosion));
             }
             effects.Explosion(point, foot, bullet.Spec.ExplosionRadius);

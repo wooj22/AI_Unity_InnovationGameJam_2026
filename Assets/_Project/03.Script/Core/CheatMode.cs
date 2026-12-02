@@ -4,7 +4,7 @@ using UnityEngine;
 namespace NightmareTeddy.Core
 {
     /// <summary>
-    /// 테스트용 치트 모드 (P 키). 켜져 있으면 플레이어 체력이 닳지 않고 4종 무기를 모두 쓸 수 있다.
+    /// 테스트용 치트 모드 (P 키). 체력이 닳지 않고 모든 무기와 레일 모드를 쓸 수 있다.
     /// 씬을 넘어가도 유지되며, 실제 소지 무기·증강 기록은 건드리지 않는다.
     /// </summary>
     public static class CheatMode

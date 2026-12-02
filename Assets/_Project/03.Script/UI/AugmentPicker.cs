@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
+using NightmareTeddy.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -12,16 +13,15 @@ namespace NightmareTeddy.UI
 {
     /// <summary>
     /// 증강 카드 선택 (스테이지 클리어 보상). 일반 Stage에서 열린 문을 지나면 페이드 아웃 전에
-    /// 카드 3장을 띄우고, 고른 카드의 능력을 플레이어 무기에 적용한다 (RoomController.ExitInterlude).
+    /// 보상 카드를 띄우고, 고른 강화나 능력을 적용한다 (RoomController.ExitInterlude).
     /// 연출: 화면 어둡게 → 카드가 아래에서 차례로 솟아올라 뒤집힘 → 마우스/키 선택 → 고른 카드 섬광·반짝이, 나머지는 떨어짐.
-    /// 조작: 카드 클릭, [1][2][3], ←→(A/D)로 고르고 Enter/Space. 모든 연출은 실시간(unscaled)으로 돈다.
+    /// 조작: 카드 클릭, 숫자키, ←→(A/D)로 고르고 Enter/Space. 모든 연출은 실시간(unscaled)으로 돈다.
     /// </summary>
     [RequireComponent(typeof(RoomController))]
     public sealed class AugmentPicker : MonoBehaviour
     {
-        private const int CardCount = 3;
         private static readonly Vector2 CardSize = new Vector2(112f, 152f);
-        private const float CardSpacing = 128f;
+        private const float CardSpacing = 118f;
         private const float CardY = -8f;
 
         private static readonly Color Dark = new Color32(25, 18, 25, 255);
@@ -94,6 +94,8 @@ namespace NightmareTeddy.UI
         private Sprite solid;
         private Sprite reloadIcon;
         private Sprite magazineIcon;
+        private Sprite railIcon;
+        private readonly Dictionary<AugmentKind, Sprite> upgradeIcons = new Dictionary<AugmentKind, Sprite>();
         private AudioClip appearClip, flipClip, hoverClip, pickClip;
         private InputAction point, click, left, right, confirm;
         private InputAction[] direct;
@@ -131,13 +133,14 @@ namespace NightmareTeddy.UI
         private IEnumerator Run()
         {
             arsenal = room.Player.GetComponent<PlayerArsenal>();
+            highlight = -1;
             var aim = room.Player.GetComponent<AimGuide>();
             if (aim != null) aim.enabled = false; // 조준점 대신 마우스 커서
             Build(Augments.Roll(arsenal));
             SetInput(true);
             Play(appearClip, 0.8f);
 
-            float introEnd = firstCardDelay + cardStagger * (CardCount - 1) + cardRiseTime + cardFlipTime;
+            float introEnd = firstCardDelay + cardStagger * (cards.Length - 1) + cardRiseTime + cardFlipTime;
             int chosen = -1;
             for (float t = 0f; chosen < 0; t += Time.unscaledDeltaTime)
             {
@@ -149,14 +152,14 @@ namespace NightmareTeddy.UI
 
                 bool ready = t >= introEnd;
                 if (ready) chosen = ReadChoice();
-                for (int i = 0; i < CardCount; i++) AnimateIntro(cards[i], i, t, ready);
+                for (int i = 0; i < cards.Length; i++) AnimateIntro(cards[i], i, t, ready);
                 UpdateSparkles(Time.unscaledDeltaTime);
                 yield return null;
             }
 
             SetInput(false);
             var picked = cards[chosen];
-            Augments.Apply(arsenal, picked.Data);
+            Augments.Apply(arsenal, room.Player, picked.Data);
             Play(pickClip, 1f);
             title.text = $"{picked.Title} 획득!";
             title.color = picked.Accent;
@@ -169,7 +172,7 @@ namespace NightmareTeddy.UI
                 UpdateScale();
                 float titlePop = 1f + 0.25f * Mathf.Max(0f, 1f - o / 0.18f);
                 titleGroup.localScale = Vector3.one * titlePop;
-                for (int i = 0; i < CardCount; i++)
+                for (int i = 0; i < cards.Length; i++)
                 {
                     var card = cards[i];
                     if (i == chosen) AnimatePicked(card, pickedStart, o);
@@ -267,19 +270,19 @@ namespace NightmareTeddy.UI
         /// <summary>이번 프레임에 확정한 카드 번호. 없으면 -1. 마우스를 움직이면 강조가 따라간다.</summary>
         private int ReadChoice()
         {
-            for (int i = 0; i < CardCount; i++)
+            for (int i = 0; i < cards.Length; i++)
                 if (direct[i].WasPressedThisFrame()) return i;
 
             Vector2 pointer = point.ReadValue<Vector2>();
             int under = -1;
-            for (int i = 0; i < CardCount; i++)
+            for (int i = 0; i < cards.Length; i++)
                 if (RectTransformUtility.RectangleContainsScreenPoint(cards[i].Root, pointer, null)) under = i;
             if ((pointer - lastPointer).sqrMagnitude > 1f) SetHighlight(under);
             lastPointer = pointer;
             if (click.WasPressedThisFrame() && under >= 0) return under;
 
             if (left.WasPressedThisFrame()) SetHighlight(highlight < 0 ? 0 : Mathf.Max(0, highlight - 1));
-            if (right.WasPressedThisFrame()) SetHighlight(highlight < 0 ? CardCount - 1 : Mathf.Min(CardCount - 1, highlight + 1));
+            if (right.WasPressedThisFrame()) SetHighlight(highlight < 0 ? cards.Length - 1 : Mathf.Min(cards.Length - 1, highlight + 1));
             if (confirm.WasPressedThisFrame() && highlight >= 0) return highlight;
             return -1;
         }
@@ -346,8 +349,8 @@ namespace NightmareTeddy.UI
                 confirm = new InputAction("Augment confirm", InputActionType.Button, "<Keyboard>/enter");
                 confirm.AddBinding("<Keyboard>/numpadEnter");
                 confirm.AddBinding("<Keyboard>/space");
-                direct = new InputAction[CardCount];
-                for (int i = 0; i < CardCount; i++)
+                direct = new InputAction[Augments.OfferCount];
+                for (int i = 0; i < direct.Length; i++)
                 {
                     direct[i] = new InputAction($"Augment {i + 1}", InputActionType.Button, $"<Keyboard>/{i + 1}");
                     direct[i].AddBinding($"<Keyboard>/numpad{i + 1}");
@@ -401,12 +404,13 @@ namespace NightmareTeddy.UI
             Picture(titleGroup, "Left trim", new Vector2(-88f, 8f), new Vector2(40f, 1f), Trim);
             Picture(titleGroup, "Right trim", new Vector2(88f, 8f), new Vector2(40f, 1f), Trim);
             title = Label(titleGroup, "악몽의 선물", Light, 16, new Vector2(0f, 8f), new Vector2(200f, 18f));
-            subtitle = Label(titleGroup, "카드 한 장을 고르세요   클릭 / 1 2 3", Trim, 10,
+            subtitle = Label(titleGroup, $"카드 한 장을 고르세요   클릭 / 1–{Augments.OfferCount}", Trim, 10,
                 new Vector2(0f, -9f), new Vector2(240f, 12f));
 
-            cards = new Card[CardCount];
-            for (int i = 0; i < CardCount; i++)
-                cards[i] = BuildCard(host, rolled[i], i, new Vector2((i - 1) * CardSpacing, CardY));
+            cards = new Card[rolled.Length];
+            float center = (cards.Length - 1) * 0.5f;
+            for (int i = 0; i < cards.Length; i++)
+                cards[i] = BuildCard(host, rolled[i], i, new Vector2((i - center) * CardSpacing, CardY));
         }
 
         private Card BuildCard(RectTransform host, AugmentCard data, int index, Vector2 home)
@@ -461,6 +465,18 @@ namespace NightmareTeddy.UI
             string currentLabel = arsenal.GetSlot(current).Label;
             switch (data.Kind)
             {
+                case AugmentKind.RailMode:
+                {
+                    var rail = room.Player.GetComponent<PlayerController>().Rail;
+                    tag = "새 이동기";
+                    name = "레일 모드";
+                    line1 = $"무적 질주로\n접촉한 적에게 피해";
+                    line2 = $"Ctrl 전환 · {rail.Duration:0.#}초";
+                    accent = RoomHud.RailAccent;
+                    icon = railIcon;
+                    iconSize = icon.rect.size * 2f;
+                    return;
+                }
                 case AugmentKind.NewWeapon:
                 {
                     var spec = arsenal.GetSlot(data.Slot);
@@ -468,7 +484,7 @@ namespace NightmareTeddy.UI
                     name = WeaponName(spec.Kind);
                     line1 = WeaponBlurb(spec.Kind);
                     string pellets = spec.Pellets > 1 ? $"×{spec.Pellets}" : string.Empty;
-                    line2 = $"피해 {spec.Damage}{pellets} · 탄창 {arsenal.CapacityAt(data.Slot, arsenal.MagazineUpgrades)}";
+                    line2 = $"피해 {arsenal.DamageAt(data.Slot)}{pellets} · 탄창 {arsenal.CapacityAt(data.Slot, arsenal.MagazineUpgrades)}";
                     accent = WeaponAccent;
                     icon = arsenal.GetSlotSprite(data.Slot);
                     iconSize = icon != null ? icon.rect.size * 2f : new Vector2(46f, 20f);
@@ -487,7 +503,7 @@ namespace NightmareTeddy.UI
                     iconSize = icon.rect.size * 2f;
                     return;
                 }
-                default:
+                case AugmentKind.BiggerMagazine:
                 {
                     int percent = Mathf.RoundToInt(arsenal.MagazineBonusPerPick * 100f);
                     int level = arsenal.MagazineUpgrades;
@@ -501,7 +517,30 @@ namespace NightmareTeddy.UI
                     return;
                 }
             }
+
+            var motor = room.Player.GetComponent<PlayerController>().Motor;
+            tag = "강화";
+            (name, line1, line2, accent) = data.Kind switch
+            {
+                AugmentKind.HigherDamage => ("강화 탄환", "모든 무기\n탄환 피해 증가",
+                    $"탄환당 피해 +{arsenal.DamageBonusPerPick}", new Color32(255, 133, 100, 255)),
+                AugmentKind.FasterFire => ("쾌속 사격", "모든 무기\n발사 간격 감소",
+                    $"발사 간격 -{Percent(1f - arsenal.ShotIntervalScalePerPick)}%", new Color32(255, 211, 102, 255)),
+                AugmentKind.LongerRange => ("장거리 탄환", "모든 무기\n기본 사거리 증가",
+                    $"기본 사거리 +{Percent(arsenal.RangeBonusPerPick)}%", new Color32(183, 161, 255, 255)),
+                AugmentKind.FasterMovement => ("가벼운 발걸음", "걷기·달리기·사격·\n장전 중 이동 강화",
+                    $"기본 이동 속도 +{Percent(motor.MovementBonusPerPick)}%", new Color32(141, 224, 162, 255)),
+                AugmentKind.FasterDashRecovery => ("재빠른 구르기", "대시 쿨타임 감소",
+                    $"쿨타임 -{Percent(1f - motor.DashCooldownScalePerPick)}%", new Color32(115, 227, 215, 255)),
+                AugmentKind.ExtraHealth => ("튼튼한 솜", "최대 체력 +1\n즉시 체력 1 회복",
+                    $"최대 체력 {room.Player.Max} → {room.Player.Max + 1}", new Color32(255, 153, 171, 255)),
+                _ => throw new ArgumentOutOfRangeException(nameof(data)),
+            };
+            icon = upgradeIcons[data.Kind];
+            iconSize = icon.rect.size * 3f;
         }
+
+        private static int Percent(float fraction) => Mathf.RoundToInt(fraction * 100f);
 
         private static string WeaponName(WeaponKind kind) => kind switch
         {
@@ -521,7 +560,8 @@ namespace NightmareTeddy.UI
 
         private void UpdateScale()
         {
-            float scale = Mathf.Max(1f, Mathf.Floor(Mathf.Min(Screen.width / 480f, Screen.height / 270f)));
+            float fit = Mathf.Min(Screen.width / 480f, Screen.height / 270f);
+            float scale = fit < 1f ? Mathf.Max(0.01f, fit) : Mathf.Floor(fit);
             if (scaler.scaleFactor != scale) scaler.scaleFactor = scale;
         }
 
@@ -579,6 +619,7 @@ namespace NightmareTeddy.UI
             if (solid != null) return;
             solid = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 1);
             generated.Add(solid);
+            railIcon = PixelSprite(RoomHud.RailIconRows);
             reloadIcon = PixelSprite(new[]
             {
                 "....#####....",
@@ -607,6 +648,19 @@ namespace NightmareTeddy.UI
                 "###.###.###..",
                 "###.###.###..",
             });
+
+            upgradeIcons.Add(AugmentKind.HigherDamage, PixelSprite(
+                "...#... ..###.. ####### .#####. ..###.. .##.##. .#...#.".Split(' ')));
+            upgradeIcons.Add(AugmentKind.FasterFire, PixelSprite(
+                "#..#... .#..#.. ..#..#. ...#..# ..#..#. .#..#.. #..#...".Split(' ')));
+            upgradeIcons.Add(AugmentKind.LongerRange, PixelSprite(
+                "..###.. .##.##. ##...## #..#..# ##...## .##.##. ..###..".Split(' ')));
+            upgradeIcons.Add(AugmentKind.FasterMovement, PixelSprite(
+                "..##... ..##... ..###.. ..###.. ...###. .##.### #######".Split(' ')));
+            upgradeIcons.Add(AugmentKind.FasterDashRecovery, PixelSprite(
+                "...##.. ..##... .##.... .#####. ...##.. ..##... .##....".Split(' ')));
+            upgradeIcons.Add(AugmentKind.ExtraHealth, PixelSprite(
+                ".##.##. ####### ####### .#####. ..###.. ...#... .......".Split(' ')));
 
             var noise = new System.Random(7);
             appearClip = Sound("Augment appear", 0.4f, LowNoise(noise, 0.06f, (t, d) => Mathf.Sin(Mathf.PI * t / d) * 0.5f));

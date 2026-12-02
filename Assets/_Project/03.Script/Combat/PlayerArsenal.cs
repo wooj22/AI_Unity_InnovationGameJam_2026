@@ -33,6 +33,9 @@ namespace NightmareTeddy.Combat
         [SerializeField, Range(0.05f, 2f)] private float magazineBonusPerPick = 0.3f;
         [Tooltip("재장전 시간 줄이기 1회당 곱하는 배율 (0.8 = 20% 단축)")]
         [SerializeField, Range(0.1f, 0.99f)] private float reloadScalePerPick = 0.8f;
+        [SerializeField, Min(1)] private int damageBonusPerPick = 1;
+        [SerializeField, Range(0.1f, 0.99f)] private float shotIntervalScalePerPick = 0.85f;
+        [SerializeField, Min(0.01f)] private float rangeBonusPerPick = 0.25f;
 
         private bool[] owned;
         private CombatEffects effects;
@@ -59,6 +62,11 @@ namespace NightmareTeddy.Combat
         public int ReloadUpgrades { get; private set; }
         public float MagazineBonusPerPick => magazineBonusPerPick;
         public float ReloadScalePerPick => reloadScalePerPick;
+        public int DamageBonusPerPick => damageBonusPerPick;
+        public float ShotIntervalScalePerPick => shotIntervalScalePerPick;
+        public float RangeBonusPerPick => rangeBonusPerPick;
+
+        public int DamageAt(int index) => slots[index].Damage + damageBonusPerPick * GameSession.DamageUpgrades;
 
         /// <summary>탄창 늘리기를 level번 받았을 때 그 슬롯의 탄창 크기.</summary>
         public int CapacityAt(int index, int level)
@@ -212,7 +220,10 @@ namespace NightmareTeddy.Combat
             var spec = Current;
             ref float cooldown = ref cooldowns[CurrentIndex];
             if (cooldown > 0f || !spec.Magazine.TrySpendRound()) return;
-            cooldown = Mathf.Max(0.01f, spec.ShotInterval + Mathf.Max(cooldown, -spec.ShotInterval * 0.5f));
+            float interval = spec.ShotInterval * Mathf.Pow(shotIntervalScalePerPick, GameSession.FireRateUpgrades);
+            cooldown = Mathf.Max(0.01f, interval + Mathf.Max(cooldown, -interval * 0.5f));
+            int damage = DamageAt(CurrentIndex);
+            float range = spec.GroundRange * (1f + rangeBonusPerPick * GameSession.RangeUpgrades);
 
             Vector2 origin = AimOrigin;
             Vector2 direction = Direction8.ToScreen(groundAim).normalized;
@@ -226,7 +237,7 @@ namespace NightmareTeddy.Combat
                 Vector2 pelletAim = Quaternion.Euler(0f, 0f, angle) * groundAim;
                 float speedScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSpeedJitter;
                 float sizeScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSizeJitter;
-                bullets.Launch(spec, origin, pelletAim, muzzleDistance, speedScale, sizeScale);
+                bullets.Launch(spec, damage, range, origin, pelletAim, muzzleDistance, speedScale, sizeScale);
             }
 
             effects.Shot(origin + direction * muzzleDistance, direction, spec.Kick);

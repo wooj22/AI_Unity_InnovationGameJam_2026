@@ -1,3 +1,4 @@
+using NightmareTeddy.Core;
 using UnityEngine;
 
 namespace NightmareTeddy.Player
@@ -19,18 +20,27 @@ namespace NightmareTeddy.Player
         [SerializeField] private float dashInvulnerability = 0.26f;
         [SerializeField] private float dashCooldown = 0.5f;
 
+        [Header("증강 카드")]
+        [SerializeField, Min(0.01f)] private float movementBonusPerPick = 0.15f;
+        [SerializeField, Range(0.1f, 0.99f)] private float dashCooldownScalePerPick = 0.8f;
+
         [Header("사격 반동 (샷건·바주카 등 WeaponSpec.playerRecoil)")]
         [Tooltip("반동 속도가 줄어드는 감속 (유닛/초²). 클수록 짧게 밀린다.")]
         [SerializeField, Min(1f)] private float recoilDeceleration = 50f;
 
         private Rigidbody2D body;
         private float dashCooldownLeft;
+        private float dashCooldownTotal;
         private Vector2 recoilVelocity;
 
         public float DashDuration => dashDuration;
         public float DashInvulnerability => dashInvulnerability;
         public bool CanDash => dashCooldownLeft <= 0f;
-        public float DashCooldownProgress => CanDash ? 1f : Mathf.Clamp01(1f - dashCooldownLeft / dashCooldown);
+        public float DashCooldownProgress => CanDash ? 1f : Mathf.Clamp01(1f - dashCooldownLeft / dashCooldownTotal);
+        public float MovementBonusPerPick => movementBonusPerPick;
+        public float DashCooldownScalePerPick => dashCooldownScalePerPick;
+        public float RunSpeed => runSpeed * MovementScale;
+        private float MovementScale => 1f + movementBonusPerPick * GameSession.MovementUpgrades;
 
         /// <summary>쿨타임 진행. PlayerController.Update가 deltaTime으로 부른다.</summary>
         public void Tick(float dt)
@@ -54,14 +64,15 @@ namespace NightmareTeddy.Player
 
         /// <summary>direction은 8방향 단위 벡터 (Direction8.SnapInput).</summary>
         public void Move(Vector2 direction, bool running) =>
-            body.linearVelocity = direction * (running ? runSpeed : walkSpeed) + recoilVelocity;
+            body.linearVelocity = direction * (running ? RunSpeed : walkSpeed * MovementScale) + recoilVelocity;
 
         /// <summary>재장전 중 이동 (Shift와 관계없이 reloadMoveSpeed).</summary>
-        public void MoveReloading(Vector2 direction) => body.linearVelocity = direction * reloadMoveSpeed + recoilVelocity;
+        public void MoveReloading(Vector2 direction) =>
+            body.linearVelocity = direction * (reloadMoveSpeed * MovementScale) + recoilVelocity;
 
         /// <summary>걷기 속도 × factor (사격 중 이동).</summary>
         public void MoveScaled(Vector2 direction, float factor) =>
-            body.linearVelocity = direction * (walkSpeed * factor) + recoilVelocity;
+            body.linearVelocity = direction * (walkSpeed * factor * MovementScale) + recoilVelocity;
 
         /// <summary>속도를 그대로 지정 (피격 넉백 등).</summary>
         public void MoveRaw(Vector2 velocity) => body.linearVelocity = velocity;
@@ -72,7 +83,8 @@ namespace NightmareTeddy.Player
         /// <summary>대시 종료 시점부터 쿨타임.</summary>
         public void EndDash()
         {
-            dashCooldownLeft = dashCooldown;
+            dashCooldownTotal = dashCooldown * Mathf.Pow(dashCooldownScalePerPick, GameSession.DashCooldownUpgrades);
+            dashCooldownLeft = dashCooldownTotal;
             Stop();
         }
 

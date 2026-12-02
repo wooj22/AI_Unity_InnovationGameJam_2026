@@ -32,6 +32,7 @@ namespace NightmareTeddy.Player
         private bool hasMovingFirePose;
         private bool hasRollPose;
         private Dir8 rollFacing;
+        private RailModeVisual railVisual;
 
         private void Awake()
         {
@@ -92,14 +93,27 @@ namespace NightmareTeddy.Player
             var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, rolling, frames.Length)] : null;
             spriteRenderer.sprite = frame != null ? frame : restingSprite;
             spriteRenderer.flipX = flipX;
+            var rail = controller.Rail;
+            if (rail.Engaged && spriteRenderer.sprite != null)
+            {
+                railVisual ??= new RailModeVisual(spriteRenderer);
+                railVisual.Show(spriteRenderer.sprite, flipX, visualFacing, rail.Deployment,
+                    rail.Driving && controller.Input.Move.sqrMagnitude > 0.0001f);
+            }
+            else railVisual?.Hide();
             afterimage?.Tick(spriteRenderer, state is DashState, Time.deltaTime);
             // 피격 무적 동안 깜빡임 (문서 03 §1). 대시 무적은 깜빡이지 않는다.
             spriteRenderer.enabled = health == null || !health.IsBlinking
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
-                    spriteRenderer.enabled && !rolling && state is not DeadState, visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
+                    spriteRenderer.enabled && !rolling && !rail.Engaged && state is not DeadState,
+                    visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
         }
+
+        private void OnDisable() => railVisual?.Hide();
+
+        private void OnDestroy() => railVisual?.Dispose();
 
         private int SelectFrame(IPlayerState state, bool rolling, int length)
         {
@@ -111,6 +125,8 @@ namespace NightmareTeddy.Player
                     return FrameIn(elapsed, controller.Motor.DashDuration, 0, length);
                 case HurtState:
                     return FrameIn(elapsed, controller.Health.HurtStun, 0, length);
+                case RailModeState:
+                    return 0;
                 default:
                     int frame = Mathf.FloorToInt(elapsed * currentClip.fps);
                     return currentClip.loop ? frame % length : Mathf.Min(frame, length - 1);

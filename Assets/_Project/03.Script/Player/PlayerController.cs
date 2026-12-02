@@ -8,6 +8,7 @@ namespace NightmareTeddy.Player
     /// <summary>FSM을 구동하고 상태들에 컴포넌트 참조를 제공한다 (문서 15).</summary>
     [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMotor), typeof(PlayerFacing))]
     [RequireComponent(typeof(PlayerHealth), typeof(PlayerArsenal))]
+    [RequireComponent(typeof(PlayerRailMode))]
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private ViewConfig viewConfig;
@@ -18,9 +19,10 @@ namespace NightmareTeddy.Player
         public PlayerFacing Facing { get; private set; }
         public PlayerHealth Health { get; private set; }
         public PlayerArsenal Gun { get; private set; }
+        public PlayerRailMode Rail { get; private set; }
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
-        public bool WantsToFire => Input.FireHeld && Gun.Magazine.CanFire;
+        public bool WantsToFire => !Rail.Engaged && Input.FireHeld && Gun.Magazine.CanFire;
         /// <summary>재장전 중에는 대시와 달리기를 막고 재장전 이동 속도로 걷는다.</summary>
         public bool IsReloading => Gun.Magazine.IsReloading;
         public bool IsRunning => Input.SprintHeld && !IsReloading;
@@ -38,6 +40,9 @@ namespace NightmareTeddy.Player
             Facing = GetComponent<PlayerFacing>();
             Health = GetComponent<PlayerHealth>();
             Gun = GetComponent<PlayerArsenal>();
+            Rail = GetComponent<PlayerRailMode>();
+            if (Rail == null) Rail = gameObject.AddComponent<PlayerRailMode>();
+            Health.SetRailMode(Rail);
             effects = GetComponent<CombatEffects>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
@@ -66,6 +71,11 @@ namespace NightmareTeddy.Player
 
         private void Start() => Machine.ChangeState(States.Idle);
 
+        private void OnDisable()
+        {
+            if (Rail != null && Rail.Engaged) Machine.ChangeState(States.Idle);
+        }
+
         private void Update()
         {
             if (Time.timeScale > 0f) Tick(Time.deltaTime);
@@ -87,20 +97,25 @@ namespace NightmareTeddy.Player
         {
             Health.Tick(dt);
             Motor.Tick(dt);
-            bool canReload = Input.Enabled && !Health.IsDead;
+            Rail.TickCooldown(dt);
+            if (Input.CheatPressed) CheatMode.Toggle();
+            bool enteringRail = dt > 0f && Input.RailPressed && Rail.CanStart
+                && (Machine.Current == States.Idle || Machine.Current == States.Move || Machine.Current == States.Fire);
+            if (enteringRail) Machine.ChangeState(States.Rail);
+
+            bool canReload = Input.Enabled && !Health.IsDead && !Rail.Engaged;
             if (!canReload) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
             int slot = Input.WeaponSlotPressed;
             if (slot >= 0 && !Health.IsDead) Gun.Select(slot);
             int scroll = Input.WeaponScroll;
             if (scroll != 0 && !Health.IsDead) Gun.SelectNext(scroll);
-            if (Input.CheatPressed) CheatMode.Toggle();
             if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
-            Machine.Current?.Tick(dt);
+            if (!enteringRail) Machine.Current?.Tick(dt);
             // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
             var current = Machine.Current;
-            bool sliding = current != States.Dash && current != States.Hurt && current != States.Dead;
+            bool sliding = !Rail.Engaged && current != States.Dash && current != States.Hurt && current != States.Dead;
             effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding);
             Input.EndFrame();
         }
@@ -110,7 +125,7 @@ namespace NightmareTeddy.Player
         /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 재장전 중에는 불가.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
         {
-            if (!Input.DashPressed) return false;
+            if (Rail.Engaged || !Input.DashPressed) return false;
             if (IsReloading)
             {
                 DashBlockedByReload?.Invoke();

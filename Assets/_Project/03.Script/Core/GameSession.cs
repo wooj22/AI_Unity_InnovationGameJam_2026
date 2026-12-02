@@ -20,11 +20,22 @@ namespace NightmareTeddy.Core
         /// <summary>증강 카드로 받은 탄창 늘리기 / 재장전 시간 줄이기 횟수.</summary>
         public static int MagazineUpgrades { get; set; }
         public static int ReloadUpgrades { get; set; }
+        public static int DamageUpgrades { get; set; }
+        public static int FireRateUpgrades { get; set; }
+        public static int RangeUpgrades { get; set; }
+        public static int MovementUpgrades { get; set; }
+        public static int DashCooldownUpgrades { get; set; }
+        public static int MaxHealthUpgrades { get; set; }
+        public static bool RailModeUnlocked { get; set; }
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay() => Started = false;
+        private static void ResetOnPlay()
+        {
+            Started = false;
+            RailModeUnlocked = false;
+        }
 
         public static void NewGame()
         {
@@ -34,6 +45,13 @@ namespace NightmareTeddy.Core
             OwnedWeapons = null;
             MagazineUpgrades = 0;
             ReloadUpgrades = 0;
+            DamageUpgrades = 0;
+            FireRateUpgrades = 0;
+            RangeUpgrades = 0;
+            MovementUpgrades = 0;
+            DashCooldownUpgrades = 0;
+            MaxHealthUpgrades = 0;
+            RailModeUnlocked = false;
             RoomIndex = 1;
             PlayTime = 0f;
             Started = true;

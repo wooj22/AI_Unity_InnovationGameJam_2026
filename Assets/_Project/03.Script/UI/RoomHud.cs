@@ -28,6 +28,17 @@ namespace NightmareTeddy.UI
         private static readonly Color HealthRed = new Color32(193, 41, 58, 255);
         private static readonly Color Locked = new Color32(25, 18, 25, 140);
         private static readonly Color LockedText = new Color32(104, 76, 65, 255);
+        internal static readonly Color RailAccent = new Color32(114, 231, 207, 255);
+        internal static readonly string[] RailIconRows =
+        {
+            ".....######.....",
+            "....########....",
+            "..############..",
+            ".##.##.##.##.##.",
+            "##.##.##.##.####",
+            ".##############.",
+            "..############..",
+        };
 
         [SerializeField] private Sprite portrait;
         [SerializeField] private Sprite healthFrame;
@@ -62,9 +73,14 @@ namespace NightmareTeddy.UI
         private Image healthFill;
         private Image dashFill;
         private Image dashIcon;
+        private Image railFill;
+        private Image railIcon;
+        private Text railKey;
+        private RectTransform railPlate;
         private Sprite dashPlateSprite;
         private Sprite dashRingSprite;
         private Sprite dashIconSprite;
+        private Sprite railIconSprite;
         private CanvasGroup banner;
         private RectTransform magazinePanel;
         private RectTransform dashPlate;
@@ -153,6 +169,7 @@ namespace NightmareTeddy.UI
             DestroyGeneratedSprite(dashPlateSprite);
             DestroyGeneratedSprite(dashRingSprite);
             DestroyGeneratedSprite(dashIconSprite);
+            DestroyGeneratedSprite(railIconSprite);
             if (fallbackFont != null) Destroy(fallbackFont);
         }
 
@@ -177,6 +194,15 @@ namespace NightmareTeddy.UI
             dashFill.fillAmount = progress;
             dashFill.color = progress >= 1f ? Light : Trim;
             dashIcon.color = progress >= 1f ? Light : Trim;
+            var rail = player.Rail;
+            bool showRail = rail.Available || rail.Engaged;
+            railPlate.gameObject.SetActive(showRail);
+            if (showRail)
+            {
+                railFill.fillAmount = rail.Engaged ? rail.DriveProgress * rail.Deployment : rail.CooldownProgress;
+                Color color = rail.Engaged || rail.CanStart ? RailAccent : Trim;
+                railFill.color = railIcon.color = railKey.color = color;
+            }
             UpdateReloadPopup(Time.unscaledTime);
         }
 
@@ -376,16 +402,29 @@ namespace NightmareTeddy.UI
             int width = icon[0].Length;
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
-            var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(x, bottom), size, Dark, dashPlateSprite);
-            var dial = plate.rectTransform;
-            dashPlate = dial;
-            Picture(dial, "Dash ring track", Center, Vector2.zero, size, new Color32(104, 76, 65, 255), dashRingSprite);
-            dashFill = Picture(dial, "Dash ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
-            dashFill.type = Image.Type.Filled;
-            dashFill.fillMethod = Image.FillMethod.Radial360;
-            dashFill.fillOrigin = (int)Image.Origin360.Top;
-            dashFill.fillClockwise = true;
-            dashIcon = Picture(dial, "Dash speed streaks", Center, Vector2.zero, new Vector2(width, icon.Length), Light, dashIconSprite);
+            dashPlate = BuildCooldownDial(host, "Dash cooldown", new Vector2(x, bottom), size, out dashFill);
+            dashIcon = Picture(dashPlate, "Dash icon", Center, Vector2.zero, dashIconSprite.rect.size, Light, dashIconSprite);
+
+            railPlate = BuildCooldownDial(host, "Rail mode cooldown",
+                new Vector2(x + DashDialSize + CenterGap, bottom), size, out railFill);
+            railIconSprite = CreateDashSprite(RailIconRows[0].Length, RailIconRows.Length,
+                (px, py) => RailIconRows[RailIconRows.Length - 1 - py][px] == '#');
+            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 3f), railIconSprite.rect.size, RailAccent, railIconSprite);
+            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -6f), new Vector2(20f, 8f));
+            railKey = Label(key, "Ctrl", RailAccent, 7, false);
+            railPlate.gameObject.SetActive(false);
+        }
+
+        private RectTransform BuildCooldownDial(RectTransform host, string title, Vector2 position, Vector2 size, out Image fill)
+        {
+            var dial = Picture(host, title, BottomCenter, position, size, Dark, dashPlateSprite).rectTransform;
+            Picture(dial, "Ring track", Center, Vector2.zero, size, LockedText, dashRingSprite);
+            fill = Picture(dial, "Ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Radial360;
+            fill.fillOrigin = (int)Image.Origin360.Top;
+            fill.fillClockwise = true;
+            return dial;
         }
 
         private static float DialRadius(int x, int y)

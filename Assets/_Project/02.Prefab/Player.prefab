@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6217554752940942439}
   - component: {fileID: 6366287866223942983}
   - component: {fileID: 825961040451129125}
+  - component: {fileID: 1974403134784516271}
   - component: {fileID: 4207341501748337315}
   - component: {fileID: 8756771165550120197}
   - component: {fileID: 1358623600293231815}
@@ -182,6 +183,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerController
   viewConfig: {fileID: 11400000, guid: 9182505f17f222a49930887cc77db1d9, type: 2}
   logStateTransitions: 0
+--- !u!114 &1974403134784516271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897438169021973323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf2e5c2279494068853f4caeb41a9d2a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerRailMode
+  driveDuration: 7
+  cooldown: 12
+  runSpeedMultiplier: 1.15
+  contactDamage: 12
+  knockbackDistance: 0.6
+  deployTime: 0.35
+  retractTime: 0.28
 --- !u!114 &4207341501748337315
 MonoBehaviour:
   m_ObjectHideFlags: 0

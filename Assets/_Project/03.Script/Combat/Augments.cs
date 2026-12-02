@@ -1,9 +1,15 @@
 using System.Collections.Generic;
+using NightmareTeddy.Core;
+using NightmareTeddy.Player;
 using UnityEngine;
 
 namespace NightmareTeddy.Combat
 {
-    public enum AugmentKind { NewWeapon, FasterReload, BiggerMagazine }
+    public enum AugmentKind
+    {
+        NewWeapon, FasterReload, BiggerMagazine, RailMode,
+        HigherDamage, FasterFire, LongerRange, FasterMovement, FasterDashRecovery, ExtraHealth
+    }
 
     /// <summary>증강 카드 한 장. NewWeapon이면 Slot에 얻을 무기 슬롯 번호(0부터)가 들어 있다.</summary>
     public readonly struct AugmentCard
@@ -19,35 +25,59 @@ namespace NightmareTeddy.Combat
     }
 
     /// <summary>
-    /// 스테이지 클리어 보상 카드 3장: [무기 추가] [재장전 시간 줄이기] [탄창 늘리기].
-    /// 무기 추가는 아직 없는 무기 중 하나. 모든 무기를 가졌으면 그 자리에 나머지 둘 중 하나가 중복으로 나온다.
+    /// 미습득 무기와 레일 모드를 먼저 넣고 남은 자리는 서로 다른 강화로 채운다.
     /// </summary>
     public static class Augments
     {
+        public const int OfferCount = 4;
+
+        private static readonly AugmentKind[] UpgradeKinds =
+        {
+            AugmentKind.FasterReload, AugmentKind.BiggerMagazine, AugmentKind.HigherDamage,
+            AugmentKind.FasterFire, AugmentKind.LongerRange, AugmentKind.FasterMovement,
+            AugmentKind.FasterDashRecovery, AugmentKind.ExtraHealth,
+        };
+
         public static AugmentCard[] Roll(PlayerArsenal arsenal)
         {
             var missing = new List<int>();
             for (int i = 0; i < arsenal.SlotCount; i++)
                 if (!arsenal.IsOwned(i)) missing.Add(i);
 
-            var first = missing.Count > 0
-                ? new AugmentCard(AugmentKind.NewWeapon, missing[Random.Range(0, missing.Count)])
-                : new AugmentCard(Random.value < 0.5f ? AugmentKind.FasterReload : AugmentKind.BiggerMagazine);
-            return new[]
+            var cards = new AugmentCard[OfferCount];
+            int next = 0;
+            if (missing.Count > 0)
+                cards[next++] = new AugmentCard(AugmentKind.NewWeapon, missing[Random.Range(0, missing.Count)]);
+
+            // 레일 모드는 기존과 같은 네 번째 칸에 둔다.
+            int upgradeEnd = GameSession.RailModeUnlocked ? OfferCount : OfferCount - 1;
+            if (!GameSession.RailModeUnlocked)
+                cards[OfferCount - 1] = new AugmentCard(AugmentKind.RailMode);
+
+            var upgrades = new List<AugmentKind>(UpgradeKinds);
+            for (; next < upgradeEnd; next++)
             {
-                first,
-                new AugmentCard(AugmentKind.FasterReload),
-                new AugmentCard(AugmentKind.BiggerMagazine),
-            };
+                int index = Random.Range(0, upgrades.Count);
+                cards[next] = new AugmentCard(upgrades[index]);
+                upgrades.RemoveAt(index);
+            }
+            return cards;
         }
 
-        public static void Apply(PlayerArsenal arsenal, AugmentCard card)
+        public static void Apply(PlayerArsenal arsenal, PlayerHealth health, AugmentCard card)
         {
             switch (card.Kind)
             {
                 case AugmentKind.NewWeapon: arsenal.Grant(card.Slot); break;
                 case AugmentKind.FasterReload: arsenal.UpgradeReload(); break;
                 case AugmentKind.BiggerMagazine: arsenal.UpgradeMagazine(); break;
+                case AugmentKind.RailMode: GameSession.RailModeUnlocked = true; break;
+                case AugmentKind.HigherDamage: GameSession.DamageUpgrades++; break;
+                case AugmentKind.FasterFire: GameSession.FireRateUpgrades++; break;
+                case AugmentKind.LongerRange: GameSession.RangeUpgrades++; break;
+                case AugmentKind.FasterMovement: GameSession.MovementUpgrades++; break;
+                case AugmentKind.FasterDashRecovery: GameSession.DashCooldownUpgrades++; break;
+                case AugmentKind.ExtraHealth: health.UpgradeMaxHealth(); break;
             }
         }
     }

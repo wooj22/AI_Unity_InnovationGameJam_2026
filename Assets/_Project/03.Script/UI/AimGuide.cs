@@ -21,6 +21,7 @@ namespace NightmareTeddy.UI
 
         private PlayerInputReader input;
         private PlayerArsenal gun;
+        private PlayerController player;
         private Canvas canvas;
         private RawImage reticle;
         private RawImage dottedLine;
@@ -33,6 +34,7 @@ namespace NightmareTeddy.UI
         {
             input = GetComponent<PlayerInputReader>();
             gun = GetComponent<PlayerArsenal>();
+            player = GetComponent<PlayerController>();
 
             var root = new GameObject("Aim Guide", typeof(RectTransform), typeof(Canvas));
             SceneManager.MoveGameObjectToScene(root, gameObject.scene);
@@ -52,7 +54,7 @@ namespace NightmareTeddy.UI
         private void LateUpdate()
         {
             var camera = Camera.main;
-            if (!Application.isFocused || !input.isActiveAndEnabled || camera == null ||
+            if ((player != null && player.Rail.Engaged) || !Application.isFocused || !input.isActiveAndEnabled || camera == null ||
                 !input.TryGetAimPosition(out var cursorPosition) || !camera.pixelRect.Contains(cursorPosition))
             {
                 SetShowing(false);

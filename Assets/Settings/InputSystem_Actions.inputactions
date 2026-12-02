@@ -187,6 +187,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "RailMode",
+                    "type": "Button",
+                    "id": "4b1e9a10-7c31-4d55-9a01-2f0c6e1a0b07",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "AimPosition",
                     "type": "PassThrough",
                     "id": "83574a8b-68f3-4ce8-8584-3814ccf72de0",
@@ -679,6 +689,28 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Cheat",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5c2fab21-8d42-4e66-ab12-3f1d7f2b1c07",
+                    "path": "<Keyboard>/leftCtrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "RailMode",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5c2fab21-8d42-4e66-ab12-3f1d7f2b1c08",
+                    "path": "<Keyboard>/rightCtrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "RailMode",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

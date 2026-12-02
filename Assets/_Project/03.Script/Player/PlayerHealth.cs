@@ -19,11 +19,12 @@ namespace NightmareTeddy.Player
 
         private float invulnerableLeft;
         private float blinkLeft;
+        private PlayerRailMode rail;
 
         public int Current { get; private set; }
-        public int Max => maxHealth;
+        public int Max => maxHealth + GameSession.MaxHealthUpgrades;
         public bool IsDead => Current <= 0;
-        public bool IsInvulnerable => invulnerableLeft > 0f;
+        public bool IsInvulnerable => invulnerableLeft > 0f || (rail != null && rail.Engaged);
         /// <summary>피격 무적 중 (깜빡임 표시용. 대시 무적은 깜빡이지 않는다).</summary>
         public bool IsBlinking => blinkLeft > 0f && !IsDead;
         public float HurtStun => hurtStun;
@@ -36,6 +37,8 @@ namespace NightmareTeddy.Player
         public event Action Died;
 
         private void Awake() => Current = maxHealth;
+
+        internal void SetRailMode(PlayerRailMode mode) => rail = mode;
 
         public void Tick(float dt)
         {
@@ -54,7 +57,7 @@ namespace NightmareTeddy.Player
             Current = Mathf.Max(0, Current - amount);
             invulnerableLeft = hurtInvulnerability;
             blinkLeft = hurtInvulnerability;
-            OnChanged?.Invoke(Current, maxHealth);
+            OnChanged?.Invoke(Current, Max);
             if (IsDead) Died?.Invoke();
             else Damaged?.Invoke(from);
             return true;
@@ -63,8 +66,14 @@ namespace NightmareTeddy.Player
         /// <summary>씬 시작 시 GameSession 값으로 맞춘다 (방 진행 작업).</summary>
         public void Set(int value)
         {
-            Current = Mathf.Clamp(value, 0, maxHealth);
-            OnChanged?.Invoke(Current, maxHealth);
+            Current = Mathf.Clamp(value, 0, Max);
+            OnChanged?.Invoke(Current, Max);
+        }
+
+        public void UpgradeMaxHealth()
+        {
+            GameSession.MaxHealthUpgrades++;
+            Set(Current + 1);
         }
     }
 }
