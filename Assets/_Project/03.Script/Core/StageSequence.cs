@@ -24,6 +24,11 @@ namespace NightmareTeddy.Core
             public Vector2[] WallPoints;
             public Transform ExitHint;
             public Rect Bounds;
+            public SpriteRenderer Background;
+            public CastleGate Gate;
+            public WallOverlay Overlay;
+            public Vector2 GateCenter;
+            public int ExitSegment;
             public SpriteRenderer[] Renderers;
             public float[] BaseAlpha;
         }
@@ -32,9 +37,19 @@ namespace NightmareTeddy.Core
         [SerializeField] private GameObject[] stages;
         [SerializeField] private StageCameraBounds cameraBounds;
         [SerializeField] private PlayerHealth player;
-        [Tooltip("문 자리 벽 틈의 절반 폭 (벽을 따라 잰 월드 단위). 벽이 26.57° 기울어 있어 오른쪽(D)만 눌러 들어갈 때 " +
-                 "틈의 세로 폭은 이 값×0.9 정도다. 플레이어 지름(0.5)보다 넉넉해야 대각선이 아니어도 통과한다.")]
-        [SerializeField, Min(0.3f)] private float gapHalfWidth = 1.5f;
+        [Header("Gate")]
+        [Tooltip("대문 폭 (문틀 포함) / 북동쪽 벽 길이")]
+        [SerializeField, Range(0.1f, 0.6f)] private float gateWallFraction = 0.25f;
+        [SerializeField, Min(1f)] private float gateHeight = 3.2f;
+        [Tooltip("문틀 기둥 두께 (벽을 따라). 벽 틈은 대문 폭에서 이 값을 뺀 열린 폭이다")]
+        [SerializeField, Min(0.05f)] private float gateFrame = 0.3f;
+        [SerializeField, Min(0.1f)] private float gateOpenTime = 0.7f;
+        [Tooltip("대문이 배경(Floor 0) 위에 그려질 순서. 문 안쪽 +0, 문짝 +1, 문틀 +2, 잘라 낸 벽 +3")]
+        [SerializeField] private int gateSortingOrder = 1;
+        [Tooltip("대문까지 자동으로 걸어가다 이 시간(실시간)이 지나면 문 안으로 옮긴다")]
+        [SerializeField, Min(1f)] private float autoWalkTimeout = 5f;
+
+        [Header("Transition")]
         [Tooltip("벽 선을 넘은 뒤 자동으로 걸어 들어가는 깊이")]
         [SerializeField, Min(0.5f)] private float entryDepth = 1.4f;
         [Tooltip("카메라 범위 이동과 Stage 그림 교체 시간 (실시간)")]
@@ -56,7 +71,11 @@ namespace NightmareTeddy.Core
             effects = player.GetComponent<CombatEffects>();
 
             parts = new StagePart[stages.Length];
-            for (int i = 0; i < stages.Length; i++) parts[i] = Collect(stages[i]);
+            for (int i = 0; i < stages.Length; i++)
+            {
+                parts[i] = Collect(stages[i]);
+                if (i < stages.Length - 1) BuildGate(parts[i]);
+            }
 
             int start = Mathf.Clamp(startStage, 1, parts.Length) - 1;
             for (int i = 0; i < parts.Length; i++)
@@ -96,12 +115,43 @@ namespace NightmareTeddy.Core
 
             var background = root.transform.Find("Room Background");
             var backgroundRenderer = background != null ? background.GetComponent<SpriteRenderer>() : null;
+            part.Background = backgroundRenderer;
             part.Bounds = backgroundRenderer != null ? WorldRect(backgroundRenderer) : new Rect(root.transform.position, Vector2.zero);
 
             part.Renderers = root.GetComponentsInChildren<SpriteRenderer>(true);
             part.BaseAlpha = new float[part.Renderers.Length];
             for (int i = 0; i < part.Renderers.Length; i++) part.BaseAlpha[i] = part.Renderers[i].color.a;
             return part;
+        }
+
+        /// <summary>북동쪽 벽(문 자리)에 대문과, 문짝을 가릴 잘라 낸 벽을 만든다. 예전 문 그림은 숨긴다.</summary>
+        private void BuildGate(StagePart part)
+        {
+            if (part.ExitHint == null || part.Background == null) return;
+            part.GateCenter = NearestOnWalls(part, part.ExitHint.position, out part.ExitSegment);
+
+            Vector2[] world = WorldWalls(part);
+            Vector2 a = world[part.ExitSegment], b = world[part.ExitSegment + 1];
+            float halfWidth = Vector2.Distance(a, b) * gateWallFraction * 0.5f;
+
+            var gateObject = new GameObject("Castle Gate");
+            gateObject.transform.SetParent(part.Root.transform, false);
+            gateObject.transform.position = Vector3.zero;
+            part.Gate = gateObject.AddComponent<CastleGate>();
+            part.Gate.Build(part.GateCenter, b - a, OutwardNormal(part, part.ExitSegment), halfWidth, gateHeight, gateFrame,
+                part.Background.sharedMaterial, part.Background.sortingLayerID, gateSortingOrder);
+            part.Overlay = WallOverlay.Create(part.Background, world, part.Gate, gateSortingOrder + 3);
+
+            var oldDoor = part.ExitHint.GetComponent<SpriteRenderer>();
+            if (oldDoor != null) oldDoor.enabled = false;
+        }
+
+        private static Vector2[] WorldWalls(StagePart part)
+        {
+            Transform t = part.Walls.transform;
+            var world = new Vector2[part.WallPoints.Length];
+            for (int i = 0; i < world.Length; i++) world[i] = t.TransformPoint(part.WallPoints[i] + part.Walls.offset);
+            return world;
         }
 
         /// <summary>꺼진 오브젝트에서도 쓸 수 있게 스프라이트 자체 범위로 계산한다.</summary>
@@ -129,24 +179,57 @@ namespace NightmareTeddy.Core
             StagePart from = parts[index];
             StagePart to = parts[index + 1];
 
-            Vector2 gap = NearestOnWalls(from, from.ExitHint.position, out int exitSegment);
+            int exitSegment;
+            Vector2 gap;
+            if (from.Gate != null)
+            {
+                exitSegment = from.ExitSegment;
+                gap = from.GateCenter;
+            }
+            else gap = NearestOnWalls(from, from.ExitHint.position, out exitSegment);
             Vector2 outward = OutwardNormal(from, exitSegment);
-            OpenGap(from, exitSegment, gap);
-            input.SetEnabled(true);
+            Vector2[] world = WorldWalls(from);
+            Vector2 along = (world[exitSegment + 1] - world[exitSegment]).normalized;
+            // 벽에 수직으로 걷는 화면 방향 (바닥에서 수직 → 화면에서는 (2,1) 쪽)
+            Vector2 alongGround = Direction8.ToGround(along);
+            Vector2 walk = Direction8.ToScreen(new Vector2(-alongGround.y, alongGround.x)).normalized;
+            if (Vector2.Dot(walk, outward) < 0f) walk = -walk;
+            float halfOpen = from.Gate != null ? from.Gate.OpeningHalfWidth : 1.5f;
 
-            // 플레이어가 직접 문 틈으로 걸어 나갈 때까지
+            // 카드 UI가 사라진 뒤 대문이 양옆으로 열린다
+            if (from.Gate != null) yield return from.Gate.Open(gateOpenTime);
+            OpenGap(from, exitSegment, gap, halfOpen);
+
+            // 대문 앞으로 줄을 맞춘 뒤 문 밖으로 자동으로 걸어 나간다
+            input.SetEnabled(true);
+            input.Scripted = true;
+            float walkStarted = Time.unscaledTime;
             while (Vector2.Dot((Vector2)player.transform.position - gap, outward) < 0.05f)
             {
-                if (player.IsDead) yield break;
+                if (player.IsDead)
+                {
+                    input.ScriptMove = Vector2.zero;
+                    input.Scripted = false;
+                    yield break;
+                }
+                Vector2 p = player.transform.position;
+                float lateral = Vector2.Dot(p - gap, along);
+                Vector2 target = Mathf.Abs(lateral) > Mathf.Min(0.3f, halfOpen * 0.5f) ? gap - walk * 0.8f : gap + walk * 2f;
+                input.ScriptMove = BestInput(target - p);
+                if (Time.unscaledTime - walkStarted > autoWalkTimeout)
+                {
+                    Warp(gap + walk * 0.2f);
+                    break;
+                }
+                UpdateOcclusion(from, gap, outward);
                 yield return null;
             }
 
-            input.Scripted = true;
             input.ScriptMove = InwardInput;
 
             to.Root.SetActive(true);
             NearestOnWalls(to, gap, out int entrySegment);
-            OpenGap(to, entrySegment, gap);
+            OpenGap(to, entrySegment, gap, halfOpen);
             SetAlpha(to, 0f);
             var oldHud = from.Room.GetComponent<RoomHud>();
             if (oldHud != null) oldHud.enabled = false;
@@ -160,6 +243,7 @@ namespace NightmareTeddy.Core
                 float k = transitionTime > 0f ? Mathf.Clamp01(elapsed / transitionTime) : 1f;
                 SetAlpha(from, 1f - k);
                 SetAlpha(to, k);
+                UpdateOcclusion(from, gap, outward);
                 bool inside = Vector2.Dot((Vector2)player.transform.position - gap, outward) >= entryDepth;
                 if (k >= 1f && (inside || elapsed >= walkTimeout)) break;
                 yield return null;
@@ -173,8 +257,49 @@ namespace NightmareTeddy.Core
             to.Room.gameObject.SetActive(true); // HUD·이름 배너·웨이브 시작
         }
 
+        /// <summary>플레이어가 벽 선 너머(벽 뒤)로 나가면 벽을 캐릭터 위로 올려 반투명하게 한다.</summary>
+        private void UpdateOcclusion(StagePart part, Vector2 gap, Vector2 outward)
+        {
+            if (part.Overlay == null) return;
+            part.Overlay.SetOccluding(Vector2.Dot((Vector2)player.transform.position - gap, outward) > -0.1f);
+        }
+
+        /// <summary>8방향 키 입력 중 화면 방향 direction에 가장 가까운 것.</summary>
+        private static Vector2 BestInput(Vector2 direction)
+        {
+            if (direction.sqrMagnitude < 0.0004f) return Vector2.zero;
+            direction.Normalize();
+            Vector2 best = Vector2.zero;
+            float bestDot = float.MinValue;
+            for (int x = -1; x <= 1; x++)
+                for (int y = -1; y <= 1; y++)
+                {
+                    if (x == 0 && y == 0) continue;
+                    var candidate = new Vector2(x, y);
+                    float dot = Vector2.Dot(Direction8.SnapInput(candidate), direction);
+                    if (dot > bestDot)
+                    {
+                        bestDot = dot;
+                        best = candidate;
+                    }
+                }
+            return best;
+        }
+
+        private void Warp(Vector2 position)
+        {
+            Vector3 from = player.transform.position;
+            var body = player.GetComponent<Rigidbody2D>();
+            if (body != null) body.position = position;
+            player.transform.position = position;
+            var vcam = cameraBounds.GetComponent<CinemachineCamera>();
+            if (vcam != null) vcam.OnTargetObjectWarped(player.transform, (Vector3)position - from);
+        }
+
         private static void SetAlpha(StagePart part, float alpha)
         {
+            if (part.Gate != null) part.Gate.SetAlpha(alpha);
+            if (part.Overlay != null) part.Overlay.SetStageAlpha(alpha);
             for (int i = 0; i < part.Renderers.Length; i++)
             {
                 var renderer = part.Renderers[i];
@@ -226,7 +351,7 @@ namespace NightmareTeddy.Core
         }
 
         /// <summary>닫힌 벽 꺾은선을 gap 자리에서 끊어, 틈 양쪽이 끝점인 열린 꺾은선으로 바꾼다.</summary>
-        private void OpenGap(StagePart part, int segment, Vector2 worldGap)
+        private static void OpenGap(StagePart part, int segment, Vector2 worldGap, float gapHalfWidth)
         {
             Transform t = part.Walls.transform;
             Vector2 offset = part.Walls.offset;

@@ -278,3 +278,7 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 02:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
 | 2026-12-03 02:11 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/DropShadow.cs` |
 | 2026-12-03 02:11 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 02:19 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/CastleGate.cs` |
+| 2026-12-03 02:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CastleGate.cs` |
+| 2026-12-03 02:22 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/WallOverlay.cs` |
+| 2026-12-03 02:24 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
