@@ -44,7 +44,7 @@ namespace NightmareTeddy.Player.States
 
             // Consume movement time where the rigidbody advances, including during render hitches.
             float duration = Mathf.Min(timer, dt);
-            ctx.Motor.Dash(direction * (duration / dt));
+            ctx.Motor.Dash(direction * (duration / dt), AttackAim.HasValue);
             timer -= duration;
         }
         public void Exit() => ctx.Motor.EndDash();
