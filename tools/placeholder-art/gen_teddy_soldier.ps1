@@ -143,11 +143,12 @@ $dead = @(
 Save-Strip @($dead | ForEach-Object { Draw-Teddy 'SE' $_ }) (Join-Path $playerDir 'teddy_dead_SE.png')
 
 # ---------------- 태엽 병정 32x32 ----------------
-function Draw-Soldier($dir, $o, $main, $dark) {
+function Draw-Soldier($dir, $o, $main, $dark, $battery) {
     $f = New-Frame 32 32; $g = $f.g
     $se = $dir -eq 'SE'; $b = [int]$o.bob; $l = [int]$o.leg
     $key = { Rect $g '#E0B030' 15 (17 + $b) 2 4; Rect $g '#E0B030' 12 (15 + $b) 3 3; Rect $g '#E0B030' 17 (15 + $b) 3 3 }
-    if ($se) { Rect $g '#E0B030' 6 (17 + $b) 4 2; Rect $g '#E0B030' 4 (15 + $b) 3 6 }   # 태엽 열쇠(등 뒤)
+    if ($battery) { $key = { Rect $g "#3FA34D" 13 (14 + $b) 6 8; Rect $g "#C87533" 13 (14 + $b) 6 2; Rect $g "#E0E0E0" 15 (12 + $b) 2 2 } }
+    if ($se -and $battery) { Rect $g "#3FA34D" 5 (14 + $b) 5 8; Rect $g "#C87533" 5 (14 + $b) 5 2 } elseif ($se) { Rect $g "#E0B030" 6 (17 + $b) 4 2; Rect $g "#E0B030" 4 (15 + $b) 3 6 }   # 태엽 열쇠(등 뒤)
     Rect $g '#2B3A67' 12 (24 - [Math]::Max(0, $l)) 3 6         # 다리
     Rect $g '#2B3A67' 17 (24 - [Math]::Max(0, -$l)) 3 6
     Rect $g '#1A1A1A' 11 (29 - [Math]::Max(0, $l)) 4 2         # 신발
@@ -172,4 +173,5 @@ $soldierWalk = @(@{leg = 1 }, @{leg = 0; bob = 1 }, @{leg = -1 }, @{leg = 0; bob
 $enemyDir = Join-Path $Root 'Assets/_Project/Art/Enemies'
 foreach ($dir in 'SE', 'NE') {
     Save-Strip @($soldierWalk | ForEach-Object { Draw-Soldier $dir $_ '#D23C2C' '#9E2A20' }) (Join-Path $enemyDir "soldier_red_walk_$dir.png")
+    Save-Strip @($soldierWalk | ForEach-Object { Draw-Soldier $dir $_ "#3D6FC4" "#2C5296" 1 }) (Join-Path $enemyDir "soldier_blue_walk_$dir.png")
 }
