@@ -1,39 +1,29 @@
 # design 인수인계
 
-마지막 갱신: 12/02 14:50 (기획 팀장, 교대 전)
+마지막 갱신: 12/02 16:00 (기획 팀장 2차)
 
 ## 하던 일과 중단 지점
 
-- 우정 지시로 플랜 점검 대기 중이라 **새 작업을 멈춘 상태**. 진행 중인 편집 없음.
-- 지금까지 한 일 (모두 노션, 저장 완료):
-  - 개발 기획서 00~15 작성·세부화. 04~12에는 "구현 세부" 절(개발이 묻지 않고 쓰는 값). 13·15는 woo 434c9cb 코드 기준으로 최신화.
-  - 문서 00 §7: 남은 작업 예상·컷 판단 기준 (12-02 14:30, woo 5796597 기준 갱신).
-  - 플레이테스트 체크리스트 (11절 + 0-1 시뮬 방법 + 결과 표): https://app.notion.com/p/42a6c921e70a81c4892dcaacb4f219fc
-  - AI 활용 내역서 골격 (main 4cb7343 수치): https://app.notion.com/p/42a6c921e70a81cc8391f36d47a95855
-  - 발표 자료 목차 (1장·3장 슬라이드 본문 완료): https://app.notion.com/p/42a6c921e70a81c0a479c170257a9b35
-  - 검수 완료: 이동·대시(8be3623), 콤보(434c9cb). 결과는 체크리스트 결과 표.
-- 변경 기록은 노션 테스크 "개발 기획서 작성 (ver3 확정본 세분화)"(4296c921-e70a-81a6-af9d-e962756ed105) 본문 "변경 기록 1~7차"에 있음.
+- P-01 차징 찌르기 검수(5796597) 완료: 코드상 통과. 지적 1건 → MESSAGE_BUS m-007 (D-01에서 Hurt·Dead 전환은 EndWingSequence 경유). 체크리스트 결과 표 3절에 3행(코드 확인 / 시뮬 통과(dev) / 플레이 필요) 추가.
+- P-02 완료 (노션): 04 §3 ICapturable 3인자, 04 §6-4 해제를 EndWingSequence 한 곳으로 기술, 15 Combat ICapturable 행·PlayerInputReader.Scripted·구현 현황(5796597), 체크리스트 0-1 방법에 Scripted 주입.
+- 지금은 대기. 새 일을 만들지 않는다.
 
-## 다음 할 일 (TASK_QUEUE 순서)
+## 다음 할 일
 
-1. **P-01 차징 찌르기 검수** — woo 59aa7b9 → 65efd76 → 5796597. 기준: 노션 문서 04 §2·§6-4·§6-5, 05 §7-1, 15.
-   - 볼 것: PlayerBattery API, ICapturable, ChainsawData 차징·윙 필드 값(§6-5 표와 일치?), HitQuery.Box(바닥 좌표, 길이 1.8·폭 1.2), ChainsawWing(Strike·Pin·ReleaseAll, 포획 4·꼬치 0.9+0.35i, 끌어오기 0.08), Charge/Wing/WingInterval 상태 전이(§2 전이표, 윙 중 해제 플래그, 간격 끝 프레임 홀드 판정), 시퀀스 종료는 PlayerController.EndWingSequence 한 곳(Exit 경로 Idle/Hurt/Dash/Dead 모두 ReleaseAll?), 첫 윙 전진 0.3(화면 단위).
-   - development가 시뮬 통과로 보고한 것: 30→윙3회, 20→2회, 차징 해제 소모 없음, 윙 중 해제, 간격 중 해제, 5에서 부족 연출 1회, 대시 허용 구간, 차징 중 이동 0, 첫 윙 전진 0.300. 포획·꼬치는 몬스터 작업 때 검증 예정.
-   - 결과: development에 지적 목록(MESSAGE_BUS + SendMessage), 체크리스트 결과 표 3절 행 추가("코드 확인" / "시뮬 통과(dev)" / "플레이 필요: 꼬치 연출").
-2. **P-02 문서 반영 요청 2건** (development 요청, 12-02 14:28)
-   - (1) `ICapturable.EndCapture(Vector2 dir, float knockback, float stun)` — 해제 경직 0.3초를 ChainsawData에서 넘기려고 stun 인자 추가. 노션 문서 04 §3 "히트 판정 구조" 마지막 줄의 ICapturable 시그니처, 문서 15 Combat 표 ICapturable 행을 3인자로 고친다.
-   - (2) 테스트 전용 `PlayerInputReader.Scripted`(스크립트 입력, MCP 플레이 모드가 불안정해서 추가) — 체크리스트 0-1절 "방법"에 "가짜 입력은 PlayerInputReader.Scripted로 주입 + PlayerController.Tick(dt) 수동 스텝"으로 기록. 문서 15 PlayerInputReader 행에도 한 줄.
-3. **P-03** development 완료 알림이 오면 2건씩 묶어 검수 (한도 절약). 다음은 몬스터 6타입 예정.
-4. **P-04** 빌드 후(12-03 18:00 이후): 발표 2·4·5장, AI 활용 내역서 최종 갱신(내역서 9절 갱신 절차대로).
+1. **P-03** development 완료 알림 2건이 모이면 묶어 검수. 확인할 미해결 지적 3건:
+   ① 피격 시 `ComboTracker.Break()` ② `PlayerInputReader.SetEnabled(bool)` (막힐 때 예약 입력 삭제, 문서 09 §7-3)
+   ③ Charge/Wing/WingInterval → Hurt·Dead 전환이 `EndWingSequence`를 거쳐 포획 해제 (m-007)
+2. **P-04** 빌드 후(12-03 18:00 이후): 발표 2·4·5장, AI 활용 내역서 최종 갱신.
 
 ## 미커밋·미연결
 
-- 없음. (저장소에서 design이 고친 파일은 이 harness 파일뿐)
+- `harness/MESSAGE_BUS.jsonl`: m-005·m-006(dev·art, 미커밋)과 내 m-007이 함께 미커밋. 남의 줄이 섞여 있어 design 커밋에서 뺐다. 다음 운영/개발 커밋에 같이 들어가면 된다.
 
 ## 주의할 점
 
-- **아직 해결 안 된 검수 지적 2건** (development가 다음 작업에서 반영 예정): ① 피격(Hurt) 시 `ComboTracker.Break()` ② 입력 막기 `PlayerInputReader.SetEnabled(bool)` (막힐 때 예약 입력도 삭제, 문서 09 §7-3). 해당 작업 검수 때 확인.
-- **우정 확인 대기 2건**: 기획 초안 ver3 작성 주체(내역서 3절 "확인 필요"), 콘셉트를 떠올린 경위(발표 1장 멘트). 지어내지 않는다.
-- **남은 시간·한도 분석 요지** (문서 00 §7): 남은 개발 약 14.2h, M3 필수 약 9.0h. 벽시계로는 동결(12-03 12:00)까지 여유지만, 실제 병목은 5시간 사용 한도(4세션이 약 45분이면 소진, 그 창에서 개발 1~2테스크). 남은 창 약 4.5개 × 2 ≈ 9테스크 vs 남은 개발 11테스크 → 빠듯. 제안: 한도를 development에 몰아주기(design은 검수 묶어서 짧게), M3 우선 순서(체력·피격 → 몬스터 → 배터리 드랍 → 방 진행 → 보스 → 화면·HUD 최소 → 아트 연동 → 타격감 → 사운드), 05:19 창에서 M3 미달이면 컷 2·3·6단계, 10:19에서도 미달이면 4단계.
-- 노션 편집 팁: update_content는 정확한 문자열 일치가 필요하다. 표 안 텍스트는 HTML `<table>`로 저장된 문서(03)도 있으니 먼저 fetch. 윙(윙)과 윈(윈) 혼동 주의.
-- 검수는 **코드를 고치지 않고 지적만** 한다. 문서가 틀렸으면 문서를 고친다.
+- README 세션 표의 development id(local_6b614b43…)는 1차 세션이다. 2차는 local_7dc297b4… (m-007은 둘 다에 알렸다).
+- **우정 확인 대기 2건**: 기획 초안 ver3 작성 주체(내역서 3절), 콘셉트를 떠올린 경위(발표 1장). 지어내지 않는다.
+- 한도 분석 요지(문서 00 §7): 한도를 development에 몰아준다. design은 검수를 묶어서 짧게.
+- 노션 편집: update_content는 정확한 문자열 일치. 표는 먼저 fetch. 윙/윈 혼동 주의.
+- 검수는 코드를 고치지 않고 지적만. 문서가 틀렸으면 문서를 고친다.
+- 노션 페이지 id: 04 = 4296c921-e70a-8157-b9f6-caa18a2e0739, 15 = 4296c921-e70a-8101-902d-f51a684b5ea6, 체크리스트 = 42a6c921e70a81c4892dcaacb4f219fc.
