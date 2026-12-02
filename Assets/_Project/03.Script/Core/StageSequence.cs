@@ -46,8 +46,11 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0.1f)] private float gateOpenTime = 0.7f;
         [Tooltip("대문이 배경(Floor 0) 위에 그려질 순서. 문 안쪽 +0, 문짝 +1, 문틀 +2, 잘라 낸 벽 +3")]
         [SerializeField] private int gateSortingOrder = 1;
-        [Tooltip("대문까지 자동으로 걸어가다 이 시간(실시간)이 지나면 문 안으로 옮긴다")]
-        [SerializeField, Min(1f)] private float autoWalkTimeout = 5f;
+        [Header("Gate camera")]
+        [Tooltip("카드를 고른 뒤 카메라가 대문으로 가는 시간 / 대문이 다 열린 뒤 머무는 시간 / 플레이어로 돌아오는 시간 (실시간)")]
+        [SerializeField, Min(0.05f)] private float cameraToGateTime = 0.6f;
+        [SerializeField, Min(0f)] private float cameraHoldTime = 0.35f;
+        [SerializeField, Min(0.05f)] private float cameraBackTime = 0.5f;
 
         [Header("Transition")]
         [Tooltip("벽 선을 넘은 뒤 자동으로 걸어 들어가는 깊이")]
@@ -142,8 +145,9 @@ namespace NightmareTeddy.Core
                 part.Background.sharedMaterial, part.Background.sortingLayerID, gateSortingOrder);
             part.Overlay = WallOverlay.Create(part.Background, world, part.Gate, gateSortingOrder + 3);
 
-            var oldDoor = part.ExitHint.GetComponent<SpriteRenderer>();
-            if (oldDoor != null) oldDoor.enabled = false;
+            // 예전 문(그림·막는 충돌체·통과 트리거·화살표)은 쓰지 않는다. 카드는 웨이브를 모두 깨면 바로 뜬다.
+            var oldDoor = part.Root.GetComponentInChildren<ExitDoor>(true);
+            if (oldDoor != null) oldDoor.gameObject.SetActive(false);
         }
 
         private static Vector2[] WorldWalls(StagePart part)
@@ -188,43 +192,23 @@ namespace NightmareTeddy.Core
             }
             else gap = NearestOnWalls(from, from.ExitHint.position, out exitSegment);
             Vector2 outward = OutwardNormal(from, exitSegment);
-            Vector2[] world = WorldWalls(from);
-            Vector2 along = (world[exitSegment + 1] - world[exitSegment]).normalized;
-            // 벽에 수직으로 걷는 화면 방향 (바닥에서 수직 → 화면에서는 (2,1) 쪽)
-            Vector2 alongGround = Direction8.ToGround(along);
-            Vector2 walk = Direction8.ToScreen(new Vector2(-alongGround.y, alongGround.x)).normalized;
-            if (Vector2.Dot(walk, outward) < 0f) walk = -walk;
             float halfOpen = from.Gate != null ? from.Gate.OpeningHalfWidth : 1.5f;
 
-            // 카드 UI가 사라진 뒤 대문이 양옆으로 열린다
-            if (from.Gate != null) yield return from.Gate.Open(gateOpenTime);
+            // 카드 UI가 내려간 뒤: 조작을 막고 카메라가 대문으로 가서 문이 열리는 걸 보여 주고 플레이어에게 돌아온다
+            input.SetEnabled(false);
+            if (from.Gate != null) yield return ShowGateOpening(from.Gate);
             OpenGap(from, exitSegment, gap, halfOpen);
 
-            // 대문 앞으로 줄을 맞춘 뒤 문 밖으로 자동으로 걸어 나간다
+            // 플레이어가 직접 걸어서 대문 밖(벽 선 너머)으로 나갈 때까지
             input.SetEnabled(true);
-            input.Scripted = true;
-            float walkStarted = Time.unscaledTime;
             while (Vector2.Dot((Vector2)player.transform.position - gap, outward) < 0.05f)
             {
-                if (player.IsDead)
-                {
-                    input.ScriptMove = Vector2.zero;
-                    input.Scripted = false;
-                    yield break;
-                }
-                Vector2 p = player.transform.position;
-                float lateral = Vector2.Dot(p - gap, along);
-                Vector2 target = Mathf.Abs(lateral) > Mathf.Min(0.3f, halfOpen * 0.5f) ? gap - walk * 0.8f : gap + walk * 2f;
-                input.ScriptMove = BestInput(target - p);
-                if (Time.unscaledTime - walkStarted > autoWalkTimeout)
-                {
-                    Warp(gap + walk * 0.2f);
-                    break;
-                }
+                if (player.IsDead) yield break;
                 UpdateOcclusion(from, gap, outward);
                 yield return null;
             }
 
+            input.Scripted = true;
             input.ScriptMove = InwardInput;
 
             to.Root.SetActive(true);
@@ -264,36 +248,42 @@ namespace NightmareTeddy.Core
             part.Overlay.SetOccluding(Vector2.Dot((Vector2)player.transform.position - gap, outward) > -0.1f);
         }
 
-        /// <summary>8방향 키 입력 중 화면 방향 direction에 가장 가까운 것.</summary>
-        private static Vector2 BestInput(Vector2 direction)
+        /// <summary>
+        /// 카메라 추적 대상을 잠시 빈 오브젝트로 바꿔 플레이어 → 대문으로 옮기고, 대문을 연 뒤 다시 플레이어로 돌아온다.
+        /// 카메라 범위 제한(StageCameraBounds)은 그대로 적용된다.
+        /// </summary>
+        private IEnumerator ShowGateOpening(CastleGate gate)
         {
-            if (direction.sqrMagnitude < 0.0004f) return Vector2.zero;
-            direction.Normalize();
-            Vector2 best = Vector2.zero;
-            float bestDot = float.MinValue;
-            for (int x = -1; x <= 1; x++)
-                for (int y = -1; y <= 1; y++)
-                {
-                    if (x == 0 && y == 0) continue;
-                    var candidate = new Vector2(x, y);
-                    float dot = Vector2.Dot(Direction8.SnapInput(candidate), direction);
-                    if (dot > bestDot)
-                    {
-                        bestDot = dot;
-                        best = candidate;
-                    }
-                }
-            return best;
+            var vcam = cameraBounds.GetComponent<CinemachineCamera>();
+            Transform playerTarget = vcam != null ? vcam.Follow : null;
+            if (vcam == null || playerTarget == null)
+            {
+                yield return gate.Open(gateOpenTime);
+                yield break;
+            }
+
+            var focus = new GameObject("Camera Focus").transform;
+            focus.position = playerTarget.position;
+            vcam.Follow = focus;
+            Vector3 gatePoint = (Vector3)(gate.Center + Vector2.up * (gate.Height * 0.4f));
+
+            yield return MoveFocus(focus, () => playerTarget.position, () => gatePoint, cameraToGateTime);
+            yield return gate.Open(gateOpenTime);
+            yield return new WaitForSecondsRealtime(cameraHoldTime);
+            yield return MoveFocus(focus, () => gatePoint, () => playerTarget.position, cameraBackTime);
+
+            vcam.Follow = playerTarget;
+            Destroy(focus.gameObject);
         }
 
-        private void Warp(Vector2 position)
+        private static IEnumerator MoveFocus(Transform focus, System.Func<Vector3> from, System.Func<Vector3> to, float duration)
         {
-            Vector3 from = player.transform.position;
-            var body = player.GetComponent<Rigidbody2D>();
-            if (body != null) body.position = position;
-            player.transform.position = position;
-            var vcam = cameraBounds.GetComponent<CinemachineCamera>();
-            if (vcam != null) vcam.OnTargetObjectWarped(player.transform, (Vector3)position - from);
+            for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+            {
+                focus.position = Vector3.Lerp(from(), to(), Mathf.SmoothStep(0f, 1f, t / duration));
+                yield return null;
+            }
+            focus.position = to();
         }
 
         private static void SetAlpha(StagePart part, float alpha)

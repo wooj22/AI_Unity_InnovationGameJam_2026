@@ -260,7 +260,15 @@ namespace NightmareTeddy.Core
             if (stopped) yield break;
             Time.timeScale = 1f;
             OnRoomCleared?.Invoke();
-            if (exitDoor != null) exitDoor.Open();
+            if (StageExit != null)
+            {
+                // Castle: 플레이어 위치와 상관없이 바로 증강 카드 → StageSequence가 대문을 열어 보여 준다
+                if (leaving || player.IsDead) yield break;
+                leaving = true;
+                input.SetEnabled(false);
+                yield return Leave();
+            }
+            else if (exitDoor != null) exitDoor.Open();
         }
 
         /// <summary>피격 연출: 적→플레이어 방향으로 피·솜 분출, 화면 비네트.</summary>

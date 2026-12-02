@@ -42,7 +42,9 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0.01f)] private float cardFlipTime = 0.22f;
         [SerializeField, Min(0f)] private float hoverLift = 6f;
         [SerializeField, Min(0f)] private float hoverScale = 0.08f;
-        [SerializeField, Min(0.1f)] private float pickedHoldTime = 0.9f;
+        [Tooltip("카드를 고른 뒤 결과를 보여 주는 시간. 그 뒤 카드 UI가 화면 아래로 내려가 사라진다")]
+        [SerializeField, Min(0.1f)] private float pickedShowTime = 1f;
+        [SerializeField, Min(0.05f)] private float dropTime = 0.35f;
         [SerializeField, Range(0, 64)] private int sparkleCount = 28;
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.5f;
 
@@ -162,7 +164,7 @@ namespace NightmareTeddy.UI
             BurstSparkles(picked);
 
             Vector2 pickedStart = picked.Root.anchoredPosition;
-            for (float o = 0f; o < pickedHoldTime; o += Time.unscaledDeltaTime)
+            for (float o = 0f; o < pickedShowTime; o += Time.unscaledDeltaTime)
             {
                 UpdateScale();
                 float titlePop = 1f + 0.25f * Mathf.Max(0f, 1f - o / 0.18f);
@@ -176,7 +178,29 @@ namespace NightmareTeddy.UI
                 UpdateSparkles(Time.unscaledDeltaTime);
                 yield return null;
             }
-            // 화면은 그대로 두고 SceneFlow 페이드가 위를 덮는다.
+
+            // 고른 카드·제목이 화면 아래로 떨어지고 어두운 막이 걷힌다
+            Vector2 dropStart = picked.Root.anchoredPosition;
+            Vector2 titleStart = titleGroup.anchoredPosition;
+            Color dimStart = dim.color;
+            for (float d = 0f; d < dropTime; d += Time.unscaledDeltaTime)
+            {
+                UpdateScale();
+                float p = d / dropTime;
+                float fall = p * p * 420f;
+                picked.Root.anchoredPosition = new Vector2(dropStart.x, Mathf.Round(dropStart.y - fall));
+                titleGroup.anchoredPosition = new Vector2(titleStart.x, Mathf.Round(titleStart.y - fall));
+                titleAlpha.alpha = 1f - p;
+                picked.Group.alpha = 1f - p * p;
+                dim.color = WithAlpha(dimStart, dimStart.a * (1f - p));
+                UpdateSparkles(Time.unscaledDeltaTime);
+                yield return null;
+            }
+
+            foreach (var s in sparkles) Destroy(s.Rect.gameObject);
+            sparkles.Clear();
+            canvas.gameObject.SetActive(false);
+            if (aim != null) aim.enabled = true;
         }
 
         private void AnimateIntro(Card card, int index, float t, bool ready)
