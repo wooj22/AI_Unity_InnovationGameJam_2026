@@ -6,7 +6,7 @@ namespace NightmareTeddy.Player
 {
     /// <summary>FSM을 구동하고 상태들에 컴포넌트 참조를 제공한다 (문서 15).</summary>
     [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMotor), typeof(PlayerFacing))]
-    [RequireComponent(typeof(PlayerHealth), typeof(MachineGun))]
+    [RequireComponent(typeof(PlayerHealth), typeof(PlayerArsenal))]
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private ViewConfig viewConfig;
@@ -16,7 +16,7 @@ namespace NightmareTeddy.Player
         public PlayerMotor Motor { get; private set; }
         public PlayerFacing Facing { get; private set; }
         public PlayerHealth Health { get; private set; }
-        public MachineGun Gun { get; private set; }
+        public PlayerArsenal Gun { get; private set; }
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
         public bool WantsToFire => Input.FireHeld && Gun.Magazine.CanFire;
@@ -28,7 +28,7 @@ namespace NightmareTeddy.Player
             Motor = GetComponent<PlayerMotor>();
             Facing = GetComponent<PlayerFacing>();
             Health = GetComponent<PlayerHealth>();
-            Gun = GetComponent<MachineGun>();
+            Gun = GetComponent<PlayerArsenal>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
             Health.Damaged -= OnDamaged; // 테스트에서 Awake를 다시 불러도 중복 구독되지 않게
@@ -67,6 +67,8 @@ namespace NightmareTeddy.Player
             bool canReload = Input.Enabled && !Health.IsDead;
             if (!canReload) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
+            int slot = Input.WeaponSlotPressed;
+            if (slot >= 0 && !Health.IsDead) Gun.Select(slot);
             if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             Machine.Current?.Tick(dt);

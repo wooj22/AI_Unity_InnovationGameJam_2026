@@ -13,6 +13,7 @@ namespace NightmareTeddy.Player
 
         private InputActionMap map;
         private InputAction move, sprint, dash, fire, reload, aimPosition;
+        private readonly InputAction[] weaponSlots = new InputAction[4];
         private InputControl<Vector2> lastAimControl;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
@@ -23,6 +24,19 @@ namespace NightmareTeddy.Player
         public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
         public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
         public bool ReloadPressed => Enabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
+
+        /// <summary>이번 프레임에 누른 무기 슬롯 키(1~4)의 인덱스(0~3). 없으면 -1.</summary>
+        public int WeaponSlotPressed
+        {
+            get
+            {
+                if (!Enabled) return -1;
+                if (Scripted) return scriptWeaponSlot;
+                for (int i = 0; i < weaponSlots.Length; i++)
+                    if (weaponSlots[i].WasPressedThisFrame()) return i;
+                return -1;
+            }
+        }
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
@@ -61,17 +75,21 @@ namespace NightmareTeddy.Player
         public Vector2? ScriptAimPosition { get; set; }
         private bool scriptDashPressed;
         private bool scriptReloadPressed;
+        private int scriptWeaponSlot = -1;
 
         /// <summary>다음 한 프레임 동안 Space 눌림.</summary>
         public void ScriptPressDash() => scriptDashPressed = true;
 
         public void ScriptPressReload() => scriptReloadPressed = true;
 
+        public void ScriptPressWeaponSlot(int slot) => scriptWeaponSlot = slot;
+
         /// <summary>PlayerController.Tick 끝에 호출: 한 프레임짜리 눌림을 지운다.</summary>
         public void EndFrame()
         {
             scriptDashPressed = false;
             scriptReloadPressed = false;
+            scriptWeaponSlot = -1;
         }
 
         private void Awake()
@@ -84,6 +102,8 @@ namespace NightmareTeddy.Player
             dash = map.FindAction("Dash", true);
             fire = map.FindAction("Fire", true);
             reload = map.FindAction("Reload", true);
+            for (int i = 0; i < weaponSlots.Length; i++)
+                weaponSlots[i] = map.FindAction($"Weapon{i + 1}", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
         }
