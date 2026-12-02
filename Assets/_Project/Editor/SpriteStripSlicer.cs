@@ -8,7 +8,7 @@ namespace NightmareTeddy.Editor
 {
     /// <summary>
     /// 가로 스트립 스프라이트 시트(애니 1개 = 1줄)를 프레임 단위로 자른다. 피벗은 발밑 중앙(Bottom Center).
-    /// 프레임 폭은 파일 이름 접두어로 정한다 (노션 개발 기획서 문서 14 캔버스 규격). 표에 없으면 높이와 같은 정사각형으로 본다.
+    /// 프레임 폭은 파일 이름 접두어로 정한다 (노션 개발 기획서 문서 14 캔버스 규격). 표에 없는 이름은 건너뛴다.
     /// 임시 리소스와 실제 아트(혜빈) 모두 같은 규칙으로 자른다. 이미 자른 시트도 다시 자르면 덮어쓴다.
     /// </summary>
     public static class SpriteStripSlicer
@@ -75,7 +75,8 @@ namespace NightmareTeddy.Editor
                     importer.SaveAndReimport();
                     return true;
                 }
-                frameWidth = tex.height;
+                // 표에 없는 이름(다른 역할이 만든 파일 등)은 건드리지 않는다.
+                return false;
             }
             if (tex.width % frameWidth != 0)
             {

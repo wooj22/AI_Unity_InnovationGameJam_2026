@@ -124,12 +124,12 @@ TextureImporter:
       name: teddy_dash_NE_0
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 46
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -146,12 +146,12 @@ TextureImporter:
       name: teddy_dash_NE_1
       rect:
         serializedVersion: 2
-        x: 50
+        x: 48
         y: 0
-        width: 47
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +168,12 @@ TextureImporter:
       name: teddy_dash_NE_2
       rect:
         serializedVersion: 2
-        x: 109
+        x: 96
         y: 0
-        width: 34
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 88ceba313695d8145b05388d5fb882c6
     internalID: 0
     vertices: []
     indices: 

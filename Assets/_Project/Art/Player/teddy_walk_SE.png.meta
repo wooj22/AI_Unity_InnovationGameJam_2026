@@ -133,12 +133,12 @@ TextureImporter:
       name: teddy_walk_SE_0
       rect:
         serializedVersion: 2
-        x: 11
+        x: 0
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: teddy_walk_SE_1
       rect:
         serializedVersion: 2
-        x: 59
+        x: 48
         y: 0
-        width: 33
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: teddy_walk_SE_2
       rect:
         serializedVersion: 2
-        x: 107
+        x: 96
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: teddy_walk_SE_3
       rect:
         serializedVersion: 2
-        x: 155
+        x: 144
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: teddy_walk_SE_4
       rect:
         serializedVersion: 2
-        x: 203
+        x: 192
         y: 0
-        width: 33
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,12 +243,12 @@ TextureImporter:
       name: teddy_walk_SE_5
       rect:
         serializedVersion: 2
-        x: 251
+        x: 240
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 38cecee5633f1194b92460a04dcdc2fb
     internalID: 0
     vertices: []
     indices: 

@@ -121,12 +121,12 @@ TextureImporter:
       name: teddy_hurt_SE_0
       rect:
         serializedVersion: 2
-        x: 9
+        x: 0
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -143,12 +143,12 @@ TextureImporter:
       name: teddy_hurt_SE_1
       rect:
         serializedVersion: 2
-        x: 57
+        x: 48
         y: 0
-        width: 33
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -165,7 +165,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 855444e4e7bdadf43b1f0760bbb50ee9
     internalID: 0
     vertices: []
     indices: 

@@ -124,12 +124,12 @@ TextureImporter:
       name: teddy_charge_SE_0
       rect:
         serializedVersion: 2
-        x: 11
+        x: 0
         y: 0
-        width: 29
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -146,12 +146,12 @@ TextureImporter:
       name: teddy_charge_SE_1
       rect:
         serializedVersion: 2
-        x: 59
+        x: 48
         y: 0
-        width: 31
-        height: 42
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -168,12 +168,12 @@ TextureImporter:
       name: teddy_charge_SE_2
       rect:
         serializedVersion: 2
-        x: 107
+        x: 96
         y: 0
-        width: 32
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 48
+        height: 48
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,7 +190,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 0341905d56fcc0b43a4dd6297dc92872
     internalID: 0
     vertices: []
     indices: 
