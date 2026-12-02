@@ -43,7 +43,9 @@ namespace NightmareTeddy.Combat
             wallLayer = LayerMask.NameToLayer("Wall");
         }
 
-        public void Launch(WeaponSpec spec, Vector2 origin, Vector2 groundAim, float muzzleDistance)
+        /// <summary>speedScale·sizeScale은 산탄을 불규칙하게 보이게 하는 탄별 배율 (sizeScale은 보이는 크기만).</summary>
+        public void Launch(WeaponSpec spec, Vector2 origin, Vector2 groundAim, float muzzleDistance,
+            float speedScale = 1f, float sizeScale = 1f)
         {
             Vector2 screenDirection = Direction8.ToScreen(groundAim);
             float screenScale = screenDirection.magnitude;
@@ -53,10 +55,11 @@ namespace NightmareTeddy.Combat
                 Position = origin,
                 Direction = screenDirection / screenScale,
                 GroundAim = groundAim,
-                Speed = spec.BulletSpeed * screenScale,
+                Speed = spec.BulletSpeed * speedScale * screenScale,
                 Remaining = spec.GroundRange * screenScale,
                 HiddenFor = muzzleDistance,
-                Renderer = effects.AcquireBullet(spec.BulletSize, spec.BulletColor),
+                Renderer = effects.AcquireBullet(spec.BulletSize * sizeScale, spec.BulletColor,
+                    spec.BulletShape == BulletShape.Laser),
             });
             // 쏜 프레임에 총구까지는 바로 훑어 바로 앞 적도 맞힌다.
             int last = bullets.Count - 1;
@@ -112,7 +115,17 @@ namespace NightmareTeddy.Combat
                 return false;
             }
 
-            bullet.Renderer.transform.position = bullet.Position;
+            var view = bullet.Renderer.transform;
+            if (bullet.Spec.BulletShape == BulletShape.Laser)
+            {
+                // 머리는 탄 위치, 꼬리는 진행 반대로. 총구를 지난 만큼만 늘린다.
+                float muzzleOut = Mathf.Max(0f, -bullet.HiddenFor);
+                float length = Mathf.Min(bullet.Spec.LaserLength, muzzleOut);
+                float angle = Mathf.Atan2(bullet.Direction.y, bullet.Direction.x) * Mathf.Rad2Deg;
+                view.SetPositionAndRotation(bullet.Position - bullet.Direction * (length * 0.5f), Quaternion.Euler(0f, 0f, angle));
+                view.localScale = new Vector3(length, bullet.Spec.BulletSize * 0.5f, 1f);
+            }
+            else view.position = bullet.Position;
             bullet.Renderer.enabled = bullet.HiddenFor <= 0f;
             bullets[index] = bullet;
             return true;

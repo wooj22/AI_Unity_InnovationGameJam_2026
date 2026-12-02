@@ -178,12 +178,13 @@ namespace NightmareTeddy.Effects
             audioSource.PlayOneShot(blastClip, soundVolume);
         }
 
-        /// <summary>날아가는 원형 탄 하나. diameter는 화면 유닛.</summary>
-        public SpriteRenderer AcquireBullet(float diameter, Color color)
+        /// <summary>날아가는 탄 하나. diameter는 화면 유닛. 레이저는 1×1 픽셀을 BulletSimulator가 길이·두께로 늘린다.</summary>
+        public SpriteRenderer AcquireBullet(float diameter, Color color, bool laser = false)
         {
             var renderer = bulletPool.Count > 0 ? bulletPool.Pop() : NewRenderer("Bullet");
-            renderer.sprite = bulletSprite;
+            renderer.sprite = laser ? pixel : bulletSprite;
             renderer.sortingLayerName = "Effects";
+            renderer.transform.rotation = Quaternion.identity;
             renderer.transform.localScale = Vector3.one * diameter;
             renderer.color = color;
             renderer.enabled = false;

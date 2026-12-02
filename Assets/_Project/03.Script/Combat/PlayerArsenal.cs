@@ -71,6 +71,9 @@ namespace NightmareTeddy.Combat
         /// <summary>선택한 슬롯이 바뀌었을 때 (HUD).</summary>
         public event Action WeaponChanged;
 
+        /// <summary>한 번 쐈을 때 (무기, 화면 좌표 사격 방향). 플레이어 반동용.</summary>
+        public event Action<WeaponSpec, Vector2> Fired;
+
         private void Awake()
         {
             if (slots == null || slots.Length == 0) slots = WeaponSpec.DefaultLoadout();
@@ -187,12 +190,15 @@ namespace NightmareTeddy.Combat
                 float angle = pellets > 1 ? -spec.SpreadAngle * 0.5f + step * (i + 0.5f) : 0f;
                 angle += UnityEngine.Random.Range(-0.5f, 0.5f) * step * spec.SpreadJitter;
                 Vector2 pelletAim = Quaternion.Euler(0f, 0f, angle) * groundAim;
-                bullets.Launch(spec, origin, pelletAim, muzzleDistance);
+                float speedScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSpeedJitter;
+                float sizeScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSizeJitter;
+                bullets.Launch(spec, origin, pelletAim, muzzleDistance, speedScale, sizeScale);
             }
 
             effects.Shot(origin + direction * muzzleDistance, direction, spec.Kick);
             recoil = 1f;
             recoilDirection = direction;
+            Fired?.Invoke(spec, direction);
             if (spec.Magazine.Rounds == 0) TryStartReload();
         }
 

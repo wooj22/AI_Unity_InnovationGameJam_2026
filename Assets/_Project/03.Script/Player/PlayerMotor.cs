@@ -19,8 +19,13 @@ namespace NightmareTeddy.Player
         [SerializeField] private float dashInvulnerability = 0.26f;
         [SerializeField] private float dashCooldown = 0.5f;
 
+        [Header("사격 반동 (샷건·바주카 등 WeaponSpec.playerRecoil)")]
+        [Tooltip("반동 속도가 줄어드는 감속 (유닛/초²). 클수록 짧게 밀린다.")]
+        [SerializeField, Min(1f)] private float recoilDeceleration = 50f;
+
         private Rigidbody2D body;
         private float dashCooldownLeft;
+        private Vector2 recoilVelocity;
 
         public float DashDuration => dashDuration;
         public float DashInvulnerability => dashInvulnerability;
@@ -31,7 +36,11 @@ namespace NightmareTeddy.Player
         public void Tick(float dt)
         {
             if (dashCooldownLeft > 0f) dashCooldownLeft -= dt;
+            recoilVelocity = Vector2.MoveTowards(recoilVelocity, Vector2.zero, recoilDeceleration * dt);
         }
+
+        /// <summary>사격 반동: 걷기·정지 속도 위에 더해져 감속하며 사라진다. 대시·피격 넉백 중에는 무시된다.</summary>
+        public void AddRecoil(Vector2 velocity) => recoilVelocity += velocity;
 
         private void Awake()
         {
@@ -42,14 +51,14 @@ namespace NightmareTeddy.Player
 
         /// <summary>direction은 8방향 단위 벡터 (Direction8.SnapInput).</summary>
         public void Move(Vector2 direction, bool running) =>
-            body.linearVelocity = direction * (running ? runSpeed : walkSpeed);
+            body.linearVelocity = direction * (running ? runSpeed : walkSpeed) + recoilVelocity;
 
         /// <summary>재장전 중 이동 (Shift와 관계없이 reloadMoveSpeed).</summary>
-        public void MoveReloading(Vector2 direction) => body.linearVelocity = direction * reloadMoveSpeed;
+        public void MoveReloading(Vector2 direction) => body.linearVelocity = direction * reloadMoveSpeed + recoilVelocity;
 
         /// <summary>걷기 속도 × factor (사격 중 이동).</summary>
         public void MoveScaled(Vector2 direction, float factor) =>
-            body.linearVelocity = direction * (walkSpeed * factor);
+            body.linearVelocity = direction * (walkSpeed * factor) + recoilVelocity;
 
         /// <summary>속도를 그대로 지정 (피격 넉백 등).</summary>
         public void MoveRaw(Vector2 velocity) => body.linearVelocity = velocity;
@@ -64,6 +73,6 @@ namespace NightmareTeddy.Player
             Stop();
         }
 
-        public void Stop() => body.linearVelocity = Vector2.zero;
+        public void Stop() => body.linearVelocity = recoilVelocity;
     }
 }

@@ -1,5 +1,6 @@
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
+using NightmareTeddy.Effects;
 using UnityEngine;
 
 namespace NightmareTeddy.Player
@@ -38,13 +39,23 @@ namespace NightmareTeddy.Player
             Health.Damaged += OnDamaged;
             Health.Died -= OnDied;
             Health.Died += OnDied;
+            Gun.Fired -= OnFired;
+            Gun.Fired += OnFired;
         }
 
         private void OnDestroy()
         {
+            if (Gun != null) Gun.Fired -= OnFired;
             if (Health == null) return;
             Health.Damaged -= OnDamaged;
             Health.Died -= OnDied;
+        }
+
+        /// <summary>샷건·바주카 등 반동이 있는 무기는 쏜 반대 방향으로 플레이어를 밀고 카메라를 잠깐 줌아웃한다.</summary>
+        private void OnFired(WeaponSpec spec, Vector2 screenDirection)
+        {
+            if (spec.PlayerRecoil > 0f) Motor.AddRecoil(-screenDirection * spec.PlayerRecoil);
+            CameraZoomPunch.Play(spec.ZoomPunch, spec.ZoomPunchDuration);
         }
 
         private void Start() => Machine.ChangeState(States.Idle);
