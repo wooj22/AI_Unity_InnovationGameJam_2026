@@ -17,10 +17,16 @@ namespace NightmareTeddy.Combat
         [SerializeField, Min(0f)] private float barrelLength = 0.52f;
         [SerializeField, Min(0f)] private float recoilDistance = 0.115f;
         [SerializeField, Min(0.01f)] private float recoilRecovery = 0.085f;
-        [Header("재장전 애니메이션 (총을 아래로 기울였다가 탄창을 치고 복귀)")]
-        [SerializeField, Range(0f, 90f)] private float reloadTiltAngle = 55f;
-        [SerializeField, Range(0f, 45f)] private float reloadSlapAngle = 14f;
-        [SerializeField, Min(0f)] private float reloadPullBack = 0.1f;
+        [Header("재장전 애니메이션 (총을 내려 탄창을 빼고, 앞발이 새 탄창을 끼워 치고, 총을 튕겨 올려 복귀)")]
+        [SerializeField, Range(0f, 90f)] private float reloadTiltAngle = 70f;
+        [SerializeField, Range(0f, 60f)] private float reloadSlapAngle = 32f;
+        [SerializeField, Range(0f, 45f)] private float reloadCockAngle = 22f;
+        [SerializeField, Min(0f)] private float reloadPullBack = 0.16f;
+        [SerializeField, Min(0f)] private float reloadDrop = 0.12f;
+        [Tooltip("총 피벗(손잡이)에서 탄창 구멍까지 총구 방향 거리")]
+        [SerializeField, Min(0f)] private float magazineWellOffset = 0.14f;
+        [Tooltip("앞발이 새 탄창을 들고 출발하는 거리 (탄창 구멍 아래쪽)")]
+        [SerializeField, Min(0f)] private float pawReach = 0.38f;
         [SerializeField] private WeaponSpec[] slots = WeaponSpec.DefaultLoadout();
 
         private CombatEffects effects;
@@ -34,6 +40,7 @@ namespace NightmareTeddy.Combat
         public WeaponSpec Current => slots[CurrentIndex];
         public WeaponSpec GetSlot(int index) => slots[index];
         public WeaponMagazine Magazine => Current.Magazine;
+        private bool magazineEjected;
         public float MoveMultiplier => Current.MoveMultiplier;
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
         public Sprite WeaponSprite => effects.GetWeaponSprite(Current.Kind);
@@ -124,13 +131,20 @@ namespace NightmareTeddy.Combat
             bool flip = direction.x < 0f;
             float kick = recoil * recoilDistance * Mathf.Min(Current.Kick, 2f);
             Vector2 point = AimOrigin - recoilDirection * kick;
-            if (Magazine.IsReloading)
+            bool reloading = Magazine.IsReloading;
+            if (!reloading) magazineEjected = false;
+            if (reloading)
             {
                 float p = Magazine.ReloadProgress;
-                // 0~20% 기울이기, 80~100% 복귀, 55~75% 사이 탄창을 치는 반동.
-                float tilt = Mathf.SmoothStep(0f, 1f, p / 0.2f) * Mathf.SmoothStep(0f, 1f, (1f - p) / 0.2f);
-                float slap = p > 0.55f && p < 0.75f ? Mathf.Sin((p - 0.55f) / 0.2f * Mathf.PI) : 0f;
-                float angle = (reloadTiltAngle * tilt - reloadSlapAngle * slap) * (flip ? 1f : -1f);
+                // 0~15% 총을 몸쪽으로 당겨 아래로 기울임, 15~45% 흔들며 탄창을 빼서 떨어뜨림,
+                // 40~62% 앞발이 새 탄창을 들고 올라옴, 62~74% 탄창을 쳐 넣어 총이 튐,
+                // 80~100% 총을 위로 튕겨 올렸다가 조준으로 복귀.
+                float tilt = Mathf.SmoothStep(0f, 1f, p / 0.15f) * Mathf.SmoothStep(0f, 1f, (0.85f - p) / 0.1f);
+                float shake = p > 0.15f && p < 0.45f ? Mathf.Sin((p - 0.15f) / 0.3f * Mathf.PI * 6f) * 7f : 0f;
+                float slap = Bump(p, 0.62f, 0.74f);
+                float cock = Bump(p, 0.82f, 1f);
+                float angle = reloadTiltAngle * tilt + shake - reloadSlapAngle * slap - reloadCockAngle * cock;
+                angle *= flip ? 1f : -1f;
                 point -= direction * (reloadPullBack * tilt);
                 direction = Quaternion.Euler(0f, 0f, angle) * direction;
             }
@@ -138,3 +152,24 @@ namespace NightmareTeddy.Combat
         }
     }
 }
+                point += Vector2.down * (reloadDrop * tilt) + Vector2.up * (0.06f * slap);
+
+                // 총 기준 아래쪽 (flipY면 반대쪽 법선).
+                Vector2 down = flip ? new Vector2(-direction.y, direction.x) : new Vector2(direction.y, -direction.x);
+                Vector2 well = point + direction * magazineWellOffset;
+                if (p >= 0.2f && !magazineEjected)
+                {
+                    magazineEjected = true;
+                    if (visible) effects.EjectMagazine(well, down, down * 2.2f - direction * 0.6f);
+                }
+                // 앞발: 40~62% 아래에서 탄창 구멍으로, 62~74% 쳐 넣기, 74~86% 다시 내려감.
+                float reach = p < 0.62f ? Mathf.SmoothStep(0f, 1f, (p - 0.4f) / 0.22f)
+                    : p < 0.74f ? 1f : Mathf.SmoothStep(1f, 0f, (p - 0.74f) / 0.12f);
+                bool pawVisible = visible && p > 0.38f && p < 0.86f;
+                Vector2 paw = well + down * (Mathf.Lerp(pawReach, 0.04f, reach) - 0.05f * slap);
+                effects.ShowReloadPaw(pawVisible, paw, direction, carryingMagazine: p < 0.66f, behindActor, flip);
+            else effects.ShowReloadPaw(false, point, direction, false, behindActor, flip);
+
+        /// <summary>start~end 구간에서 0→1→0으로 한 번 솟는 값.</summary>
+        private static float Bump(float p, float start, float end) =>
+            p > start && p < end ? Mathf.Sin((p - start) / (end - start) * Mathf.PI) : 0f;

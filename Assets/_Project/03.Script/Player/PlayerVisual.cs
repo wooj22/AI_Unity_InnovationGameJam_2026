@@ -19,6 +19,9 @@ namespace NightmareTeddy.Player
         [Tooltip("피격 무적 깜빡임 주기(초)")]
         [SerializeField] private float blinkInterval = 0.08f;
 
+        /// <summary>플레이어 본체 그림 (HUD가 머리 위 위치를 잡을 때 쓴다).</summary>
+        public SpriteRenderer Renderer => spriteRenderer;
+
         private PlayerController controller;
         private DashAfterimage afterimage;
         private Sprite restingSprite;
@@ -64,9 +67,11 @@ namespace NightmareTeddy.Player
 
             bool flipX = false;
             var spriteDirection = facing.EightDirectional ? visualFacing : Direction8.ToSpriteDir(visualFacing, out flipX);
+            // 재장전 중에는 두 팔로 총을 받쳐 든 사격 자세를 써서 총·앞발 장전 동작이 팔과 이어져 보이게 한다.
+            bool reloadPose = controller.IsReloading && state is IdleState or MoveState;
             var clipName = rolling ? "roll" : state switch
             {
-                FireState => controller.Input.Move.sqrMagnitude > 0.0001f
+                _ when state is FireState || reloadPose => controller.Input.Move.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.IsRunning ? "run" : "walk",

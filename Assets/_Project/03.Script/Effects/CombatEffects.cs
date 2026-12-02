@@ -40,8 +40,8 @@ namespace NightmareTeddy.Effects
         private readonly List<Particle> active = new List<Particle>(240);
         private readonly Stack<SpriteRenderer> available = new Stack<SpriteRenderer>();
         private Transform effectRoot;
-        private SpriteRenderer weapon;
-        private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite;
+        private SpriteRenderer weapon, reloadPaw, reloadMagazine;
+        private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, magazineSprite, pawSprite;
         private Sprite[] weaponSprites;
         private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
@@ -75,6 +75,16 @@ namespace NightmareTeddy.Effects
             weapon.sprite = weaponSprites[0];
             weapon.sortingLayerName = "Actors";
             weapon.enabled = false;
+            magazineSprite = MakeSprite(5, 8, MagazinePixel, 32f, new Vector2(0.5f, 0.85f));
+            pawSprite = MakeSprite(7, 7, PawPixel, 32f, new Vector2(0.5f, 0.5f));
+            reloadMagazine = NewRenderer("Reload magazine");
+            reloadMagazine.sprite = magazineSprite;
+            reloadMagazine.sortingLayerName = "Actors";
+            reloadMagazine.enabled = false;
+            reloadPaw = NewRenderer("Reload paw");
+            reloadPaw.sprite = pawSprite;
+            reloadPaw.sortingLayerName = "Actors";
+            reloadPaw.enabled = false;
             fireClip = MakeSound("Gunshot", 0.12f, 81, 112f, 34f);
             reloadStartClip = MakeReloadSound("Reload start", 53, 0.18f, 310f, 36f, 0.45f);
             reloadCompleteClip = MakeReloadSound("Reload complete", 83, 0.10f, 940f, 65f, 0.76f);
@@ -96,7 +106,31 @@ namespace NightmareTeddy.Effects
             weapon.sprite = weaponSprites[Mathf.Clamp((int)kind, 0, weaponSprites.Length - 1)];
             weapon.transform.SetPositionAndRotation(point, Rotation(direction));
             weapon.flipY = flip;
-            weapon.sortingOrder = behindActor ? -1 : 1;
+            weapon.sortingOrder = behindActor ? -2 : 1;
+        }
+
+        /// <summary>재장전 중 새 탄창을 들고 올라와 총에 쳐 넣는 앞발. point는 탄창 구멍 아래 앞발 위치.</summary>
+        public void ShowReloadPaw(bool visible, Vector2 point, Vector2 gunDirection, bool carryingMagazine,
+            bool behindActor, bool flip)
+        {
+            reloadPaw.enabled = visible;
+            reloadMagazine.enabled = visible && carryingMagazine;
+            if (!visible) return;
+            var rotation = Rotation(gunDirection);
+            reloadPaw.transform.SetPositionAndRotation(point, rotation);
+            reloadPaw.sortingOrder = behindActor ? -1 : 2;
+            // 탄창은 앞발 바로 위(총 쪽)에 붙어 따라간다.
+            Vector2 up = flip ? new Vector2(gunDirection.y, -gunDirection.x) : new Vector2(-gunDirection.y, gunDirection.x);
+            reloadMagazine.transform.SetPositionAndRotation(point + up * 0.2f,
+                Quaternion.Euler(0f, 0f, Rotation(up).eulerAngles.z - 90f));
+            reloadMagazine.sortingOrder = behindActor ? -2 : 1;
+        }
+
+        /// <summary>재장전 시작 때 빈 탄창이 총에서 빠져 떨어진다.</summary>
+        public void EjectMagazine(Vector2 point, Vector2 gunDown, Vector2 velocity)
+        {
+            float angle = Rotation(gunDown).eulerAngles.z + 90f + Random.Range(-25f, 25f);
+            Emit(magazineSprite, point, velocity, Vector2.one, angle, Color.white, 0.55f, 0.25f, "Effects");
         }
 
         /// <summary>총구 섬광, 반동 화면 흔들림, 총성. kick은 무기별 세기 배율.</summary>
@@ -311,6 +345,25 @@ namespace NightmareTeddy.Effects
         }
 
         // 기관총: 더 길고 두꺼운 총열, 아래 탄통.
+        // 탄창: 세로로 긴 어두운 상자, 위쪽 끝에 놋쇠 탄 한 줄.
+        private static Color MagazinePixel(int x, int y)
+        {
+            if (y == 7 && x >= 1 && x <= 3) return new Color32(232, 184, 82, 255);
+            if (x == 0 || x == 4 || y == 0) return new Color32(28, 24, 30, 255);
+            return x == 1 ? new Color32(120, 116, 128, 255) : new Color32(70, 66, 78, 255);
+        }
+
+        // 곰인형 앞발: 갈색 동그라미, 가운데 밝은 발바닥.
+        private static Color PawPixel(int x, int y)
+        {
+            float dx = x - 3f, dy = y - 3f;
+            float d = dx * dx + dy * dy;
+            if (d > 10.5f) return Color.clear;
+            if (d > 6.5f) return new Color32(58, 32, 22, 255);
+            if (d < 2.5f) return new Color32(236, 190, 140, 255);
+            return new Color32(150, 92, 52, 255);
+        }
+
         private static Color MachineGunPixel(int x, int y)
         {
             if (x >= 5 && x <= 25 && y >= 4 && y <= 7) return y == 7 ? GunLight : GunMid;
@@ -430,6 +483,8 @@ namespace NightmareTeddy.Effects
             Release(bulletSprite);
             Release(blastSprite);
             Destroy(blastClip);
+            Release(magazineSprite);
+            Release(pawSprite);
             Destroy(fireClip);
             Destroy(reloadStartClip);
             Destroy(reloadCompleteClip);

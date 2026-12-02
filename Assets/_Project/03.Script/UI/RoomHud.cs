@@ -36,6 +36,17 @@ namespace NightmareTeddy.UI
         [SerializeField] private Font hudFont;
 
         private RoomController room;
+        [Header("'장전중' 머리 위 알림 (장전 중 사격 입력 시)")]
+        [Tooltip("플레이어 스프라이트 윗변에서 띄우는 간격 (UI 픽셀). 떠오르기 시작하는 위치도 이 간격 위라 플레이어를 가리지 않는다.")]
+        [SerializeField, Min(0f)] private float reloadPopupGap = 4f;
+        [SerializeField, Min(1)] private int reloadPopupFontSize = 6;
+        [SerializeField, Min(0.1f)] private float reloadPopupDuration = 0.7f;
+        [Tooltip("아래에서 떠오르는 거리 (UI 픽셀)")]
+        [SerializeField, Min(0f)] private float reloadPopupRise = 6f;
+        [Tooltip("남은 탄이 0일 때 색 (진한 적붉은색).")]
+        [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
+        [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
+        [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
         private PlayerHealth health;
         private PlayerController player;
         private PlayerArsenal arsenal;
@@ -59,6 +70,13 @@ namespace NightmareTeddy.UI
         private Image ammoIcon;
         private int lastHealth;
         private float damageFlashUntil;
+        private RectTransform reloadPopup;
+        private CanvasGroup reloadPopupGroup;
+        private Text reloadPopupText;
+        private float reloadPopupStart = float.NegativeInfinity;
+        private bool fireBlocked;
+        private SpriteRenderer playerSprite;
+        private float playerTop = 1f;
         private float bannerUntil;
         private float hintUntil;
         private float controlsBottom;
@@ -84,6 +102,8 @@ namespace NightmareTeddy.UI
             health.OnChanged += SetHealth;
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
+            var visual = player.GetComponentInChildren<PlayerVisual>();
+            playerSprite = visual != null ? visual.Renderer : null;
             room.OnWaveStarted += OnWaveStarted;
         }
 
@@ -143,6 +163,36 @@ namespace NightmareTeddy.UI
         {
             healthFill.fillAmount = max > 0 ? (float)current / max : 0f;
             if (current < lastHealth) damageFlashUntil = Time.unscaledTime + 0.2f;
+            UpdateReloadPopup(Time.unscaledTime);
+        }
+
+        /// <summary>
+        /// 장전 중에 사격을 누르면(또는 누른 채 장전이 시작되면) 머리 위에 '장전중'이 아래에서 떠올랐다가 사라진다.
+        /// 남은 탄이 적을수록 빨갛다.
+        /// </summary>
+        private void UpdateReloadPopup(float time)
+        {
+            var magazine = arsenal.Magazine;
+            bool blocked = player.Input.FireHeld && magazine.IsReloading && !health.IsDead;
+            if (blocked && !fireBlocked) reloadPopupStart = time;
+            fireBlocked = blocked;
+
+            float t = (time - reloadPopupStart) / reloadPopupDuration;
+            var camera = Camera.main;
+            bool show = t >= 0f && t < 1f && camera != null;
+            reloadPopup.gameObject.SetActive(show);
+            if (!show) return;
+
+            // 플레이어 그림의 윗변(애니메이션 중 가장 높았던 값) 위에 띄운다.
+            if (playerSprite != null)
+                playerTop = Mathf.Max(playerTop, playerSprite.bounds.max.y - player.transform.position.y);
+            Vector3 screen = camera.WorldToScreenPoint(player.transform.position + Vector3.up * playerTop);
+            float rise = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / 0.25f), 3f); // 처음 25% 빠르게 떠오름
+            reloadPopup.anchoredPosition = (Vector2)screen / scaler.scaleFactor
+                + Vector2.up * (reloadPopupGap + reloadPopupRise * rise);
+            reloadPopupGroup.alpha = Mathf.Clamp01(t / 0.12f) * Mathf.Clamp01((1f - t) / 0.3f);
+            float left = magazine.Capacity > 0 ? (float)magazine.Rounds / magazine.Capacity : 0f;
+            reloadPopupText.color = Color.Lerp(reloadPopupEmpty, reloadPopupFull, left);
             lastHealth = current;
         }
 
@@ -230,6 +280,11 @@ namespace NightmareTeddy.UI
         }
 
         private void BuildPlayer(RectTransform host)
+            reloadPopup = Place(host, "Reload popup", Vector2.zero, Vector2.zero, new Vector2(30f, 7f));
+            reloadPopup.pivot = new Vector2(0.5f, 0f);
+            reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();
+            reloadPopupText = Label(reloadPopup, "장전중", reloadPopupFull, reloadPopupFontSize, true);
+            reloadPopup.gameObject.SetActive(false);
         {
             Picture(host, "Teddy portrait", TopLeft, new Vector2(4, -2), new Vector2(36, 36),
                 portrait == null ? Trim : Color.white, portrait);
