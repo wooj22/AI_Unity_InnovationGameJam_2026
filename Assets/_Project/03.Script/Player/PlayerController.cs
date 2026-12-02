@@ -7,6 +7,7 @@ namespace NightmareTeddy.Player
     /// <summary>FSM을 구동하고 상태들에 컴포넌트 참조를 제공한다 (문서 15).</summary>
     [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMotor), typeof(PlayerFacing))]
     [RequireComponent(typeof(PlayerHealth), typeof(ComboTracker), typeof(ChainsawHitbox))]
+    [RequireComponent(typeof(ChainsawWing), typeof(PlayerBattery))]
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private ViewConfig viewConfig;
@@ -18,6 +19,8 @@ namespace NightmareTeddy.Player
         public PlayerHealth Health { get; private set; }
         public ComboTracker Combo { get; private set; }
         public ChainsawHitbox Hitbox { get; private set; }
+        public ChainsawWing Wing { get; private set; }
+        public PlayerBattery Battery { get; private set; }
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
 
@@ -30,6 +33,8 @@ namespace NightmareTeddy.Player
             Health = GetComponent<PlayerHealth>();
             Combo = GetComponent<ComboTracker>();
             Hitbox = GetComponent<ChainsawHitbox>();
+            Wing = GetComponent<ChainsawWing>();
+            Battery = GetComponent<PlayerBattery>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
         }
@@ -54,6 +59,23 @@ namespace NightmareTeddy.Player
             if (!Input.DashPressed || !Motor.CanDash) return false;
             Machine.ChangeState(States.Dash);
             return true;
+        }
+
+        /// <summary>Idle/Move 공통: 우클릭을 눌렀을 때 배터리 ≥ 10이면 차징, 부족하면 부족 연출만.</summary>
+        public bool TryStartCharge()
+        {
+            if (!Input.ChargePressed) return false;
+            if (!Battery.CanAfford(Hitbox.Data.batteryCost)) { Battery.ReportEmpty(); return false; }
+            Machine.ChangeState(States.Charge);
+            return true;
+        }
+
+        /// <summary>Charge/Wing/WingInterval을 나갈 때 (Idle·Dash·Hurt·Dead): 포획 해제 + Facing 고정 해제 후 전환.</summary>
+        public void EndWingSequence(IPlayerState next)
+        {
+            Wing.ReleaseAll();
+            Facing.Locked = false;
+            Machine.ChangeState(next);
         }
 
         /// <summary>Idle/Move 공통: 좌클릭이면 콤보 베기로 전환한다.</summary>

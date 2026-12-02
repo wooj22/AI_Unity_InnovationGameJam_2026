@@ -16,6 +16,7 @@ namespace NightmareTeddy.Player
         public bool DashPressed => dash.WasPressedThisFrame();
         public bool SlashPressed => slash.WasPressedThisFrame();
         public bool ChargeHeld => charge.IsPressed();
+        public bool ChargePressed => charge.WasPressedThisFrame();
 
         private void Awake()
         {

@@ -49,6 +49,27 @@ namespace NightmareTeddy.Combat
             }
         }
 
+        /// <summary>
+        /// 직사각형 (윙). origin에서 forward 방향 0 ~ length, 축 좌우 width/2씩. 모두 바닥 기준.
+        /// </summary>
+        public static void Box(Vector2 origin, Vector2 forward, float length, float width, LayerMask mask, List<Collider2D> results)
+        {
+            results.Clear();
+            Gather(origin, Mathf.Sqrt(length * length + width * width * 0.25f), mask);
+            Vector2 g0 = Direction8.ToGround(origin);
+            Vector2 side = new Vector2(-forward.y, forward.x);
+            float half = width * 0.5f;
+            foreach (var c in Buffer)
+            {
+                float body = BodyRadius(c);
+                Vector2 d = Direction8.ToGround(c.transform.position) - g0;
+                float along = Vector2.Dot(d, forward);
+                if (along < -body || along > length + body) continue;
+                if (Mathf.Abs(Vector2.Dot(d, side)) > half + body) continue;
+                results.Add(c);
+            }
+        }
+
         /// <summary>바닥 좌표에서 forward 쪽으로 distance 떨어진 지점의 화면 좌표.</summary>
         public static Vector2 PointAhead(Vector2 origin, Vector2 groundForward, float distance) =>
             origin + Direction8.ToScreen(groundForward * distance);
@@ -85,6 +106,15 @@ namespace NightmareTeddy.Combat
                 prev = p;
             }
             Gizmos.DrawLine(prev, Direction8.ToScreen(g0));
+        }
+
+        public static void DrawBoxGizmo(Vector2 origin, Vector2 forward, float length, float width)
+        {
+            Vector2 g0 = Direction8.ToGround(origin);
+            Vector2 side = new Vector2(-forward.y, forward.x) * (width * 0.5f);
+            Vector3 a = Direction8.ToScreen(g0 + side), b = Direction8.ToScreen(g0 + side + forward * length);
+            Vector3 c = Direction8.ToScreen(g0 - side + forward * length), d = Direction8.ToScreen(g0 - side);
+            Gizmos.DrawLine(a, b); Gizmos.DrawLine(b, c); Gizmos.DrawLine(c, d); Gizmos.DrawLine(d, a);
         }
 
         public static void DrawCircleGizmo(Vector2 center, float radius)

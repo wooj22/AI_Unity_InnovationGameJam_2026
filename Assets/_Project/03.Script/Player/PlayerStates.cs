@@ -9,9 +9,15 @@ namespace NightmareTeddy.Player
         public readonly MoveState Move;
         public readonly DashState Dash;
         public readonly SlashState Slash;
+        public readonly ChargeState Charge;
+        public readonly WingState Wing;
+        public readonly WingIntervalState WingInterval;
 
         public PlayerStates(PlayerController ctx)
         {
+            Charge = new ChargeState(ctx);
+            Wing = new WingState(ctx);
+            WingInterval = new WingIntervalState(ctx);
             Idle = new IdleState(ctx);
             Move = new MoveState(ctx);
             Dash = new DashState(ctx);

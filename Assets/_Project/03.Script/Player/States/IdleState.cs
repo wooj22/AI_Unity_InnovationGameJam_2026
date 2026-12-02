@@ -11,7 +11,7 @@ namespace NightmareTeddy.Player.States
 
         public void Tick(float dt)
         {
-            if (ctx.TryStartDash() || ctx.TryStartSlash()) return;
+            if (ctx.TryStartDash() || ctx.TryStartSlash() || ctx.TryStartCharge()) return;
             if (ctx.Input.Move.sqrMagnitude > 0.0001f) ctx.Machine.ChangeState(ctx.States.Move);
         }
 

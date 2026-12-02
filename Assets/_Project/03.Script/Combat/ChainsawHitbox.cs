@@ -45,14 +45,31 @@ namespace NightmareTeddy.Combat
                 target.TakeDamage(new DamageInfo(step.damage, dir, step.knockback, step.kind));
             }
 
-            lastStep = step; lastOrigin = origin; lastForward = forward; lastTime = Time.time;
+            lastStep = step; lastOrigin = origin; lastForward = forward; lastTime = Time.time; lastWasWing = false;
             return struck.Count;
         }
 
+        /// <summary>윙 직사각형 안의 적 콜라이더를 모은다 (데미지는 주지 않음, 포획·데미지는 ChainsawWing이 처리).</summary>
+        public void QueryWing(Dir8 facing, List<Collider2D> results)
+        {
+            Vector2 origin = transform.position;
+            Vector2 forward = Direction8.ToGroundVector(facing);
+            HitQuery.Box(origin, forward, data.boxLength, data.boxWidth, targetLayers, results);
+            lastStep = null; lastOrigin = origin; lastForward = forward; lastTime = Time.time; lastWasWing = true;
+        }
+
+        private bool lastWasWing;
+
         private void OnDrawGizmos()
         {
-            if (lastStep == null || Time.time - lastTime > gizmoDuration) return;
+            if (Time.time - lastTime > gizmoDuration) return;
             Gizmos.color = Color.red;
+            if (lastWasWing && lastStep == null)
+            {
+                HitQuery.DrawBoxGizmo(lastOrigin, lastForward, data.boxLength, data.boxWidth);
+                return;
+            }
+            if (lastStep == null) return;
             if (lastStep.shape == HitShape.Fan)
                 HitQuery.DrawFanGizmo(lastOrigin, lastForward, lastStep.radius, lastStep.angle);
             else

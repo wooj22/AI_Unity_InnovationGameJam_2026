@@ -23,7 +23,7 @@ namespace NightmareTeddy.Combat
         public float hitStop = 0.04f;
     }
 
-    /// <summary>전기톱 수치 (문서 04 §6-5). 차징·윙 필드는 차징 찌르기 작업에서 추가한다.</summary>
+    /// <summary>전기톱 수치 (문서 04 §6-5).</summary>
     [CreateAssetMenu(menuName = "NightmareTeddy/Chainsaw Data", fileName = "ChainsawData")]
     public class ChainsawData : ScriptableObject
     {
@@ -44,5 +44,26 @@ namespace NightmareTeddy.Combat
                 knockback = 2.0f, hitStop = 0.08f,
             },
         };
+
+        [Header("차징")]
+        public float chargeTime = 0.5f;
+
+        [Header("윙")]
+        public float wingTime = 0.25f;
+        public float intervalTime = 0.3f;
+        public int maxWings = 3;
+        public int wingDamage = 35;
+        public int batteryCost = 10;
+        [Tooltip("윙 판정·포획 직사각형: 플레이어에서 Facing 방향 0~length, 폭 width")] public float boxLength = 1.8f;
+        public float boxWidth = 1.2f;
+        public int maxCaptured = 4;
+        [Tooltip("첫 꼬치 자리 (플레이어에서)")] public float firstSlot = 0.9f;
+        public float slotSpacing = 0.35f;
+        public float pullTime = 0.08f;
+        public float releaseKnockback = 1.0f;
+        public float releaseStun = 0.3f;
+        [Tooltip("첫 윙 전진 거리 (0.08초 동안)")] public float firstWingStep = 0.3f;
+        public float firstWingStepTime = 0.08f;
+        public float wingHitStop = 0.06f;
     }
 }
