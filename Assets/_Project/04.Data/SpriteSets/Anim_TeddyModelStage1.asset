@@ -27,7 +27,7 @@ MonoBehaviour:
     - {fileID: 871377197, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
     - {fileID: 904696688, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
   - name: walk
-    fps: 11
+    fps: 10
     loop: 1
     se:
     - {fileID: 830568862, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
@@ -48,7 +48,7 @@ MonoBehaviour:
     - {fileID: -1985033518, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
     - {fileID: 2065583323, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
   - name: run
-    fps: 15
+    fps: 16
     loop: 1
     se:
     - {fileID: 1861106878, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
@@ -82,7 +82,7 @@ MonoBehaviour:
     - {fileID: -845170232, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
     - {fileID: -1568186174, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
   - name: fire_walk
-    fps: 11
+    fps: 9
     loop: 1
     se:
     - {fileID: -161305391, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
