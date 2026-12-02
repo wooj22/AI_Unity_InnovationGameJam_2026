@@ -27,6 +27,7 @@ namespace NightmareTeddy.Player
         private float clipStart;
         private bool hasFirePose;
         private bool hasMovingFirePose;
+        private bool hasRollPose;
 
         private void Awake()
         {
@@ -36,6 +37,7 @@ namespace NightmareTeddy.Player
             facing.EightDirectional = animations != null && animations.EightDirectional;
             hasFirePose = animations != null && animations.Find("fire") != null;
             hasMovingFirePose = animations != null && animations.Find("fire_walk") != null;
+            hasRollPose = animations != null && animations.Find("roll") != null;
         }
 
         private void LateUpdate()
@@ -54,13 +56,14 @@ namespace NightmareTeddy.Player
                     : Direction8.ClosestDiagonal(attackAim.Value, visualFacing);
             bool flipX = false;
             var spriteDirection = facing.EightDirectional ? visualFacing : Direction8.ToSpriteDir(visualFacing, out flipX);
+            bool rolling = hasRollPose && state is DashState { AttackAim: null };
             var clipName = state switch
             {
                 FireState => controller.Input.Move.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.Input.SprintHeld ? "run" : "walk",
-                DashState => "dash",
+                DashState => rolling ? "roll" : "dash",
                 HurtState => "hurt",
                 DeadState => "dead",
                 _ => "idle"
@@ -82,7 +85,7 @@ namespace NightmareTeddy.Player
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
-                    spriteRenderer.enabled && state is not DeadState, visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
+                    spriteRenderer.enabled && !rolling && state is not DeadState, visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
         }
 
         private int SelectFrame(IPlayerState state, int length)

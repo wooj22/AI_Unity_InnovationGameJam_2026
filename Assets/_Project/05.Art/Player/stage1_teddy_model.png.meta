@@ -1375,8 +1375,8 @@ TextureImporter:
       name: idle_NE_0
       rect:
         serializedVersion: 2
-        x: 832
-        y: 128
+        x: 320
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1397,8 +1397,8 @@ TextureImporter:
       name: idle_NE_1
       rect:
         serializedVersion: 2
-        x: 896
-        y: 128
+        x: 384
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1419,8 +1419,8 @@ TextureImporter:
       name: idle_NE_2
       rect:
         serializedVersion: 2
-        x: 960
-        y: 128
+        x: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1441,7 +1441,7 @@ TextureImporter:
       name: idle_NE_3
       rect:
         serializedVersion: 2
-        x: 0
+        x: 512
         y: 192
         width: 64
         height: 64
@@ -1463,7 +1463,7 @@ TextureImporter:
       name: walk_NE_0
       rect:
         serializedVersion: 2
-        x: 64
+        x: 576
         y: 192
         width: 64
         height: 64
@@ -1485,7 +1485,7 @@ TextureImporter:
       name: walk_NE_1
       rect:
         serializedVersion: 2
-        x: 128
+        x: 640
         y: 192
         width: 64
         height: 64
@@ -1507,7 +1507,7 @@ TextureImporter:
       name: walk_NE_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 704
         y: 192
         width: 64
         height: 64
@@ -1529,7 +1529,7 @@ TextureImporter:
       name: walk_NE_3
       rect:
         serializedVersion: 2
-        x: 256
+        x: 768
         y: 192
         width: 64
         height: 64
@@ -1551,7 +1551,7 @@ TextureImporter:
       name: walk_NE_4
       rect:
         serializedVersion: 2
-        x: 320
+        x: 832
         y: 192
         width: 64
         height: 64
@@ -1573,7 +1573,7 @@ TextureImporter:
       name: walk_NE_5
       rect:
         serializedVersion: 2
-        x: 384
+        x: 896
         y: 192
         width: 64
         height: 64
@@ -1595,7 +1595,7 @@ TextureImporter:
       name: walk_NE_6
       rect:
         serializedVersion: 2
-        x: 448
+        x: 960
         y: 192
         width: 64
         height: 64
@@ -1617,8 +1617,8 @@ TextureImporter:
       name: walk_NE_7
       rect:
         serializedVersion: 2
-        x: 512
-        y: 192
+        x: 0
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1639,8 +1639,8 @@ TextureImporter:
       name: run_NE_0
       rect:
         serializedVersion: 2
-        x: 576
-        y: 192
+        x: 64
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1661,8 +1661,8 @@ TextureImporter:
       name: run_NE_1
       rect:
         serializedVersion: 2
-        x: 640
-        y: 192
+        x: 128
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1683,8 +1683,8 @@ TextureImporter:
       name: run_NE_2
       rect:
         serializedVersion: 2
-        x: 704
-        y: 192
+        x: 192
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1705,8 +1705,8 @@ TextureImporter:
       name: run_NE_3
       rect:
         serializedVersion: 2
-        x: 768
-        y: 192
+        x: 256
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1727,8 +1727,8 @@ TextureImporter:
       name: run_NE_4
       rect:
         serializedVersion: 2
-        x: 832
-        y: 192
+        x: 320
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1749,8 +1749,8 @@ TextureImporter:
       name: run_NE_5
       rect:
         serializedVersion: 2
-        x: 896
-        y: 192
+        x: 384
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1771,8 +1771,8 @@ TextureImporter:
       name: run_NE_6
       rect:
         serializedVersion: 2
-        x: 960
-        y: 192
+        x: 448
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1793,7 +1793,7 @@ TextureImporter:
       name: run_NE_7
       rect:
         serializedVersion: 2
-        x: 0
+        x: 512
         y: 256
         width: 64
         height: 64
@@ -1815,7 +1815,7 @@ TextureImporter:
       name: fire_NE_0
       rect:
         serializedVersion: 2
-        x: 64
+        x: 576
         y: 256
         width: 64
         height: 64
@@ -1837,7 +1837,7 @@ TextureImporter:
       name: fire_NE_1
       rect:
         serializedVersion: 2
-        x: 128
+        x: 640
         y: 256
         width: 64
         height: 64
@@ -1859,7 +1859,7 @@ TextureImporter:
       name: fire_NE_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 704
         y: 256
         width: 64
         height: 64
@@ -1881,7 +1881,7 @@ TextureImporter:
       name: fire_NE_3
       rect:
         serializedVersion: 2
-        x: 256
+        x: 768
         y: 256
         width: 64
         height: 64
@@ -1903,7 +1903,7 @@ TextureImporter:
       name: fire_walk_NE_0
       rect:
         serializedVersion: 2
-        x: 320
+        x: 832
         y: 256
         width: 64
         height: 64
@@ -1925,7 +1925,7 @@ TextureImporter:
       name: fire_walk_NE_1
       rect:
         serializedVersion: 2
-        x: 384
+        x: 896
         y: 256
         width: 64
         height: 64
@@ -1947,7 +1947,7 @@ TextureImporter:
       name: fire_walk_NE_2
       rect:
         serializedVersion: 2
-        x: 448
+        x: 960
         y: 256
         width: 64
         height: 64
@@ -1969,8 +1969,8 @@ TextureImporter:
       name: fire_walk_NE_3
       rect:
         serializedVersion: 2
-        x: 512
-        y: 256
+        x: 0
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -1991,8 +1991,8 @@ TextureImporter:
       name: fire_walk_NE_4
       rect:
         serializedVersion: 2
-        x: 576
-        y: 256
+        x: 64
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2013,8 +2013,8 @@ TextureImporter:
       name: fire_walk_NE_5
       rect:
         serializedVersion: 2
-        x: 640
-        y: 256
+        x: 128
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2035,8 +2035,8 @@ TextureImporter:
       name: fire_walk_NE_6
       rect:
         serializedVersion: 2
-        x: 704
-        y: 256
+        x: 192
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2057,8 +2057,8 @@ TextureImporter:
       name: fire_walk_NE_7
       rect:
         serializedVersion: 2
-        x: 768
-        y: 256
+        x: 256
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2079,8 +2079,8 @@ TextureImporter:
       name: dash_NE_0
       rect:
         serializedVersion: 2
-        x: 832
-        y: 256
+        x: 320
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2101,8 +2101,8 @@ TextureImporter:
       name: dash_NE_1
       rect:
         serializedVersion: 2
-        x: 896
-        y: 256
+        x: 384
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2123,8 +2123,8 @@ TextureImporter:
       name: dash_NE_2
       rect:
         serializedVersion: 2
-        x: 960
-        y: 256
+        x: 448
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -2145,7 +2145,7 @@ TextureImporter:
       name: dash_NE_3
       rect:
         serializedVersion: 2
-        x: 0
+        x: 512
         y: 320
         width: 64
         height: 64
@@ -2167,7 +2167,7 @@ TextureImporter:
       name: hurt_NE_0
       rect:
         serializedVersion: 2
-        x: 64
+        x: 576
         y: 320
         width: 64
         height: 64
@@ -2189,7 +2189,7 @@ TextureImporter:
       name: hurt_NE_1
       rect:
         serializedVersion: 2
-        x: 128
+        x: 640
         y: 320
         width: 64
         height: 64
@@ -2211,7 +2211,7 @@ TextureImporter:
       name: hurt_NE_2
       rect:
         serializedVersion: 2
-        x: 192
+        x: 704
         y: 320
         width: 64
         height: 64
@@ -2233,7 +2233,7 @@ TextureImporter:
       name: dead_NE_0
       rect:
         serializedVersion: 2
-        x: 256
+        x: 768
         y: 320
         width: 64
         height: 64
@@ -2255,7 +2255,7 @@ TextureImporter:
       name: dead_NE_1
       rect:
         serializedVersion: 2
-        x: 320
+        x: 832
         y: 320
         width: 64
         height: 64
@@ -2277,7 +2277,7 @@ TextureImporter:
       name: dead_NE_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 896
         y: 320
         width: 64
         height: 64
@@ -2299,7 +2299,7 @@ TextureImporter:
       name: dead_NE_3
       rect:
         serializedVersion: 2
-        x: 448
+        x: 960
         y: 320
         width: 64
         height: 64
@@ -2321,8 +2321,8 @@ TextureImporter:
       name: dead_NE_4
       rect:
         serializedVersion: 2
-        x: 512
-        y: 320
+        x: 0
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2343,8 +2343,8 @@ TextureImporter:
       name: dead_NE_5
       rect:
         serializedVersion: 2
-        x: 576
-        y: 320
+        x: 64
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2366,7 +2366,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2388,7 +2388,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2410,7 +2410,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2432,7 +2432,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2454,7 +2454,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2476,7 +2476,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 320
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -2498,7 +2498,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2520,7 +2520,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2542,7 +2542,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2564,7 +2564,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2586,7 +2586,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2608,7 +2608,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2630,7 +2630,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2652,7 +2652,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2674,7 +2674,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2696,7 +2696,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2718,7 +2718,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2740,7 +2740,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2762,7 +2762,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2784,7 +2784,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2806,7 +2806,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2828,7 +2828,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 384
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -2850,7 +2850,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2872,7 +2872,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2894,7 +2894,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2916,7 +2916,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2938,7 +2938,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2960,7 +2960,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -2982,7 +2982,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3004,7 +3004,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3026,7 +3026,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3048,7 +3048,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3070,7 +3070,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3092,7 +3092,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3114,7 +3114,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3136,7 +3136,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3158,7 +3158,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3180,7 +3180,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 448
+        y: 512
         width: 64
         height: 64
       alignment: 9
@@ -3202,7 +3202,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3224,7 +3224,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3246,7 +3246,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3268,7 +3268,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3290,7 +3290,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3312,7 +3312,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3334,7 +3334,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 512
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3355,8 +3355,8 @@ TextureImporter:
       name: idle_N_0
       rect:
         serializedVersion: 2
-        x: 448
-        y: 512
+        x: 960
+        y: 576
         width: 64
         height: 64
       alignment: 9
@@ -3377,8 +3377,8 @@ TextureImporter:
       name: idle_N_1
       rect:
         serializedVersion: 2
-        x: 512
-        y: 512
+        x: 0
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3399,8 +3399,8 @@ TextureImporter:
       name: idle_N_2
       rect:
         serializedVersion: 2
-        x: 576
-        y: 512
+        x: 64
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3421,8 +3421,8 @@ TextureImporter:
       name: idle_N_3
       rect:
         serializedVersion: 2
-        x: 640
-        y: 512
+        x: 128
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3443,8 +3443,8 @@ TextureImporter:
       name: walk_N_0
       rect:
         serializedVersion: 2
-        x: 704
-        y: 512
+        x: 192
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3465,8 +3465,8 @@ TextureImporter:
       name: walk_N_1
       rect:
         serializedVersion: 2
-        x: 768
-        y: 512
+        x: 256
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3487,8 +3487,8 @@ TextureImporter:
       name: walk_N_2
       rect:
         serializedVersion: 2
-        x: 832
-        y: 512
+        x: 320
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3509,8 +3509,8 @@ TextureImporter:
       name: walk_N_3
       rect:
         serializedVersion: 2
-        x: 896
-        y: 512
+        x: 384
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3531,8 +3531,8 @@ TextureImporter:
       name: walk_N_4
       rect:
         serializedVersion: 2
-        x: 960
-        y: 512
+        x: 448
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3553,8 +3553,8 @@ TextureImporter:
       name: walk_N_5
       rect:
         serializedVersion: 2
-        x: 0
-        y: 576
+        x: 512
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3575,8 +3575,8 @@ TextureImporter:
       name: walk_N_6
       rect:
         serializedVersion: 2
-        x: 64
-        y: 576
+        x: 576
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3597,8 +3597,8 @@ TextureImporter:
       name: walk_N_7
       rect:
         serializedVersion: 2
-        x: 128
-        y: 576
+        x: 640
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3619,8 +3619,8 @@ TextureImporter:
       name: run_N_0
       rect:
         serializedVersion: 2
-        x: 192
-        y: 576
+        x: 704
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3641,8 +3641,8 @@ TextureImporter:
       name: run_N_1
       rect:
         serializedVersion: 2
-        x: 256
-        y: 576
+        x: 768
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3663,8 +3663,8 @@ TextureImporter:
       name: run_N_2
       rect:
         serializedVersion: 2
-        x: 320
-        y: 576
+        x: 832
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3685,8 +3685,8 @@ TextureImporter:
       name: run_N_3
       rect:
         serializedVersion: 2
-        x: 384
-        y: 576
+        x: 896
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3707,8 +3707,8 @@ TextureImporter:
       name: run_N_4
       rect:
         serializedVersion: 2
-        x: 448
-        y: 576
+        x: 960
+        y: 640
         width: 64
         height: 64
       alignment: 9
@@ -3729,8 +3729,8 @@ TextureImporter:
       name: run_N_5
       rect:
         serializedVersion: 2
-        x: 512
-        y: 576
+        x: 0
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3751,8 +3751,8 @@ TextureImporter:
       name: run_N_6
       rect:
         serializedVersion: 2
-        x: 576
-        y: 576
+        x: 64
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3773,8 +3773,8 @@ TextureImporter:
       name: run_N_7
       rect:
         serializedVersion: 2
-        x: 640
-        y: 576
+        x: 128
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3795,8 +3795,8 @@ TextureImporter:
       name: fire_N_0
       rect:
         serializedVersion: 2
-        x: 704
-        y: 576
+        x: 192
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3817,8 +3817,8 @@ TextureImporter:
       name: fire_N_1
       rect:
         serializedVersion: 2
-        x: 768
-        y: 576
+        x: 256
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3839,8 +3839,8 @@ TextureImporter:
       name: fire_N_2
       rect:
         serializedVersion: 2
-        x: 832
-        y: 576
+        x: 320
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3861,8 +3861,8 @@ TextureImporter:
       name: fire_N_3
       rect:
         serializedVersion: 2
-        x: 896
-        y: 576
+        x: 384
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3883,8 +3883,8 @@ TextureImporter:
       name: fire_walk_N_0
       rect:
         serializedVersion: 2
-        x: 960
-        y: 576
+        x: 448
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3905,8 +3905,8 @@ TextureImporter:
       name: fire_walk_N_1
       rect:
         serializedVersion: 2
-        x: 0
-        y: 640
+        x: 512
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3927,8 +3927,8 @@ TextureImporter:
       name: fire_walk_N_2
       rect:
         serializedVersion: 2
-        x: 64
-        y: 640
+        x: 576
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3949,8 +3949,8 @@ TextureImporter:
       name: fire_walk_N_3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 640
+        x: 640
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3971,8 +3971,8 @@ TextureImporter:
       name: fire_walk_N_4
       rect:
         serializedVersion: 2
-        x: 192
-        y: 640
+        x: 704
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -3993,8 +3993,8 @@ TextureImporter:
       name: fire_walk_N_5
       rect:
         serializedVersion: 2
-        x: 256
-        y: 640
+        x: 768
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -4015,8 +4015,8 @@ TextureImporter:
       name: fire_walk_N_6
       rect:
         serializedVersion: 2
-        x: 320
-        y: 640
+        x: 832
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -4037,8 +4037,8 @@ TextureImporter:
       name: fire_walk_N_7
       rect:
         serializedVersion: 2
-        x: 384
-        y: 640
+        x: 896
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -4059,8 +4059,8 @@ TextureImporter:
       name: dash_N_0
       rect:
         serializedVersion: 2
-        x: 448
-        y: 640
+        x: 960
+        y: 704
         width: 64
         height: 64
       alignment: 9
@@ -4081,8 +4081,8 @@ TextureImporter:
       name: dash_N_1
       rect:
         serializedVersion: 2
-        x: 512
-        y: 640
+        x: 0
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4103,8 +4103,8 @@ TextureImporter:
       name: dash_N_2
       rect:
         serializedVersion: 2
-        x: 576
-        y: 640
+        x: 64
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4125,8 +4125,8 @@ TextureImporter:
       name: dash_N_3
       rect:
         serializedVersion: 2
-        x: 640
-        y: 640
+        x: 128
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4147,8 +4147,8 @@ TextureImporter:
       name: hurt_N_0
       rect:
         serializedVersion: 2
-        x: 704
-        y: 640
+        x: 192
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4169,8 +4169,8 @@ TextureImporter:
       name: hurt_N_1
       rect:
         serializedVersion: 2
-        x: 768
-        y: 640
+        x: 256
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4191,8 +4191,8 @@ TextureImporter:
       name: hurt_N_2
       rect:
         serializedVersion: 2
-        x: 832
-        y: 640
+        x: 320
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4213,8 +4213,8 @@ TextureImporter:
       name: dead_N_0
       rect:
         serializedVersion: 2
-        x: 896
-        y: 640
+        x: 384
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4235,8 +4235,8 @@ TextureImporter:
       name: dead_N_1
       rect:
         serializedVersion: 2
-        x: 960
-        y: 640
+        x: 448
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4257,8 +4257,8 @@ TextureImporter:
       name: dead_N_2
       rect:
         serializedVersion: 2
-        x: 0
-        y: 704
+        x: 512
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4279,8 +4279,8 @@ TextureImporter:
       name: dead_N_3
       rect:
         serializedVersion: 2
-        x: 64
-        y: 704
+        x: 576
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4301,8 +4301,8 @@ TextureImporter:
       name: dead_N_4
       rect:
         serializedVersion: 2
-        x: 128
-        y: 704
+        x: 640
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4323,8 +4323,8 @@ TextureImporter:
       name: dead_N_5
       rect:
         serializedVersion: 2
-        x: 192
-        y: 704
+        x: 704
+        y: 768
         width: 64
         height: 64
       alignment: 9
@@ -4346,7 +4346,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4368,7 +4368,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4390,7 +4390,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4412,7 +4412,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4434,7 +4434,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4456,7 +4456,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4478,7 +4478,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4500,7 +4500,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4522,7 +4522,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4544,7 +4544,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4566,7 +4566,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4588,7 +4588,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 704
+        y: 832
         width: 64
         height: 64
       alignment: 9
@@ -4610,7 +4610,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4632,7 +4632,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4654,7 +4654,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4676,7 +4676,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4698,7 +4698,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4720,7 +4720,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4742,7 +4742,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4764,7 +4764,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4786,7 +4786,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4808,7 +4808,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4830,7 +4830,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4852,7 +4852,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4874,7 +4874,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4896,7 +4896,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4918,7 +4918,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4940,7 +4940,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 768
+        y: 896
         width: 64
         height: 64
       alignment: 9
@@ -4962,7 +4962,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -4984,7 +4984,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5006,7 +5006,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5028,7 +5028,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5050,7 +5050,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5072,7 +5072,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5094,7 +5094,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5116,7 +5116,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5138,7 +5138,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5160,7 +5160,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5182,7 +5182,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5204,7 +5204,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5226,7 +5226,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5248,7 +5248,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5270,7 +5270,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5292,7 +5292,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 832
+        y: 960
         width: 64
         height: 64
       alignment: 9
@@ -5314,7 +5314,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 896
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5335,8 +5335,8 @@ TextureImporter:
       name: idle_W_0
       rect:
         serializedVersion: 2
-        x: 64
-        y: 896
+        x: 576
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5357,8 +5357,8 @@ TextureImporter:
       name: idle_W_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 896
+        x: 640
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5379,8 +5379,8 @@ TextureImporter:
       name: idle_W_2
       rect:
         serializedVersion: 2
-        x: 192
-        y: 896
+        x: 704
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5401,8 +5401,8 @@ TextureImporter:
       name: idle_W_3
       rect:
         serializedVersion: 2
-        x: 256
-        y: 896
+        x: 768
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5423,8 +5423,8 @@ TextureImporter:
       name: walk_W_0
       rect:
         serializedVersion: 2
-        x: 320
-        y: 896
+        x: 832
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5445,8 +5445,8 @@ TextureImporter:
       name: walk_W_1
       rect:
         serializedVersion: 2
-        x: 384
-        y: 896
+        x: 896
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5467,8 +5467,8 @@ TextureImporter:
       name: walk_W_2
       rect:
         serializedVersion: 2
-        x: 448
-        y: 896
+        x: 960
+        y: 1024
         width: 64
         height: 64
       alignment: 9
@@ -5489,8 +5489,8 @@ TextureImporter:
       name: walk_W_3
       rect:
         serializedVersion: 2
-        x: 512
-        y: 896
+        x: 0
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5511,8 +5511,8 @@ TextureImporter:
       name: walk_W_4
       rect:
         serializedVersion: 2
-        x: 576
-        y: 896
+        x: 64
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5533,8 +5533,8 @@ TextureImporter:
       name: walk_W_5
       rect:
         serializedVersion: 2
-        x: 640
-        y: 896
+        x: 128
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5555,8 +5555,8 @@ TextureImporter:
       name: walk_W_6
       rect:
         serializedVersion: 2
-        x: 704
-        y: 896
+        x: 192
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5577,8 +5577,8 @@ TextureImporter:
       name: walk_W_7
       rect:
         serializedVersion: 2
-        x: 768
-        y: 896
+        x: 256
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5599,8 +5599,8 @@ TextureImporter:
       name: run_W_0
       rect:
         serializedVersion: 2
-        x: 832
-        y: 896
+        x: 320
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5621,8 +5621,8 @@ TextureImporter:
       name: run_W_1
       rect:
         serializedVersion: 2
-        x: 896
-        y: 896
+        x: 384
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5643,8 +5643,8 @@ TextureImporter:
       name: run_W_2
       rect:
         serializedVersion: 2
-        x: 960
-        y: 896
+        x: 448
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5665,8 +5665,8 @@ TextureImporter:
       name: run_W_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 960
+        x: 512
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5687,8 +5687,8 @@ TextureImporter:
       name: run_W_4
       rect:
         serializedVersion: 2
-        x: 64
-        y: 960
+        x: 576
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5709,8 +5709,8 @@ TextureImporter:
       name: run_W_5
       rect:
         serializedVersion: 2
-        x: 128
-        y: 960
+        x: 640
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5731,8 +5731,8 @@ TextureImporter:
       name: run_W_6
       rect:
         serializedVersion: 2
-        x: 192
-        y: 960
+        x: 704
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5753,8 +5753,8 @@ TextureImporter:
       name: run_W_7
       rect:
         serializedVersion: 2
-        x: 256
-        y: 960
+        x: 768
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5775,8 +5775,8 @@ TextureImporter:
       name: fire_W_0
       rect:
         serializedVersion: 2
-        x: 320
-        y: 960
+        x: 832
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5797,8 +5797,8 @@ TextureImporter:
       name: fire_W_1
       rect:
         serializedVersion: 2
-        x: 384
-        y: 960
+        x: 896
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5819,8 +5819,8 @@ TextureImporter:
       name: fire_W_2
       rect:
         serializedVersion: 2
-        x: 448
-        y: 960
+        x: 960
+        y: 1088
         width: 64
         height: 64
       alignment: 9
@@ -5841,8 +5841,8 @@ TextureImporter:
       name: fire_W_3
       rect:
         serializedVersion: 2
-        x: 512
-        y: 960
+        x: 0
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5863,8 +5863,8 @@ TextureImporter:
       name: fire_walk_W_0
       rect:
         serializedVersion: 2
-        x: 576
-        y: 960
+        x: 64
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5885,8 +5885,8 @@ TextureImporter:
       name: fire_walk_W_1
       rect:
         serializedVersion: 2
-        x: 640
-        y: 960
+        x: 128
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5907,8 +5907,8 @@ TextureImporter:
       name: fire_walk_W_2
       rect:
         serializedVersion: 2
-        x: 704
-        y: 960
+        x: 192
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5929,8 +5929,8 @@ TextureImporter:
       name: fire_walk_W_3
       rect:
         serializedVersion: 2
-        x: 768
-        y: 960
+        x: 256
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5951,8 +5951,8 @@ TextureImporter:
       name: fire_walk_W_4
       rect:
         serializedVersion: 2
-        x: 832
-        y: 960
+        x: 320
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5973,8 +5973,8 @@ TextureImporter:
       name: fire_walk_W_5
       rect:
         serializedVersion: 2
-        x: 896
-        y: 960
+        x: 384
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -5995,8 +5995,8 @@ TextureImporter:
       name: fire_walk_W_6
       rect:
         serializedVersion: 2
-        x: 960
-        y: 960
+        x: 448
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6017,8 +6017,8 @@ TextureImporter:
       name: fire_walk_W_7
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1024
+        x: 512
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6039,8 +6039,8 @@ TextureImporter:
       name: dash_W_0
       rect:
         serializedVersion: 2
-        x: 64
-        y: 1024
+        x: 576
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6061,8 +6061,8 @@ TextureImporter:
       name: dash_W_1
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1024
+        x: 640
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6083,8 +6083,8 @@ TextureImporter:
       name: dash_W_2
       rect:
         serializedVersion: 2
-        x: 192
-        y: 1024
+        x: 704
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6105,8 +6105,8 @@ TextureImporter:
       name: dash_W_3
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1024
+        x: 768
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6127,8 +6127,8 @@ TextureImporter:
       name: hurt_W_0
       rect:
         serializedVersion: 2
-        x: 320
-        y: 1024
+        x: 832
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6149,8 +6149,8 @@ TextureImporter:
       name: hurt_W_1
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1024
+        x: 896
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6171,8 +6171,8 @@ TextureImporter:
       name: hurt_W_2
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1024
+        x: 960
+        y: 1152
         width: 64
         height: 64
       alignment: 9
@@ -6193,8 +6193,8 @@ TextureImporter:
       name: dead_W_0
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1024
+        x: 0
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6215,8 +6215,8 @@ TextureImporter:
       name: dead_W_1
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1024
+        x: 64
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6237,8 +6237,8 @@ TextureImporter:
       name: dead_W_2
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1024
+        x: 128
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6259,8 +6259,8 @@ TextureImporter:
       name: dead_W_3
       rect:
         serializedVersion: 2
-        x: 704
-        y: 1024
+        x: 192
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6281,8 +6281,8 @@ TextureImporter:
       name: dead_W_4
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1024
+        x: 256
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6303,8 +6303,8 @@ TextureImporter:
       name: dead_W_5
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1024
+        x: 320
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6326,7 +6326,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 1024
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6348,7 +6348,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 1024
+        y: 1216
         width: 64
         height: 64
       alignment: 9
@@ -6370,7 +6370,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6392,7 +6392,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6414,7 +6414,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6436,7 +6436,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6458,7 +6458,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6480,7 +6480,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6502,7 +6502,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6524,7 +6524,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6546,7 +6546,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6568,7 +6568,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6590,7 +6590,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6612,7 +6612,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6634,7 +6634,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6656,7 +6656,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6678,7 +6678,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6700,7 +6700,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 1088
+        y: 1280
         width: 64
         height: 64
       alignment: 9
@@ -6722,7 +6722,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6744,7 +6744,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6766,7 +6766,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6788,7 +6788,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6810,7 +6810,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6832,7 +6832,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6854,7 +6854,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6876,7 +6876,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6898,7 +6898,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6920,7 +6920,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6942,7 +6942,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6964,7 +6964,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 704
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -6986,7 +6986,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 768
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -7008,7 +7008,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 832
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -7030,7 +7030,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -7052,7 +7052,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 1152
+        y: 1344
         width: 64
         height: 64
       alignment: 9
@@ -7074,7 +7074,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7096,7 +7096,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7118,7 +7118,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7140,7 +7140,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7162,7 +7162,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7184,7 +7184,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7206,7 +7206,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7228,7 +7228,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7250,7 +7250,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 512
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7272,7 +7272,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 576
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7294,7 +7294,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 1216
+        y: 1408
         width: 64
         height: 64
       alignment: 9
@@ -7315,8 +7315,8 @@ TextureImporter:
       name: idle_S_0
       rect:
         serializedVersion: 2
-        x: 704
-        y: 1216
+        x: 192
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7337,8 +7337,8 @@ TextureImporter:
       name: idle_S_1
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1216
+        x: 256
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7359,8 +7359,8 @@ TextureImporter:
       name: idle_S_2
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1216
+        x: 320
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7381,8 +7381,8 @@ TextureImporter:
       name: idle_S_3
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1216
+        x: 384
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7403,8 +7403,8 @@ TextureImporter:
       name: walk_S_0
       rect:
         serializedVersion: 2
-        x: 960
-        y: 1216
+        x: 448
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7425,8 +7425,8 @@ TextureImporter:
       name: walk_S_1
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1280
+        x: 512
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7447,8 +7447,8 @@ TextureImporter:
       name: walk_S_2
       rect:
         serializedVersion: 2
-        x: 64
-        y: 1280
+        x: 576
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7469,8 +7469,8 @@ TextureImporter:
       name: walk_S_3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1280
+        x: 640
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7491,8 +7491,8 @@ TextureImporter:
       name: walk_S_4
       rect:
         serializedVersion: 2
-        x: 192
-        y: 1280
+        x: 704
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7513,8 +7513,8 @@ TextureImporter:
       name: walk_S_5
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1280
+        x: 768
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7535,8 +7535,8 @@ TextureImporter:
       name: walk_S_6
       rect:
         serializedVersion: 2
-        x: 320
-        y: 1280
+        x: 832
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7557,8 +7557,8 @@ TextureImporter:
       name: walk_S_7
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1280
+        x: 896
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7579,8 +7579,8 @@ TextureImporter:
       name: run_S_0
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1280
+        x: 960
+        y: 1472
         width: 64
         height: 64
       alignment: 9
@@ -7601,8 +7601,8 @@ TextureImporter:
       name: run_S_1
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1280
+        x: 0
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7623,8 +7623,8 @@ TextureImporter:
       name: run_S_2
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1280
+        x: 64
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7645,8 +7645,8 @@ TextureImporter:
       name: run_S_3
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1280
+        x: 128
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7667,8 +7667,8 @@ TextureImporter:
       name: run_S_4
       rect:
         serializedVersion: 2
-        x: 704
-        y: 1280
+        x: 192
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7689,8 +7689,8 @@ TextureImporter:
       name: run_S_5
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1280
+        x: 256
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7711,8 +7711,8 @@ TextureImporter:
       name: run_S_6
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1280
+        x: 320
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7733,8 +7733,8 @@ TextureImporter:
       name: run_S_7
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1280
+        x: 384
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7755,8 +7755,8 @@ TextureImporter:
       name: fire_S_0
       rect:
         serializedVersion: 2
-        x: 960
-        y: 1280
+        x: 448
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7777,8 +7777,8 @@ TextureImporter:
       name: fire_S_1
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1344
+        x: 512
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7799,8 +7799,8 @@ TextureImporter:
       name: fire_S_2
       rect:
         serializedVersion: 2
-        x: 64
-        y: 1344
+        x: 576
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7821,8 +7821,8 @@ TextureImporter:
       name: fire_S_3
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1344
+        x: 640
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7843,8 +7843,8 @@ TextureImporter:
       name: fire_walk_S_0
       rect:
         serializedVersion: 2
-        x: 192
-        y: 1344
+        x: 704
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7865,8 +7865,8 @@ TextureImporter:
       name: fire_walk_S_1
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1344
+        x: 768
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7887,8 +7887,8 @@ TextureImporter:
       name: fire_walk_S_2
       rect:
         serializedVersion: 2
-        x: 320
-        y: 1344
+        x: 832
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7909,8 +7909,8 @@ TextureImporter:
       name: fire_walk_S_3
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1344
+        x: 896
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7931,8 +7931,8 @@ TextureImporter:
       name: fire_walk_S_4
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1344
+        x: 960
+        y: 1536
         width: 64
         height: 64
       alignment: 9
@@ -7953,8 +7953,8 @@ TextureImporter:
       name: fire_walk_S_5
       rect:
         serializedVersion: 2
-        x: 512
-        y: 1344
+        x: 0
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -7975,8 +7975,8 @@ TextureImporter:
       name: fire_walk_S_6
       rect:
         serializedVersion: 2
-        x: 576
-        y: 1344
+        x: 64
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -7997,8 +7997,8 @@ TextureImporter:
       name: fire_walk_S_7
       rect:
         serializedVersion: 2
-        x: 640
-        y: 1344
+        x: 128
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8019,8 +8019,8 @@ TextureImporter:
       name: dash_S_0
       rect:
         serializedVersion: 2
-        x: 704
-        y: 1344
+        x: 192
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8041,8 +8041,8 @@ TextureImporter:
       name: dash_S_1
       rect:
         serializedVersion: 2
-        x: 768
-        y: 1344
+        x: 256
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8063,8 +8063,8 @@ TextureImporter:
       name: dash_S_2
       rect:
         serializedVersion: 2
-        x: 832
-        y: 1344
+        x: 320
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8085,8 +8085,8 @@ TextureImporter:
       name: dash_S_3
       rect:
         serializedVersion: 2
-        x: 896
-        y: 1344
+        x: 384
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8107,8 +8107,8 @@ TextureImporter:
       name: hurt_S_0
       rect:
         serializedVersion: 2
-        x: 960
-        y: 1344
+        x: 448
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8129,8 +8129,8 @@ TextureImporter:
       name: hurt_S_1
       rect:
         serializedVersion: 2
-        x: 0
-        y: 1408
+        x: 512
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8151,8 +8151,8 @@ TextureImporter:
       name: hurt_S_2
       rect:
         serializedVersion: 2
-        x: 64
-        y: 1408
+        x: 576
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8173,8 +8173,8 @@ TextureImporter:
       name: dead_S_0
       rect:
         serializedVersion: 2
-        x: 128
-        y: 1408
+        x: 640
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8195,8 +8195,8 @@ TextureImporter:
       name: dead_S_1
       rect:
         serializedVersion: 2
-        x: 192
-        y: 1408
+        x: 704
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8217,8 +8217,8 @@ TextureImporter:
       name: dead_S_2
       rect:
         serializedVersion: 2
-        x: 256
-        y: 1408
+        x: 768
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8239,8 +8239,8 @@ TextureImporter:
       name: dead_S_3
       rect:
         serializedVersion: 2
-        x: 320
-        y: 1408
+        x: 832
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8261,8 +8261,8 @@ TextureImporter:
       name: dead_S_4
       rect:
         serializedVersion: 2
-        x: 384
-        y: 1408
+        x: 896
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8283,8 +8283,8 @@ TextureImporter:
       name: dead_S_5
       rect:
         serializedVersion: 2
-        x: 448
-        y: 1408
+        x: 960
+        y: 1600
         width: 64
         height: 64
       alignment: 9
@@ -8297,6 +8297,1414 @@ TextureImporter:
       bones: []
       spriteID: 3637766fb51406444ba235ad20873548
       internalID: 49806266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_0
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c47a89e12a8c8514c8730b08726c1880
+      internalID: 2010603717
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_1
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90c4c43a9d62d6a47a58204a450f2b90
+      internalID: -318621173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83ca1b541bceb7e409f3e870dffe909c
+      internalID: 1270274556
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef01723e420153b4d9c9d82f60571a48
+      internalID: 523940381
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c03ca971e1e4504e9f01aa4e39d6a84
+      internalID: -606775939
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0c2587e81411014e9624708ce8ec369
+      internalID: -731729458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a06b0e167a33cd64b9c9a7974836b1b2
+      internalID: 726550838
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SE_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6b14cba59fac74ca88b7e73123a75e
+      internalID: -1201977017
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79fb093c549cbeb4c850805a5fa3096d
+      internalID: -499831385
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d87d3625dc80d514f9ccf39bb93c7c65
+      internalID: -1957807084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49ac11cdd12de064296d56cd89ffcd49
+      internalID: 1841122035
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7271b358ab3979244ba5982bcd6344e3
+      internalID: -252942855
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c3f64df1508f2a48a784659f4b22e9b
+      internalID: 231147075
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_5
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34b2d15d775fd4d4997a869a898e8dcb
+      internalID: -1366299603
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 325422e7253377141a2d45db9ff986aa
+      internalID: 2106361737
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NE_7
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63abf05a0c5b6b244b5333f3f147f6d8
+      internalID: -1213814859
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_0
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 983efbea351f8734b9c9db94e0163cf5
+      internalID: -846195585
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe4137406e574c24392bec04713782f3
+      internalID: 705393021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26e79922757e3794682f1f7f4e07c41c
+      internalID: 312249831
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_3
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea0b3ed8379a70e40a8885d691e44b23
+      internalID: -955941420
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_4
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b0e8a7c83303145960ec70bd077401
+      internalID: 731012764
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_5
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c690a2565e93aa7479d45f44262376e1
+      internalID: -551526712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_6
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d638b6702e4dd6449afdff3dbab93d9
+      internalID: -772706668
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_E_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 576
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a212aecef6b646549ba16e2681ce4c7a
+      internalID: -1405611896
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_0
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c4af7cf811092a45ba0025d31d0abb6
+      internalID: 257732131
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_1
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 768
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f76556b784331b4fbdbce71fe5ddfd5
+      internalID: 1059074694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_2
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d87da2aebbf524d9652d881d183232
+      internalID: -297575330
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_3
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c68bc92fba41984e9d49144aa0768bf
+      internalID: 498265261
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 832
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efa8eaf50b3f7ae4dac0fa82bdca3310
+      internalID: -2098530036
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 832
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1384576b7568a454eb24fe704c2f71ac
+      internalID: 590540712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 832
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 491f827f9e10e9e40b0571b1f5a9681b
+      internalID: -1334696774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_N_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 832
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb5f8ac8efcedf24fa004a9a3e321d9a
+      internalID: 1209393517
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fded6e5ff28d68419a72227ecbbabfe
+      internalID: 1356806837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31c324db1f4a7214c98b9f766886f770
+      internalID: -1263839316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2bc6b5127178134b94ac21b08b05477
+      internalID: -1235168509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 924c09452652963498139bcc76817ee7
+      internalID: -1967153667
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c220056b950f7bb44af110cdf5f16617
+      internalID: 190189470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09f15f0edfdfab54ca6ec908e2407b61
+      internalID: 146897935
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_6
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32e7a2fe33a7ce7498a8e524e2953904
+      internalID: -885898969
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_NW_7
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f333f76bc30f02841afe3b8835beb2b8
+      internalID: 1837912745
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80720fddd2700df469a6a1dfbb2f39da
+      internalID: -622656112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4647816b2fbbbb049917732a9b7cfcc0
+      internalID: 1193356786
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6e902ba4797274c97d248056be53bd
+      internalID: -789887013
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60a12857ca2128f4dac27c0e0546a70c
+      internalID: -1696537541
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc01740fa17c5d641a2fbbcbd519ecbd
+      internalID: 555314366
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_5
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d637ef190262b9247bdd385aa0195e02
+      internalID: -1162349136
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1801366283aaf344680957a563d56c85
+      internalID: -1706972419
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_W_7
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1216
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44e546d919026e44dbec25381a6ccb5a
+      internalID: -442958003
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_0
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 1408
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e650db4b81cf3074bbf954fe4fa3d561
+      internalID: -2045663139
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_1
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1408
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83b996a2880d33f4b9874fae747a32f4
+      internalID: -1704730680
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_2
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 1408
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3f5c6d492bc8a949b79727751abcbe4
+      internalID: -552612883
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_3
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1408
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c48b70ab32268e498672f99e42ed10a
+      internalID: -1375944763
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_4
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1408
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148eb5a7295c6894aab7abac065b4f9c
+      internalID: 1177930821
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1472
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 271d3a4ff1592ee449304f0d9e7a27bc
+      internalID: 2017253736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1472
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e327be4f67882004eabdbc38d3c84842
+      internalID: -2053856357
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_SW_7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1472
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: affa1cb2d4bae944b9e9f2dbef87002c
+      internalID: 47558966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1441645972262ae4396b9218abfd4476
+      internalID: 1207606919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a71a55c69948ff429850771ea071811
+      internalID: 1361396780
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b4483992ab11af45aff9b74b12a9060
+      internalID: 913438640
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce03baef38c75c244ab0295df0363c22
+      internalID: 20175844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce6991d377cd7a14187c178ac42b6e47
+      internalID: 1267721466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef39df26de5de004bbea1fcad74cf189
+      internalID: 1687107417
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bcaf96d3780e764ebab393483b778d7
+      internalID: 1609056920
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roll_S_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 1664
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.171875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adc91911c4a9e614992645134579e4f1
+      internalID: 995064071
       vertices: []
       indices:
       edges: []
@@ -8547,6 +9955,70 @@ TextureImporter:
       idle_W_1: 616725379
       idle_W_2: 567633698
       idle_W_3: -3300959
+      roll_E_0: -846195585
+      roll_E_1: 705393021
+      roll_E_2: 312249831
+      roll_E_3: -955941420
+      roll_E_4: 731012764
+      roll_E_5: -551526712
+      roll_E_6: -772706668
+      roll_E_7: -1405611896
+      roll_NE_0: -499831385
+      roll_NE_1: -1957807084
+      roll_NE_2: 1841122035
+      roll_NE_3: -252942855
+      roll_NE_4: 231147075
+      roll_NE_5: -1366299603
+      roll_NE_6: 2106361737
+      roll_NE_7: -1213814859
+      roll_NW_0: 1356806837
+      roll_NW_1: -1263839316
+      roll_NW_2: -1235168509
+      roll_NW_3: -1967153667
+      roll_NW_4: 190189470
+      roll_NW_5: 146897935
+      roll_NW_6: -885898969
+      roll_NW_7: 1837912745
+      roll_N_0: 257732131
+      roll_N_1: 1059074694
+      roll_N_2: -297575330
+      roll_N_3: 498265261
+      roll_N_4: -2098530036
+      roll_N_5: 590540712
+      roll_N_6: -1334696774
+      roll_N_7: 1209393517
+      roll_SE_0: 2010603717
+      roll_SE_1: -318621173
+      roll_SE_2: 1270274556
+      roll_SE_3: 523940381
+      roll_SE_4: -606775939
+      roll_SE_5: -731729458
+      roll_SE_6: 726550838
+      roll_SE_7: -1201977017
+      roll_SW_0: -2045663139
+      roll_SW_1: -1704730680
+      roll_SW_2: -552612883
+      roll_SW_3: -1375944763
+      roll_SW_4: 1177930821
+      roll_SW_5: 2017253736
+      roll_SW_6: -2053856357
+      roll_SW_7: 47558966
+      roll_S_0: 1207606919
+      roll_S_1: 1361396780
+      roll_S_2: 913438640
+      roll_S_3: 20175844
+      roll_S_4: 1267721466
+      roll_S_5: 1687107417
+      roll_S_6: 1609056920
+      roll_S_7: 995064071
+      roll_W_0: -622656112
+      roll_W_1: 1193356786
+      roll_W_2: -789887013
+      roll_W_3: -1696537541
+      roll_W_4: 555314366
+      roll_W_5: -1162349136
+      roll_W_6: -1706972419
+      roll_W_7: -442958003
       run_E_0: 473134302
       run_E_1: -1584027996
       run_E_2: 1678566098
