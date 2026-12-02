@@ -37,6 +37,17 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.05f)] private float bloodTrailDuration = 1.5f;
         [SerializeField, Min(0.05f)] private float bloodTrailFade = 0.5f;
 
+        [Header("Recoil dust (사격 반동으로 밀릴 때 발밑 흙먼지)")]
+        [Tooltip("반동 속도가 이 값(유닛/초)보다 클 때만 먼지가 난다")]
+        [SerializeField, Min(0f)] private float recoilDustMinSpeed = 1.5f;
+        [Tooltip("밀려난 거리(화면 유닛)마다 먼지 한 무더기")]
+        [SerializeField, Min(0.02f)] private float recoilDustSpacing = 0.12f;
+        [SerializeField, Min(1)] private int recoilDustPerPuff = 2;
+        [SerializeField, Min(0.05f)] private float recoilDustLifetime = 0.55f;
+        [Tooltip("먼지 크기가 초당 커지는 비율")]
+        [SerializeField, Min(0f)] private float recoilDustGrow = 2.2f;
+        [SerializeField] private Color recoilDustColor = new Color32(196, 180, 160, 150);
+
         private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
         private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
         private static readonly Color32 BloodBright = new Color32(255, 61, 67, 255);
@@ -49,6 +60,7 @@ namespace NightmareTeddy.Effects
             public float Lifetime;
             public float Fade;
             public float Age;
+            public float Grow;   // 초당 크기 증가율 (먼지)
             public Color Color;
         }
 
@@ -56,7 +68,9 @@ namespace NightmareTeddy.Effects
         private readonly Stack<SpriteRenderer> available = new Stack<SpriteRenderer>();
         private Transform effectRoot;
         private SpriteRenderer weapon, reloadPaw, reloadMagazine;
-        private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, magazineSprite, pawSprite;
+        private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, magazineSprite, pawSprite, dustSprite;
+        private Vector2 lastDustPoint;
+        private bool dusting;
         private NightmareTeddy.Player.PlayerHealth playerHealth;
         private Vector2 lastTrailPoint;
         private bool trailing;
@@ -82,6 +96,7 @@ namespace NightmareTeddy.Effects
             muzzle = MakeSprite(19, 15, FlashPixel, 32f, new Vector2(0.2f, 0.5f));
             bulletSprite = MakeSprite(8, 8, BulletPixel, 8f, new Vector2(0.5f, 0.5f));
             blastSprite = MakeSprite(32, 32, BlastPixel, 16f, new Vector2(0.5f, 0.5f));
+            dustSprite = MakeSprite(10, 8, DustPixel, 32f, new Vector2(0.5f, 0.5f));
             weapon = NewRenderer("Player weapon");
             weaponSprites = new[]
             {
@@ -314,6 +329,40 @@ namespace NightmareTeddy.Effects
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }
 
+        /// <summary>
+        /// 사격 반동으로 밀리는 동안 발밑에 흙먼지를 남긴다. 밀린 거리 recoilDustSpacing마다 한 무더기씩,
+        /// 미끄러지는 반대쪽(앞)과 양옆으로 퍼지며 커졌다가 옅어진다. 매 프레임 PlayerController가 부른다.
+        /// </summary>
+        public void TickRecoilDust(Vector2 foot, Vector2 slideVelocity, bool canSlide)
+        {
+            float speed = slideVelocity.magnitude;
+            if (!canSlide || speed < recoilDustMinSpeed)
+            {
+                dusting = false;
+                return;
+            }
+            if (dusting && (foot - lastDustPoint).sqrMagnitude < recoilDustSpacing * recoilDustSpacing) return;
+            dusting = true;
+            lastDustPoint = foot;
+
+            Vector2 slide = slideVelocity / speed;
+            Vector2 side = new Vector2(-slide.y, slide.x);
+            float strength = Mathf.Clamp01(speed / 12f);
+            for (int i = 0; i < recoilDustPerPuff; i++)
+            {
+                float sign = i % 2 == 0 ? 1f : -1f;
+                Vector2 velocity = -slide * Random.Range(0.3f, 1.1f)
+                    + side * (sign * Random.Range(0.6f, 1.6f) * (0.5f + strength))
+                    + Vector2.up * Random.Range(0.15f, 0.5f);
+                float size = Random.Range(0.7f, 1.1f) * (0.8f + strength * 0.6f);
+                var color = recoilDustColor;
+                color.a *= Random.Range(0.7f, 1f);
+                Emit(dustSprite, foot + Random.insideUnitCircle * 0.06f, velocity, new Vector2(size, size),
+                    0f, color, recoilDustLifetime * Random.Range(0.8f, 1.2f), recoilDustLifetime * 0.7f, "Effects",
+                    recoilDustGrow);
+            }
+        }
+
         private void Spray(Vector2 point, Vector2 bias, int count, float size, float duration, float spread = 1f)
         {
             for (int i = 0; i < count; i++)
@@ -328,7 +377,7 @@ namespace NightmareTeddy.Effects
         }
 
         private void Emit(Sprite sprite, Vector2 point, Vector2 velocity, Vector2 size,
-            float angle, Color color, float lifetime, float fade, string layer)
+            float angle, Color color, float lifetime, float fade, string layer, float grow = 0f)
         {
             var renderer = available.Count > 0 ? available.Pop() : NewRenderer("Combat particle");
             renderer.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, 0f, angle));
@@ -339,7 +388,7 @@ namespace NightmareTeddy.Effects
             renderer.enabled = true;
             active.Add(new Particle
             {
-                Renderer = renderer, Velocity = velocity, Lifetime = lifetime, Fade = fade, Color = color
+                Renderer = renderer, Velocity = velocity, Lifetime = lifetime, Fade = fade, Color = color, Grow = grow
             });
         }
 
@@ -374,6 +423,7 @@ namespace NightmareTeddy.Effects
 
                 particle.Renderer.transform.position += (Vector3)(particle.Velocity * dt);
                 particle.Velocity *= Mathf.Max(0f, 1f - dt * 4f);
+                if (particle.Grow > 0f) particle.Renderer.transform.localScale *= 1f + particle.Grow * dt;
                 var color = particle.Color;
                 color.a *= Mathf.Clamp01(remaining / particle.Fade);
                 particle.Renderer.color = color;
@@ -492,6 +542,16 @@ namespace NightmareTeddy.Effects
             return new Color(shade, shade, shade, 1f);
         }
 
+        // 흙먼지 뭉치: 납작한 타원, 가운데가 진하고 가장자리가 성긴 픽셀.
+        private static Color DustPixel(int x, int y)
+        {
+            float d = new Vector2((x - 4.5f) / 5f, (y - 3.5f) / 4f).magnitude;
+            if (d > 1f) return Color.clear;
+            if (d > 0.7f && (x + y) % 2 == 0) return Color.clear;
+            float shade = d < 0.45f ? 1f : 0.85f;
+            return new Color(shade, shade, shade, 1f);
+        }
+
         // 폭발 원판: 가장자리가 부서진 원.
         private static Color BlastPixel(int x, int y)
         {
@@ -567,6 +627,7 @@ namespace NightmareTeddy.Effects
             Release(blastSprite);
             Release(magazineSprite);
             Release(pawSprite);
+            Release(dustSprite);
             Destroy(blastClip);
             Destroy(fireClip);
             Destroy(reloadStartClip);

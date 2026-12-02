@@ -28,6 +28,8 @@ namespace NightmareTeddy.Player
         /// <summary>장전 중이라 대시 입력이 막혔을 때 (HUD '장전중' 알림).</summary>
         public event System.Action DashBlockedByReload;
 
+        private CombatEffects effects;
+
         private void Awake()
         {
             if (viewConfig != null) viewConfig.Apply();
@@ -36,6 +38,7 @@ namespace NightmareTeddy.Player
             Facing = GetComponent<PlayerFacing>();
             Health = GetComponent<PlayerHealth>();
             Gun = GetComponent<PlayerArsenal>();
+            effects = GetComponent<CombatEffects>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
             Health.Damaged -= OnDamaged; // 테스트에서 Awake를 다시 불러도 중복 구독되지 않게
@@ -92,6 +95,10 @@ namespace NightmareTeddy.Player
             if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             Machine.Current?.Tick(dt);
+            // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
+            var current = Machine.Current;
+            bool sliding = current != States.Dash && current != States.Hurt && current != States.Dead;
+            effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding);
             Input.EndFrame();
         }
 

@@ -271,3 +271,6 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 01:44 | Claude Code (Write) | `Assets/_Project/03.Script/Editor/EnemyColorVariantBaker.cs` |
 | 2026-12-03 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
 | 2026-12-03 01:49 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/EnemyColorVariantBaker.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
