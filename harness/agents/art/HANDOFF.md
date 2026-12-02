@@ -1,6 +1,6 @@
 # art 인수인계
 
-마지막 갱신: 12/02 (아트 어시스트 1차 세션 종료, 교대)
+마지막 갱신: 12/02 15:45 (아트 어시스트 1차 세션 종료, 교대. m-005 반영)
 
 ## 하던 일과 중단 지점
 
@@ -14,7 +14,7 @@
 ## 다음 할 일 (TASK_QUEUE 순서)
 
 1. **A-03 혜빈 리소스 검증 도구** — 에디터 메뉴 하나. `05.Art/` (와 `_Incoming/`)의 PNG를 읽어 파일 이름이 art-placeholders 규격에 있는지, 높이·프레임 폭 배수·프레임 수(예: teddy run 6)가 맞는지 비교해 콘솔에 표로 찍는다. 규격 표는 SpriteStripSlicer의 `FrameWidths`와 같은 곳에 두거나 그걸 재사용한다. `Editor/` 폴더, 네임스페이스 `NightmareTeddy.Editor`.
-2. **A-01 애니메이션 세트** — Animator·클립은 안 만든다. DirectionalSpriteAnimator가 `<file>_<i>` 스프라이트를 이름 순서로 재생하고, 그 스프라이트는 이미 다 잘려 있다. "세트 에셋"이 무엇인지(ScriptableObject에 방향별 스프라이트 배열 묶기 등) **development에 먼저 확인**하고 만든다.
+2. **A-01 애니메이션 세트** — Animator·클립은 안 만든다. DirectionalSpriteAnimator가 `<file>_<i>` 스프라이트를 이름 순서로 재생하고, 그 스프라이트는 이미 다 잘려 있다. **형식 확정됨 — MESSAGE_BUS m-005** (`03.Script/Core/SpriteAnimationSet.cs`, 에셋 8개 `04.Data/SpriteSets/Anim_<…>.asset`, clips = {name, fps, loop, se[], ne[]}). 규칙은 m-005 그대로 따른다. 파일 이름에서 자동 생성하는 에디터 메뉴로 만들면 혜빈 교체 때 다시 돌리기만 하면 된다.
 3. **A-02 방 타일맵** — 방 1(입구)부터. 바닥 `tile_entrance_floor_1..3`, 앞 테두리 `_edge_SW/SE`, 뒷벽 `_wall_NW/NE/wallcorner` (32×48, 피벗 0.5, 8/48), 문 `door_exit_*`은 스프라이트. 시작 전에 STATUS에 "씬 사용 중: <씬>"을 적고 development와 겹치지 않게 한다.
 4. A-04 혜빈 교체: 작업 시작·마무리마다 `git fetch origin` → `git log woo..origin/bin`. (12/02 기준 bin 새 커밋 0건)
 
