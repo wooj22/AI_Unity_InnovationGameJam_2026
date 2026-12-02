@@ -13,6 +13,10 @@ namespace NightmareTeddy.UI
     {
         private const float HintDuration = 4f;
         private const int DashDialSize = 32;
+        // 하단 중앙 배치: [무기 슬롯 1~4] | 중앙 | [현재 무기·탄창] [대시 쿨타임]
+        private const float CenterGap = 4f;
+        private const float MagazineWidth = 88f;
+        private static readonly Vector2 SlotSize = new Vector2(30, 15);
 
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -57,6 +61,7 @@ namespace NightmareTeddy.UI
         private float damageFlashUntil;
         private float bannerUntil;
         private float hintUntil;
+        private float controlsBottom;
 
         public BossHealthBar BossBar { get; private set; }
 
@@ -213,9 +218,9 @@ namespace NightmareTeddy.UI
             BuildPlayer(host);
             if (room.RoomIndex == 4) BuildBoss(host);
             else BuildBanner(host);
-            float controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
-            BuildDashGauge(host, controlsBottom);
-            BuildMagazine(host, controlsBottom);
+            controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
+            BuildMagazine(host);
+            BuildDashGauge(host);
             if (room.RoomIndex == 1)
             {
                 var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 44), new Vector2(240, 19), Dark);
@@ -238,29 +243,35 @@ namespace NightmareTeddy.UI
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
         }
 
-        /// <summary>무기 슬롯 4칸: 체력바 아래 가로로. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
+        /// <summary>무기 슬롯 4칸: 하단 중앙의 왼쪽에 가로로, 오른쪽 끝이 중앙에 붙는다. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
         private void BuildWeaponSlots(RectTransform host)
         {
             int count = arsenal.SlotCount;
             slotPlates = new Image[count];
             slotLabels = new Text[count];
             slotAmmo = new Image[count];
-            var size = new Vector2(30, 15);
+            var size = SlotSize;
+            float step = size.x + 2f;
+            float rowWidth = count * size.x + (count - 1) * 2f;
+            float firstCenter = -CenterGap - rowWidth + size.x * 0.5f;
+            // 탄창 패널(높이 28, 바닥 +2)과 세로 중앙을 맞춘다: 칸 15 + 간격 1 + 탄 줄 2 = 18.
+            float barBottom = controlsBottom + 7f;
             for (int i = 0; i < count; i++)
             {
-                var position = new Vector2(44 + i * (size.x + 2), -29);
-                slotPlates[i] = Picture(host, $"Weapon slot {i + 1}", TopLeft, position, size, Dark);
+                float x = firstCenter + i * step;
+                slotPlates[i] = Picture(host, $"Weapon slot {i + 1}", BottomCenter, new Vector2(x, barBottom + 3f), size, Dark);
                 slotLabels[i] = Label(slotPlates[i].rectTransform, $"{i + 1} {arsenal.GetSlot(i).Label}", Trim, 10, true);
-                Picture(host, "Slot ammo track", TopLeft, position + new Vector2(0, -size.y - 1), new Vector2(size.x, 2), Dark);
-                slotAmmo[i] = Fill(Picture(host, "Slot ammo", TopLeft, position + new Vector2(0, -size.y - 1),
+                Picture(host, "Slot ammo track", BottomCenter, new Vector2(x, barBottom), new Vector2(size.x, 2), Dark);
+                slotAmmo[i] = Fill(Picture(host, "Slot ammo", BottomCenter, new Vector2(x, barBottom),
                     new Vector2(size.x, 2), Light));
             }
         }
 
-        private void BuildMagazine(RectTransform host, float controlsBottom)
+        /// <summary>현재 무기 아이콘과 탄창: 하단 중앙의 오른쪽, 왼쪽 끝이 중앙에 붙는다.</summary>
+        private void BuildMagazine(RectTransform host)
         {
-            var panel = Picture(host, "Magazine", BottomCenter, new Vector2(68f, controlsBottom + 2f),
-                new Vector2(88f, 28f), Dark).rectTransform;
+            var panel = Picture(host, "Magazine", BottomCenter, new Vector2(CenterGap + MagazineWidth * 0.5f, controlsBottom + 2f),
+                new Vector2(MagazineWidth, 28f), Dark).rectTransform;
             var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
                 new Vector2(30f, 18f), Trim).rectTransform;
             ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
@@ -274,8 +285,11 @@ namespace NightmareTeddy.UI
             reloadStatus.enabled = false;
         }
 
-        private void BuildDashGauge(RectTransform host, float bottom)
+        /// <summary>대시 쿨타임 다이얼: 탄창 패널 바로 오른쪽.</summary>
+        private void BuildDashGauge(RectTransform host)
         {
+            float bottom = controlsBottom;
+            float x = CenterGap + MagazineWidth + CenterGap + DashDialSize * 0.5f;
             var size = Vector2.one * DashDialSize;
             dashPlateSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) => DialRadius(x, y) < 15.8f);
             dashRingSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) =>
@@ -298,7 +312,7 @@ namespace NightmareTeddy.UI
             int width = icon[0].Length;
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
-            var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(0f, bottom), size, Dark, dashPlateSprite);
+            var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(x, bottom), size, Dark, dashPlateSprite);
             var dial = plate.rectTransform;
             Picture(dial, "Dash ring track", Center, Vector2.zero, size, new Color32(104, 76, 65, 255), dashRingSprite);
             dashFill = Picture(dial, "Dash ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
