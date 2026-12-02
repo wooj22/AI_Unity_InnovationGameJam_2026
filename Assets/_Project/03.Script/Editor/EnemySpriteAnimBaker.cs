@@ -56,7 +56,7 @@ namespace NightmareTeddy.Editor
         {
             new EnemyDef
             {
-                Stage = 1, Model = "Enemy_1", TargetHeightPx = 28f,
+                Stage = 1, Model = "Enemy_1", TargetHeightPx = 28f * 1.3f, // 기존 28px의 1.3배 (우정 요청)
                 Clips = new[]
                 {
                     new ClipDef { Name = "idle", Frames = 8, Fps = 8f, Pose = SoldierIdle },
@@ -669,8 +669,9 @@ namespace NightmareTeddy.Editor
         private static void JackBoxIdle(Rig rig, float t)
         {
             float p = t * Tau;
-            float bounce = 0.05f * Mathf.Sin(2f * p);
-            float squash = 1f + 0.10f * Mathf.Sin(2f * p);
+            // 광대를 상자 밖으로 뽑아 둔 채(얼굴이 항상 보이게) 그 높이를 중심으로 위아래로 튕긴다
+            float bounce = 0.13f + 0.06f * Mathf.Sin(2f * p);
+            float squash = 1f + 0.12f * Mathf.Sin(2f * p);
             rig.Deform = JackBoxSpring(rig, bounce, 10f * Mathf.Cos(p), 14f * Mathf.Sin(p), squash);
         }
 
