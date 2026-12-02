@@ -80,25 +80,33 @@
 ## 폴더 구조
 
 프로젝트 자산은 모두 `Assets/_Project/` 아래에 둔다. 템플릿 기본 폴더(`Assets/Settings`, `Assets/Scenes`)는 그대로 둔다.
+**최상위 폴더는 번호를 붙여 아래 순서로만 둔다** (우정 지시, 2026-12-02). 에디터에서 이 순서로 보이게 하려는 것이다.
 
 ```
 Assets/_Project/
-  Scripts/
-    Core/        게임 흐름, 방 진행, 공용 유틸(방향 변환 등)
-    Player/      이동, 달리기, 대시, 입력
-    Combat/      콤보, 차징 찌르기, 히트박스, 데미지, 배터리
-    Enemies/     몬스터 이동 AI, 몸통 데미지, 보스
-    UI/          HUD(체력, 배터리), 타이틀, 게임오버, 엔딩
-    Effects/     타격감(히트스톱, 화면 흔들림), 쁘띠고어 파티클
-  Data/          ScriptableObject 에셋 (EnemyData 등)
-  Prefabs/
-  Scenes/
-  Art/
+  01.Scene/        씬 (Sandbox, 방 씬, 타이틀 등)
+  02.Prefab/       프리팹 (Player/ Enemies/ Boss/ UI/ Effects/ Level/)
+  03.Script/
+    Core/          게임 흐름, 방 진행, 공용 유틸(방향 변환 등)
+    Player/        이동, 달리기, 대시, 입력, States/
+    Combat/        콤보, 차징 찌르기, 히트박스, 데미지, 배터리
+    Enemies/       몬스터 이동 AI, 몸통 데미지, 보스
+    UI/            HUD(체력, 배터리), 타이틀, 게임오버, 엔딩
+    Effects/       타격감(히트스톱, 화면 흔들림), 쁘띠고어 파티클
+    Editor/        에디터 전용 스크립트 (이름은 반드시 Editor — 유니티 특수 폴더)
+  04.Data/         ScriptableObject 에셋 (EnemyData, ViewConfig 등)
+  05.Art/
     Player/ Enemies/ Boss/ Tiles/ Effects/ UI/
-  Animations/
-  Audio/
+  06.Animation/    애니메이션 클립, 애니메이터 컨트롤러 (Player/ Enemies/ Boss/)
+  07.Material/     머티리얼, 쉐이더, 쉐이더 그래프
+  08.Audio/
     BGM/ SFX/
 ```
+
+- `_Project` 바로 아래에 파일이나 번호 없는 폴더를 만들지 않는다. 새 최상위 분류가 필요하면 운영 팀장에게 먼저 묻는다.
+- 하위 폴더는 번호 없이 분류 이름(`Player/`, `Enemies/` 등)으로 둔다. 같은 분류는 폴더끼리 이름을 맞춘다 (`05.Art/Enemies` ↔ `02.Prefab/Enemies` ↔ `06.Animation/Enemies`).
+- 에셋 이동·이름 변경은 유니티 안(에디터 또는 MCP의 `AssetDatabase.MoveAsset`)에서 하거나 `.meta`를 같이 옮겨 GUID 참조가 끊기지 않게 한다.
+- 코드에 경로를 박을 때(임포터, 슬라이서 등)는 이 구조를 따른다.
 
 ## 코드 규칙
 
@@ -140,7 +148,7 @@ AI 에이전트 4명(기획 팀장 / 개발 팀장 / 아트 어시스트 / 운�
 
 - `.claude/settings.json`: Write/Edit 후 `docs/ai-usage-log.md`에 파일 변경을 자동 기록하는 훅.
 - `.mcp.json`: Unity 에디터 MCP(`unity-mcp`). 에디터가 열려 있어야 동작하고, 처음 연결 시 Project Settings > AI > Unity MCP에서 승인해야 한다. 에디터가 열려 있으면 배치 모드 컴파일 대신 MCP로 콘솔을 읽어 에러를 확인한다.
-- `Assets/_Project/Editor/PixelArtImporter.cs`: `Assets/_Project/Art/`에 새로 들어오는 이미지에 픽셀 아트 임포트 설정(Sprite, PPU 32, Point, 압축 없음, 밉맵 끔)을 자동 적용.
+- `Assets/_Project/03.Script/Editor/PixelArtImporter.cs`: `Assets/_Project/05.Art/`에 새로 들어오는 이미지에 픽셀 아트 임포트 설정(Sprite, PPU 32, Point, 압축 없음, 밉맵 끔)을 자동 적용.
 
 ## Git (노션 "컨벤션" 페이지 기준)
 
@@ -151,5 +159,5 @@ AI 에이전트 4명(기획 팀장 / 개발 팀장 / 아트 어시스트 / 운�
   `Feat`(기능 추가·수정), `Fix`(버그 수정), `Update`(직전 커밋 실수 보완), `Chore`(빌드 설정, 폴더 구조, 프로젝트 세팅), `Refactor`(기능 변화 없는 개선), `Add`(문서, 에셋, 설정 추가), `Remove`(삭제), `Bug`(오류 상태 공유), `Design`(아트 전용)
   - 예: `Feat | 플레이어 8방향 이동과 대시 구현`
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/` 등은 `.gitignore`로 제외되어 있다. 커밋하지 않는다.
-- 씬과 프리팹은 두 사람이 동시에 수정하지 않는다 (병합 충돌 방지). 아트는 `Assets/_Project/Art/` 아래에만 추가하고, 씬 배치는 개발이 맡는다.
+- 씬과 프리팹은 두 사람이 동시에 수정하지 않는다 (병합 충돌 방지). 아트는 `Assets/_Project/05.Art/` 아래에만 추가하고, 씬 배치는 개발이 맡는다.
 - `.meta` 파일은 항상 에셋과 함께 커밋한다.
