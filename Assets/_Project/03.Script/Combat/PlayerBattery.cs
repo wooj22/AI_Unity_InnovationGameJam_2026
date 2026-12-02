@@ -19,6 +19,7 @@ namespace NightmareTeddy.Combat
         public event Action<int, int> OnChanged;
         /// <summary>배터리 부족 연출 (게이지 빨간 깜빡임 2번 + sfx_battery_empty).</summary>
         public event Action OnEmptyAttempt;
+        public event Action OnPickedUp;
 
         private void Awake() => Current = Mathf.Clamp(startValue, 0, max);
 
@@ -45,6 +46,11 @@ namespace NightmareTeddy.Combat
             Current += added;
             OnChanged?.Invoke(Current, max);
             return added;
+        }
+
+        public void Collect(int amount)
+        {
+            if (Add(amount) > 0) OnPickedUp?.Invoke();
         }
 
         /// <summary>값을 직접 지정 (새 게임, 씬 진입 시 GameSession 값).</summary>

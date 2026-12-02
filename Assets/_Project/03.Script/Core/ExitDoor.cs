@@ -14,16 +14,32 @@ namespace NightmareTeddy.Core
         [SerializeField] private Collider2D passTrigger;
         [SerializeField] private SpriteRenderer doorSprite;
         [SerializeField] private SpriteRenderer arrow;
+        [SerializeField] private Sprite arrowAlternate;
         [SerializeField] private float openTime = 0.5f;
-        [SerializeField] private float arrowBlinkInterval = 0.3f;
+        [SerializeField] private float arrowBlinkInterval = 0.25f;
+        [SerializeField] private float arrowVerticalOffset = 0.8f;
         [SerializeField] private Color openColor = new Color(0.15f, 0.1f, 0.1f, 1f);
 
         public bool IsOpen { get; private set; }
         public event Action Passed;
 
         private bool passed;
+        private Sprite arrowFirst;
 
-        private void Awake() => SetClosed();
+        private void Awake()
+        {
+            if (arrow != null)
+            {
+                arrowFirst = arrow.sprite;
+                if (doorSprite != null)
+                {
+                    Bounds bounds = doorSprite.bounds;
+                    Vector3 position = arrow.transform.position;
+                    arrow.transform.position = new Vector3(bounds.center.x, bounds.max.y + arrowVerticalOffset, position.z);
+                }
+            }
+            SetClosed();
+        }
 
         public void SetClosed()
         {
@@ -54,9 +70,17 @@ namespace NightmareTeddy.Core
             if (blocker != null) blocker.enabled = false;
             if (passTrigger != null) passTrigger.enabled = true;
 
-            while (arrow != null)
+            bool firstFrame = true;
+            while (arrow != null && IsOpen)
             {
-                arrow.enabled = !arrow.enabled;
+                if (arrowAlternate == null)
+                    arrow.enabled = firstFrame;
+                else
+                {
+                    arrow.enabled = true;
+                    arrow.sprite = firstFrame ? arrowFirst : arrowAlternate;
+                }
+                firstFrame = !firstFrame;
                 yield return new WaitForSecondsRealtime(arrowBlinkInterval);
             }
         }

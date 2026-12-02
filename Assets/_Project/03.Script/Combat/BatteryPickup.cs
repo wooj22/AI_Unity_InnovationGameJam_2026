@@ -76,7 +76,7 @@ namespace NightmareTeddy.Combat
 
             if (dist <= pickupRadius)
             {
-                target.Add(Amount); // 초과분은 버려진다
+                target.Collect(Amount); // 초과분은 버려진다
                 // TODO D-11: sfx_battery_pickup, 번개 이펙트 (게이지 반짝임은 HUD가 OnChanged로)
                 Destroy(gameObject);
                 return;

@@ -48,6 +48,8 @@ namespace NightmareTeddy.Core
         [SerializeField] private float clearSlowTime = 0.4f;
 
         public string RoomName => roomName;
+        public int RoomIndex => roomIndex;
+        public PlayerHealth Player => player;
         public int WaveIndex { get; private set; } = -1;
         public int Remaining => alive.Count;
         public bool Cleared { get; private set; }
@@ -56,6 +58,7 @@ namespace NightmareTeddy.Core
         public event Action<int> OnRemainingChanged;
         /// <summary>웨이브 번호(0부터) 스폰 시작. 방 1 조작 안내가 구독.</summary>
         public event Action<int> OnWaveStarted;
+        public event Action OnEntered;
         public event Action OnRoomCleared;
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
@@ -103,7 +106,7 @@ namespace NightmareTeddy.Core
             input.SetEnabled(false);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
             input.SetEnabled(true);
-            // TODO D-05: 방 이름 배너 2초 (roomName), 방 1 조작 안내
+            OnEntered?.Invoke();
 
             // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
             if (waves.Length > 0)

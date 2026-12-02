@@ -16,6 +16,7 @@ namespace NightmareTeddy.Core
         public static int Battery { get; set; } = StartBattery;
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
+        public static bool SawBatteryPickupHint { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetOnPlay() => Started = false;
@@ -26,6 +27,7 @@ namespace NightmareTeddy.Core
             Battery = StartBattery;
             RoomIndex = 1;
             PlayTime = 0f;
+            SawBatteryPickupHint = false;
             Started = true;
         }
 
