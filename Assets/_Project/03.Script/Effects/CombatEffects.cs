@@ -45,8 +45,12 @@ namespace NightmareTeddy.Effects
         private Sprite[] weaponSprites;
         private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
-        private AudioClip fireClip, deathClip, blastClip;
+        private AudioClip fireClip, reloadStartClip, reloadCompleteClip, deathClip, blastClip;
         private HitCameraShake cameraShake;
+
+        /// <summary>무기별 총 그림 (HUD 탄창 아이콘).</summary>
+        public Sprite GetWeaponSprite(WeaponKind kind) =>
+            weaponSprites[Mathf.Clamp((int)kind, 0, weaponSprites.Length - 1)];
 
         private void Awake()
         {
@@ -72,8 +76,16 @@ namespace NightmareTeddy.Effects
             weapon.sortingLayerName = "Actors";
             weapon.enabled = false;
             fireClip = MakeSound("Gunshot", 0.12f, 81, 112f, 34f);
+            reloadStartClip = MakeReloadSound("Reload start", 53, 0.18f, 310f, 36f, 0.45f);
+            reloadCompleteClip = MakeReloadSound("Reload complete", 83, 0.10f, 940f, 65f, 0.76f);
             deathClip = MakeSound("Death impact", 0.2f, 42, 58f, 20f);
             blastClip = MakeSound("Explosion", 0.45f, 17, 46f, 9f);
+        }
+
+        public void PlayReload(bool completed)
+        {
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(completed ? reloadCompleteClip : reloadStartClip, soundVolume);
         }
 
         public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor, WeaponKind kind)
@@ -388,6 +400,25 @@ namespace NightmareTeddy.Effects
             return clip;
         }
 
+        private static AudioClip MakeReloadSound(string label, int seed, float duration,
+            float frequency, float decay, float metalMix)
+        {
+            const int rate = 22050;
+            var samples = new float[Mathf.CeilToInt(rate * duration)];
+            var noise = new System.Random(seed);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float time = (float)i / rate;
+                float metal = Mathf.Sin(2f * Mathf.PI * frequency * time);
+                float rattle = (float)noise.NextDouble() * 2f - 1f;
+                float envelope = Mathf.Min(1f, time * 600f) * Mathf.Exp(-time * decay);
+                samples[i] = Mathf.Lerp(rattle, metal, metalMix) * envelope;
+            }
+            var clip = AudioClip.Create(label, samples.Length, 1, rate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
         private void OnDestroy()
         {
             if (effectRoot != null) Destroy(effectRoot.gameObject);
@@ -399,6 +430,8 @@ namespace NightmareTeddy.Effects
             Release(blastSprite);
             Destroy(blastClip);
             Destroy(fireClip);
+            Destroy(reloadStartClip);
+            Destroy(reloadCompleteClip);
             Destroy(deathClip);
         }
 

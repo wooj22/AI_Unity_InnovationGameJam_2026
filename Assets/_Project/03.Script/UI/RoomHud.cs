@@ -51,6 +51,8 @@ namespace NightmareTeddy.UI
         private CanvasGroup banner;
         private Text hint;
         private Text ammo;
+        private Text reloadStatus;
+        private Image ammoIcon;
         private int lastHealth;
         private float damageFlashUntil;
         private float bannerUntil;
@@ -70,7 +72,7 @@ namespace NightmareTeddy.UI
             player = health.GetComponent<PlayerController>();
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
-            arsenal = health.GetComponent<PlayerArsenal>();
+            arsenal = player.Gun;
             BuildWeaponSlots((RectTransform)canvas.transform);
             UpdateAmmo();
 
@@ -154,8 +156,11 @@ namespace NightmareTeddy.UI
         private void UpdateAmmo()
         {
             var magazine = arsenal.Magazine;
-            string status = magazine.IsReloading ? "  장전 중" : magazine.Rounds == 0 ? "  R 장전" : string.Empty;
-            ammo.text = $"{arsenal.Current.Label} {magazine.Rounds} / {magazine.Capacity}{status}";
+            bool reloading = magazine.IsReloading;
+            ammoIcon.sprite = arsenal.WeaponSprite;
+            ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
+            ammo.rectTransform.anchoredPosition = new Vector2(17f, reloading ? 5f : 0f);
+            reloadStatus.enabled = reloading;
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)
             {
@@ -208,7 +213,9 @@ namespace NightmareTeddy.UI
             BuildPlayer(host);
             if (room.RoomIndex == 4) BuildBoss(host);
             else BuildBanner(host);
-            BuildDashGauge(host);
+            float controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
+            BuildDashGauge(host, controlsBottom);
+            BuildMagazine(host, controlsBottom);
             if (room.RoomIndex == 1)
             {
                 var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 44), new Vector2(240, 19), Dark);
@@ -229,12 +236,9 @@ namespace NightmareTeddy.UI
             Picture(bar, "Empty health", TopLeft, insidePosition, insideSize, Dark);
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
-
-            var ammoPanel = Picture(host, "Magazine", TopLeft, new Vector2(44, -29), new Vector2(124, 16), Dark);
-            ammo = Label(ammoPanel.rectTransform, string.Empty, Light, 11, true);
         }
 
-        /// <summary>무기 슬롯 4칸: 탄창 표시 아래 가로로. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
+        /// <summary>무기 슬롯 4칸: 체력바 아래 가로로. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
         private void BuildWeaponSlots(RectTransform host)
         {
             int count = arsenal.SlotCount;
@@ -244,7 +248,7 @@ namespace NightmareTeddy.UI
             var size = new Vector2(30, 15);
             for (int i = 0; i < count; i++)
             {
-                var position = new Vector2(4 + i * (size.x + 2), -48);
+                var position = new Vector2(44 + i * (size.x + 2), -29);
                 slotPlates[i] = Picture(host, $"Weapon slot {i + 1}", TopLeft, position, size, Dark);
                 slotLabels[i] = Label(slotPlates[i].rectTransform, $"{i + 1} {arsenal.GetSlot(i).Label}", Trim, 10, true);
                 Picture(host, "Slot ammo track", TopLeft, position + new Vector2(0, -size.y - 1), new Vector2(size.x, 2), Dark);
@@ -253,7 +257,24 @@ namespace NightmareTeddy.UI
             }
         }
 
-        private void BuildDashGauge(RectTransform host)
+        private void BuildMagazine(RectTransform host, float controlsBottom)
+        {
+            var panel = Picture(host, "Magazine", BottomCenter, new Vector2(68f, controlsBottom + 2f),
+                new Vector2(88f, 28f), Dark).rectTransform;
+            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
+                new Vector2(30f, 18f), Trim).rectTransform;
+            ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
+            ammoIcon.preserveAspect = true;
+
+            ammo = Label(panel, string.Empty, Light, 12, true);
+            ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
+            reloadStatus = Label(panel, "장전 중", Trim, 9, true);
+            reloadStatus.rectTransform.sizeDelta = new Vector2(48f, 10f);
+            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -7f);
+            reloadStatus.enabled = false;
+        }
+
+        private void BuildDashGauge(RectTransform host, float bottom)
         {
             var size = Vector2.one * DashDialSize;
             dashPlateSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) => DialRadius(x, y) < 15.8f);
@@ -277,7 +298,6 @@ namespace NightmareTeddy.UI
             int width = icon[0].Length;
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
-            float bottom = room.RoomIndex == 4 ? 42f : 6f;
             var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(0f, bottom), size, Dark, dashPlateSprite);
             var dial = plate.rectTransform;
             Picture(dial, "Dash ring track", Center, Vector2.zero, size, new Color32(104, 76, 65, 255), dashRingSprite);

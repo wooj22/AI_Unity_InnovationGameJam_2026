@@ -32,6 +32,7 @@ namespace NightmareTeddy.Combat
         public WeaponMagazine Magazine => Current.Magazine;
         public float MoveMultiplier => Current.MoveMultiplier;
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
+        public Sprite WeaponSprite => effects.GetWeaponSprite(Current.Kind);
 
         /// <summary>선택한 슬롯이 바뀌었을 때 (HUD).</summary>
         public event Action WeaponChanged;
@@ -51,11 +52,16 @@ namespace NightmareTeddy.Combat
 
         public void Tick(float dt)
         {
-            Magazine.Tick(dt);
+            if (Magazine.Tick(dt)) effects.PlayReload(completed: true);
             for (int i = 0; i < cooldowns.Length; i++)
                 if (cooldowns[i] > 0f) cooldowns[i] -= dt;
             recoil = Mathf.MoveTowards(recoil, 0f, dt / recoilRecovery);
             bullets.Tick(dt);
+        }
+
+        public void TryStartReload()
+        {
+            if (Magazine.TryStartReload()) effects.PlayReload(completed: false);
         }
 
         public void Select(int index)
@@ -105,6 +111,7 @@ namespace NightmareTeddy.Combat
             effects.Shot(origin + direction * muzzleDistance, direction, spec.Kick);
             recoil = 1f;
             recoilDirection = direction;
+            if (spec.Magazine.Rounds == 0) TryStartReload();
         }
 
         public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor)
