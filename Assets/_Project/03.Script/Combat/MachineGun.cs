@@ -41,14 +41,14 @@ namespace NightmareTeddy.Combat
 
         public void Tick(float dt)
         {
-            magazine.Tick(dt);
+            if (magazine.Tick(dt)) effects.PlayReload(completed: true);
             if (cooldown > 0f) cooldown -= dt;
             recoil = Mathf.MoveTowards(recoil, 0f, dt / recoilRecovery);
         }
 
         public void TryStartReload()
         {
-            if (magazine.TryStartReload()) effects.PlayReload();
+            if (magazine.TryStartReload()) effects.PlayReload(completed: false);
         }
 
         public void TryFire(Vector2 groundAim)
