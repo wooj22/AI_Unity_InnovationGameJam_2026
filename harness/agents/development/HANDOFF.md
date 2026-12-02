@@ -22,7 +22,7 @@
 
 1. **D-01 체력·피격·사망** (문서 03 §5, 09 §7)
    - `PlayerHealth`는 지금 무적 타이머(`GrantInvulnerability`, `IsInvulnerable`)만 있다. 여기에 체력 5, `TakeDamage(int, Vector2 from)`, 무적 1.0초, `Damaged`/`Died` 이벤트를 넣는다. 무적 타이머는 Time.time 대신 deltaTime으로 바꿔 `PlayerController.Tick`에서 흘린다(콤보·대시와 같은 방식, 히트스톱 중 멈춤).
-   - `HurtState`(경직 0.2, 넉백 1.0 몬스터 반대 방향), `DeadState` 추가. 전역 전이는 컨트롤러가 Health 이벤트를 받아 강제 전환: 차징 시퀀스 중이면 `EndWingSequence(Hurt)`, 베기 중이면 `Combo.Break()`.
+   - `HurtState`(경직 0.2, 넉백 1.0 몬스터 반대 방향), `DeadState` 추가. 전역 전이는 컨트롤러가 Health 이벤트를 받아 강제 전환: **Hurt·Dead 전환은 상태와 상관없이 항상 `EndWingSequence(Hurt|Dead)`를 거친다** (포획 해제 + Facing 고정 해제, 기획 검수 m-007). 베기 중이면 `Combo.Break()`도.
    - 입력 막기 `PlayerInputReader.SetEnabled(bool)` (문서 09 §7-3, 막을 때 예약 입력도 지움).
    - 몸통 데미지는 D-02의 `EnemyContactDamage`(트리거 Stay)가 호출. D-01에서는 테스트용으로 RunCommand에서 직접 TakeDamage를 불러 확인.
 2. **D-02 몬스터** (문서 06 §7): `EnemyData` SO 7개, `Enemy`(IDamageable + ICapturable), `ChaseMover`(Direction8.SnapWorld 8방향), `AmbushDasher`, `EnemyContactDamage`. **포획·꼬치 검증(차징 찌르기 미검증분)을 여기서 같이 한다.** 충돌체 규칙: 원 중심 = 피벗 위 (bodyRadius − 0.1).
