@@ -15,11 +15,18 @@ namespace NightmareTeddy.Player.States
 
         public void Enter()
         {
-            var input = ctx.Input.Move;
-            ctx.Facing.UpdateFrom(input);
-            direction = input.sqrMagnitude > 0.0001f
-                ? Direction8.SnapInput(input)
-                : AttackAim.HasValue ? Direction8.ToScreen(AttackAim.Value).normalized : Direction8.ToVector(ctx.Facing.Current);
+            if (AttackAim is Vector2 aim)
+            {
+                direction = -Direction8.ToScreen(aim).normalized;
+            }
+            else
+            {
+                var input = ctx.Input.Move;
+                ctx.Facing.UpdateFrom(input);
+                direction = input.sqrMagnitude > 0.0001f
+                    ? Direction8.SnapInput(input)
+                    : Direction8.ToVector(ctx.Facing.Current);
+            }
             timer = ctx.Motor.DashDuration;
             ctx.Health.GrantInvulnerability(ctx.Motor.DashInvulnerability);
         }
