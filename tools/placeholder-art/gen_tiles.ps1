@@ -2,10 +2,11 @@
 # Spec: Notion dev doc 14 section 4 - isometric 2:1, floor 32x16 diamond, back walls 16x48 per tile edge,
 # front edge 32x16 (SW/SE), exit door on NE wall (closed 1, open 4).
 # Run: powershell -ExecutionPolicy Bypass -File tools/placeholder-art/gen_tiles.ps1
-param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path)
+param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path, [string]$ArtRoot = "")
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
-$OutDir = Join-Path $Root 'Assets/_Project/Art/Tiles'
+if (-not $ArtRoot) { $ArtRoot = Join-Path $Root "Assets/_Project/05.Art" }
+$OutDir = Join-Path $ArtRoot "Tiles"
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 
 function C([string]$hex) { [System.Drawing.ColorTranslator]::FromHtml($hex) }
@@ -81,7 +82,9 @@ function Make-Edge($room, $side, $col) {
     return $bmp
 }
 
-# ---- back wall (NW face). Base line runs from (0,47) up to (16,39). Height 40.
+# ---- back wall tiles: one cell = 32x48 image. Bottom 32x16 is the cell diamond (transparent; top vertex (16,32),
+# left (0,40), right (32,40)). The wall face rises 32 px from the back edge: NW = upper-left edge, NE = upper-right edge.
+# Pivot (0.5, 8/48) = diamond center (set by SpriteStripSlicer).
 function Wall-Color($room, [double]$s, [double]$t, [int]$x, [int]$y) {
     if ($t -gt 37) { switch ($room) { 'entrance' { return C '#9A9AA6' } 'hall' { return C '#FFFFFF' } 'tower' { return C '#A8774A' } 'boss' { return C '#D4A640' } } }
     if ($t -lt 3) { switch ($room) { 'entrance' { return C '#3E3E48' } 'hall' { return C '#4A8FE0' } 'tower' { return C '#4E2E16' } 'boss' { return C '#2A1030' } } }
@@ -110,36 +113,20 @@ function Wall-Color($room, [double]$s, [double]$t, [int]$x, [int]$y) {
         }
     }
 }
-function Make-WallNW($room) {
-    $bmp = New-Bmp 16 48
-    for ($y = 0; $y -lt 48; $y++) { for ($x = 0; $x -lt 16; $x++) {
-        $yb = 48 - ($x + 0.5) / 2
+
+function Wall-Face($bmp, $room, $side) {
+    for ($y = 0; $y -lt 48; $y++) { for ($x = 0; $x -lt 32; $x++) {
+        $px = $x + 0.5
+        if ($side -eq "NW") { if ($px -gt 16) { continue }; $yb = 40 - $px / 2; $s = $x }
+        else { if ($px -lt 16) { continue }; $yb = 32 + ($px - 16) / 2; $s = $x - 16 }
         $t = $yb - ($y + 0.5)
-        if ($t -lt 0 -or $t -gt 40) { continue }
-        $bmp.SetPixel($x, $y, (Wall-Color $room $x $t $x $y))
-    } }
-    return $bmp
-}
-function Make-WallNE($room) {   # mirror of NW, shaded darker (light comes from the left)
-    $src = Make-WallNW $room
-    $bmp = New-Bmp 16 48
-    for ($y = 0; $y -lt 48; $y++) { for ($x = 0; $x -lt 16; $x++) {
-        $p = $src.GetPixel(15 - $x, $y); if ($p.A -gt 0) { $bmp.SetPixel($x, $y, (Shade $p 0.78)) }
-    } }
-    $src.Dispose(); return $bmp
-}
-function Make-Corner($room) {   # 8x48 pillar where NW and NE walls meet
-    $bmp = New-Bmp 8 48
-    for ($y = 4; $y -lt 48; $y++) { for ($x = 0; $x -lt 8; $x++) {
-        $t = 47 - $y
-        $c = Wall-Color $room 1 $t $x $y
-        if ($x -ge 4) { $c = Shade $c 0.78 }
-        if ($t -gt 37 -and $t -lt 43) { $c = Wall-Color $room 1 39 $x $y }
-        if ($t -le 3) { $c = Wall-Color $room 1 1 $x $y }
+        if ($t -lt 0 -or $t -gt 32) { continue }
+        $c = Wall-Color $room $s ($t * 40 / 32) $x $y
+        if ($side -eq "NE") { $c = Shade $c 0.78 }
         $bmp.SetPixel($x, $y, $c)
     } }
-    return $bmp
 }
+function Make-Wall($room, $sides) { $bmp = New-Bmp 32 48; foreach ($s in $sides) { Wall-Face $bmp $room $s }; return $bmp }
 
 # ---- exit door on the NE wall, spans 2 wall cells (32 px). Base line from (0,32) down to (32,48).
 function Make-Door([double]$open) {
@@ -174,9 +161,9 @@ $rooms = [ordered]@{ entrance = '#8A8A96'; hall = '#E8E8F0'; tower = '#9A6A3A'; 
 foreach ($room in $rooms.Keys) {
     foreach ($v in 1..3) { Save (Make-Floor $room $v) "tile_${room}_floor_$v.png" }
     foreach ($side in 'SW', 'SE') { Save (Make-Edge $room $side $rooms[$room]) "tile_${room}_edge_$side.png" }
-    Save (Make-WallNW $room) "tile_${room}_wall_NW.png"
-    Save (Make-WallNE $room) "tile_${room}_wall_NE.png"
-    Save (Make-Corner $room) "tile_${room}_wallcorner.png"
+    Save (Make-Wall $room @("NW")) "tile_${room}_wall_NW.png"
+    Save (Make-Wall $room @("NE")) "tile_${room}_wall_NE.png"
+    Save (Make-Wall $room @("NW", "NE")) "tile_${room}_wallcorner.png"
 }
 Save (Make-Door 0) 'door_exit_closed.png'
 $frames = @(0.25, 0.5, 0.75, 1.0) | ForEach-Object { Make-Door $_ }

@@ -15,16 +15,20 @@ namespace NightmareTeddy.Editor
     {
         private const string ArtRoot = "Assets/_Project/Art";
 
-        // 접두어 → 프레임 폭(px). 긴 접두어가 먼저 맞도록 순서 유지.
-        private static readonly (string prefix, int width)[] FrameWidths =
+        // 벽 타일·출구 문 피벗: 32x48 이미지의 아래 32x16 바닥 마름모 중심 (16, 8)px = (0.5, 8/48). 문은 이 점이 NE 벽 밑선 위의 문 가운데다.
+        private const float WallPivotY = 8f / 48f;
+
+        // 접두어 → 프레임 폭(px), 피벗 Y(0 = 발밑 중앙). 긴 접두어가 먼저 맞도록 순서 유지.
+        private static readonly (string prefix, int width, float pivotY)[] FrameWidths =
         {
-            ("teddy_", 48),
-            ("soldier_", 32),
-            ("jackbox_", 32),
-            ("doll_", 32),
-            ("boss_", 80),
-            ("child_", 48),
-            ("door_exit_open", 32),
+            ("teddy_", 48, 0f),
+            ("soldier_", 32, 0f),
+            ("jackbox_", 32, 0f),
+            ("doll_", 32, 0f),
+            ("boss_", 80, 0f),
+            ("child_", 48, 0f),
+            ("door_exit_open", 32, WallPivotY),
+            ("door_exit_closed", 32, WallPivotY),
         };
 
         [MenuItem("Nightmare Teddy/Art/Slice All Character Strips")]
@@ -56,21 +60,29 @@ namespace NightmareTeddy.Editor
 
             string name = Path.GetFileNameWithoutExtension(path);
             int frameWidth = 0;
-            foreach (var (prefix, width) in FrameWidths)
+            float pivotY = 0f;
+            foreach (var (prefix, width, py) in FrameWidths)
             {
-                if (name.StartsWith(prefix)) { frameWidth = width; break; }
+                if (name.StartsWith(prefix)) { frameWidth = width; pivotY = py; break; }
             }
-            // 타일 폴더는 표에 있는 스트립(문 열림)만 자르고, 나머지(바닥·벽·테두리)는 단일 스프라이트 + 중앙 피벗으로 맞춘다.
+            // 타일 폴더는 표에 있는 문만 자르고, 나머지는 단일 스프라이트로 둔다. 바닥·테두리는 중앙 피벗, 벽·모서리는 바닥 마름모 중심 피벗.
             if (frameWidth == 0)
             {
                 if (path.Contains("/Tiles/"))
                 {
-                    if (importer.spriteImportMode == SpriteImportMode.Single) return false;
                     importer.textureType = TextureImporterType.Sprite;
                     importer.spriteImportMode = SpriteImportMode.Single;
                     var settings = new TextureImporterSettings();
                     importer.ReadTextureSettings(settings);
-                    settings.spriteAlignment = (int)SpriteAlignment.Center;
+                    if (name.Contains("_wall"))
+                    {
+                        settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                        settings.spritePivot = new Vector2(0.5f, WallPivotY);
+                    }
+                    else
+                    {
+                        settings.spriteAlignment = (int)SpriteAlignment.Center;
+                    }
                     importer.SetTextureSettings(settings);
                     importer.SaveAndReimport();
                     return true;
@@ -108,8 +120,8 @@ namespace NightmareTeddy.Editor
                 {
                     name = spriteName,
                     rect = new Rect(i * frameWidth, 0, frameWidth, tex.height),
-                    alignment = SpriteAlignment.BottomCenter,
-                    pivot = new Vector2(0.5f, 0f),
+                    alignment = pivotY == 0f ? SpriteAlignment.BottomCenter : SpriteAlignment.Custom,
+                    pivot = new Vector2(0.5f, pivotY),
                     spriteID = id,
                 });
                 pairs.Add(new SpriteNameFileIdPair(spriteName, id));
