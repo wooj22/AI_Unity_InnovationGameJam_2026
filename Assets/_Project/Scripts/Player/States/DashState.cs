@@ -12,6 +12,7 @@ namespace NightmareTeddy.Player.States
         private readonly PlayerController ctx;
         private Vector2 direction;
         private float timer;
+        private bool slashQueued;
 
         public DashState(PlayerController ctx) => this.ctx = ctx;
 
@@ -23,13 +24,17 @@ namespace NightmareTeddy.Player.States
                 ? Direction8.SnapInput(input)
                 : Direction8.ToVector(ctx.Facing.Current);
             timer = ctx.Motor.DashDuration;
+            slashQueued = false;
+            ctx.Combo.Break(); // 대시는 콤보를 끊는다. 대시 중 예약된 좌클릭은 1타로 나간다.
             ctx.Health.GrantInvulnerability(ctx.Motor.DashInvulnerability);
         }
 
         public void Tick(float dt)
         {
+            if (ctx.Input.SlashPressed) slashQueued = true; // 대시 중 좌클릭은 예약 (문서 02 §3)
             timer -= dt;
             if (timer > 0f) return;
+            if (slashQueued) { ctx.Machine.ChangeState(ctx.States.Slash); return; }
             bool moving = ctx.Input.Move.sqrMagnitude > 0.0001f;
             ctx.Machine.ChangeState(moving ? (IPlayerState)ctx.States.Move : ctx.States.Idle);
         }

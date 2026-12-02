@@ -34,6 +34,13 @@ namespace NightmareTeddy.Player
         public void Move(Vector2 direction, bool running) =>
             body.linearVelocity = direction * (running ? runSpeed : walkSpeed);
 
+        /// <summary>걷기 속도 × factor (베기 중 미끄러지듯 이동).</summary>
+        public void MoveScaled(Vector2 direction, float factor) =>
+            body.linearVelocity = direction * (walkSpeed * factor);
+
+        /// <summary>속도를 그대로 지정 (베기 Active 전진 등).</summary>
+        public void MoveRaw(Vector2 velocity) => body.linearVelocity = velocity;
+
         public void Dash(Vector2 direction) => body.linearVelocity = direction * dashSpeed;
 
         /// <summary>대시 종료 시점부터 쿨타임.</summary>

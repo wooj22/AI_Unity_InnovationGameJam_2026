@@ -8,9 +8,10 @@ namespace NightmareTeddy.Player
         public IPlayerState Current { get; private set; }
         public bool LogTransitions { get; set; }
 
+        /// <summary>현재 상태와 같은 상태를 넘기면 Exit → Enter로 다시 시작한다 (콤보 다음 타).</summary>
         public void ChangeState(IPlayerState next)
         {
-            if (next == null || next == Current) return;
+            if (next == null) return;
             if (LogTransitions) Debug.Log($"[PlayerFSM] {Current?.GetType().Name ?? "-"} -> {next.GetType().Name}");
             Current?.Exit();
             Current = next;

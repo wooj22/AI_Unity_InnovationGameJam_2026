@@ -8,12 +8,14 @@ namespace NightmareTeddy.Player
         public readonly IdleState Idle;
         public readonly MoveState Move;
         public readonly DashState Dash;
+        public readonly SlashState Slash;
 
         public PlayerStates(PlayerController ctx)
         {
             Idle = new IdleState(ctx);
             Move = new MoveState(ctx);
             Dash = new DashState(ctx);
+            Slash = new SlashState(ctx);
         }
     }
 }

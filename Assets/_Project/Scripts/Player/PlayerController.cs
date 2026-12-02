@@ -1,3 +1,4 @@
+using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
 using UnityEngine;
 
@@ -5,7 +6,7 @@ namespace NightmareTeddy.Player
 {
     /// <summary>FSM을 구동하고 상태들에 컴포넌트 참조를 제공한다 (문서 15).</summary>
     [RequireComponent(typeof(PlayerInputReader), typeof(PlayerMotor), typeof(PlayerFacing))]
-    [RequireComponent(typeof(PlayerHealth))]
+    [RequireComponent(typeof(PlayerHealth), typeof(ComboTracker), typeof(ChainsawHitbox))]
     public class PlayerController : MonoBehaviour
     {
         [SerializeField] private ViewConfig viewConfig;
@@ -15,6 +16,8 @@ namespace NightmareTeddy.Player
         public PlayerMotor Motor { get; private set; }
         public PlayerFacing Facing { get; private set; }
         public PlayerHealth Health { get; private set; }
+        public ComboTracker Combo { get; private set; }
+        public ChainsawHitbox Hitbox { get; private set; }
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
 
@@ -25,6 +28,8 @@ namespace NightmareTeddy.Player
             Motor = GetComponent<PlayerMotor>();
             Facing = GetComponent<PlayerFacing>();
             Health = GetComponent<PlayerHealth>();
+            Combo = GetComponent<ComboTracker>();
+            Hitbox = GetComponent<ChainsawHitbox>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
         }
@@ -40,6 +45,14 @@ namespace NightmareTeddy.Player
         {
             if (!Input.DashPressed || !Motor.CanDash) return false;
             Machine.ChangeState(States.Dash);
+            return true;
+        }
+
+        /// <summary>Idle/Move 공통: 좌클릭이면 콤보 베기로 전환한다.</summary>
+        public bool TryStartSlash()
+        {
+            if (!Input.SlashPressed) return false;
+            Machine.ChangeState(States.Slash);
             return true;
         }
     }

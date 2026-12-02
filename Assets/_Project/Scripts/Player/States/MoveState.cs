@@ -13,7 +13,7 @@ namespace NightmareTeddy.Player.States
 
         public void Tick(float dt)
         {
-            if (ctx.TryStartDash()) return;
+            if (ctx.TryStartDash() || ctx.TryStartSlash()) return;
             var input = ctx.Input.Move;
             if (input.sqrMagnitude <= 0.0001f)
             {
