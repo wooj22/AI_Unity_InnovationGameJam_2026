@@ -23,12 +23,9 @@ namespace NightmareTeddy.Player
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
         public bool WantsToFire => !Rail.Engaged && Input.FireHeld && Gun.Magazine.CanFire;
-        /// <summary>재장전 중에는 대시와 달리기를 막고 재장전 이동 속도로 걷는다.</summary>
+        /// <summary>재장전 중에는 달리기를 막고 재장전 이동 속도로 걷는다. 대시하면 재장전이 취소된다.</summary>
         public bool IsReloading => Gun.Magazine.IsReloading;
         public bool IsRunning => Input.SprintHeld && !IsReloading;
-
-        /// <summary>장전 중이라 대시 입력이 막혔을 때 (HUD '장전중' 알림).</summary>
-        public event System.Action DashBlockedByReload;
 
         private CombatEffects effects;
 
@@ -110,7 +107,9 @@ namespace NightmareTeddy.Player
             if (slot >= 0 && !Health.IsDead) Gun.Select(slot);
             int scroll = Input.WeaponScroll;
             if (scroll != 0 && !Health.IsDead) Gun.SelectNext(scroll);
-            if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
+            // 대시 중에는 재장전하지 않는다. 탄창이 비어 있으면 대시가 끝난 뒤 자동으로 시작한다.
+            bool dashing = Machine.Current == States.Dash;
+            if (canReload && !dashing && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             if (!enteringRail) Machine.Current?.Tick(dt);
             // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
@@ -122,16 +121,11 @@ namespace NightmareTeddy.Player
 
         private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
 
-        /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 재장전 중에는 불가.</summary>
+        /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 진행 중인 재장전은 취소된다.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
         {
-            if (Rail.Engaged || !Input.DashPressed) return false;
-            if (IsReloading)
-            {
-                DashBlockedByReload?.Invoke();
-                return false;
-            }
-            if (!Motor.CanDash) return false;
+            if (Rail.Engaged || !Input.DashPressed || !Motor.CanDash) return false;
+            Gun.Magazine.CancelReload();
             States.Dash.SetAttackAim(attackAim);
             Machine.ChangeState(States.Dash);
             return true;
