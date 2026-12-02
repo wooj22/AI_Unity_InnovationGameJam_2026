@@ -160,7 +160,7 @@ namespace NightmareTeddy.Enemies
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
-            if (IsCaptured || !KnockbackAllowed) return;
+            if (info.Kind == AttackKind.Bullet || IsCaptured || !KnockbackAllowed) return;
             stunLeft = hitStun;
             StartKnockback(info.KnockbackDirection, info.KnockbackDistance);
         }

@@ -1,7 +1,7 @@
 ﻿# 임시 리소스 생성기: 곰인형(플레이어) + 빨강 태엽 병정
 # 규격: 노션 개발 기획서 문서 14 (아이소메트릭, SE/NE 2방향, 가로 스트립, 피벗 발밑 중앙)
 # 실행: powershell -ExecutionPolicy Bypass -File tools/placeholder-art/gen_teddy_soldier.ps1
-param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path, [switch]$PlayerOnly)
+param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path, [switch]$PlayerOnly, [switch]$Shooter)
 
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
@@ -130,7 +130,7 @@ function Draw-Teddy($dir, $pose) {
     $angle = if ($null -ne $pose.angle) { $pose.angle } else { 32 }
     $length = if ($pose.length) { $pose.length } else { 18 }
     if (-not $se) { $hy -= 3; $angle = if ($null -ne $pose.neAngle) { $pose.neAngle } else { $angle - 55 } }
-    if (-not $se -and -not $pose.noSaw) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
+    if (-not $Shooter -and -not $se -and -not $pose.noSaw) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
 
     # Foot placement, contrasting fabric patches, and exposed stuffing.
     Ell $g $plum (15 - $stride) (35 + $b) 9 (12 - $b - [Math]::Max(0, $stride))
@@ -170,7 +170,7 @@ function Draw-Teddy($dir, $pose) {
         $arm = New-Object System.Drawing.Pen (C $plum), 5
         $g.DrawLine($arm, [single]($x + 4), [single](28 + $b), [single]($hx - 2), [single]$hy)
         $arm.Dispose()
-        if ($se) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
+        if ($se -and -not $Shooter) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
         Ell $g $cream ($hx - 5) ($hy - 2) 4 4
     }
     $g.ResetTransform()
@@ -189,7 +189,7 @@ function Draw-Teddy($dir, $pose) {
             Rect $g '#D676AE' ($tx - 6) ($ty - 5) 2 1
         }
     }
-    if ($pose.fluff) { Ell $g $cream 29 34 4 3; Ell $g $pink 35 37 3 2; Rect $g $cream 40 41 2 1 }
+    if ($pose.fluff -and -not $Shooter) { Ell $g $cream 29 34 4 3; Ell $g $pink 35 37 3 2; Rect $g $cream 40 41 2 1 }
     $g.Dispose()
     Add-Outline $f.bmp
     if ($pose.flash) { Tint $f.bmp '#FFE6EE' 0.45 }
@@ -212,6 +212,7 @@ $teddyAnims = [ordered]@{
 $playerDir = Join-Path $Root 'Assets/_Project/05.Art/Player'
 foreach ($dir in 'SE', 'NE') {
     foreach ($name in $teddyAnims.Keys) {
+        if ($Shooter -and $name -in 'slash1', 'slash2', 'slash3', 'charge', 'wing') { continue }
         $frames = @($teddyAnims[$name] | ForEach-Object { Draw-Teddy $dir $_ })
         Save-Strip $frames (Join-Path $playerDir "teddy_$($name)_$dir.png")
     }

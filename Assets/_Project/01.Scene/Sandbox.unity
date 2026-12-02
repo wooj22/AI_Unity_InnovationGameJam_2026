@@ -1189,6 +1189,7 @@ GameObject:
   - component: {fileID: 1502814507}
   - component: {fileID: 1502814506}
   - component: {fileID: 1502814505}
+  - component: {fileID: 825448330937148269}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2799,3 +2800,11 @@ SceneRoots:
   - {fileID: 1636773551}
   - {fileID: 4793756123624605564}
   - {fileID: 2070982553}
+--- !u!81 &825448330937148269
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502814504}
+  m_Enabled: 1

@@ -8,7 +8,7 @@ namespace NightmareTeddy.Player
         public IPlayerState Current { get; private set; }
         public bool LogTransitions { get; set; }
 
-        /// <summary>현재 상태와 같은 상태를 넘기면 Exit → Enter로 다시 시작한다 (콤보 다음 타).</summary>
+        /// <summary>현재 상태와 같은 상태를 넘기면 Exit → Enter로 다시 시작한다.</summary>
         public void ChangeState(IPlayerState next)
         {
             if (next == null) return;

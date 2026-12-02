@@ -107,19 +107,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Slash",
+                    "name": "Fire",
                     "type": "Button",
                     "id": "29ba51d3-aaab-4072-aa31-1483bbaba5f1",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Charge",
-                    "type": "Button",
-                    "id": "1209d7a8-0e2a-4317-baa0-c9c16b22836c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -541,18 +531,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Slash",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "92ee21bb-809d-4328-bb63-1108bd7c2c05",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Charge",
+                    "action": "Fire",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

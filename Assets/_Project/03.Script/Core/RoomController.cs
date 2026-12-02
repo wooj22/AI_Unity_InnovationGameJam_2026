@@ -67,8 +67,7 @@ namespace NightmareTeddy.Core
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
-        private PlayerBattery battery;
-        private DeathCottonBurst deathCotton;
+        private CombatEffects combatEffects;
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
@@ -77,8 +76,7 @@ namespace NightmareTeddy.Core
         {
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
-            battery = player.GetComponent<PlayerBattery>();
-            deathCotton = GetComponent<DeathCottonBurst>();
+            combatEffects = player.GetComponent<CombatEffects>();
         }
 
         private void OnEnable()
@@ -104,7 +102,6 @@ namespace NightmareTeddy.Core
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
             player.Set(GameSession.Health);
-            battery.Set(GameSession.Battery);
             StartCoroutine(Run());
         }
 
@@ -169,13 +166,23 @@ namespace NightmareTeddy.Core
             if (entry.mode == SpawnMode.Hidden) enemy.SkipSpawn();
 
             alive.Add(enemy);
+            enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnEnemyDied;
             OnRemainingChanged?.Invoke(alive.Count);
         }
 
+        private void OnEnemyDamaged(Enemy enemy, DamageInfo damage)
+        {
+            if (enemy.Health <= 0f) return;
+            Vector2 direction = Direction8.ToScreen(damage.KnockbackDirection).normalized;
+            combatEffects?.Hit(enemy.transform.position, direction);
+        }
+
         private void OnEnemyDied(Enemy e)
         {
+            e.Damaged -= OnEnemyDamaged;
             e.Died -= OnEnemyDied;
+            combatEffects?.Death(e.transform.position, false);
             if (alive.Remove(e)) OnRemainingChanged?.Invoke(alive.Count);
         }
 
@@ -202,8 +209,7 @@ namespace NightmareTeddy.Core
         {
             while (SceneFlow.IsBusy) yield return null;
             Time.timeScale = deathSlowScale;
-            var sprite = player.GetComponentInChildren<SpriteRenderer>();
-            deathCotton?.Emit(player.transform.position, sprite != null ? sprite.sharedMaterial : null);
+            combatEffects?.Death(player.transform.position, true);
             yield return new WaitForSecondsRealtime(deathSlowTime);
             Time.timeScale = 1f;
             deathRoutine = null;
@@ -218,7 +224,6 @@ namespace NightmareTeddy.Core
             leaving = true;
             input.SetEnabled(false);
             GameSession.Health = player.Current;
-            GameSession.Battery = battery.Current;
             GameSession.RoomIndex = roomIndex + 1;
             SceneFlow.Load(GameSession.CurrentRoomScene);
         }

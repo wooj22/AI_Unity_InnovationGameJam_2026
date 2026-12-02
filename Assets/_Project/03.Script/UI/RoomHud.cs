@@ -1,4 +1,3 @@
-using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
@@ -10,8 +9,6 @@ namespace NightmareTeddy.UI
     [RequireComponent(typeof(RoomController))]
     public sealed class RoomHud : MonoBehaviour
     {
-        private const int CellCount = 10;
-        private const int ChargePerCell = 10;
         private const float HintDuration = 4f;
 
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -21,36 +18,26 @@ namespace NightmareTeddy.UI
         private static readonly Color Trim = new Color32(174, 137, 98, 255);
         private static readonly Color Light = new Color32(255, 230, 176, 255);
         private static readonly Color HealthRed = new Color32(193, 41, 58, 255);
-        private static readonly Color ChargeGreen = new Color32(134, 229, 101, 255);
-        private static readonly Color EmptyGreen = new Color32(39, 56, 39, 255);
 
         [SerializeField] private Sprite portrait;
         [SerializeField] private Sprite healthFrame;
-        [SerializeField] private Sprite batteryFrame;
-        [SerializeField] private Sprite batteryCell;
         [SerializeField] private Sprite roomPlaque;
         [SerializeField] private Sprite bossFrame;
         [SerializeField] private Sprite bossFill;
         [SerializeField] private Sprite bossNameplate;
         [SerializeField] private Font hudFont;
 
-        private readonly Image[] cells = new Image[CellCount];
-        private readonly float[] cellFlashUntil = new float[CellCount];
         private RoomController room;
         private PlayerHealth health;
-        private PlayerBattery battery;
         private Canvas canvas;
         private CanvasScaler scaler;
         private Sprite solid;
         private Font fallbackFont;
         private Image healthFill;
-        private Image batteryBorder;
         private CanvasGroup banner;
         private Text hint;
         private int lastHealth;
-        private int chargedCells;
         private float damageFlashUntil;
-        private float emptyFlashUntil;
         private float bannerUntil;
         private float hintUntil;
 
@@ -65,15 +52,10 @@ namespace NightmareTeddy.UI
         private void Start()
         {
             health = room.Player;
-            battery = health.GetComponent<PlayerBattery>();
             lastHealth = health.Current;
-            chargedCells = Mathf.Clamp(battery.Current / ChargePerCell, 0, CellCount);
             SetHealth(health.Current, health.Max);
 
             health.OnChanged += SetHealth;
-            battery.OnChanged += SetBattery;
-            battery.OnEmptyAttempt += FlashEmpty;
-            battery.OnPickedUp += OnBatteryPickup;
             room.OnWaveStarted += OnWaveStarted;
         }
 
@@ -92,12 +74,6 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             if (health != null) health.OnChanged -= SetHealth;
-            if (battery != null)
-            {
-                battery.OnChanged -= SetBattery;
-                battery.OnEmptyAttempt -= FlashEmpty;
-                battery.OnPickedUp -= OnBatteryPickup;
-            }
             room.OnWaveStarted -= OnWaveStarted;
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
@@ -109,7 +85,6 @@ namespace NightmareTeddy.UI
             float time = Time.unscaledTime;
             SetIntegerScale();
             UpdateHealthColor(time);
-            UpdateBatteryColors(time);
             UpdateMessages(time);
             BossBar?.Tick(time);
         }
@@ -133,30 +108,6 @@ namespace NightmareTeddy.UI
             healthFill.color = Color.Lerp(HealthRed, Light, time < damageFlashUntil ? 0.8f : pulse);
         }
 
-        private void SetBattery(int current, int max)
-        {
-            int next = Mathf.Clamp(current / ChargePerCell, 0, CellCount);
-            float flash = Time.unscaledTime + (next > chargedCells ? 0.2f : 0.1f);
-            for (int i = Mathf.Min(chargedCells, next); i < Mathf.Max(chargedCells, next); i++)
-                cellFlashUntil[i] = flash;
-            chargedCells = next;
-        }
-
-        private void FlashEmpty() => emptyFlashUntil = Time.unscaledTime + 0.6f;
-
-        private void UpdateBatteryColors(float time)
-        {
-            float emptyTime = emptyFlashUntil - time;
-            bool red = emptyTime > 0f && Mathf.Repeat(emptyTime, 0.3f) > 0.15f;
-            batteryBorder.color = red ? HealthRed : batteryFrame != null ? Color.white : Trim;
-            for (int i = 0; i < CellCount; i++)
-            {
-                Color color = i < chargedCells ? ChargeGreen : EmptyGreen;
-                if (time < cellFlashUntil[i]) color = Color.Lerp(color, Color.white, 0.8f);
-                cells[i].color = red ? HealthRed : color;
-            }
-        }
-
         private void OnEntered()
         {
             if (banner != null) bannerUntil = Time.unscaledTime + 2.8f;
@@ -165,14 +116,7 @@ namespace NightmareTeddy.UI
 
         private void OnWaveStarted(int wave)
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스로 조준 / 좌클릭: 3단 베기");
-        }
-
-        private void OnBatteryPickup()
-        {
-            if (room.RoomIndex != 1 || GameSession.SawBatteryPickupHint) return;
-            GameSession.SawBatteryPickupHint = true;
-            ShowHint("마우스로 조준 / 우클릭 꾹: 차징 찌르기");
+            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 홀드 사격");
         }
 
         private void ShowHint(string text)
@@ -230,20 +174,6 @@ namespace NightmareTeddy.UI
             Picture(bar, "Empty health", TopLeft, insidePosition, insideSize, Dark);
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
-
-            var gauge = Place(host, "Battery", TopLeft, new Vector2(35, -32), new Vector2(82, 15));
-            batteryBorder = Picture(gauge, "Frame", TopLeft, Vector2.zero, gauge.sizeDelta,
-                batteryFrame == null ? Trim : Color.white, batteryFrame);
-            var inner = Picture(gauge, "Inner", TopLeft, new Vector2(3, -3), new Vector2(76, 9), Dark);
-            var bolt = Place(inner.rectTransform, "Charge icon", TopLeft, new Vector2(0, 1), new Vector2(10, 11));
-            Picture(bolt, "Bolt upper", TopLeft, new Vector2(5, -1), new Vector2(2, 4), Light)
-                .rectTransform.localEulerAngles = new Vector3(0, 0, -26);
-            Picture(bolt, "Bolt middle", TopLeft, new Vector2(3, -5), new Vector2(5, 2), Light);
-            Picture(bolt, "Bolt lower", TopLeft, new Vector2(7, -5), new Vector2(2, 4), Light)
-                .rectTransform.localEulerAngles = new Vector3(0, 0, -26);
-            for (int i = 0; i < CellCount; i++)
-                cells[i] = Picture(inner.rectTransform, $"Battery cell {i + 1}", TopLeft,
-                    new Vector2(10 + i * 6 + i / 3, -1), new Vector2(5, 7), EmptyGreen, batteryCell);
         }
 
         private void BuildBanner(RectTransform host)

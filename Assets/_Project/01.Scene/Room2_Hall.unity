@@ -361,7 +361,6 @@ GameObject:
   - component: {fileID: 1115135928}
   - component: {fileID: 1115135927}
   - component: {fileID: 1115135929}
-  - component: {fileID: 8249517263803375000}
   m_Layer: 0
   m_Name: RoomController
   m_TagString: Untagged
@@ -441,30 +440,6 @@ MonoBehaviour:
   clearSlowTime: 0.4
   deathSlowScale: 0.5
   deathSlowTime: 1
---- !u!114 &8249517263803375000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115135926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3408fddbe6a4e6a8cdbcc7c8beda928, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Effects.DeathCottonBurst
-  sprites:
-  - {fileID: -1099172535020059155, guid: 795b333d0946fb84fb32830a754c0b5d, type: 3}
-  - {fileID: 4797742450866047117, guid: 795b333d0946fb84fb32830a754c0b5d, type: 3}
-  - {fileID: 1745140690, guid: 795b333d0946fb84fb32830a754c0b5d, type: 3}
-  count: 24
-  groundSpeed: {x: 3, y: 6}
-  liftSpeed: {x: 2, y: 3}
-  gravity: 12
-  bounce: 0.3
-  spinSpeed: 720
-  restTime: 1.5
-  fadeTime: 0.5
 --- !u!114 &1115135929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,8 +454,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.UI.RoomHud
   portrait: {fileID: 21300000, guid: 458fc4aebb91494b9d2e421b10b3bdff, type: 3}
   healthFrame: {fileID: 21300000, guid: aa772128977647acbbc79f3e7b9fc82b, type: 3}
-  batteryFrame: {fileID: 21300000, guid: 1df79ee0fb2ac1241854bc04ab324460, type: 3}
-  batteryCell: {fileID: 21300000, guid: e375e6c49cbaa904f995cc33dedadbde, type: 3}
   roomPlaque: {fileID: 21300000, guid: 4898114ab9f8471d80b5b1284c73ce40, type: 3}
   bossFrame: {fileID: 21300000, guid: 6324f509edf031647a67f837d4c85264, type: 3}
   bossFill: {fileID: 21300000, guid: 3e471b9ca47ccc546932be5415fecb7b, type: 3}
@@ -529,6 +502,7 @@ GameObject:
   - component: {fileID: 1502814507}
   - component: {fileID: 1502814506}
   - component: {fileID: 1502814505}
+  - component: {fileID: 825448330937148269}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1608,3 +1582,11 @@ SceneRoots:
   - {fileID: 1607207878}
   - {fileID: 1115135928}
   - {fileID: 7400000001}
+--- !u!81 &825448330937148269
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502814504}
+  m_Enabled: 1

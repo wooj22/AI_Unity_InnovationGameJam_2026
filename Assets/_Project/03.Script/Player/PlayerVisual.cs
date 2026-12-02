@@ -33,19 +33,19 @@ namespace NightmareTeddy.Player
         private void LateUpdate()
         {
             var state = controller?.Machine?.Current;
-            var slash = state as SlashState;
-            var visualFacing = state switch
+            Vector2? attackAim = state switch
             {
-                SlashState => slash.VisualFacing,
-                ChargeState or WingState or WingIntervalState => Direction8.ClosestDiagonal(controller.Wing.GroundAim, facing.Current),
-                _ => facing.Current
+                FireState fire => fire.Aim,
+                DashState dash => dash.AttackAim,
+                _ => null
             };
+            var visualFacing = attackAim.HasValue
+                ? Direction8.ClosestDiagonal(attackAim.Value, facing.Current)
+                : facing.Current;
             var spriteDirection = Direction8.ToSpriteDir(visualFacing, out bool flipX);
             var clipName = state switch
             {
-                SlashState => slash.Step switch { 0 => "slash1", 1 => "slash2", _ => "slash3" },
-                ChargeState or WingIntervalState => "charge",
-                WingState => "wing",
+                FireState => controller.Input.Move.sqrMagnitude > 0.0001f ? "walk" : "idle",
                 MoveState => controller.Input.SprintHeld ? "run" : "walk",
                 DashState => "dash",
                 HurtState => "hurt",
@@ -66,6 +66,9 @@ namespace NightmareTeddy.Player
             // 피격 무적 동안 깜빡임 (문서 03 §1). 대시 무적은 깜빡이지 않는다.
             spriteRenderer.enabled = health == null || !health.IsBlinking
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
+            if (state != null)
+                controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
+                    spriteRenderer.enabled && state is not DeadState, visualFacing is Dir8.NE or Dir8.NW);
         }
 
         private int SelectFrame(IPlayerState state, int length)
@@ -73,23 +76,6 @@ namespace NightmareTeddy.Player
             var elapsed = Time.time - clipStart;
             switch (state)
             {
-                case SlashState slash:
-                    var step = controller.Hitbox.Data.slashSteps[slash.Step];
-                    // 판정 시작에 타격 프레임을 맞춘다. 3타는 준비 자세가 두 장이다.
-                    int impact = Mathf.Min(slash.Step == 2 ? 2 : 1, length - 1);
-                    if (slash.Elapsed < step.startup)
-                        return FrameIn(elapsed: slash.Elapsed, duration: step.startup, first: 0, count: impact);
-                    float afterStartup = slash.Elapsed - step.startup;
-                    if (afterStartup < step.active || impact == length - 1) return impact;
-                    return FrameIn(afterStartup - step.active, step.recovery, impact + 1, length - impact - 1);
-                case ChargeState:
-                    if (length < 2) return 0;
-                    int chargeFrame = Mathf.FloorToInt(elapsed * currentClip.fps);
-                    return chargeFrame == 0 ? 0 : length - 2 + (chargeFrame - 1) % 2;
-                case WingIntervalState:
-                    return length - 1;
-                case WingState:
-                    return FrameIn(elapsed, controller.Hitbox.Data.wingTime, 0, length);
                 case DashState:
                     return FrameIn(elapsed, controller.Motor.DashDuration, 0, length);
                 case HurtState:

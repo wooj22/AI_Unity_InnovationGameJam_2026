@@ -6,7 +6,7 @@ namespace NightmareTeddy.Player.States
 {
     /// <summary>
     /// 피격 경직 (문서 03 §1·§5). 경직 시간 동안 가해자 반대 방향으로 넉백(바닥 거리)하고 입력을 받지 않는다.
-    /// 끝나면 이동 입력 여부로 Idle/Move. 콤보·차징 정리는 컨트롤러가 전환 전에 한다.
+    /// 끝나면 이동 입력 여부로 Idle/Move. 좌클릭을 유지하면 경직 후 사격을 재개한다.
     /// </summary>
     public class HurtState : IPlayerState
     {
@@ -29,8 +29,7 @@ namespace NightmareTeddy.Player.States
         {
             timer -= dt;
             if (timer > 0f) return;
-            bool moving = ctx.Input.Move.sqrMagnitude > 0.0001f;
-            ctx.Machine.ChangeState(moving ? (IPlayerState)ctx.States.Move : ctx.States.Idle);
+            ctx.ResumeMovement();
         }
 
         public void FixedTick(float dt) => ctx.Motor.MoveRaw(velocity);

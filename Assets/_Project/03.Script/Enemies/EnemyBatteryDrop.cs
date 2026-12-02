@@ -27,6 +27,8 @@ namespace NightmareTeddy.Enemies
                 ? e.Target.GetComponent<PlayerBattery>()
                 : FindAnyObjectByType<PlayerBattery>();
 
+            if (battery == null) return;
+
             // 부모 없이 씬에 둔다: 몬스터는 곧 비활성되고, 아이템은 방 안에 남아야 한다
             var pickup = Instantiate(pickupPrefab, e.transform.position, Quaternion.identity);
             pickup.Drop(amount, e.transform.position, battery);

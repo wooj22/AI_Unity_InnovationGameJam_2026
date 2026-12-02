@@ -12,7 +12,7 @@ namespace NightmareTeddy.Player
         [SerializeField] private InputActionAsset actions;
 
         private InputActionMap map;
-        private InputAction move, sprint, dash, slash, charge, aimPosition;
+        private InputAction move, sprint, dash, fire, aimPosition;
         private InputControl<Vector2> lastAimControl;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
@@ -21,9 +21,7 @@ namespace NightmareTeddy.Player
         public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
         public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
         public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
-        public bool SlashPressed => Enabled && (Scripted ? scriptSlashPressed : slash.WasPressedThisFrame());
-        public bool ChargeHeld => Enabled && (Scripted ? ScriptCharge : charge.IsPressed());
-        public bool ChargePressed => Enabled && (Scripted ? ScriptCharge && !scriptChargeLast : charge.WasPressedThisFrame());
+        public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
@@ -52,28 +50,23 @@ namespace NightmareTeddy.Player
             Enabled = enabled;
             if (enabled) return;
             scriptDashPressed = false;
-            scriptSlashPressed = false;
         }
 
         // ---- 스크립트 입력 (테스트용) ----
         public bool Scripted { get; set; }
         public Vector2 ScriptMove { get; set; }
         public bool ScriptSprint { get; set; }
-        public bool ScriptCharge { get; set; }
+        public bool ScriptFire { get; set; }
         public Vector2? ScriptAimPosition { get; set; }
-        private bool scriptDashPressed, scriptSlashPressed, scriptChargeLast;
+        private bool scriptDashPressed;
 
         /// <summary>다음 한 프레임 동안 Space 눌림.</summary>
         public void ScriptPressDash() => scriptDashPressed = true;
-        /// <summary>다음 한 프레임 동안 좌클릭 눌림.</summary>
-        public void ScriptPressSlash() => scriptSlashPressed = true;
 
         /// <summary>PlayerController.Tick 끝에 호출: 한 프레임짜리 눌림을 지운다.</summary>
         public void EndFrame()
         {
             scriptDashPressed = false;
-            scriptSlashPressed = false;
-            scriptChargeLast = ScriptCharge;
         }
 
         private void Awake()
@@ -84,8 +77,7 @@ namespace NightmareTeddy.Player
             move = map.FindAction("Move", true);
             sprint = map.FindAction("Sprint", true);
             dash = map.FindAction("Dash", true);
-            slash = map.FindAction("Slash", true);
-            charge = map.FindAction("Charge", true);
+            fire = map.FindAction("Fire", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
         }

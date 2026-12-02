@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NightmareTeddy.Combat
 {
-    public enum AttackKind { Slash, Finisher, Wing }
+    public enum AttackKind { Slash, Finisher, Wing, Bullet }
 
     /// <summary>
     /// 데미지 정보. 넉백은 바닥 기준이다: KnockbackDirection은 바닥 좌표 단위 벡터, KnockbackDistance는 바닥 거리.

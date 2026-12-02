@@ -138,3 +138,6 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 17:46 | Codex 개발 팀장 | `RoomController.cs`, `Enemy.cs`, `DeadState.cs`, `DeathCottonBurst.cs`와 Room1 씬 D-06 연결. 우클릭 30개, D-06 31개 Unity Play 검증, Notion·하네스 기록 |
 | 2026-12-02 18:07 | Codex 아트 어시스트·개발 팀장 | 내장 ImageGen으로 네 방 배경 생성. `05.Art/Tiles/RoomBackgrounds/`에 투명 PNG 저장 후 Scene 4곳에 연결. 일반 방 웨이브, 출구, 빌드 씬 순서와 보스방 새장·충돌 경계 배치. Unity 에디터에서 네 씬과 38개 웨이브 항목 참조 검증 |
 | 2026-12-02 18:03 | Claude Code (Edit) | `harness/agents/operations/STATUS.md` |
+| 2026-12-02 19:11 | Codex (구현) | 기관총 입력·연사 판정과 사격 중 이동·대시 FSM, 플레이어 프리팹·HUD |
+| 2026-12-02 19:11 | Codex (구현) | 총기 반동·총구 섬광·탄 궤적·총성, 적 피격 및 적·플레이어 사망 혈흔 |
+| 2026-12-02 19:11 | Codex (에셋) | 기존 생성기로 총기 스프라이트와 합성하는 플레이어 4방향 동작용 임시 스프라이트 갱신 |
