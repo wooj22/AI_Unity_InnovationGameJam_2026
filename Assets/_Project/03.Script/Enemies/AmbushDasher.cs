@@ -42,6 +42,13 @@ namespace NightmareTeddy.Enemies
 
         private void OnEnable() => SetPhase(startHidden ? Phase.Hidden : Phase.Aim);
 
+        /// <summary>스포너용: 숨은 상태(Hidden) 또는 튀어나온 상태(Aim부터)로 시작.</summary>
+        public void SetStartHidden(bool hidden)
+        {
+            startHidden = hidden;
+            SetPhase(hidden ? Phase.Hidden : Phase.Aim);
+        }
+
         private void OnDamaged(Enemy _, DamageInfo __)
         {
             if (phase == Phase.Hidden) SetPhase(Phase.Pop);

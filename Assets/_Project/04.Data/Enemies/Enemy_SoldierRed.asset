@@ -26,5 +26,6 @@ MonoBehaviour:
   dashSpeed: 8
   dashTime: 0.5
   restTime: 1
+  prefab: {fileID: 1856838465397318727, guid: b0e25db91dc562d4b8664ed0e80ccb16, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
   spriteSet: {fileID: 0}

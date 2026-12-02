@@ -30,6 +30,10 @@ namespace NightmareTeddy.Enemies
         public float dashTime = 0.5f;
         public float restTime = 1f;
 
+        [Header("스폰")]
+        [Tooltip("RoomController가 이 프리팹을 만들고 Init(this)한다")]
+        public Enemy prefab;
+
         [Header("표시")]
         public Color tint = Color.white;
         public SpriteAnimationSet spriteSet;
