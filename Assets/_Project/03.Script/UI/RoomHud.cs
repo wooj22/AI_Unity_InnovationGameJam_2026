@@ -1,3 +1,4 @@
+using System;
 using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
@@ -10,7 +11,9 @@ namespace NightmareTeddy.UI
     public sealed class RoomHud : MonoBehaviour
     {
         private const float HintDuration = 4f;
+        private const int DashDialSize = 32;
 
+        private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
         private static readonly Vector2 TopCenter = new Vector2(0.5f, 1f);
         private static readonly Vector2 BottomCenter = new Vector2(0.5f, 0f);
@@ -29,11 +32,17 @@ namespace NightmareTeddy.UI
 
         private RoomController room;
         private PlayerHealth health;
+        private PlayerController player;
         private Canvas canvas;
         private CanvasScaler scaler;
         private Sprite solid;
         private Font fallbackFont;
         private Image healthFill;
+        private Image dashFill;
+        private Image dashIcon;
+        private Sprite dashPlateSprite;
+        private Sprite dashRingSprite;
+        private Sprite dashIconSprite;
         private CanvasGroup banner;
         private Text hint;
         private int lastHealth;
@@ -52,6 +61,7 @@ namespace NightmareTeddy.UI
         private void Start()
         {
             health = room.Player;
+            player = health.GetComponent<PlayerController>();
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
 
@@ -77,6 +87,9 @@ namespace NightmareTeddy.UI
             room.OnWaveStarted -= OnWaveStarted;
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
+            DestroyGeneratedSprite(dashPlateSprite);
+            DestroyGeneratedSprite(dashRingSprite);
+            DestroyGeneratedSprite(dashIconSprite);
             if (fallbackFont != null) Destroy(fallbackFont);
         }
 
@@ -93,6 +106,14 @@ namespace NightmareTeddy.UI
         {
             float scale = Mathf.Max(1f, Mathf.Floor(Mathf.Min(Screen.width / 480f, Screen.height / 270f)));
             if (scaler.scaleFactor != scale) scaler.scaleFactor = scale;
+        }
+
+        private void LateUpdate()
+        {
+            float progress = player.Machine.Current == player.States.Dash ? 0f : player.Motor.DashCooldownProgress;
+            dashFill.fillAmount = progress;
+            dashFill.color = progress >= 1f ? Light : Trim;
+            dashIcon.color = progress >= 1f ? Light : Trim;
         }
 
         private void SetHealth(int current, int max)
@@ -154,9 +175,10 @@ namespace NightmareTeddy.UI
             BuildPlayer(host);
             if (room.RoomIndex == 4) BuildBoss(host);
             else BuildBanner(host);
+            BuildDashGauge(host);
             if (room.RoomIndex == 1)
             {
-                var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 24), new Vector2(240, 19), Dark);
+                var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 44), new Vector2(240, 19), Dark);
                 hint = Label(panel.rectTransform, string.Empty, Light, 12, true);
                 panel.gameObject.SetActive(false);
             }
@@ -174,6 +196,73 @@ namespace NightmareTeddy.UI
             Picture(bar, "Empty health", TopLeft, insidePosition, insideSize, Dark);
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
+        }
+
+        private void BuildDashGauge(RectTransform host)
+        {
+            var size = Vector2.one * DashDialSize;
+            dashPlateSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) => DialRadius(x, y) < 15.8f);
+            dashRingSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) =>
+            {
+                float radius = DialRadius(x, y);
+                return radius >= 12f && radius < 15f;
+            });
+
+            string[] icon =
+            {
+                "......##...##...",
+                ".......##...##..",
+                ".####...##...##.",
+                ".........##...##",
+                "####.....##...##",
+                "........##...##.",
+                "..###..##...##..",
+                "......##...##..."
+            };
+            int width = icon[0].Length;
+            dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
+
+            float bottom = room.RoomIndex == 4 ? 42f : 6f;
+            var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(0f, bottom), size, Dark, dashPlateSprite);
+            var dial = plate.rectTransform;
+            Picture(dial, "Dash ring track", Center, Vector2.zero, size, new Color32(104, 76, 65, 255), dashRingSprite);
+            dashFill = Picture(dial, "Dash ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
+            dashFill.type = Image.Type.Filled;
+            dashFill.fillMethod = Image.FillMethod.Radial360;
+            dashFill.fillOrigin = (int)Image.Origin360.Top;
+            dashFill.fillClockwise = true;
+            dashIcon = Picture(dial, "Dash speed streaks", Center, Vector2.zero, new Vector2(width, icon.Length), Light, dashIconSprite);
+        }
+
+        private static float DialRadius(int x, int y)
+        {
+            var offset = new Vector2(x + 0.5f, y + 0.5f) - Vector2.one * (DashDialSize * 0.5f);
+            return offset.magnitude;
+        }
+
+        private static Sprite CreateDashSprite(int width, int height, Func<int, int, bool> isOpaque)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                    pixels[y * width + x] = new Color32(255, 255, 255, isOpaque(x, y) ? (byte)255 : (byte)0);
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, width, height), Center, 32f, 0, SpriteMeshType.FullRect);
+        }
+
+        private static void DestroyGeneratedSprite(Sprite sprite)
+        {
+            if (sprite == null) return;
+            Destroy(sprite.texture);
+            Destroy(sprite);
         }
 
         private void BuildBanner(RectTransform host)
@@ -206,7 +295,7 @@ namespace NightmareTeddy.UI
 
         private Text Label(RectTransform parent, string value, Color color, int size, bool outline)
         {
-            var rect = Place(parent, "Text", new Vector2(0.5f, 0.5f), Vector2.zero, parent.sizeDelta);
+            var rect = Place(parent, "Text", Center, Vector2.zero, parent.sizeDelta);
             var label = rect.gameObject.AddComponent<Text>();
             label.font = hudFont != null ? hudFont : fallbackFont;
             label.fontSize = size;
