@@ -23,6 +23,7 @@ namespace NightmareTeddy.Player
         public float DashDuration => dashDuration;
         public float DashInvulnerability => dashInvulnerability;
         public bool CanDash => dashCooldownLeft <= 0f;
+        public float DashCooldownProgress => CanDash ? 1f : Mathf.Clamp01(1f - dashCooldownLeft / dashCooldown);
 
         /// <summary>쿨타임 진행. PlayerController.Update가 deltaTime으로 부른다.</summary>
         public void Tick(float dt)
