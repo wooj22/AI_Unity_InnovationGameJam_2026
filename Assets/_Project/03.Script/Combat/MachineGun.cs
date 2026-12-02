@@ -17,6 +17,7 @@ namespace NightmareTeddy.Combat
         [SerializeField, Min(0f)] private float barrelLength = 0.52f;
         [SerializeField, Min(0f)] private float recoilDistance = 0.115f;
         [SerializeField, Min(0.01f)] private float recoilRecovery = 0.085f;
+        [SerializeField] private WeaponMagazine magazine = new WeaponMagazine(50, 1.5f);
 
         private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
         private CombatEffects effects;
@@ -26,10 +27,12 @@ namespace NightmareTeddy.Combat
         private Vector2 recoilDirection;
 
         public float MoveMultiplier => moveMultiplier;
+        public WeaponMagazine Magazine => magazine;
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
 
         private void Awake()
         {
+            magazine.Reset();
             effects = GetComponent<CombatEffects>();
             filter = new ContactFilter2D { useTriggers = false };
             filter.SetLayerMask(targetLayers.value == 0 ? LayerMask.GetMask("Enemy", "Wall") : targetLayers.value);
@@ -37,13 +40,14 @@ namespace NightmareTeddy.Combat
 
         public void Tick(float dt)
         {
+            magazine.Tick(dt);
             if (cooldown > 0f) cooldown -= dt;
             recoil = Mathf.MoveTowards(recoil, 0f, dt / recoilRecovery);
         }
 
         public void TryFire(Vector2 groundAim)
         {
-            if (cooldown > 0f) return;
+            if (cooldown > 0f || !magazine.TrySpendRound()) return;
             cooldown = Mathf.Max(0.01f, shotInterval + Mathf.Max(cooldown, -shotInterval * 0.5f));
             Vector2 origin = AimOrigin;
             Vector2 projected = Direction8.ToScreen(groundAim * groundRange);

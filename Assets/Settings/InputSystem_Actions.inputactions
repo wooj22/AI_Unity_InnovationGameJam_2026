@@ -117,6 +117,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Reload",
+                    "type": "Button",
+                    "id": "e6e77800-66e0-47f3-80d0-81b13a598338",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "AimPosition",
                     "type": "PassThrough",
                     "id": "83574a8b-68f3-4ce8-8584-3814ccf72de0",
@@ -532,6 +542,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Fire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f2de06c7-cd5a-479b-9b52-d061999e7109",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Reload",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

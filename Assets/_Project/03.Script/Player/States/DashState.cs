@@ -38,7 +38,7 @@ namespace NightmareTeddy.Player.States
                 ctx.ResumeMovement();
                 return;
             }
-            if (AttackAim.HasValue && ctx.Input.FireHeld) ctx.Gun.TryFire(AttackAim.Value);
+            if (AttackAim.HasValue && ctx.WantsToFire) ctx.Gun.TryFire(AttackAim.Value);
         }
 
         public void FixedTick(float dt)

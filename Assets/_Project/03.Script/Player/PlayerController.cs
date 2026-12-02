@@ -19,6 +19,7 @@ namespace NightmareTeddy.Player
         public MachineGun Gun { get; private set; }
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
+        public bool WantsToFire => Input.FireHeld && Gun.Magazine.CanFire;
 
         private void Awake()
         {
@@ -63,7 +64,10 @@ namespace NightmareTeddy.Player
         {
             Health.Tick(dt);
             Motor.Tick(dt);
+            if (!Input.Enabled || Health.IsDead) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
+            if (!Health.IsDead && Machine.Current != States.Hurt && Input.ReloadPressed)
+                Gun.Magazine.TryStartReload();
             Machine.Current?.Tick(dt);
             Input.EndFrame();
         }
@@ -81,7 +85,7 @@ namespace NightmareTeddy.Player
 
         public bool TryStartFire()
         {
-            if (!Input.FireHeld) return false;
+            if (!WantsToFire) return false;
             Machine.ChangeState(States.Fire);
             return true;
         }

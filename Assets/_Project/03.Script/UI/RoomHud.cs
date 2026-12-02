@@ -1,3 +1,4 @@
+using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
@@ -29,6 +30,7 @@ namespace NightmareTeddy.UI
 
         private RoomController room;
         private PlayerHealth health;
+        private WeaponMagazine magazine;
         private Canvas canvas;
         private CanvasScaler scaler;
         private Sprite solid;
@@ -36,6 +38,7 @@ namespace NightmareTeddy.UI
         private Image healthFill;
         private CanvasGroup banner;
         private Text hint;
+        private Text ammo;
         private int lastHealth;
         private float damageFlashUntil;
         private float bannerUntil;
@@ -54,8 +57,11 @@ namespace NightmareTeddy.UI
             health = room.Player;
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
+            magazine = health.GetComponent<MachineGun>().Magazine;
+            UpdateAmmo();
 
             health.OnChanged += SetHealth;
+            magazine.Changed += UpdateAmmo;
             room.OnWaveStarted += OnWaveStarted;
         }
 
@@ -74,6 +80,7 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             if (health != null) health.OnChanged -= SetHealth;
+            if (magazine != null) magazine.Changed -= UpdateAmmo;
             room.OnWaveStarted -= OnWaveStarted;
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
@@ -114,9 +121,15 @@ namespace NightmareTeddy.UI
             if (room.RoomIndex == 1) ShowHint("WASD 이동 / Shift 달리기 / Space 대시");
         }
 
+        private void UpdateAmmo()
+        {
+            string status = magazine.IsReloading ? "  장전 중" : magazine.Rounds == 0 ? "  R 장전" : string.Empty;
+            ammo.text = $"{magazine.Rounds} / {magazine.Capacity}{status}";
+        }
+
         private void OnWaveStarted(int wave)
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 홀드 사격");
+            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 홀드 사격 / R 장전");
         }
 
         private void ShowHint(string text)
@@ -174,6 +187,9 @@ namespace NightmareTeddy.UI
             Picture(bar, "Empty health", TopLeft, insidePosition, insideSize, Dark);
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
+
+            var ammoPanel = Picture(host, "Magazine", TopLeft, new Vector2(44, -29), new Vector2(96, 16), Dark);
+            ammo = Label(ammoPanel.rectTransform, string.Empty, Light, 11, true);
         }
 
         private void BuildBanner(RectTransform host)

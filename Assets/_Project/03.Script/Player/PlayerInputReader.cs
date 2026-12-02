@@ -12,7 +12,7 @@ namespace NightmareTeddy.Player
         [SerializeField] private InputActionAsset actions;
 
         private InputActionMap map;
-        private InputAction move, sprint, dash, fire, aimPosition;
+        private InputAction move, sprint, dash, fire, reload, aimPosition;
         private InputControl<Vector2> lastAimControl;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
@@ -22,6 +22,7 @@ namespace NightmareTeddy.Player
         public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
         public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
         public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
+        public bool ReloadPressed => Enabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
@@ -49,7 +50,7 @@ namespace NightmareTeddy.Player
         {
             Enabled = enabled;
             if (enabled) return;
-            scriptDashPressed = false;
+            EndFrame();
         }
 
         // ---- 스크립트 입력 (테스트용) ----
@@ -59,14 +60,18 @@ namespace NightmareTeddy.Player
         public bool ScriptFire { get; set; }
         public Vector2? ScriptAimPosition { get; set; }
         private bool scriptDashPressed;
+        private bool scriptReloadPressed;
 
         /// <summary>다음 한 프레임 동안 Space 눌림.</summary>
         public void ScriptPressDash() => scriptDashPressed = true;
+
+        public void ScriptPressReload() => scriptReloadPressed = true;
 
         /// <summary>PlayerController.Tick 끝에 호출: 한 프레임짜리 눌림을 지운다.</summary>
         public void EndFrame()
         {
             scriptDashPressed = false;
+            scriptReloadPressed = false;
         }
 
         private void Awake()
@@ -78,6 +83,7 @@ namespace NightmareTeddy.Player
             sprint = map.FindAction("Sprint", true);
             dash = map.FindAction("Dash", true);
             fire = map.FindAction("Fire", true);
+            reload = map.FindAction("Reload", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
         }
