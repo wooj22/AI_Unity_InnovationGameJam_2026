@@ -33,8 +33,15 @@ namespace NightmareTeddy.Enemies
         private float knockbackLeft;
         private Vector2 knockbackVelocity;
         private AmbushDasher ambush;
+        [Header("스프라이트 애니메이션")]
+        [Tooltip("이 속도(유닛/초)보다 빠르게 움직이면 walk 클립을 재생한다")]
+        [SerializeField] private float walkSpeedThreshold = 0.1f;
+
         private SpriteAnimationSet.Clip directionalSprite;
+        private SpriteAnimationSet.Clip walkSprite;
         private SpriteAnimationSet.Clip hiddenSprite;
+        private SpriteAnimationSet.Clip playingClip;
+        private float clipTime;
 
         public EnemyData Data => data;
         public float Health { get; private set; }
@@ -105,7 +112,9 @@ namespace NightmareTeddy.Enemies
             }
             directionalSprite = data.spriteSet != null && data.spriteSet.EightDirectional
                 ? data.spriteSet.Find("idle") : null;
+            walkSprite = directionalSprite != null ? data.spriteSet.Find("walk") : null;
             hiddenSprite = directionalSprite != null ? data.spriteSet.Find("hidden") : null;
+            playingClip = null;
             if (spriteRenderer != null) spriteRenderer.color = data.tint;
         }
 
@@ -158,18 +167,37 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             if (directionalSprite != null)
             {
-                var clip = hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden
-                    ? hiddenSprite : directionalSprite;
-                var frames = clip.Frames(Facing);
-                if (frames != null && frames.Length > 0 && frames[0] != null)
+                var clip = SelectClip();
+                if (clip != playingClip)
                 {
-                    spriteRenderer.sprite = frames[0];
+                    // 떼가 같은 박자로 움직이지 않게 idle은 무작위 지점에서 시작한다
+                    clipTime = clip == directionalSprite ? UnityEngine.Random.value * 10f : 0f;
+                    playingClip = clip;
+                }
+                else if (!IsDead && !IsSpawning)
+                {
+                    clipTime += Time.deltaTime;
+                }
+                var frames = clip.Frames(Facing);
+                if (frames != null && frames.Length > 0)
+                {
+                    int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
+                    if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
                     spriteRenderer.flipX = false;
                     return;
                 }
             }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
+        }
+
+        /// <summary>숨은 상자 → hidden, 움직이는 중 → walk, 그 외 → idle.</summary>
+        private SpriteAnimationSet.Clip SelectClip()
+        {
+            if (hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden) return hiddenSprite;
+            bool moving = !IsDead && body != null
+                          && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
+            return moving && walkSprite != null ? walkSprite : directionalSprite;
         }
 
         public void FaceMovement(Vector2 direction)
