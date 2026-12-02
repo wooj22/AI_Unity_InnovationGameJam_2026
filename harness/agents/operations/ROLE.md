@@ -62,6 +62,10 @@ busy 팀은 건너뛴다. idle 팀은 STATUS.md와 MESSAGE_BUS의 그 팀 관련
 3. SendMessage: `[운영 팀장] 재개 — harness/README.md의 "세션 시작" 순서대로 읽고 TASK_QUEUE의 다음 작업을 이어서 해.`
 4. 운영 총괄자 세션 자신도 길어지면 자기 HANDOFF.md를 쓰고 우정에게 비워 달라고 한다(스스로 비우지 않는다).
 
+## 화면 표시 (우정 지시, 12/02)
+
+작업 중인 팀 세션은 운영 총괄자 옆 분할 화면(`mcp__ccd_window__open_session_in`, target `split`)에 띄워 둔다. 팀에 작업을 지시하거나 재개시킬 때 함께 띄운다. 화면에 떠 있는 세션은 clear가 거부되므로, 교대할 때는 `close_split`으로 내린 뒤 비우고 다시 띄운다.
+
 ## 자동화 (Claude Desktop 예약 작업)
 
 | 작업 id | 시각 | 내용 |
