@@ -36,7 +36,15 @@ namespace NightmareTeddy.Player
 
         private void Start() => Machine.ChangeState(States.Idle);
 
-        private void Update() => Machine.Current?.Tick(Time.deltaTime);
+        private void Update() => Tick(Time.deltaTime);
+
+        /// <summary>한 프레임 진행: 쿨타임·콤보 창 → 현재 상태. (테스트에서도 이걸 부른다)</summary>
+        public void Tick(float dt)
+        {
+            Motor.Tick(dt);
+            Combo.Tick(dt);
+            Machine.Current?.Tick(dt);
+        }
 
         private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
 

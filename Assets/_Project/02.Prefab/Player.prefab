@@ -17,6 +17,8 @@ GameObject:
   - component: {fileID: 6366287866223942983}
   - component: {fileID: 825961040451129125}
   - component: {fileID: 4207341501748337315}
+  - component: {fileID: 8756771165550120197}
+  - component: {fileID: 1358623600293231815}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -187,6 +189,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerVisual
   facing: {fileID: 6217554752940942439}
   spriteRenderer: {fileID: 7551139701828166625}
+--- !u!114 &8756771165550120197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897438169021973323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de01af817f9ba6541afa05de7ba92fd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.ComboTracker
+  data: {fileID: 11400000, guid: 716bcdca6a3792645b9c6712fe2567b4, type: 2}
+--- !u!114 &1358623600293231815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897438169021973323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16f7692a06bad544a9638f0fa78e9664, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Combat.ChainsawHitbox
+  data: {fileID: 11400000, guid: 716bcdca6a3792645b9c6712fe2567b4, type: 2}
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  gizmoDuration: 0.25
 --- !u!1 &6088989819160468904
 GameObject:
   m_ObjectHideFlags: 0

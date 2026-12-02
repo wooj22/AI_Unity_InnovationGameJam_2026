@@ -17,11 +17,17 @@ namespace NightmareTeddy.Player
         [SerializeField] private float dashCooldown = 0.5f;
 
         private Rigidbody2D body;
-        private float dashReadyTime;
+        private float dashCooldownLeft;
 
         public float DashDuration => dashDuration;
         public float DashInvulnerability => dashInvulnerability;
-        public bool CanDash => Time.time >= dashReadyTime;
+        public bool CanDash => dashCooldownLeft <= 0f;
+
+        /// <summary>쿨타임 진행. PlayerController.Update가 deltaTime으로 부른다.</summary>
+        public void Tick(float dt)
+        {
+            if (dashCooldownLeft > 0f) dashCooldownLeft -= dt;
+        }
 
         private void Awake()
         {
@@ -46,7 +52,7 @@ namespace NightmareTeddy.Player
         /// <summary>대시 종료 시점부터 쿨타임.</summary>
         public void EndDash()
         {
-            dashReadyTime = Time.time + dashCooldown;
+            dashCooldownLeft = dashCooldown;
             Stop();
         }
 

@@ -69,3 +69,6 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 09:47 | Claude Code (Edit) | `Assets/_Project/Scripts/Player/States/SlashState.cs` |
 | 2026-12-02 09:47 | Claude Code (Edit) | `Assets/_Project/Scripts/Player/States/DashState.cs` |
 | 2026-12-02 09:48 | Claude Code (Edit) | `docs/art-placeholders.md` |
+| 2026-12-02 09:56 | Claude Code (Edit) | `docs/art-placeholders.md` |
+| 2026-12-02 09:58 | Claude Code (Write) | `Assets/_Project/03.Script/Player/ComboTracker.cs` |
+| 2026-12-02 09:58 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
