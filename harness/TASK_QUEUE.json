@@ -3,8 +3,8 @@
   "statuses": "todo | doing | review | done | blocked",
   "rules": "담당은 자기 작업의 status와 note만 고친다. 추가·순서 변경은 operations. order가 작은 것부터.",
   "tasks": [
-    {"id": "D-01", "owner": "development", "order": 1, "milestone": "M1", "title": "체력·피격·사망 (몸통 데미지, 무적 시간, 사망→게임오버 신호)", "status": "todo", "depends": [], "note": "PlayerHealth는 무적 타이머만 있음(대시 무적). 체력 5·TakeDamage·Damaged/Died 이벤트·HurtState·DeadState·SetEnabled는 새로. 피격 시 EndWingSequence/Combo.Break. 세부는 development HANDOFF"},
-    {"id": "D-02", "owner": "development", "order": 2, "milestone": "M1", "title": "몬스터 이동 AI + EnemyData SO 6타입 (추적형 병정·도자기 먼저, 깜짝 상자 뒤)", "status": "todo", "depends": ["D-01"], "note": "Enemy는 IDamageable + ICapturable(EndCapture(dir, knockback, stun)). 차징 찌르기 포획·꼬치 검증을 여기서 같이"},
+    {"id": "D-01", "owner": "development", "order": 1, "milestone": "M1", "title": "체력·피격·사망 (몸통 데미지, 무적 시간, 사망→게임오버 신호)", "status": "review", "depends": [], "note": "PlayerHealth는 무적 타이머만 있음(대시 무적). 체력 5·TakeDamage·Damaged/Died 이벤트·HurtState·DeadState·SetEnabled는 새로. 피격 시 EndWingSequence/Combo.Break. 세부는 development HANDOFF"},
+    {"id": "D-02", "owner": "development", "order": 2, "milestone": "M1", "title": "몬스터 이동 AI + EnemyData SO 6타입 (추적형 병정·도자기 먼저, 깜짝 상자 뒤)", "status": "review", "depends": ["D-01"], "note": "Enemy는 IDamageable + ICapturable(EndCapture(dir, knockback, stun)). 차징 찌르기 포획·꼬치 검증을 여기서 같이"},
     {"id": "D-03", "owner": "development", "order": 3, "milestone": "M1", "title": "배터리 드랍·줍기", "status": "todo", "depends": ["D-02"], "note": ""},
     {"id": "D-04", "owner": "development", "order": 4, "milestone": "M1", "title": "방 진행 (웨이브 2개, 전멸 시 문 열림) — 방 1개 먼저", "status": "todo", "depends": ["D-02"], "note": ""},
     {"id": "D-05", "owner": "development", "order": 5, "milestone": "M1", "title": "HUD 최소 (체력 하트, 배터리 게이지)", "status": "todo", "depends": ["D-01"], "note": ""},

@@ -14,12 +14,24 @@ namespace NightmareTeddy.Player
         private InputActionMap map;
         private InputAction move, sprint, dash, slash, charge;
 
-        public Vector2 Move => Scripted ? ScriptMove : move.ReadValue<Vector2>();
-        public bool SprintHeld => Scripted ? ScriptSprint : sprint.IsPressed();
-        public bool DashPressed => Scripted ? scriptDashPressed : dash.WasPressedThisFrame();
-        public bool SlashPressed => Scripted ? scriptSlashPressed : slash.WasPressedThisFrame();
-        public bool ChargeHeld => Scripted ? ScriptCharge : charge.IsPressed();
-        public bool ChargePressed => Scripted ? ScriptCharge && !scriptChargeLast : charge.WasPressedThisFrame();
+        /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
+        public bool Enabled { get; private set; } = true;
+
+        public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
+        public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
+        public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
+        public bool SlashPressed => Enabled && (Scripted ? scriptSlashPressed : slash.WasPressedThisFrame());
+        public bool ChargeHeld => Enabled && (Scripted ? ScriptCharge : charge.IsPressed());
+        public bool ChargePressed => Enabled && (Scripted ? ScriptCharge && !scriptChargeLast : charge.WasPressedThisFrame());
+
+        /// <summary>입력 막기/허용. 막을 때 한 프레임짜리 예약 입력도 지운다.</summary>
+        public void SetEnabled(bool enabled)
+        {
+            Enabled = enabled;
+            if (enabled) return;
+            scriptDashPressed = false;
+            scriptSlashPressed = false;
+        }
 
         // ---- 스크립트 입력 (테스트용) ----
         public bool Scripted { get; set; }

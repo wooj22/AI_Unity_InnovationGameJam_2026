@@ -12,6 +12,8 @@ namespace NightmareTeddy.Player
         public readonly ChargeState Charge;
         public readonly WingState Wing;
         public readonly WingIntervalState WingInterval;
+        public readonly HurtState Hurt;
+        public readonly DeadState Dead;
 
         public PlayerStates(PlayerController ctx)
         {
@@ -22,6 +24,8 @@ namespace NightmareTeddy.Player
             Move = new MoveState(ctx);
             Dash = new DashState(ctx);
             Slash = new SlashState(ctx);
+            Hurt = new HurtState(ctx);
+            Dead = new DeadState(ctx);
         }
     }
 }

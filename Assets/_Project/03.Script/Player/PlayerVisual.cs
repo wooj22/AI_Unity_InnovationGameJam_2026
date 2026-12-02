@@ -11,11 +11,17 @@ namespace NightmareTeddy.Player
     {
         [SerializeField] private PlayerFacing facing;
         [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private PlayerHealth health;
+        [Tooltip("피격 무적 깜빡임 주기(초)")]
+        [SerializeField] private float blinkInterval = 0.08f;
 
         private void LateUpdate()
         {
             Direction8.ToSpriteDir(facing.Current, out bool flipX);
             spriteRenderer.flipX = flipX;
+            // 피격 무적 동안 깜빡임 (문서 03 §1). 대시 무적은 깜빡이지 않는다.
+            spriteRenderer.enabled = health == null || !health.IsBlinking
+                || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
         }
     }
 }

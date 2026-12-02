@@ -37,15 +37,46 @@ namespace NightmareTeddy.Player
             Battery = GetComponent<PlayerBattery>();
             Machine = new PlayerStateMachine { LogTransitions = logStateTransitions };
             States = new PlayerStates(this);
+            Health.Damaged -= OnDamaged; // 테스트에서 Awake를 다시 불러도 중복 구독되지 않게
+            Health.Damaged += OnDamaged;
+            Health.Died -= OnDied;
+            Health.Died += OnDied;
+        }
+
+        private void OnDestroy()
+        {
+            if (Health == null) return;
+            Health.Damaged -= OnDamaged;
+            Health.Died -= OnDied;
         }
 
         private void Start() => Machine.ChangeState(States.Idle);
 
         private void Update() => Tick(Time.deltaTime);
 
-        /// <summary>한 프레임 진행: 쿨타임·콤보 창 → 현재 상태. (테스트에서도 이걸 부른다)</summary>
+        /// <summary>마지막 피격의 가해자 위치 (HurtState 넉백 방향).</summary>
+        public Vector2 LastHitFrom { get; private set; }
+
+        // 전역 전이 (문서 15): 어떤 상태든 피격 → Hurt, 사망 → Dead.
+        // 차징 시퀀스였으면 포획 해제 + Facing 잠금 해제(EndWingSequence), 콤보는 끊는다. 쓴 배터리는 돌려주지 않는다.
+        private void OnDamaged(Vector2 from)
+        {
+            LastHitFrom = from;
+            ForceState(States.Hurt);
+        }
+
+        private void OnDied() => ForceState(States.Dead);
+
+        private void ForceState(IPlayerState next)
+        {
+            EndWingSequence(next); // 포획이 없으면 해제는 아무 일도 하지 않는다
+            Combo.Break();
+        }
+
+        /// <summary>한 프레임 진행: 무적·쿨타임·콤보 창 → 현재 상태. (테스트에서도 이걸 부른다)</summary>
         public void Tick(float dt)
         {
+            Health.Tick(dt);
             Motor.Tick(dt);
             Combo.Tick(dt);
             Machine.Current?.Tick(dt);

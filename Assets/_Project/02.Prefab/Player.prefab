@@ -163,6 +163,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96c938d77b2f39c4cbc097fe741412be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerHealth
+  maxHealth: 5
+  hurtInvulnerability: 1
+  hurtStun: 0.2
+  hurtKnockback: 1
 --- !u!114 &825961040451129125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerVisual
   facing: {fileID: 6217554752940942439}
   spriteRenderer: {fileID: 7551139701828166625}
+  health: {fileID: 6366287866223942983}
+  blinkInterval: 0.08
 --- !u!114 &8756771165550120197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,7 +237,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42535b5da05d59c4eadcfff829de44d5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Combat.ChainsawWing
   hitbox: {fileID: 1358623600293231815}
 --- !u!114 &7724150693841526302
@@ -244,7 +250,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0a1188a393393134aac02a8c80419b0a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Combat.PlayerBattery
   max: 100
   startValue: 30

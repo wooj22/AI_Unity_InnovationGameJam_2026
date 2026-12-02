@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1454247e80350e7419a941b9546fd649, type: 3}
+  m_Name: Enemy_JackBoxPurple
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
+  displayName: "\uBCF4\uB77C \uC0C1\uC790"
+  maxHealth: 50
+  moveSpeed: 0
+  contactDamage: 1
+  batteryDrop: 0
+  knockbackResist: 0
+  bodyRadius: 0.3
+  mass: 1
+  detectRadius: 5
+  popTime: 0.4
+  aimTime: 0.3
+  dashSpeed: 10
+  dashTime: 0.5
+  restTime: 0.7
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  spriteSet: {fileID: 0}

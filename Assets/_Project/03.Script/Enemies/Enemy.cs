@@ -1,0 +1,206 @@
+using System;
+using NightmareTeddy.Combat;
+using NightmareTeddy.Core;
+using NightmareTeddy.Player;
+using UnityEngine;
+
+namespace NightmareTeddy.Enemies
+{
+    /// <summary>
+    /// 몬스터 공통 (문서 06 §1, §4-1, §7). 체력(IDamageable), 포획(ICapturable), 피격 경직·넉백, 등장, 사망.
+    /// 이동은 ChaseMover / AmbushDasher가 CanAct일 때만 linearVelocity로 한다. 넉백·포획 고정은 여기서 MovePosition.
+    /// 타이머는 물리 단위로 Step(dt)에서 흘린다 (테스트에서 직접 부를 수 있게).
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
+    public class Enemy : MonoBehaviour, IDamageable, ICapturable
+    {
+        [SerializeField] private EnemyData data;
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [Tooltip("자식 Contact 트리거 (EnemyContact 레이어)")]
+        [SerializeField] private CircleCollider2D contactTrigger;
+
+        [Header("공통 (문서 06 §1·§3)")]
+        [SerializeField] private float spawnTime = 0.5f;
+        [SerializeField] private float hitStun = 0.15f;
+        [Tooltip("넉백 이동에 걸리는 시간")]
+        [SerializeField] private float knockbackTime = 0.12f;
+
+        private Rigidbody2D body;
+        private CircleCollider2D bodyCollider;
+        private float spawnLeft;
+        private float stunLeft;
+        private float releaseStunLeft;
+        private float knockbackLeft;
+        private Vector2 knockbackVelocity;
+
+        public EnemyData Data => data;
+        public float Health { get; private set; }
+        public bool IsDead { get; private set; }
+        public bool IsCaptured { get; private set; }
+        public bool IsSpawning => spawnLeft > 0f;
+        public Dir8 Facing { get; set; } = Dir8.SE;
+        public Rigidbody2D Body => body;
+        /// <summary>쫓을 대상. 없거나 죽었으면 AI는 멈춘다.</summary>
+        public PlayerHealth Target { get; private set; }
+        public bool TargetAlive => Target != null && !Target.IsDead;
+
+        /// <summary>행동 코드가 몸통 데미지를 끈다 (깜짝 상자 숨기·튀어나오기).</summary>
+        public bool ContactSuppressed { get; set; }
+        /// <summary>false면 데미지만 받고 넉백·경직 없음 (깜짝 상자는 휴식 중에만 true).</summary>
+        public bool KnockbackAllowed { get; set; } = true;
+
+        /// <summary>이동 AI가 움직여도 되는가.</summary>
+        public bool CanAct => !IsDead && !IsCaptured && !IsSpawning && stunLeft <= 0f
+                              && releaseStunLeft <= 0f && knockbackLeft <= 0f && TargetAlive;
+        /// <summary>몸통 데미지가 켜져 있는가 (문서 06 §7-3). 피격 경직 중에는 켜짐.</summary>
+        public bool ContactActive => !IsDead && !IsCaptured && !IsSpawning && releaseStunLeft <= 0f
+                                     && !ContactSuppressed && TargetAlive;
+
+        public event Action<Enemy, DamageInfo> Damaged;
+        public event Action<Enemy> CaptureBegan;
+        public event Action<Enemy> CaptureEnded;
+        /// <summary>사망 (드랍·방 진행·파편이 구독). 오브젝트는 이 뒤에 비활성된다.</summary>
+        public event Action<Enemy> Died;
+
+        // ---- ICapturable ----
+        public bool CanBeCaptured => !IsDead && !IsSpawning && isActiveAndEnabled;
+        public Transform Transform => transform;
+
+        private void Awake()
+        {
+            body = GetComponent<Rigidbody2D>();
+            bodyCollider = GetComponent<CircleCollider2D>();
+            body.gravityScale = 0f;
+            body.constraints = RigidbodyConstraints2D.FreezeRotation;
+            if (data != null) ApplyData();
+        }
+
+        private void OnEnable() => ResetRuntime();
+
+        /// <summary>스포너가 타입을 꽂을 때 (프리팹 하나 + EnemyData).</summary>
+        public void Init(EnemyData enemyData)
+        {
+            data = enemyData;
+            ApplyData();
+            ResetRuntime();
+        }
+
+        private void ApplyData()
+        {
+            if (body == null) body = GetComponent<Rigidbody2D>();
+            if (bodyCollider == null) bodyCollider = GetComponent<CircleCollider2D>();
+            body.mass = data.mass;
+            // 원 중심 = 피벗 위 (bodyRadius − 0.1): 아래 끝이 발바닥 근처 (문서 06 §7-2)
+            var offset = new Vector2(0f, data.bodyRadius - 0.1f);
+            bodyCollider.radius = data.bodyRadius;
+            bodyCollider.offset = offset;
+            if (contactTrigger != null)
+            {
+                contactTrigger.radius = data.bodyRadius + 0.05f;
+                contactTrigger.offset = offset;
+            }
+            if (spriteRenderer != null) spriteRenderer.color = data.tint;
+        }
+
+        private void ResetRuntime()
+        {
+            if (data == null) return;
+            Health = data.maxHealth;
+            IsDead = false;
+            IsCaptured = false;
+            spawnLeft = spawnTime;
+            stunLeft = releaseStunLeft = knockbackLeft = 0f;
+            ContactSuppressed = false;
+            KnockbackAllowed = true;
+            if (Target == null) Target = FindAnyObjectByType<PlayerHealth>();
+        }
+
+        /// <summary>테스트·스포너용: 대상 지정.</summary>
+        public void SetTarget(PlayerHealth target) => Target = target;
+
+        /// <summary>등장 연출을 건너뛴다 (테스트, 미리 배치된 숨은 상자).</summary>
+        public void SkipSpawn() => spawnLeft = 0f;
+
+        private void FixedUpdate() => Step(Time.fixedDeltaTime);
+
+        /// <summary>타이머·넉백 진행. 이동 AI의 Step보다 먼저 불려도, 나중에 불려도 결과가 같게 둔다.</summary>
+        public void Step(float dt)
+        {
+            if (IsDead) return;
+            if (spawnLeft > 0f) spawnLeft -= dt;
+            if (stunLeft > 0f) stunLeft -= dt;
+            if (releaseStunLeft > 0f) releaseStunLeft -= dt;
+            if (IsCaptured) return; // 위치는 ChainsawWing이 SetCapturedPosition으로 정한다
+            if (knockbackLeft > 0f)
+            {
+                knockbackLeft -= dt;
+                body.linearVelocity = Vector2.zero;
+                body.MovePosition(body.position + knockbackVelocity * dt);
+                return;
+            }
+            if (!CanAct) body.linearVelocity = Vector2.zero;
+        }
+
+        private void LateUpdate()
+        {
+            if (spriteRenderer == null) return;
+            Direction8.ToSpriteDir(Facing, out bool flipX);
+            spriteRenderer.flipX = flipX;
+        }
+
+        // ---- IDamageable ----
+        public void TakeDamage(DamageInfo info)
+        {
+            if (IsDead || IsSpawning) return;
+            Health -= info.Amount;
+            Damaged?.Invoke(this, info);
+            if (Health <= 0f) { Die(); return; }
+            if (IsCaptured || !KnockbackAllowed) return;
+            stunLeft = hitStun;
+            StartKnockback(info.KnockbackDirection, info.KnockbackDistance);
+        }
+
+        private void StartKnockback(Vector2 groundDirection, float groundDistance)
+        {
+            float distance = groundDistance * (1f - data.knockbackResist);
+            if (distance <= 0f || knockbackTime <= 0f) return;
+            knockbackLeft = knockbackTime;
+            knockbackVelocity = Direction8.ToScreen(groundDirection * distance) / knockbackTime;
+            body.linearVelocity = Vector2.zero;
+        }
+
+        private void Die()
+        {
+            IsDead = true;
+            IsCaptured = false;
+            body.linearVelocity = Vector2.zero;
+            Died?.Invoke(this);
+            gameObject.SetActive(false); // 파편·드랍·방 통보는 Died 구독자가 (문서 06 §7-6)
+        }
+
+        // ---- ICapturable ----
+        public void BeginCapture()
+        {
+            IsCaptured = true;
+            knockbackLeft = stunLeft = 0f;
+            body.linearVelocity = Vector2.zero;
+            CaptureBegan?.Invoke(this);
+        }
+
+        public void SetCapturedPosition(Vector2 position)
+        {
+            if (!IsCaptured) return;
+            body.linearVelocity = Vector2.zero;
+            body.MovePosition(position);
+        }
+
+        public void EndCapture(Vector2 direction, float knockback, float stun)
+        {
+            if (!IsCaptured) return;
+            IsCaptured = false;
+            releaseStunLeft = stun;
+            StartKnockback(direction, knockback);
+            CaptureEnded?.Invoke(this);
+        }
+    }
+}
