@@ -28,6 +28,7 @@ namespace NightmareTeddy.Player
         private bool hasFirePose;
         private bool hasMovingFirePose;
         private bool hasRollPose;
+        private Dir8 rollFacing;
 
         private void Awake()
         {
@@ -54,16 +55,22 @@ namespace NightmareTeddy.Player
                 visualFacing = facing.EightDirectional
                     ? Direction8.FromInput(attackAim.Value, visualFacing)
                     : Direction8.ClosestDiagonal(attackAim.Value, visualFacing);
+            // Finish the visual recovery after movement ends, unless another action takes over.
+            bool rolling = hasRollPose && (state is DashState { AttackAim: null }
+                || ((state is IdleState or MoveState) && currentClipName == "roll"
+                    && Time.time - clipStart < currentClip.Duration));
+            if (rolling && currentClipName != "roll") rollFacing = visualFacing;
+            if (rolling) visualFacing = rollFacing;
+
             bool flipX = false;
             var spriteDirection = facing.EightDirectional ? visualFacing : Direction8.ToSpriteDir(visualFacing, out flipX);
-            bool rolling = hasRollPose && state is DashState { AttackAim: null };
-            var clipName = state switch
+            var clipName = rolling ? "roll" : state switch
             {
                 FireState => controller.Input.Move.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.Input.SprintHeld ? "run" : "walk",
-                DashState => rolling ? "roll" : "dash",
+                DashState => "dash",
                 HurtState => "hurt",
                 DeadState => "dead",
                 _ => "idle"
@@ -76,7 +83,7 @@ namespace NightmareTeddy.Player
             }
 
             var frames = currentClip?.Frames(spriteDirection);
-            var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, frames.Length)] : null;
+            var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, rolling, frames.Length)] : null;
             spriteRenderer.sprite = frame != null ? frame : restingSprite;
             spriteRenderer.flipX = flipX;
             afterimage?.Tick(spriteRenderer, state is DashState, Time.deltaTime);
@@ -88,9 +95,10 @@ namespace NightmareTeddy.Player
                     spriteRenderer.enabled && !rolling && state is not DeadState, visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
         }
 
-        private int SelectFrame(IPlayerState state, int length)
+        private int SelectFrame(IPlayerState state, bool rolling, int length)
         {
             var elapsed = Time.time - clipStart;
+            if (rolling) return FrameIn(elapsed, currentClip.Duration, 0, length);
             switch (state)
             {
                 case DashState:
