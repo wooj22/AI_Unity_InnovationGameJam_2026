@@ -17,7 +17,7 @@
     {"id": "D-12", "owner": "development", "order": 12, "milestone": "M3", "title": "최종 빌드 (12-03 18:00)", "status": "todo", "depends": [], "note": ""},
 
     {"id": "A-01", "owner": "art", "order": 1, "milestone": "M2", "title": "애니메이션 세트 에셋 (DirectionalSpriteAnimator가 읽는 이름 규칙대로 몬스터·보스 세트 준비)", "status": "done", "depends": [], "note": "SpriteAnimationSetBuilder.cs, 메뉴 Nightmare Teddy > Art > Build Animation Sets → 04.Data/SpriteSets/Anim_*.asset 8개. 혜빈 교체 후 재실행(GUID·fps·loop 유지)"},
-    {"id": "A-02", "owner": "art", "order": 2, "milestone": "M2", "title": "방 타일맵 깔기 (방 1부터, 마름모 바닥 + 뒷벽 2면)", "status": "review", "depends": [], "note": "우정 요청으로 ImageGen 배경 스프라이트 4종을 제작해 각 방 Floor 레이어에 연결. Unity 임포트와 씬 참조 검증 완료. 배치 규격과 프롬프트는 art HANDOFF."},
+    {"id": "A-02", "owner": "art", "order": 2, "milestone": "M2", "title": "방 타일맵 깔기 (방 1부터, 마름모 바닥 + 뒷벽 2면)", "status": "review", "depends": [], "note": "Stage1.png 내부 오브젝트를 48×48 플레이어 기준으로 확대(1040×854, 32×16 바닥, 기존 GUID 유지). Stage1 씬 Unity 재검증은 남음. 배치 규격은 art HANDOFF."},
     {"id": "A-03", "owner": "art", "order": 3, "milestone": "M2", "title": "혜빈 리소스 검증 도구 (크기·프레임 수·파일 이름을 art-placeholders 규격과 비교, 에디터 메뉴)", "status": "done", "depends": [], "note": "ArtSpecValidator.cs, 메뉴 Nightmare Teddy > Art > Validate. 현재 119개 OK, 불량 5종 검출 확인"},
     {"id": "A-04", "owner": "art", "order": 4, "milestone": "M2", "title": "혜빈 리소스 교체 (origin/bin 새 커밋이 올 때마다)", "status": "blocked", "depends": [], "note": "origin/bin 있음, woo 대비 새 커밋 0건 (12/02)"},
 
@@ -33,3 +33,4 @@
     "임시 아트 전부 + 소품 슬라이스 (60d532f)", "임시 사운드 26", "기획서 00~15 세부화", "플레이테스트 체크리스트", "내역서 골격", "발표 1·3장"
   ]
 }
+
