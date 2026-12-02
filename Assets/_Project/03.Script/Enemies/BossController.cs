@@ -98,6 +98,7 @@ namespace NightmareTeddy.Enemies
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) body.mass = data.mass;

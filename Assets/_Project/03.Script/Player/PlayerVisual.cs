@@ -37,6 +37,7 @@ namespace NightmareTeddy.Player
         {
             controller = GetComponent<PlayerController>();
             afterimage = GetComponent<DashAfterimage>();
+            DropShadow.Ensure(gameObject, spriteRenderer);
             restingSprite = spriteRenderer.sprite;
             facing.EightDirectional = animations != null && animations.EightDirectional;
             hasFirePose = animations != null && animations.Find("fire") != null;

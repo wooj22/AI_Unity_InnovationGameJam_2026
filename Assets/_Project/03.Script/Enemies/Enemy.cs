@@ -1,6 +1,7 @@
 using System;
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
+using NightmareTeddy.Effects;
 using NightmareTeddy.Player;
 using UnityEngine;
 
@@ -83,6 +84,7 @@ namespace NightmareTeddy.Enemies
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
             TryGetComponent(out ambush);
+            DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) ApplyData();
