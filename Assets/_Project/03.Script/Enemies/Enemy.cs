@@ -28,11 +28,11 @@ namespace NightmareTeddy.Enemies
 
         [Header("총알 피격 반응 (죽지 않았을 때)")]
         [Tooltip("총알 한 발에 맞았을 때 탄 방향으로 밀리는 초기 속도 (유닛/초). 이동 AI는 멈추지 않고 그 위에 더해진다.")]
-        [SerializeField, Min(0f)] private float bulletNudgeSpeed = 1.8f;
+        [SerializeField, Min(0f)] private float bulletNudgeSpeed = 4f;
         [Tooltip("밀림이 줄어드는 비율 (초당). 클수록 짧게 밀린다. 한 발당 거리 ≈ 속도 / 이 값.")]
-        [SerializeField, Min(1f)] private float bulletNudgeDamping = 18f;
+        [SerializeField, Min(1f)] private float bulletNudgeDamping = 12f;
         [Tooltip("여러 발이 겹쳐도 이 속도 이상으로는 밀지 않는다")]
-        [SerializeField, Min(0f)] private float bulletNudgeMax = 4f;
+        [SerializeField, Min(0f)] private float bulletNudgeMax = 7f;
         [Tooltip("피격 시 잠깐 물드는 색 (곱하기 색이라 흰색은 안 보여서 붉게)")]
         [SerializeField] private Color hitFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
         [SerializeField, Min(0.01f)] private float hitFlashTime = 0.1f;
