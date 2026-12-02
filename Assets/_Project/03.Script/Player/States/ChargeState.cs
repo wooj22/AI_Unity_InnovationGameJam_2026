@@ -1,7 +1,7 @@
 namespace NightmareTeddy.Player.States
 {
     /// <summary>
-    /// 차징 준비자세 0.5초 (문서 04 §6-4). 진입 시 Facing 고정, 윙 횟수 0. 제자리.
+    /// 차징 준비자세 0.5초 (문서 04 §6-4). 진입 시 커서 조준 고정, 윙 횟수 0. 제자리.
     /// 떼면 Idle(소모 없음), Space면 대시, 시간이 다 됐을 때 홀드 중이면 Wing.
     /// </summary>
     public class ChargeState : IPlayerState
@@ -14,7 +14,7 @@ namespace NightmareTeddy.Player.States
         public void Enter()
         {
             ctx.Facing.Locked = true;
-            ctx.Wing.ResetCount();
+            ctx.Wing.BeginSequence(ctx.SampleAttackAim());
             ctx.Motor.Stop();
             timer = ctx.Hitbox.Data.chargeTime;
         }

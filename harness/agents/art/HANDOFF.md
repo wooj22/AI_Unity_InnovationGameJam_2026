@@ -1,6 +1,32 @@
 # art 인수인계
 
-마지막 갱신: 12-02 17:06
+마지막 갱신: 12-02
+
+## 네 방 배경
+
+- 우정 요청으로 ImageGen 내장 도구에 방마다 프롬프트를 한 번씩 제출했다. 생성 결과의 바닥 앞쪽 꼭짓점과 양옆 꼭짓점을 재어 2:1 비율로 조정하고 알파가 있는 PNG 네 장을 저장했다.
+- 경로는 `Assets/_Project/05.Art/Tiles/RoomBackgrounds/`이다. Unity는 PPU 32, Point, 중앙 피벗으로 읽고 아래 Y 좌표에 배치하면 바닥 중앙이 월드 원점과 맞는다.
+
+| 파일 | 이미지 크기 | 바닥 크기 (월드 유닛) | 배치 Y |
+|---|---|---|---:|
+| Stage1.png | 1040×854 | 32×16 | 4.75 |
+| Stage2.png | 1168×978 | 36×18 | 5.4375 |
+| Stage3.png | 1104×884 | 34×17 | 4.625 |
+| Boss.png | 1104×668 | 34×17 | 1.5 |
+
+- 투명 여백과 바닥을 검사했다. 보스방 뒷벽 장식과 왕좌가 바닥 쪽으로 들어오며, 왕좌 앞단은 월드 Y 약 3에 있다. 새장에 갇힌 아이는 별도 스프라이트를 사용한다.
+- 씬 배치와 Unity 검증은 개발 팀장이 맡았다. 기존 토막 타일과 혜빈 리소스에는 변경이 없다.
+
+### ImageGen 프롬프트
+
+공통 프롬프트
+
+> Use case: stylized-concept. Game environment asset for Unity, original Nightmare Teddy game, polished 32-bit era handcrafted pixel art, clear clustered square pixels and hard-edged crisp colors. Wide composition. Entire freestanding isometric floor is a mathematically perfect left-right symmetrical 2:1 rhombus, width exactly twice its height, straight edges with 2 pixels horizontal for every 1 vertical. Left and right floor tips at same Y, centered. Align walls to the two back diagonal edges only; front two edges totally open and fully readable with slim exposed fascia. Entire silhouette contained with modest padding on all sides, never crop any tip. Large floor with a very simple dark desaturated low-contrast patterned material, no obstructions, players and monsters will be drawn above. All props are placed on or integrated into short far walls. Tile and prop visibility comes from restrained warm/cool pixel lighting; no bloom or realism. Transparent surrounding exterior, true alpha. No characters, text, logos, UI, or scenery beyond this room.
+
+- **Stage 1** — An ominous wind-up toy soldier gatehouse, navy slate and worn brown metal floor, brass gears, interspersed red and navy-blue painted stripes, crenellated toy brick battlements, dim copper lamps, industrial clockwork accents on the back walls.
+- **Stage 2** — An eerie jack-in-the-box play hall with rich muted plum and brown wood parquet and faded yellow stripes, violet and dark golden upholstered wall panels, springs and toy box ornament built into rear wall alcoves, faint amber lights.
+- **Stage 3** — A haunted porcelain doll tower chamber. Dark muted teal-gray stone floor with subdued ivory and gold inlay, cold lavender shadows, aged off-white porcelain rear wall panels, ornamental gilt seams and tall narrow pointed windows.
+- **Boss** — Nightmare Toy King's imposing toy-castle throne room. Muted charcoal-burgundy blackstone floor and dim red geometric carpet pattern integrated flush with floor, blackened tall rear walls with tarnished gold crown reliefs, empty toy throne recessed in the rear apex, subdued crimson accent lamps.
 
 ## 플레이어 전투 프로토타입
 

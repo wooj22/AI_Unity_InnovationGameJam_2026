@@ -28,7 +28,7 @@ namespace NightmareTeddy.Player.States
                 releasedDuringWing = true; // 바로 Idle로
                 return;
             }
-            ctx.Wing.Strike(ctx.Facing.Current);
+            ctx.Wing.Strike();
             if (ctx.Wing.WingCount == 1) stepTimer = data.firstWingStepTime;
         }
 
@@ -47,7 +47,8 @@ namespace NightmareTeddy.Player.States
             {
                 var data = ctx.Hitbox.Data;
                 stepTimer -= dt;
-                ctx.Motor.MoveRaw(Direction8.ToVector(ctx.Facing.Current) * (data.firstWingStep / data.firstWingStepTime));
+                var screenAim = Direction8.ToScreen(ctx.Wing.GroundAim).normalized;
+                ctx.Motor.MoveRaw(screenAim * (data.firstWingStep / data.firstWingStepTime));
                 return;
             }
             ctx.Motor.Stop();

@@ -24,12 +24,12 @@ namespace NightmareTeddy.Combat
 
         public ChainsawData Data => data;
 
-        /// <summary>베기 stepIndex(0~2)를 facing 방향으로 판정한다. 맞힌 대상 수를 돌려준다.</summary>
-        public int Slash(int stepIndex, Dir8 facing)
+        /// <summary>베기 stepIndex(0~2)를 정규화된 바닥 조준 벡터로 판정한다. 맞힌 대상 수를 돌려준다.</summary>
+        public int Slash(int stepIndex, Vector2 groundAimDirection)
         {
             var step = data.slashSteps[stepIndex];
             Vector2 origin = transform.position;
-            Vector2 forward = Direction8.ToGroundVector(facing);
+            Vector2 forward = groundAimDirection;
 
             if (step.shape == HitShape.Fan)
                 HitQuery.Fan(origin, forward, step.radius, step.angle, targetLayers, hits);
@@ -50,12 +50,11 @@ namespace NightmareTeddy.Combat
         }
 
         /// <summary>윙 직사각형 안의 적 콜라이더를 모은다 (데미지는 주지 않음, 포획·데미지는 ChainsawWing이 처리).</summary>
-        public void QueryWing(Dir8 facing, List<Collider2D> results)
+        public void QueryWing(Vector2 groundAimDirection, List<Collider2D> results)
         {
             Vector2 origin = transform.position;
-            Vector2 forward = Direction8.ToGroundVector(facing);
-            HitQuery.Box(origin, forward, data.boxLength, data.boxWidth, targetLayers, results);
-            lastStep = null; lastOrigin = origin; lastForward = forward; lastTime = Time.time; lastWasWing = true;
+            HitQuery.Box(origin, groundAimDirection, data.boxLength, data.boxWidth, targetLayers, results);
+            lastStep = null; lastOrigin = origin; lastForward = groundAimDirection; lastTime = Time.time; lastWasWing = true;
         }
 
         private bool lastWasWing;

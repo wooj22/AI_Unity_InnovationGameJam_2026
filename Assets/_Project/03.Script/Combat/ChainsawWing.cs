@@ -24,27 +24,29 @@ namespace NightmareTeddy.Combat
         private readonly List<Captured> captured = new List<Captured>(8);
         private readonly List<Collider2D> hits = new List<Collider2D>(16);
         private readonly HashSet<IDamageable> struck = new HashSet<IDamageable>();
-        private Dir8 facing = Dir8.SE;
-
         public int WingCount { get; private set; }
         public int CapturedCount => captured.Count;
+        public Vector2 GroundAim { get; private set; }
         private ChainsawData Data => hitbox.Data;
 
-        /// <summary>차징 진입 시 0으로.</summary>
-        public void ResetCount() => WingCount = 0;
+        /// <summary>차징 진입 시 조준 방향을 저장하고 윙 횟수를 초기화한다.</summary>
+        public void BeginSequence(Vector2 groundAim)
+        {
+            GroundAim = groundAim;
+            WingCount = 0;
+        }
 
         public bool CanWingAgain(PlayerBattery battery) =>
             WingCount < Data.maxWings && battery.CanAfford(Data.batteryCost);
 
         /// <summary>윙 1회 (배터리 소모 뒤 호출). 맞힌 대상 수를 돌려준다.</summary>
-        public int Strike(Dir8 wingFacing)
+        public int Strike()
         {
-            facing = wingFacing;
             WingCount++;
             PruneDead();
 
             // 포획: 범위 안 적 중 아직 안 잡힌 적을 가까운 순으로
-            hitbox.QueryWing(facing, hits);
+            hitbox.QueryWing(GroundAim, hits);
             Vector2 g0 = Direction8.ToGround(transform.position);
             hits.Sort((a, b) =>
                 (Direction8.ToGround(a.transform.position) - g0).sqrMagnitude
@@ -61,7 +63,7 @@ namespace NightmareTeddy.Combat
 
             // 데미지: 포획된 적 전부 + 범위 안 나머지 (보스, 4 초과분). 넉백 0.
             struck.Clear();
-            var info = new DamageInfo(Data.wingDamage, Direction8.ToGroundVector(facing), 0f, AttackKind.Wing);
+            var info = new DamageInfo(Data.wingDamage, GroundAim, 0f, AttackKind.Wing);
             foreach (var cap in captured)
                 if (cap.target is IDamageable d && struck.Add(d)) d.TakeDamage(info);
             foreach (var c in hits)
@@ -74,18 +76,18 @@ namespace NightmareTeddy.Combat
             return struck.Count;
         }
 
-        /// <summary>시퀀스 종료(Idle·Hurt·Dash·Dead): 살아 있는 포획 대상을 Facing 방향으로 넉백 + 경직.</summary>
+        /// <summary>시퀀스 종료(Idle·Hurt·Dash·Dead): 차징 조준 방향으로 살아 있는 적을 놓아준다.</summary>
         public void ReleaseAll()
         {
-            Vector2 dir = Direction8.ToGroundVector(facing);
             foreach (var cap in captured)
-                if (IsAlive(cap.target)) cap.target.EndCapture(dir, Data.releaseKnockback, Data.releaseStun);
+                if (IsAlive(cap.target)) cap.target.EndCapture(GroundAim, Data.releaseKnockback, Data.releaseStun);
             captured.Clear();
+            GroundAim = Vector2.zero;
         }
 
-        /// <summary>i번째 꼬치 자리 (화면 좌표). 바닥 좌표에서 플레이어 + Facing × (firstSlot + spacing × i).</summary>
+        /// <summary>i번째 꼬치 자리 (화면 좌표). 차징 조준 축 위에 간격을 두고 놓는다.</summary>
         public Vector2 SlotPosition(int i) =>
-            HitQuery.PointAhead(transform.position, Direction8.ToGroundVector(facing), Data.firstSlot + Data.slotSpacing * i);
+            HitQuery.PointAhead(transform.position, GroundAim, Data.firstSlot + Data.slotSpacing * i);
 
         private void FixedUpdate() => Pin(Time.fixedDeltaTime);
 

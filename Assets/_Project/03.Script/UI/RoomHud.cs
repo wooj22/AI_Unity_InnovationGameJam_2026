@@ -165,14 +165,14 @@ namespace NightmareTeddy.UI
 
         private void OnWaveStarted(int wave)
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("좌클릭: 3단 베기");
+            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스로 조준 / 좌클릭: 3단 베기");
         }
 
         private void OnBatteryPickup()
         {
             if (room.RoomIndex != 1 || GameSession.SawBatteryPickupHint) return;
             GameSession.SawBatteryPickupHint = true;
-            ShowHint("우클릭 꾹: 차징 찌르기 (배터리 소모)");
+            ShowHint("마우스로 조준 / 우클릭 꾹: 차징 찌르기");
         }
 
         private void ShowHint(string text)

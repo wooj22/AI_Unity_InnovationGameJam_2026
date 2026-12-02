@@ -1,10 +1,11 @@
 using NightmareTeddy.Core;
+using UnityEngine;
 
 namespace NightmareTeddy.Player.States
 {
     /// <summary>
     /// 콤보 n타 (문서 04 §6-2).
-    /// Startup 시작에 Facing을 갱신하고 그 타 동안 고정 → Active 시작 프레임에 판정 1회, Active 동안 전진(0.2)
+    /// Startup 시작에 커서를 읽고 그 타 동안 조준을 고정 → Active 시작 프레임에 판정 1회, Active 동안 전진(0.2)
     /// → Recovery. 이동 입력은 걷기 × 0.3. 좌클릭은 어느 구간에서든 예약 1개. Space는 콤보를 끊고 대시.
     /// </summary>
     public class SlashState : IPlayerState
@@ -16,11 +17,12 @@ namespace NightmareTeddy.Player.States
         private Phase phase;
         private float timer;
         private bool queued;
+        private Vector2 groundAim;
 
         public SlashState(PlayerController ctx) => this.ctx = ctx;
 
         public int Step => step;
-        public Dir8 VisualFacing => ctx.Facing.Current;
+        public Dir8 VisualFacing { get; private set; }
         public float Elapsed { get; private set; }
 
         public void Enter()
@@ -30,6 +32,8 @@ namespace NightmareTeddy.Player.States
             phase = Phase.Startup;
             timer = ctx.Hitbox.Data.slashSteps[step].startup;
             ctx.Facing.UpdateFrom(ctx.Input.Move);
+            groundAim = ctx.SampleAttackAim();
+            VisualFacing = Direction8.ClosestDiagonal(groundAim, ctx.Facing.Current);
             Elapsed = 0f;
         }
 
@@ -51,7 +55,7 @@ namespace NightmareTeddy.Player.States
             switch (phase)
             {
                 case Phase.Startup:
-                    ctx.Hitbox.Slash(step, ctx.Facing.Current);
+                    ctx.Hitbox.Slash(step, groundAim);
                     phase = Phase.Active;
                     timer += s.active;
                     break;
@@ -73,9 +77,9 @@ namespace NightmareTeddy.Player.States
             var data = ctx.Hitbox.Data;
             if (phase == Phase.Active)
             {
-                // 0.10초 동안 Facing 방향 등속 전진 (= slashStepDistance). 벽에 막히면 물리가 멈춘다.
+                // 전진 거리는 화면 단위이며 판정과 같은 바닥 조준 벡터를 사용한다.
                 float speed = data.slashStepDistance / data.slashSteps[step].active;
-                ctx.Motor.MoveRaw(Direction8.ToVector(ctx.Facing.Current) * speed);
+                ctx.Motor.MoveRaw(Direction8.ToScreen(groundAim).normalized * speed);
                 return;
             }
             ctx.Motor.MoveScaled(Direction8.SnapInput(ctx.Input.Move), data.slashMoveMultiplier);

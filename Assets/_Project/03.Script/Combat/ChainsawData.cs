@@ -14,8 +14,8 @@ namespace NightmareTeddy.Combat
         public int damage = 10;
         public HitShape shape = HitShape.Fan;
         [Tooltip("부채꼴/원 반지름")] public float radius = 1.2f;
-        [Tooltip("부채꼴 전체 각도 (Facing 기준 ±절반)")] public float angle = 120f;
-        [Tooltip("원 중심이 Facing 방향으로 떨어진 거리")] public float offset = 0f;
+        [Tooltip("부채꼴 전체 각도 (조준 방향 기준 ±절반)")] public float angle = 120f;
+        [Tooltip("원 중심이 조준 방향으로 떨어진 거리")] public float offset = 0f;
         public float startup = 0.06f;
         public float active = 0.10f;
         public float recovery = 0.18f;
@@ -54,7 +54,7 @@ namespace NightmareTeddy.Combat
         public int maxWings = 3;
         public int wingDamage = 35;
         public int batteryCost = 10;
-        [Tooltip("윙 판정·포획 직사각형: 플레이어에서 Facing 방향 0~length, 폭 width")] public float boxLength = 1.8f;
+        [Tooltip("윙 판정·포획 직사각형: 차징 조준 방향 0~length, 폭 width")] public float boxLength = 1.8f;
         public float boxWidth = 1.2f;
         public int maxCaptured = 4;
         [Tooltip("첫 꼬치 자리 (플레이어에서)")] public float firstSlot = 0.9f;

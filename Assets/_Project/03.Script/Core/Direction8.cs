@@ -8,7 +8,7 @@ namespace NightmareTeddy.Core
     /// <summary>
     /// 방향 처리 공용 유틸 (개발 기획서 문서 13).
     /// - 이동: 8방향. 상하좌우는 화면 축, 대각선은 아이소 각도(26.57°).
-    /// - Facing·공격: 대각선 4방향(NE, NW, SW, SE). 한 축만 입력하면 다른 축은 직전 Facing 유지.
+    /// - 이동 Facing: 대각선 4방향(NE, NW, SW, SE). 한 축만 입력하면 다른 축은 직전 Facing 유지.
     /// - 스프라이트: SE·NE만 있고 SW·NW는 좌우 반전.
     /// - 판정 거리: 바닥 좌표 = (화면 x, 화면 y ÷ groundYScale). 바닥 좌표에서 대각선은 정확히 45°.
     /// 값은 ViewConfig가 Configure로 넣는다. 넣지 않으면 확정값(26.57°, 0.5)을 쓴다.
@@ -66,6 +66,19 @@ namespace NightmareTeddy.Core
         {
             bool right = v.x > 0.01f || (Mathf.Abs(v.x) <= 0.01f && IsRight(previous));
             bool up = v.y > 0.01f || (Mathf.Abs(v.y) <= 0.01f && IsUp(previous));
+            return DiagonalFacing(right, up);
+        }
+
+        /// <summary>조준 벡터에 가장 가까운 스프라이트 방향. 축에서 거리가 같으면 기존 Facing 쪽을 쓴다.</summary>
+        public static Dir8 ClosestDiagonal(Vector2 groundDirection, Dir8 fallback)
+        {
+            bool right = groundDirection.x == 0f ? IsRight(fallback) : groundDirection.x > 0f;
+            bool up = groundDirection.y == 0f ? IsUp(fallback) : groundDirection.y > 0f;
+            return DiagonalFacing(right, up);
+        }
+
+        private static Dir8 DiagonalFacing(bool right, bool up)
+        {
             if (up) return right ? Dir8.NE : Dir8.NW;
             return right ? Dir8.SE : Dir8.SW;
         }

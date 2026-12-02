@@ -127,6 +127,11 @@ namespace NightmareTeddy.Enemies
         public void Step(float dt)
         {
             if (IsDead) return;
+            if (Target != null && !TargetAlive)
+            {
+                body.linearVelocity = Vector2.zero;
+                return;
+            }
             if (spawnLeft > 0f) spawnLeft -= dt;
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;

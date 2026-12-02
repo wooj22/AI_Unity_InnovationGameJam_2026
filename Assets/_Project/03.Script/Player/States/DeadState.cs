@@ -2,7 +2,7 @@ namespace NightmareTeddy.Player.States
 {
     /// <summary>
     /// 사망 (문서 09 §7-4). 입력을 막고 멈춘다. 나가는 전이 없음.
-    /// 사망 연출(쓰러짐·솜·슬로모션)과 게임오버 패널은 PlayerHealth.Died를 구독하는 쪽(게임 흐름·타격감 작업)이 한다.
+    /// PlayerVisual이 쓰러짐을 재생하고, RoomController가 사망 연출과 Stage 1 복귀를 진행한다.
     /// </summary>
     public class DeadState : IPlayerState
     {

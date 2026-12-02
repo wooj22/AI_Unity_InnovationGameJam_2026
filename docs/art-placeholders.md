@@ -27,6 +27,7 @@
 | 이펙트 | `05.Art/Effects/fx_wing_spark`, `fx_charge_glow`, `fx_dash_dust`(16×3), `fx_fluff_cloud`(32×4) | 문서 14 §5 | 〃 | 임시 | - | 스프라이트 애니메이션으로 사용 (개발 팀장 답, 12-02). 피격 번쩍임은 셰이더라 리소스 없음 |
 | 파편·바닥 잔해 | `05.Art/Effects/fx_debris_<cotton\|screw\|gear\|spring\|button\|porcelain\|gold\|paper>.png`(8×8 변형 낱장), `fx_floor_<fluff\|parts>.png`(16×16×3) | 문서 14 §5 | 〃 | 임시 | - | 파편은 GoreSpawner가 스프라이트로 뿌리고 스트립에서 랜덤 프레임 사용 |
 | UI | `05.Art/UI/ui_heart_<full\|empty>`, `ui_battery_<frame\|cell>`, `ui_bossbar_<frame\|fill>`, `ui_button_<normal\|selected>`(9-슬라이스 4px), `ui_door_arrow`(16×2), `ui_title_logo`, `ui_title_illust`, `ui_ending_1` | 문서 14 §6 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_ui.ps1` |
+| D-05 HUD 목업 | `05.Art/UI/ui_hud_teddy_portrait.png`, `ui_hud_health_frame.png`, `ui_hud_room_plaque.png`, `ui_hud_boss_nameplate.png` | 36×36, 132×15, 82×18, 84×14 각각 단일 Sprite·중앙 피벗 | 우정 (12-02, m-014) | 임시 | - | Codex 생성. 체력 프레임 투명 영역은 좌상단 원점 기준 (8, 4, 116, 7). 문패와 이름판 글자는 Unity UI에서 표시 |
 | 바닥 타일 4테마 × 3변형 | `05.Art/Tiles/tile_<entrance\|hall\|tower\|boss>_floor_<1..3>.png` | 32×16 마름모, 피벗 Center | 기획서 문서 14 (운영 팀장 지시, 12-02) | 임시 | - | 입구 돌바닥, 홀 퍼즐 매트, 탑 나무 마루, 보스 붉은 카펫. 생성기 `tools/placeholder-art/gen_tiles.ps1` |
 | 바닥 앞 테두리 | `05.Art/Tiles/tile_<room>_edge_<SW\|SE>.png` | 32×16, 바닥 위에 겹쳐 깜 | 〃 | 임시 | - | |
 | 뒷벽 | `05.Art/Tiles/tile_<room>_wall_<NW\|NE>.png`, `tile_<room>_wallcorner.png` | 한 칸 32×48 (아래 32×16은 바닥 마름모 자리, 투명). 벽면은 마름모 뒤쪽 변에서 32px. 모서리는 두 면을 한 장에. 피벗 Custom (0.5, 0.1667) | 개발 팀장 (12-02, 16×48에서 변경) | 임시 | - | Tilemap, Sorting Layer Default |

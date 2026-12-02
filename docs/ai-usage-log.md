@@ -102,5 +102,39 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 14:37 | Claude Code (Write) | `harness/MESSAGE_BUS.jsonl` |
 | 2026-12-02 14:38 | Claude Code (Write) | `harness/agents/operations/STATUS.md` |
 | 2026-12-02 14:40 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
+| 2026-12-02 14:42 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/SpriteStripSlicer.cs` |
+| 2026-12-02 14:42 | Claude Code (Write) | `Assets/_Project/03.Script/Core/SpriteAnimationSet.cs` |
+| 2026-12-02 14:43 | Claude Code (Edit) | `harness/agents/art/HANDOFF.md` |
+| 2026-12-02 14:43 | Claude Code (Edit) | `harness/agents/development/HANDOFF.md` |
+| 2026-12-02 14:43 | Claude Code (Write) | `Assets/_Project/03.Script/Player/PlayerHealth.cs` |
+| 2026-12-02 14:43 | Claude Code (Write) | `Assets/_Project/03.Script/Player/States/HurtState.cs` |
+| 2026-12-02 14:43 | Claude Code (Write) | `Assets/_Project/03.Script/Player/States/DeadState.cs` |
+| 2026-12-02 14:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerStates.cs` |
+| 2026-12-02 14:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerStates.cs` |
+| 2026-12-02 14:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-02 14:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-02 14:45 | Claude Code (Write) | `Assets/_Project/03.Script/Enemies/Enemy.cs` |
+| 2026-12-02 14:45 | Claude Code (Write) | `Assets/_Project/03.Script/Enemies/EnemyContactDamage.cs` |
+| 2026-12-02 14:45 | Claude Code (Write) | `Assets/_Project/03.Script/Enemies/ChaseMover.cs` |
+| 2026-12-02 14:45 | Claude Code (Write) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-02 14:54 | Claude Code (Write) | `Assets/_Project/03.Script/Combat/BatteryPickup.cs` |
+| 2026-12-02 14:54 | Claude Code (Write) | `Assets/_Project/03.Script/Enemies/EnemyBatteryDrop.cs` |
+| 2026-12-02 14:55 | Claude Code (Write) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-02 14:55 | Claude Code (Write) | `Assets/_Project/03.Script/Core/SceneFlow.cs` |
+| 2026-12-02 14:55 | Claude Code (Write) | `Assets/_Project/03.Script/Core/ExitDoor.cs` |
+| 2026-12-02 14:56 | Claude Code (Write) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-02 14:56 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-02 14:59 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
+| 2026-12-02 16:10 | Codex | `CLAUDE.md`, `harness/MILESTONE.md`, Notion 개발 기획서 — 좌클릭 마우스 조준, Stage별 몬스터 테마, 사망 후 Stage 1 복귀 명세 동기화 |
+| 2026-12-02 16:31 | Codex 아트 어시스트 | `Assets/_Project/05.Art/UI/ui_hud_*.png` 4종과 .meta 생성·PNG 규격 및 투명도 검증, `docs/art-placeholders.md`·`harness/MESSAGE_BUS.jsonl` 기록 |
+| 2026-12-02 16:50 | Codex 개발 팀장 | `Assets/_Project/01.Scene/Room1_Entrance.unity`, `03.Script/UI/RoomHud.cs`·`BossHealthBar.cs`와 씬 진입·배터리 줍기·화살표 연결, Galmuri11/OFL 추가, 실제 Unity Play Mode 검증과 Notion·하네스 기록 |
+| 2026-12-02 16:59 | Codex 개발 팀장 | `InputSystem_Actions.inputactions`, 플레이어 FSM·Hitbox·프리팹·`RoomHud.cs` 좌클릭 조준 연결, 실제 Unity 방 1 Input System 장치 이벤트 Play Mode 검증, Notion·하네스 기록 |
+| 2026-12-02 17:03 | Codex | `CLAUDE.md`, Notion ver3 — 차징 시작 시 커서 조준을 고정하는 우클릭 찌르기 명세와 Stage 1 조작 안내 갱신, `harness/MESSAGE_BUS.jsonl` m-019로 구현 요청 |
+| 2026-12-02 17:03 | Claude Code (Edit) | `harness/agents/operations/STATUS.md` |
 | 2026-12-02 17:06 | Codex 아트 어시스트 | 사용자 곰인형 시안 기반 플레이어 전투 프로토타입 제작: teddy PNG 21장·87프레임과 PowerShell 생성기, PlayerVisual 상태·타격 타이밍 적용. PNG·스프라이트 ID·프리팹 참조 및 Unity C# 컴파일 검증 |
+| 2026-12-02 17:10 | Codex 개발 팀장 | `ChainsawWing.cs`·`ChainsawHitbox.cs`·플레이어 상태·`RoomHud.cs` 우클릭 조준 연결, Unity 실제 Input System 검증 일부, Notion·하네스 기록 |
 | 2026-12-02 17:21 | Codex 아트 어시스트 | 방 1 실제 Play Mode 전투 연출 검증. Input System 마우스 이벤트로 3타와 차징·연속 찌르기 재생, Game View 프레임 비교, 배터리 30→10·Idle 복귀 확인. Player 프리팹의 Anim_Teddy 참조와 대기 프레임 명시 |
+| 2026-12-02 17:34 | Codex | `harness/TASK_QUEUE.json`의 D-06을 최신 Stage 1 자동 복귀 기획에 맞추고, `harness/MESSAGE_BUS.jsonl` m-022로 차징 재검증과 D-06 진행 요청 |
+| 2026-12-02 17:46 | Codex 개발 팀장 | `RoomController.cs`, `Enemy.cs`, `DeadState.cs`, `DeathCottonBurst.cs`와 Room1 씬 D-06 연결. 우클릭 30개, D-06 31개 Unity Play 검증, Notion·하네스 기록 |
+| 2026-12-02 18:07 | Codex 아트 어시스트·개발 팀장 | 내장 ImageGen으로 네 방 배경 생성. `05.Art/Tiles/RoomBackgrounds/`에 투명 PNG 저장 후 Scene 4곳에 연결. 일반 방 웨이브, 출구, 빌드 씬 순서와 보스방 새장·충돌 경계 배치. Unity 에디터에서 네 씬과 38개 웨이브 항목 참조 검증 |
+| 2026-12-02 18:03 | Claude Code (Edit) | `harness/agents/operations/STATUS.md` |

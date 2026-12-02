@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NightmareTeddy.Combat;
+using NightmareTeddy.Effects;
 using NightmareTeddy.Enemies;
 using NightmareTeddy.Player;
 using UnityEngine;
@@ -46,6 +47,9 @@ namespace NightmareTeddy.Core
         [SerializeField] private float safeSpawnDistance = 3f;
         [SerializeField] private float clearSlowScale = 0.3f;
         [SerializeField] private float clearSlowTime = 0.4f;
+        [Header("사망 연출 (문서 09 §7-4)")]
+        [SerializeField, Range(0.01f, 1f)] private float deathSlowScale = 0.5f;
+        [SerializeField, Min(0f)] private float deathSlowTime = 1f;
 
         public string RoomName => roomName;
         public int RoomIndex => roomIndex;
@@ -64,6 +68,8 @@ namespace NightmareTeddy.Core
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
         private PlayerBattery battery;
+        private DeathCottonBurst deathCotton;
+        private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
 
@@ -72,6 +78,7 @@ namespace NightmareTeddy.Core
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
             battery = player.GetComponent<PlayerBattery>();
+            deathCotton = GetComponent<DeathCottonBurst>();
         }
 
         private void OnEnable()
@@ -84,6 +91,12 @@ namespace NightmareTeddy.Core
         {
             player.Died -= OnPlayerDied;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
+            if (deathRoutine != null)
+            {
+                StopCoroutine(deathRoutine);
+                deathRoutine = null;
+                Time.timeScale = 1f;
+            }
         }
 
         private void Start()
@@ -105,13 +118,15 @@ namespace NightmareTeddy.Core
         {
             input.SetEnabled(false);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
+            if (stopped) yield break;
             input.SetEnabled(true);
             OnEntered?.Invoke();
+            // The boss encounter starts independently of the ordinary waves.
+            if (waves.Length == 0) yield break;
 
             // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
-            if (waves.Length > 0)
-                foreach (var e in waves[0].entries)
-                    if (e.mode == SpawnMode.Hidden) Spawn(e);
+            foreach (var e in waves[0].entries)
+                if (e.mode == SpawnMode.Hidden) Spawn(e);
             WaveIndex = 0;
 
             yield return new WaitForSeconds(firstWaveDelay);
@@ -128,7 +143,7 @@ namespace NightmareTeddy.Core
                     Spawn(e);
                     if (spawnStagger > 0f) yield return new WaitForSeconds(spawnStagger);
                 }
-                while (alive.Count > 0) yield return null;
+                while (alive.Count > 0 && !stopped) yield return null;
                 if (stopped) yield break;
                 if (w < waves.Length - 1) yield return new WaitForSeconds(nextWaveDelay);
             }
@@ -169,12 +184,33 @@ namespace NightmareTeddy.Core
             Cleared = true;
             Time.timeScale = clearSlowScale;
             yield return new WaitForSecondsRealtime(clearSlowTime);
+            if (stopped) yield break;
             Time.timeScale = 1f;
             OnRoomCleared?.Invoke();
             if (exitDoor != null) exitDoor.Open();
         }
 
-        private void OnPlayerDied() => stopped = true; // 남은 웨이브 무시 (게임오버는 D-06)
+        private void OnPlayerDied()
+        {
+            if (stopped) return;
+            stopped = true;
+            input.SetEnabled(false);
+            deathRoutine = StartCoroutine(RestartAfterDeath());
+        }
+
+        private IEnumerator RestartAfterDeath()
+        {
+            while (SceneFlow.IsBusy) yield return null;
+            Time.timeScale = deathSlowScale;
+            var sprite = player.GetComponentInChildren<SpriteRenderer>();
+            deathCotton?.Emit(player.transform.position, sprite != null ? sprite.sharedMaterial : null);
+            yield return new WaitForSecondsRealtime(deathSlowTime);
+            Time.timeScale = 1f;
+            deathRoutine = null;
+
+            GameSession.NewGame();
+            SceneFlow.Load(GameSession.CurrentRoomScene);
+        }
 
         private void OnDoorPassed()
         {

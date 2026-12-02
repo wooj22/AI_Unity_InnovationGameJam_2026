@@ -37,6 +37,7 @@ namespace NightmareTeddy.Player
             var visualFacing = state switch
             {
                 SlashState => slash.VisualFacing,
+                ChargeState or WingState or WingIntervalState => Direction8.ClosestDiagonal(controller.Wing.GroundAim, facing.Current),
                 _ => facing.Current
             };
             var spriteDirection = Direction8.ToSpriteDir(visualFacing, out bool flipX);

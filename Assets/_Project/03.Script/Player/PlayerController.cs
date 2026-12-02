@@ -117,5 +117,20 @@ namespace NightmareTeddy.Player
             Machine.ChangeState(States.Slash);
             return true;
         }
+
+        /// <summary>현재 커서를 플레이어의 XY 평면에 투영한 바닥 단위 벡터.</summary>
+        public Vector2 SampleAttackAim()
+        {
+            var fallback = Direction8.ToGroundVector(Facing.Current);
+            var camera = Camera.main;
+            if (camera == null || !Input.TryGetAimPosition(out var screenPosition)) return fallback;
+
+            var plane = new Plane(Vector3.forward, transform.position);
+            var ray = camera.ScreenPointToRay(screenPosition);
+            if (!plane.Raycast(ray, out float distance)) return fallback;
+
+            var groundOffset = Direction8.ToGround(ray.GetPoint(distance) - transform.position);
+            return groundOffset.sqrMagnitude > 0.00000001f ? groundOffset.normalized : fallback;
+        }
     }
 }
