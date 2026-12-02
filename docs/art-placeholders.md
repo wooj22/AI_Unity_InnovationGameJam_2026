@@ -35,6 +35,7 @@
 벽은 Tilemap 타일(한 칸 32×48), 문은 스프라이트 (개발 팀장 답, 12-02). 피벗은 SpriteStripSlicer가 맞춘다.
 
 공통(캐릭터): 피벗 발밑 중앙(Bottom Center), PPU 32, Point. SW·NW는 코드에서 좌우 반전.
+규격 검사는 `ArtSpecValidator.cs`(메뉴 Nightmare Teddy > Art > Validate All Art / Validate _Incoming Only, 결과 `Logs/art-spec-report.txt`)로 한다. 이 표를 바꾸면 그 파일의 `BuildSpecs()`도 같이 고친다.
 슬라이스는 `Assets/_Project/03.Script/Editor/SpriteStripSlicer.cs`(메뉴 Nightmare Teddy > Art > Slice All Character Strips)로 한다. 실제 아트도 같은 규칙(파일명 접두어로 프레임 폭 결정)으로 자르고, 같은 이름의 스프라이트 ID는 유지되므로 애니메이션 클립 참조가 그대로 이어진다.
 
 ## 임시 사운드

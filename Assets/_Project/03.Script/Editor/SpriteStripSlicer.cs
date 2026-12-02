@@ -65,6 +65,16 @@ namespace NightmareTeddy.Editor
             }
         }
 
+        /// <summary>슬라이서가 이 파일 이름을 몇 px 프레임으로 자르는지. 표에 없으면 0 (ArtSpecValidator가 교차 확인).</summary>
+        public static int GetFrameWidth(string fileName)
+        {
+            foreach (var (prefix, width, _) in FrameWidths)
+            {
+                if (fileName.StartsWith(prefix)) return width;
+            }
+            return 0;
+        }
+
         public static bool Slice(string path)
         {
             if (!(AssetImporter.GetAtPath(path) is TextureImporter importer)) return false;
