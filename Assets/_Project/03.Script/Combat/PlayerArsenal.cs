@@ -51,7 +51,10 @@ namespace NightmareTeddy.Combat
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
         public Sprite WeaponSprite => effects.GetWeaponSprite(Current.Kind);
         public Sprite GetSlotSprite(int index) => effects.GetWeaponSprite(slots[index].Kind);
+        /// <summary>실제로 소지한 무기 (증강·저장 기준. 치트 모드와 무관).</summary>
         public bool IsOwned(int index) => owned != null && index >= 0 && index < owned.Length && owned[index];
+        /// <summary>지금 고를 수 있는 무기: 소지했거나 치트 모드.</summary>
+        public bool CanUse(int index) => IsOwned(index) || (CheatMode.Enabled && index >= 0 && index < slots.Length);
         public int MagazineUpgrades { get; private set; }
         public int ReloadUpgrades { get; private set; }
         public float MagazineBonusPerPick => magazineBonusPerPick;
@@ -87,7 +90,24 @@ namespace NightmareTeddy.Combat
             bullets = new BulletSimulator(effects, filter, barrelHeight);
         }
 
-        private void OnDisable() => bullets?.Clear();
+        private void OnEnable() => CheatMode.Changed += OnCheatChanged;
+
+        private void OnDisable()
+        {
+            CheatMode.Changed -= OnCheatChanged;
+            bullets?.Clear();
+        }
+
+        /// <summary>치트를 끄면 소지하지 않은 무기를 들고 있던 경우 AR로 돌아간다.</summary>
+        private void OnCheatChanged()
+        {
+            if (!CanUse(CurrentIndex))
+            {
+                Magazine.CancelReload();
+                CurrentIndex = 0;
+            }
+            WeaponChanged?.Invoke();
+        }
 
         public void Tick(float dt)
         {
@@ -105,10 +125,24 @@ namespace NightmareTeddy.Combat
 
         public void Select(int index)
         {
-            if (index < 0 || index >= slots.Length || index == CurrentIndex || !IsOwned(index)) return;
+            if (index < 0 || index >= slots.Length || index == CurrentIndex || !CanUse(index)) return;
             Magazine.CancelReload();
             CurrentIndex = index;
             WeaponChanged?.Invoke();
+        }
+
+        /// <summary>마우스 휠: step 방향(+1 높은 번호, -1 낮은 번호)으로 다음 쓸 수 있는 무기. 끝에서 반대쪽 끝으로 돈다.</summary>
+        public void SelectNext(int step)
+        {
+            if (step == 0) return;
+            int dir = step > 0 ? 1 : -1;
+            for (int i = 1; i < slots.Length; i++)
+            {
+                int index = ((CurrentIndex + dir * i) % slots.Length + slots.Length) % slots.Length;
+                if (!CanUse(index)) continue;
+                Select(index);
+                return;
+            }
         }
 
         /// <summary>
@@ -125,7 +159,7 @@ namespace NightmareTeddy.Combat
             for (int i = 0; i < slots.Length; i++)
                 slots[i].Magazine.Reset(rounds != null && i < rounds.Length ? rounds[i] : (int?)null);
             CurrentIndex = Mathf.Clamp(selected, 0, slots.Length - 1);
-            if (!IsOwned(CurrentIndex)) CurrentIndex = 0;
+            if (!CanUse(CurrentIndex)) CurrentIndex = 0;
             WeaponChanged?.Invoke();
         }
 

@@ -1,4 +1,5 @@
 using System;
+using NightmareTeddy.Core;
 using UnityEngine;
 
 namespace NightmareTeddy.Player
@@ -49,7 +50,7 @@ namespace NightmareTeddy.Player
         /// <summary>몸통 데미지. 무적·사망 중이면 무시하고 false.</summary>
         public bool TakeDamage(int amount, Vector2 from)
         {
-            if (amount <= 0 || IsDead || IsInvulnerable) return false;
+            if (amount <= 0 || IsDead || IsInvulnerable || CheatMode.Enabled) return false;
             Current = Mathf.Max(0, Current - amount);
             invulnerableLeft = hurtInvulnerability;
             blinkLeft = hurtInvulnerability;

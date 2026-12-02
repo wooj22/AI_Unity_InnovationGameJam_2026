@@ -21,6 +21,7 @@ namespace NightmareTeddy.UI
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
         private static readonly Vector2 TopCenter = new Vector2(0.5f, 1f);
+        private static readonly Vector2 TopRight = new Vector2(1f, 1f);
         private static readonly Vector2 BottomCenter = new Vector2(0.5f, 0f);
         private static readonly Color Dark = new Color32(25, 18, 25, 255);
         private static readonly Color Trim = new Color32(174, 137, 98, 255);
@@ -69,6 +70,7 @@ namespace NightmareTeddy.UI
         private Text hint;
         private Text ammo;
         private Text reloadStatus;
+        private Text cheatLabel;
         private Image ammoIcon;
         private RectTransform reloadPopup;
         private CanvasGroup reloadPopupGroup;
@@ -227,10 +229,11 @@ namespace NightmareTeddy.UI
             ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
             ammo.rectTransform.anchoredPosition = new Vector2(17f, reloading ? 5f : 0f);
             reloadStatus.enabled = reloading;
+            cheatLabel.enabled = CheatMode.Enabled;
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)
             {
-                bool owned = arsenal.IsOwned(i);
+                bool owned = arsenal.CanUse(i);
                 bool selected = i == arsenal.CurrentIndex;
                 var slot = arsenal.GetSlot(i).Magazine;
                 // 아직 없는 무기(증강 카드로 얻음): 어둡게, 이름 대신 잠금 표시.
@@ -244,7 +247,7 @@ namespace NightmareTeddy.UI
 
         private void OnWaveStarted(int wave)
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 사격 / R 장전 / 1~4 무기");
+            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 사격 / R 장전 / 1~4·휠 무기");
         }
 
         private void ShowHint(string text)
@@ -285,6 +288,10 @@ namespace NightmareTeddy.UI
             controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
             BuildMagazine(host);
             BuildDashGauge(host);
+            var cheatRect = Place(host, "Cheat mode", TopRight, new Vector2(-6f, -6f), new Vector2(90f, 12f));
+            cheatLabel = Label(cheatRect, "CHEAT MODE (P)", new Color32(255, 214, 64, 255), 10, true);
+            cheatLabel.alignment = TextAnchor.UpperRight;
+            cheatLabel.enabled = CheatMode.Enabled;
             reloadPopup = Place(host, "Reload popup", Vector2.zero, Vector2.zero, new Vector2(30f, 7f));
             reloadPopup.pivot = new Vector2(0.5f, 0f);
             reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();

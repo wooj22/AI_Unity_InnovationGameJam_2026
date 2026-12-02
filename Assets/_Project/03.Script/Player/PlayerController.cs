@@ -86,6 +86,9 @@ namespace NightmareTeddy.Player
             Gun.Tick(dt);
             int slot = Input.WeaponSlotPressed;
             if (slot >= 0 && !Health.IsDead) Gun.Select(slot);
+            int scroll = Input.WeaponScroll;
+            if (scroll != 0 && !Health.IsDead) Gun.SelectNext(scroll);
+            if (Input.CheatPressed) CheatMode.Toggle();
             if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             Machine.Current?.Tick(dt);

@@ -12,7 +12,7 @@ namespace NightmareTeddy.Player
         [SerializeField] private InputActionAsset actions;
 
         private InputActionMap map;
-        private InputAction move, sprint, dash, fire, reload, aimPosition;
+        private InputAction move, sprint, dash, fire, reload, aimPosition, weaponScroll, cheat;
         private readonly InputAction[] weaponSlots = new InputAction[4];
         private InputControl<Vector2> lastAimControl;
 
@@ -37,6 +37,20 @@ namespace NightmareTeddy.Player
                 return -1;
             }
         }
+
+        /// <summary>이번 프레임 마우스 휠: 올리면 +1(높은 번호 슬롯), 내리면 -1(낮은 번호 슬롯), 없으면 0.</summary>
+        public int WeaponScroll
+        {
+            get
+            {
+                if (!Enabled || Scripted) return 0;
+                float value = weaponScroll.ReadValue<float>();
+                return value > 0.01f ? 1 : value < -0.01f ? -1 : 0;
+            }
+        }
+
+        /// <summary>P: 치트 모드 켜기/끄기 (테스트용).</summary>
+        public bool CheatPressed => Enabled && !Scripted && cheat.WasPressedThisFrame();
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
@@ -104,6 +118,8 @@ namespace NightmareTeddy.Player
             reload = map.FindAction("Reload", true);
             for (int i = 0; i < weaponSlots.Length; i++)
                 weaponSlots[i] = map.FindAction($"Weapon{i + 1}", true);
+            weaponScroll = map.FindAction("WeaponScroll", true);
+            cheat = map.FindAction("Cheat", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
         }
