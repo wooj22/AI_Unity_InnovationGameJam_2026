@@ -40,6 +40,9 @@ namespace NightmareTeddy.Editor
             ("fx_debris_", 8, 0.5f),
             ("fx_floor_", 16, 0.5f),
             ("ui_door_arrow", 16, 0.5f),
+            // 바닥 장식 (문서 14 §4). 레일은 바닥에 깔리는 32x16 데칼이라 중앙 피벗.
+            ("deco_rail", 32, 0.5f),
+            ("deco_", 32, 0f),
         };
 
         [MenuItem("Nightmare Teddy/Art/Slice All Character Strips")]
