@@ -58,7 +58,7 @@ busy 팀은 건너뛴다. idle 팀은 STATUS.md와 MESSAGE_BUS의 그 팀 관련
 ## 절차 D: 세션 교대
 
 1. 그 팀에 `[운영 팀장] 교대 — HANDOFF.md·STATUS.md 쓰고 커밋 후 멈춤`을 보낸다 (이미 썼으면 생략).
-2. 팀이 idle이 되고 HANDOFF.md가 갱신된 걸 확인한 뒤 `mcp__ccd_session_mgmt__clear_session`으로 비운다. (우정이 12/02에 교대 방식을 승인하기 전에는 clear하지 않고 우정에게 묻는다.)
+2. 팀이 idle이 되고 HANDOFF.md가 갱신된 걸 확인한 뒤 `mcp__ccd_session_mgmt__clear_session`으로 비운다. (12/02 우정 승인. 운영이 시작하지 않은 세션은 비울 수 없으므로 새 세션을 시작하고 README 세션 표의 id를 바꾼다.)
 3. SendMessage: `[운영 팀장] 재개 — harness/README.md의 "세션 시작" 순서대로 읽고 TASK_QUEUE의 다음 작업을 이어서 해.`
 4. 운영 총괄자 세션 자신도 길어지면 자기 HANDOFF.md를 쓰고 우정에게 비워 달라고 한다(스스로 비우지 않는다).
 

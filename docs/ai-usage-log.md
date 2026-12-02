@@ -101,3 +101,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 14:37 | Claude Code (Write) | `harness/DECISIONS.md` |
 | 2026-12-02 14:37 | Claude Code (Write) | `harness/MESSAGE_BUS.jsonl` |
 | 2026-12-02 14:38 | Claude Code (Write) | `harness/agents/operations/STATUS.md` |
+| 2026-12-02 14:40 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
