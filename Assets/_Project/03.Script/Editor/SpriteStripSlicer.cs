@@ -13,7 +13,7 @@ namespace NightmareTeddy.Editor
     /// </summary>
     public static class SpriteStripSlicer
     {
-        private const string ArtRoot = "Assets/_Project/Art";
+        private const string ArtRoot = "Assets/_Project/05.Art";
 
         // 벽 타일·출구 문 피벗: 32x48 이미지의 아래 32x16 바닥 마름모 중심 (16, 8)px = (0.5, 8/48). 문은 이 점이 NE 벽 밑선 위의 문 가운데다.
         private const float WallPivotY = 8f / 48f;

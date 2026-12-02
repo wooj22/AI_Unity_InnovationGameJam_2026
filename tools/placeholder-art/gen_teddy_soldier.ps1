@@ -126,7 +126,7 @@ $teddyAnims = [ordered]@{
     wing   = @(@{handDx = 2; sawLen = 9 }, @{handDx = 4; sawLen = 9; spark = 4 }, @{handDx = 4; sawLen = 9; spark = 6 }, @{handDx = 3; sawLen = 9; spark = 2 })
     hurt   = @(@{lean = -2; tint = @('#FFFFFF', 0.7) }, @{lean = -2; tint = @('#FF4040', 0.4) })
 }
-$playerDir = Join-Path $Root 'Assets/_Project/Art/Player'
+$playerDir = Join-Path $Root 'Assets/_Project/05.Art/Player'
 foreach ($dir in 'SE', 'NE') {
     foreach ($name in $teddyAnims.Keys) {
         $frames = @($teddyAnims[$name] | ForEach-Object { Draw-Teddy $dir $_ })
@@ -170,7 +170,7 @@ function Draw-Soldier($dir, $o, $main, $dark, $battery) {
     return $f.bmp
 }
 $soldierWalk = @(@{leg = 1 }, @{leg = 0; bob = 1 }, @{leg = -1 }, @{leg = 0; bob = 1 })
-$enemyDir = Join-Path $Root 'Assets/_Project/Art/Enemies'
+$enemyDir = Join-Path $Root 'Assets/_Project/05.Art/Enemies'
 foreach ($dir in 'SE', 'NE') {
     Save-Strip @($soldierWalk | ForEach-Object { Draw-Soldier $dir $_ '#D23C2C' '#9E2A20' }) (Join-Path $enemyDir "soldier_red_walk_$dir.png")
     Save-Strip @($soldierWalk | ForEach-Object { Draw-Soldier $dir $_ "#3D6FC4" "#2C5296" 1 }) (Join-Path $enemyDir "soldier_blue_walk_$dir.png")
