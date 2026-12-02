@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -11,12 +11,12 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Enemy
+  - EnemyContact
+  - Wall
+  - Pickup
+  - Trigger
   - 
   - 
   - 
@@ -38,6 +38,24 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Floor
+    uniqueID: 1776489660
+    locked: 0
+  - name: Decal
+    uniqueID: 3920521811
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Actors
+    uniqueID: 2858360452
+    locked: 0
+  - name: Effects
+    uniqueID: 3978276016
+    locked: 0
+  - name: UI
+    uniqueID: 3204161548
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

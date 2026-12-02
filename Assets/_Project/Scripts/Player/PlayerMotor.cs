@@ -1,0 +1,48 @@
+using UnityEngine;
+
+namespace NightmareTeddy.Player
+{
+    /// <summary>Rigidbody2D 속도 지정 (문서 03). 이동 수치는 여기 인스펙터에서 조정한다.</summary>
+    [RequireComponent(typeof(Rigidbody2D))]
+    public class PlayerMotor : MonoBehaviour
+    {
+        [Header("이동 (유닛/초)")]
+        [SerializeField] private float walkSpeed = 3.5f;
+        [SerializeField] private float runSpeed = 5.5f;
+
+        [Header("대시")]
+        [SerializeField] private float dashSpeed = 12f;
+        [SerializeField] private float dashDuration = 0.15f;
+        [SerializeField] private float dashInvulnerability = 0.2f;
+        [SerializeField] private float dashCooldown = 0.5f;
+
+        private Rigidbody2D body;
+        private float dashReadyTime;
+
+        public float DashDuration => dashDuration;
+        public float DashInvulnerability => dashInvulnerability;
+        public bool CanDash => Time.time >= dashReadyTime;
+
+        private void Awake()
+        {
+            body = GetComponent<Rigidbody2D>();
+            body.gravityScale = 0f;
+            body.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+
+        /// <summary>direction은 8방향 단위 벡터 (Direction8.SnapInput).</summary>
+        public void Move(Vector2 direction, bool running) =>
+            body.linearVelocity = direction * (running ? runSpeed : walkSpeed);
+
+        public void Dash(Vector2 direction) => body.linearVelocity = direction * dashSpeed;
+
+        /// <summary>대시 종료 시점부터 쿨타임.</summary>
+        public void EndDash()
+        {
+            dashReadyTime = Time.time + dashCooldown;
+            Stop();
+        }
+
+        public void Stop() => body.linearVelocity = Vector2.zero;
+    }
+}

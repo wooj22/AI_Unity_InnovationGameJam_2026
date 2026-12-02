@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1f2056173e566b4795cec1a78c989c3, type: 3}
+  m_Name: ViewConfig
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.ViewConfig
+  projection: 0
+  directionMode: 0
+  diagonalAngle: 26.57
+  groundYScale: 0.5
