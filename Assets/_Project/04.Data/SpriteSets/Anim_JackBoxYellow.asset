@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_JackBoxYellow
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  clips:
+  - name: aim
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: -688432376571032287, guid: 031d40a4f03a858479a9a291e24bcf6c, type: 3}
+    - {fileID: 8445365130682488482, guid: 031d40a4f03a858479a9a291e24bcf6c, type: 3}
+    ne:
+    - {fileID: -1919069958217652389, guid: d1ed5d5c85742c9439e78482a0353991, type: 3}
+    - {fileID: -3265692528646967178, guid: d1ed5d5c85742c9439e78482a0353991, type: 3}
+  - name: dash
+    fps: 10
+    loop: 0
+    se:
+    - {fileID: 4116217642165589263, guid: 12e9de9270e661a409ba6ab9b8c3a71f, type: 3}
+    - {fileID: -8698538233147424849, guid: 12e9de9270e661a409ba6ab9b8c3a71f, type: 3}
+    ne:
+    - {fileID: 7743366081991612925, guid: d4eecf377b3fd8240927082bf3807321, type: 3}
+    - {fileID: -8021846572834845212, guid: d4eecf377b3fd8240927082bf3807321, type: 3}
+  - name: hidden
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: -8758207203931105647, guid: 014143017e2ed4c48875a7739c15566b, type: 3}
+    ne: []
+  - name: pop
+    fps: 10
+    loop: 0
+    se:
+    - {fileID: -2502865387136232026, guid: 4d73c52d453310e45a2a47cf4ba24bd1, type: 3}
+    - {fileID: -3835230385296648253, guid: 4d73c52d453310e45a2a47cf4ba24bd1, type: 3}
+    - {fileID: 2069214354257287600, guid: 4d73c52d453310e45a2a47cf4ba24bd1, type: 3}
+    - {fileID: -7152495600639174146, guid: 4d73c52d453310e45a2a47cf4ba24bd1, type: 3}
+    ne: []
+  - name: rest
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: 3247425164702910407, guid: e7a0f69d64a84b249aa1eed0e5bb2677, type: 3}
+    - {fileID: 9107529775956887582, guid: e7a0f69d64a84b249aa1eed0e5bb2677, type: 3}
+    ne:
+    - {fileID: -8603229286977454929, guid: a3d130e71e0f3d74ea43e457c907fc9b, type: 3}
+    - {fileID: -1992450958178472660, guid: a3d130e71e0f3d74ea43e457c907fc9b, type: 3}

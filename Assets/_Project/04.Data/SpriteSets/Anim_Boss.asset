@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_Boss
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  clips:
+  - name: dead
+    fps: 10
+    loop: 0
+    se:
+    - {fileID: 7067959248924024595, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    - {fileID: -165514977827634615, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    - {fileID: -3323193556693220851, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    - {fileID: 7268598580390950646, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    - {fileID: -3853421956435017619, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    - {fileID: 4754930888876997900, guid: ad93cfb888a12d5499874bad637343e6, type: 3}
+    ne: []
+  - name: summon
+    fps: 10
+    loop: 0
+    se:
+    - {fileID: 8990768821675411811, guid: 1209a311003af644dbfff94322f7e064, type: 3}
+    - {fileID: -49141652089473529, guid: 1209a311003af644dbfff94322f7e064, type: 3}
+    - {fileID: -3746925740460130746, guid: 1209a311003af644dbfff94322f7e064, type: 3}
+    - {fileID: -8362630037069764496, guid: 1209a311003af644dbfff94322f7e064, type: 3}
+    ne: []
+  - name: walk
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: 5140182841623703334, guid: 44a167fdf99c9004fa482ae4f48ea906, type: 3}
+    - {fileID: -566353076662739272, guid: 44a167fdf99c9004fa482ae4f48ea906, type: 3}
+    - {fileID: -7029992654539167611, guid: 44a167fdf99c9004fa482ae4f48ea906, type: 3}
+    - {fileID: -5753524182045195177, guid: 44a167fdf99c9004fa482ae4f48ea906, type: 3}
+    ne:
+    - {fileID: 7104441214657303241, guid: a47e8313c5148904b80366c541cd86bb, type: 3}
+    - {fileID: -8759257397157879979, guid: a47e8313c5148904b80366c541cd86bb, type: 3}
+    - {fileID: -1786361577101719791, guid: a47e8313c5148904b80366c541cd86bb, type: 3}
+    - {fileID: -222235562930919319, guid: a47e8313c5148904b80366c541cd86bb, type: 3}

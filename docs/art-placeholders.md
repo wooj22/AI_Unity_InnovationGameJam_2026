@@ -38,6 +38,8 @@
 규격 검사는 `ArtSpecValidator.cs`(메뉴 Nightmare Teddy > Art > Validate All Art / Validate _Incoming Only, 결과 `Logs/art-spec-report.txt`)로 한다. 이 표를 바꾸면 그 파일의 `BuildSpecs()`도 같이 고친다.
 슬라이스는 `Assets/_Project/03.Script/Editor/SpriteStripSlicer.cs`(메뉴 Nightmare Teddy > Art > Slice All Character Strips)로 한다. 실제 아트도 같은 규칙(파일명 접두어로 프레임 폭 결정)으로 자르고, 같은 이름의 스프라이트 ID는 유지되므로 애니메이션 클립 참조가 그대로 이어진다.
 
+애니메이션 세트(`04.Data/SpriteSets/Anim_*.asset` 8개, A-01)는 `SpriteAnimationSetBuilder.cs`(메뉴 Nightmare Teddy > Art > Build Animation Sets)가 파일 이름으로 만든다. 실제 아트로 교체하고 슬라이스한 뒤 **이 메뉴를 다시 실행**한다 (GUID·fps·loop 유지, 프레임 수가 바뀌어도 반영).
+
 ## 임시 사운드
 
 노션 개발 기획서 문서 12 기준. AI(Claude)가 `tools/placeholder-art/gen_audio.ps1`(C# 합성기)로 만든 16-bit mono 22050 Hz WAV. 파일 이름 = 문서 12의 id.

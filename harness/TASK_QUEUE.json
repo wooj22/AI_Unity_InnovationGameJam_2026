@@ -16,7 +16,7 @@
     {"id": "D-11", "owner": "development", "order": 11, "milestone": "M3", "title": "사운드 연결 (임시 26개)", "status": "todo", "depends": [], "note": ""},
     {"id": "D-12", "owner": "development", "order": 12, "milestone": "M3", "title": "최종 빌드 (12-03 18:00)", "status": "todo", "depends": [], "note": ""},
 
-    {"id": "A-01", "owner": "art", "order": 1, "milestone": "M2", "title": "애니메이션 세트 에셋 (DirectionalSpriteAnimator가 읽는 이름 규칙대로 몬스터·보스 세트 준비)", "status": "todo", "depends": [], "note": "형식은 MESSAGE_BUS m-005. SpriteAnimationSet.cs가 development에 의해 커밋된 뒤 시작"},
+    {"id": "A-01", "owner": "art", "order": 1, "milestone": "M2", "title": "애니메이션 세트 에셋 (DirectionalSpriteAnimator가 읽는 이름 규칙대로 몬스터·보스 세트 준비)", "status": "done", "depends": [], "note": "SpriteAnimationSetBuilder.cs, 메뉴 Nightmare Teddy > Art > Build Animation Sets → 04.Data/SpriteSets/Anim_*.asset 8개. 혜빈 교체 후 재실행(GUID·fps·loop 유지)"},
     {"id": "A-02", "owner": "art", "order": 2, "milestone": "M2", "title": "방 타일맵 깔기 (방 1부터, 마름모 바닥 + 뒷벽 2면)", "status": "todo", "depends": [], "note": "씬은 development와 동시에 고치지 않는다 — STATUS에 씬 사용 표시"},
     {"id": "A-03", "owner": "art", "order": 3, "milestone": "M2", "title": "혜빈 리소스 검증 도구 (크기·프레임 수·파일 이름을 art-placeholders 규격과 비교, 에디터 메뉴)", "status": "done", "depends": [], "note": "ArtSpecValidator.cs, 메뉴 Nightmare Teddy > Art > Validate. 현재 119개 OK, 불량 5종 검출 확인"},
     {"id": "A-04", "owner": "art", "order": 4, "milestone": "M2", "title": "혜빈 리소스 교체 (origin/bin 새 커밋이 올 때마다)", "status": "blocked", "depends": [], "note": "origin/bin 있음, woo 대비 새 커밋 0건 (12/02)"},

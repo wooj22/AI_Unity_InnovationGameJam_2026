@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_SoldierRed
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  clips:
+  - name: walk
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: -1489609717050294562, guid: 2c869bf7dafa7884aa2472e1441ad0b0, type: 3}
+    - {fileID: 8184012377587819542, guid: 2c869bf7dafa7884aa2472e1441ad0b0, type: 3}
+    - {fileID: -1490063296282819206, guid: 2c869bf7dafa7884aa2472e1441ad0b0, type: 3}
+    - {fileID: 8901719948892272681, guid: 2c869bf7dafa7884aa2472e1441ad0b0, type: 3}
+    ne:
+    - {fileID: -7859683142813336482, guid: 9f325c9f2ed79e34bb007f65a0d7e7ea, type: 3}
+    - {fileID: 323610719989464048, guid: 9f325c9f2ed79e34bb007f65a0d7e7ea, type: 3}
+    - {fileID: 2156305057654190496, guid: 9f325c9f2ed79e34bb007f65a0d7e7ea, type: 3}
+    - {fileID: -9094422774781907550, guid: 9f325c9f2ed79e34bb007f65a0d7e7ea, type: 3}

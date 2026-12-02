@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_SoldierBlue
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  clips:
+  - name: walk
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: 8519468214442499126, guid: f9ba87bd3c910c146a3d3db77920aa42, type: 3}
+    - {fileID: 8764011880931929678, guid: f9ba87bd3c910c146a3d3db77920aa42, type: 3}
+    - {fileID: -5490367486510343918, guid: f9ba87bd3c910c146a3d3db77920aa42, type: 3}
+    - {fileID: 405786804905207575, guid: f9ba87bd3c910c146a3d3db77920aa42, type: 3}
+    ne:
+    - {fileID: 340173061623843603, guid: 071baf8cee908b64eac9fe894d9a0bb2, type: 3}
+    - {fileID: -402508086404646865, guid: 071baf8cee908b64eac9fe894d9a0bb2, type: 3}
+    - {fileID: -3075420382687871506, guid: 071baf8cee908b64eac9fe894d9a0bb2, type: 3}
+    - {fileID: -8159700360566534101, guid: 071baf8cee908b64eac9fe894d9a0bb2, type: 3}

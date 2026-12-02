@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_DollWhite
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  clips:
+  - name: walk
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: -1039345072128205430, guid: 8d615a6e5a674034b9fd0fd00b0e5427, type: 3}
+    - {fileID: 1410965680220490666, guid: 8d615a6e5a674034b9fd0fd00b0e5427, type: 3}
+    - {fileID: 4812649215481163235, guid: 8d615a6e5a674034b9fd0fd00b0e5427, type: 3}
+    - {fileID: 7876275330249752616, guid: 8d615a6e5a674034b9fd0fd00b0e5427, type: 3}
+    ne:
+    - {fileID: 6636766628870701073, guid: cf762ee895bd8f249bc657e0b32f6a69, type: 3}
+    - {fileID: 8625249479800894180, guid: cf762ee895bd8f249bc657e0b32f6a69, type: 3}
+    - {fileID: 8576014568477306739, guid: cf762ee895bd8f249bc657e0b32f6a69, type: 3}
+    - {fileID: -1993549488913956783, guid: cf762ee895bd8f249bc657e0b32f6a69, type: 3}
