@@ -62,6 +62,7 @@ Claude, Codex, Gemini 등 어떤 AI든 이 폴더의 문서를 읽으면 같은 
 - 승인·결정이 필요하면 **우정이 아니라 운영 팀장에게** 묻는다 (질문 한 문장 + 선택지 + 추천안). 운영 팀장이 바로 결정해 `[운영 팀장 대리 결정]`으로 답하고 [proxy-decisions.md](proxy-decisions.md)에 남긴다.
 - 기획 내용 질문은 여전히 기획 팀장에게, 구현 방식 질문은 개발 팀장에게 한다. 기획 팀장이 우정에게 올리던 결정도 운영 팀장에게 올린다.
 - 유니티 에디터 작업(메뉴 실행, 슬라이스, 콘솔 확인)이 Unity MCP 문제로 안 되면 운영 팀장에게 요청한다. 운영 팀장 세션은 Unity MCP가 연결돼 있다.
+  - Unity MCP가 "Unity not detected (no fresh discovery files found)"를 내면 대개 에디터가 백그라운드에서 멈춘 것이다. PowerShell `(New-Object -ComObject WScript.Shell).AppActivate(<Unity 프로세스 id>)`로 Unity 창을 앞으로 가져오면 복구된다. MCP는 한 번에 한 세션만 쓰고, 다 쓰면 다른 세션에 넘긴다.
 - 운영 팀장이 우정을 부를 때는 알림(PushNotification)을 한 번 보내고, 답을 기다리는 동안 그 일과 무관한 작업을 계속 시킨다.
 - 우정만 결정 (운영 팀장도 대신 결정하지 않는 것):
   - main / Dev_Main 병합·푸시
