@@ -101,6 +101,11 @@ namespace NightmareTeddy.Enemies
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            }
             TryGetComponent(out ambush);
             shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
@@ -239,6 +244,7 @@ namespace NightmareTeddy.Enemies
         private void LateUpdate()
         {
             if (spriteRenderer == null) return;
+            spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             UpdateHitFlash();
             if (directionalSprite != null)
             {

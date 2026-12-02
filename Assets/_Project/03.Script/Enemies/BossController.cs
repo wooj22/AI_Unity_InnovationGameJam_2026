@@ -43,6 +43,7 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private RoomHud hud;
         [SerializeField] private Transform[] summonPoints;
         [SerializeField] private SummonRound[] rounds;
+        [SerializeField, Min(0.1f)] private float railFootRadius = 0.8f;
 
         [Header("타이밍 (문서 07 §7-2·7-3)")]
         [SerializeField] private float introTime = 1.5f;
@@ -102,6 +103,8 @@ namespace NightmareTeddy.Enemies
         private readonly List<Vector2> summonPositions = new List<Vector2>();
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
+        private CircleCollider2D railFeet;
+        private bool railBlocking;
         private DropShadow shadow;
         private BossArena arena;
         private BossPatternEffects.Smoke smoke;
@@ -120,11 +123,26 @@ namespace NightmareTeddy.Enemies
         private float Speed => InPhase2 ? phase2Speed : data.moveSpeed;
         private float Interval => InPhase2 ? phase2Interval : summonInterval;
         private bool ContactActive => Current == State.Chase || Current == State.Summon;
+        internal CircleCollider2D RailFeet => railFeet;
+        internal Vector2 RailFootCenter => body.position;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            }
+            var feet = new GameObject("Boss rail feet") { layer = LayerMask.NameToLayer("BossRailFeet") };
+            feet.transform.SetParent(transform, false);
+            railFeet = feet.AddComponent<CircleCollider2D>();
+            railFeet.radius = railFootRadius;
+            railFeet.includeLayers = LayerMask.GetMask("Player");
+            railFeet.excludeLayers = ~railFeet.includeLayers.value;
+            railFeet.layerOverridePriority = 10;
+            railFeet.enabled = false;
             shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -187,6 +205,11 @@ namespace NightmareTeddy.Enemies
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
+
+        private void LateUpdate()
+        {
+            if (spriteRenderer != null) spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+        }
 
         /// <summary>테스트에서 직접 부를 수 있게 분리.</summary>
         public void Step(float dt)
@@ -257,7 +280,14 @@ namespace NightmareTeddy.Enemies
             Current = next;
             stateTime = 0f;
             animTime = 0f;
+            railFeet.enabled = railBlocking && ContactActive;
             // TODO D-11: Summon 진입 시 sfx_boss_summon
+        }
+
+        internal void SetRailBlocking(bool value)
+        {
+            railBlocking = value;
+            railFeet.enabled = railBlocking && ContactActive;
         }
 
         private void SummonRoundNow()
@@ -381,7 +411,8 @@ namespace NightmareTeddy.Enemies
         {
             if (!ContactActive) return;
             Health = Mathf.Max(0f, Health - info.Amount);
-            Flash(Color.white, hitFlashTime);
+            bool railHit = info.Kind == AttackKind.Rail;
+            Flash(railHit ? new Color32(154, 242, 221, 255) : Color.white, railHit ? 0.035f : hitFlashTime);
             OnHealthChanged?.Invoke(Health, MaxHealth);
 
             Vector2 dir = Direction8.ToScreen(info.KnockbackDirection).normalized;
@@ -390,7 +421,7 @@ namespace NightmareTeddy.Enemies
                 deathRoutine = StartCoroutine(Die(dir));
                 return;
             }
-            effects?.Hit(transform.position, dir, false);
+            if (!railHit) effects?.Hit(transform.position, dir, false);
 
             if (!InPhase2 && Health <= MaxHealth * phase2Ratio)
             {

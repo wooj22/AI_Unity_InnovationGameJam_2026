@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
 using NightmareTeddy.Enemies;
+using NightmareTeddy.Effects;
 using UnityEngine;
 
 namespace NightmareTeddy.Player
@@ -17,13 +18,22 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(0.01f)] private float deployTime = 0.35f;
         [SerializeField, Min(0.01f)] private float retractTime = 0.28f;
 
+        [Header("보스 발밑 충돌")]
+        [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.05f;
+        [SerializeField, Min(0f)] private float bossRecoilSpeed = 4.5f;
+        private const float BossContactSkin = 0.015f;
+
         private readonly HashSet<IDamageable> struck = new HashSet<IDamageable>();
         private readonly List<RaycastHit2D> sweepHits = new List<RaycastHit2D>(16);
         private readonly List<Collider2D> overlaps = new List<Collider2D>(16);
         private ContactFilter2D enemyFilter;
+        private ContactFilter2D bossFeetFilter;
         private Rigidbody2D body;
         private CircleCollider2D feet;
         private PlayerMotor motor;
+        private CombatEffects effects;
+        private BossController railBoss;
+        private double nextBossImpact;
         private Vector2 previousCenter;
         private float driveLeft;
         private float cooldownLeft;
@@ -43,8 +53,11 @@ namespace NightmareTeddy.Player
             body = GetComponent<Rigidbody2D>();
             feet = GetComponent<CircleCollider2D>();
             motor = GetComponent<PlayerMotor>();
+            effects = GetComponent<CombatEffects>();
             enemyFilter = new ContactFilter2D { useTriggers = false };
             enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
+            bossFeetFilter = new ContactFilter2D { useTriggers = false };
+            bossFeetFilter.SetLayerMask(LayerMask.GetMask("BossRailFeet"));
         }
 
         public void TickCooldown(float dt) => cooldownLeft = Mathf.Max(0f, cooldownLeft - dt);
@@ -68,13 +81,16 @@ namespace NightmareTeddy.Player
         {
             previousCenter = FootCenter();
             Driving = true;
+            railBoss = FindAnyObjectByType<BossController>();
+            if (railBoss != null) railBoss.SetRailBlocking(true);
         }
 
         public void FixedDrive(Vector2 direction, float dt)
         {
             HitAlongTravel(direction);
             float time = Mathf.Min(driveLeft, dt);
-            motor.MoveRaw(direction * (motor.RunSpeed * runSpeedMultiplier * time / dt));
+            Vector2 velocity = direction * (motor.RunSpeed * runSpeedMultiplier * time / dt);
+            motor.MoveRaw(ResolveBossContact(velocity, dt));
             driveLeft -= time;
         }
 
@@ -82,6 +98,7 @@ namespace NightmareTeddy.Player
         {
             if (Driving) HitAlongTravel(Vector2.zero);
             Driving = false;
+            ReleaseBossBlocker();
             motor.MoveRaw(Vector2.zero);
         }
 
@@ -89,6 +106,7 @@ namespace NightmareTeddy.Player
         {
             if (!Engaged) return;
             Driving = Engaged = false;
+            ReleaseBossBlocker();
             Deployment = 0f;
             cooldownLeft = cooldown;
             struck.Clear();
@@ -96,6 +114,67 @@ namespace NightmareTeddy.Player
         }
 
         private Vector2 FootCenter() => body.position + (Vector2)transform.TransformVector(feet.offset);
+
+        private void OnDisable() => ReleaseBossBlocker();
+
+        private void ReleaseBossBlocker()
+        {
+            if (railBoss != null) railBoss.SetRailBlocking(false);
+            railBoss = null;
+            nextBossImpact = 0;
+        }
+
+        private Vector2 ResolveBossContact(Vector2 velocity, float dt)
+        {
+            if (railBoss == null || !railBoss.RailFeet.isActiveAndEnabled) return velocity;
+
+            var blocker = railBoss.RailFeet;
+            Vector2 center = FootCenter();
+            Vector2 bossCenter = railBoss.RailFootCenter;
+            Vector2 offset = center - bossCenter;
+            float radius = feet.bounds.extents.x;
+            float bossRadius = blocker.bounds.extents.x;
+            float gap = offset.magnitude - radius - bossRadius;
+            Vector2 away = offset.sqrMagnitude > 0.000001f ? offset.normalized
+                : velocity.sqrMagnitude > 0.000001f ? -velocity.normalized : Vector2.down;
+            float stopDistance = 0f;
+
+            if (gap > BossContactSkin)
+            {
+                float travel = velocity.magnitude * dt;
+                if (gap > travel + BossContactSkin) return velocity;
+                Physics2D.CircleCast(center, radius, velocity.normalized, bossFeetFilter, sweepHits, travel + BossContactSkin);
+                RaycastHit2D hit = default;
+                foreach (var result in sweepHits)
+                {
+                    if (result.collider != blocker) continue;
+                    hit = result;
+                    break;
+                }
+                if (hit.collider == null) return velocity;
+                away = hit.normal;
+                stopDistance = Mathf.Max(0f, hit.distance - BossContactSkin);
+            }
+            else if (gap >= -BossContactSkin && Vector2.Dot(velocity - blocker.attachedRigidbody.linearVelocity, away) >= 0f)
+            {
+                return velocity;
+            }
+
+            double now = Time.fixedTimeAsDouble;
+            const double fixedTimeTolerance = 0.0001;
+            if (now + fixedTimeTolerance >= nextBossImpact)
+            {
+                // Carry forward the fractional step on sustained contact (0.05s is not a multiple of 0.02s).
+                double due = nextBossImpact > now - dt - fixedTimeTolerance ? nextBossImpact : now;
+                nextBossImpact = due + bossImpactInterval;
+                railBoss.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail));
+                effects?.RailBossImpact(bossCenter + away * bossRadius, away);
+                return away * bossRecoilSpeed;
+            }
+
+            if (stopDistance > 0f) return Vector2.ClampMagnitude(velocity, stopDistance / dt);
+            return velocity - away * Mathf.Min(0f, Vector2.Dot(velocity, away));
+        }
 
         private void HitAlongTravel(Vector2 direction)
         {
@@ -118,8 +197,7 @@ namespace NightmareTeddy.Player
             if (hit == null || !hit.isActiveAndEnabled) return;
             var enemy = hit.GetComponentInParent<Enemy>();
             if (enemy != null && (enemy.IsDead || enemy.IsSpawning || enemy.IsCaptured)) return;
-            var boss = hit.GetComponentInParent<BossController>();
-            if (boss != null && boss.Current is not (BossController.State.Chase or BossController.State.Summon)) return;
+            if (hit.GetComponentInParent<BossController>() != null) return;
             var target = hit.GetComponentInParent<IDamageable>();
             if (target == null || !struck.Add(target)) return;
 

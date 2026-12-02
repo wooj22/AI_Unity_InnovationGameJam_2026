@@ -2,6 +2,7 @@ using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
 using NightmareTeddy.Player.States;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Serialization;
 
 namespace NightmareTeddy.Player
@@ -33,11 +34,17 @@ namespace NightmareTeddy.Player
         private bool hasRollPose;
         private Dir8 rollFacing;
         private RailModeVisual railVisual;
+        private SortingGroup actorGroup;
 
         private void Awake()
         {
             controller = GetComponent<PlayerController>();
             afterimage = GetComponent<DashAfterimage>();
+            // The sprite transform is the same ground pivot used by the player and track assembly.
+            if (!spriteRenderer.TryGetComponent(out actorGroup))
+                actorGroup = spriteRenderer.gameObject.AddComponent<SortingGroup>();
+            actorGroup.sortingLayerID = spriteRenderer.sortingLayerID;
+            actorGroup.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             DropShadow.Ensure(gameObject, spriteRenderer);
             restingSprite = spriteRenderer.sprite;
             facing.EightDirectional = animations != null && animations.EightDirectional;
@@ -48,6 +55,7 @@ namespace NightmareTeddy.Player
 
         private void LateUpdate()
         {
+            actorGroup.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             var state = controller?.Machine?.Current;
             Vector2? attackAim = state switch
             {

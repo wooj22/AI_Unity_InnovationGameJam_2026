@@ -119,6 +119,14 @@ namespace NightmareTeddy.Effects
             reloadPaw.sprite = pawSprite;
             reloadPaw.sortingLayerName = "Actors";
             reloadPaw.enabled = false;
+            var actor = GetComponent<NightmareTeddy.Player.PlayerVisual>()?.Renderer;
+            if (actor != null)
+            {
+                // Keep the held weapon and hands in the player's feet-sorted group. Projectiles stay in the world.
+                weapon.transform.SetParent(actor.transform, false);
+                reloadMagazine.transform.SetParent(actor.transform, false);
+                reloadPaw.transform.SetParent(actor.transform, false);
+            }
             fireClip = MakeSound("Gunshot", 0.12f, 81, 112f, 34f);
             reloadStartClip = MakeReloadSound("Reload start", 53, 0.18f, 310f, 36f, 0.45f);
             reloadCompleteClip = MakeReloadSound("Reload complete", 83, 0.10f, 940f, 65f, 0.76f);
@@ -245,6 +253,18 @@ namespace NightmareTeddy.Effects
         {
             PlayCameraShake(Vector2.up, killShakeDistance * 2.6f, killShakeDuration * 2f, HitCameraShake.Priority.Kill);
             CameraZoomPunch.Play(0.1f, 0.66f);
+        }
+
+        internal void RailBossImpact(Vector2 point, Vector2 away)
+        {
+            Vector2 tangent = new Vector2(-away.y, away.x);
+            for (int i = -1; i <= 1; i++)
+            {
+                Vector2 velocity = away * (2.6f + Random.value * 1.2f) + tangent * i * 1.6f;
+                Color color = i == 0 ? new Color32(249, 235, 160, 255) : new Color32(139, 232, 209, 255);
+                Emit(pixel, point, velocity, new Vector2(0.15f, 0.045f), Rotation(velocity).eulerAngles.z,
+                    color, 0.11f, 0.07f, "Effects");
+            }
         }
 
         /// <summary>
@@ -624,6 +644,9 @@ namespace NightmareTeddy.Effects
 
         private void OnDestroy()
         {
+            if (weapon != null) Destroy(weapon.gameObject);
+            if (reloadMagazine != null) Destroy(reloadMagazine.gameObject);
+            if (reloadPaw != null) Destroy(reloadPaw.gameObject);
             if (effectRoot != null) Destroy(effectRoot.gameObject);
             Release(pixel);
             Release(splatter);
