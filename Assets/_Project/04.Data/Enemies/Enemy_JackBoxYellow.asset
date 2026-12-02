@@ -38,4 +38,4 @@ MonoBehaviour:
   chainAimTime: 0.15
   prefab: {fileID: 3937688888976425352, guid: 50c2a50514fdec847bf5795556002422, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  spriteSet: {fileID: 11400000, guid: 9f9f543c09b2aa5448f1879ebe67ba35, type: 2}
+  spriteSet: {fileID: 11400000, guid: aa9202fe30b290847855e6accd21be5a, type: 2}

@@ -40,13 +40,12 @@ namespace NightmareTeddy.Editor
             }
         }
 
-        // 빨강 병정은 원본 그대로. 나머지는 원본 색(병정 빨강, 상자 진홍, 인형 분홍)에서 돌린다.
+        // 기본 타입(빨강 병정, 노랑 상자, 흰 인형)은 원본 스프라이트 색 그대로 (2026-12-03 우정).
+        // 변형 타입만 원본 색(병정 빨강, 상자 진홍, 인형 분홍)에서 돌린다.
         private static readonly Variant[] Variants =
         {
             new Variant("SoldierBlue", "Anim_EnemyModelStage1", 0.60f, 1.0f, 1.15f),
-            new Variant("JackBoxYellow", "Anim_EnemyModelStage2", 0.19f, 1.0f, 1.45f),
             new Variant("JackBoxPurple", "Anim_EnemyModelStage2", -0.17f, 1.0f, 1.15f),
-            new Variant("DollWhite", "Anim_EnemyModelStage3", 0f, 0.12f, 1.35f),
             new Variant("DollGold", "Anim_EnemyModelStage3", 0.22f, 1.15f, 1.2f),
         };
 

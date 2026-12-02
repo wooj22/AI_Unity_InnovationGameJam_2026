@@ -63,7 +63,7 @@
 | 도자기 인형 | 흰색 | 느리고 단단하게 곧장 추적(속도 1.2) |
 | 도자기 인형 | 금색 | **순간이동**: 천천히 걷다가(1.0) 3초마다 0.4초 깜빡이며 예고 후 플레이어 쪽 8방향으로 최대 2유닛 순간이동(1유닛 남김, 벽 앞에서 멈춤). 체력 12 |
 
-- 색 구분: 원본 8방향 모델이 진한 빨강·분홍이라 곱하기 색(`tint`)으로는 바꿀 수 없어, `Editor/EnemyColorVariantBaker`(메뉴 Nightmare Teddy > Bake Enemy Color Variants)가 HSV를 바꾼 사본을 `05.Art/Enemies/Variants/`와 `Anim_EnemyModel_<타입>`으로 굽고 EnemyData에 꽂는다. 빨강 병정만 원본 색. 색 값은 그 스크립트의 Variants 표에서 조정해 다시 굽는다.
+- 색 구분: 원본 8방향 모델이 진한 빨강·분홍이라 곱하기 색(`tint`)으로는 바꿀 수 없어, `Editor/EnemyColorVariantBaker`(메뉴 Nightmare Teddy > Bake Enemy Color Variants)가 HSV를 바꾼 사본을 `05.Art/Enemies/Variants/`와 `Anim_EnemyModel_<타입>`으로 굽고 EnemyData에 꽂는다. 기본 타입(빨강 병정, 노랑 상자, 흰 인형)은 원본 스프라이트 색 그대로이고, 변형 타입(파랑 병정, 보라 상자, 금색 인형)만 색을 바꾼다 (우정, 2026-12-03). 색 값은 그 스크립트의 Variants 표에서 조정해 다시 굽는다.
 - 패턴 수치는 `EnemyData`(movePattern·patternInterval·windUp/sprint·blink, dashCount·chainAimTime)에서, 예고 연출(떨림 폭·깜빡임)은 `ChaseMover` 인스펙터에서 조정한다.
 
 - 보스 1: 악몽의 장난감 왕. 몸통 데미지 + 일정 시간마다 부하 소환. 체력 50% 이하에서 소환 간격 단축.
