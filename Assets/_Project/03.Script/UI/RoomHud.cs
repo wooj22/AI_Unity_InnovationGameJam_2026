@@ -11,7 +11,6 @@ namespace NightmareTeddy.UI
     [RequireComponent(typeof(RoomController))]
     public sealed class RoomHud : MonoBehaviour
     {
-        private const float HintDuration = 4f;
         private const int DashDialSize = 32;
         // 하단 중앙 배치: [무기 슬롯 1~4] | 중앙 | [현재 무기·탄창] [대시 쿨타임]
         private const float CenterGap = 4f;
@@ -67,7 +66,8 @@ namespace NightmareTeddy.UI
         private Sprite dashRingSprite;
         private Sprite dashIconSprite;
         private CanvasGroup banner;
-        private Text hint;
+        private RectTransform magazinePanel;
+        private RectTransform dashPlate;
         private Text ammo;
         private Text reloadStatus;
         private Text cheatLabel;
@@ -82,7 +82,6 @@ namespace NightmareTeddy.UI
         private int lastHealth;
         private float damageFlashUntil;
         private float bannerUntil;
-        private float hintUntil;
         private float controlsBottom;
 
         public BossHealthBar BossBar { get; private set; }
@@ -113,7 +112,15 @@ namespace NightmareTeddy.UI
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
             player.DashBlockedByReload += ShowReloadPopup;
-            room.OnWaveStarted += OnWaveStarted;
+
+            // Stage 1 조작 튜토리얼: 팝업을 하나씩 띄우고 관련 HUD 요소까지 선을 잇는다.
+            if (room.RoomIndex == 1 && ControlsTutorial.Pending)
+            {
+                var tutorial = gameObject.AddComponent<ControlsTutorial>();
+                tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
+                    dashPlate, magazinePanel);
+                tutorial.Begin();
+            }
         }
 
         /// <summary>장전 중 대시를 눌렀을 때도 '장전중'을 띄워 대시가 안 나가는 이유를 알린다.</summary>
@@ -140,7 +147,6 @@ namespace NightmareTeddy.UI
                 for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed -= UpdateAmmo;
                 arsenal.WeaponChanged -= UpdateAmmo;
             }
-            room.OnWaveStarted -= OnWaveStarted;
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
             DestroyGeneratedSprite(dashPlateSprite);
@@ -218,7 +224,6 @@ namespace NightmareTeddy.UI
         private void OnEntered()
         {
             if (banner != null) bannerUntil = Time.unscaledTime + 2.8f;
-            if (room.RoomIndex == 1) ShowHint("WASD 이동 / Shift 달리기 / Space 대시");
         }
 
         private void UpdateAmmo()
@@ -245,18 +250,6 @@ namespace NightmareTeddy.UI
             }
         }
 
-        private void OnWaveStarted(int wave)
-        {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 사격 / R 장전 / 1~4·휠 무기");
-        }
-
-        private void ShowHint(string text)
-        {
-            hint.text = text;
-            hintUntil = Time.unscaledTime + HintDuration;
-            hint.transform.parent.gameObject.SetActive(true);
-        }
-
         private void UpdateMessages(float time)
         {
             if (banner != null)
@@ -264,7 +257,6 @@ namespace NightmareTeddy.UI
                 float left = bannerUntil - time;
                 banner.alpha = Mathf.Clamp01(Mathf.Min((2.8f - left) / 0.3f, left / 0.5f));
             }
-            if (hint != null && time >= hintUntil) hint.transform.parent.gameObject.SetActive(false);
         }
 
         private void Build()
@@ -297,12 +289,6 @@ namespace NightmareTeddy.UI
             reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();
             reloadPopupText = Label(reloadPopup, "장전중", reloadPopupFull, reloadPopupFontSize, true);
             reloadPopup.gameObject.SetActive(false);
-            if (room.RoomIndex == 1)
-            {
-                var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 44), new Vector2(240, 19), Dark);
-                hint = Label(panel.rectTransform, string.Empty, Light, 12, true);
-                panel.gameObject.SetActive(false);
-            }
         }
 
         private void BuildPlayer(RectTransform host)
@@ -348,6 +334,7 @@ namespace NightmareTeddy.UI
         {
             var panel = Picture(host, "Magazine", BottomCenter, new Vector2(CenterGap + MagazineWidth * 0.5f, controlsBottom + 2f),
                 new Vector2(MagazineWidth, 28f), Dark).rectTransform;
+            magazinePanel = panel;
             var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
                 new Vector2(30f, 18f), Trim).rectTransform;
             ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
@@ -390,6 +377,7 @@ namespace NightmareTeddy.UI
 
             var plate = Picture(host, "Dash cooldown", BottomCenter, new Vector2(x, bottom), size, Dark, dashPlateSprite);
             var dial = plate.rectTransform;
+            dashPlate = dial;
             Picture(dial, "Dash ring track", Center, Vector2.zero, size, new Color32(104, 76, 65, 255), dashRingSprite);
             dashFill = Picture(dial, "Dash ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
             dashFill.type = Image.Type.Filled;
