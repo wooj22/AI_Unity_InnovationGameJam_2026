@@ -64,10 +64,11 @@ namespace NightmareTeddy.Player
         {
             Health.Tick(dt);
             Motor.Tick(dt);
-            if (!Input.Enabled || Health.IsDead) Gun.Magazine.CancelReload();
+            bool canReload = Input.Enabled && !Health.IsDead;
+            if (!canReload) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
-            if (!Health.IsDead && Machine.Current != States.Hurt && Input.ReloadPressed)
-                Gun.Magazine.TryStartReload();
+            if (canReload && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
+                Gun.TryStartReload();
             Machine.Current?.Tick(dt);
             Input.EndFrame();
         }

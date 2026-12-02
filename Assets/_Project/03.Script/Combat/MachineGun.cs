@@ -28,6 +28,7 @@ namespace NightmareTeddy.Combat
 
         public float MoveMultiplier => moveMultiplier;
         public WeaponMagazine Magazine => magazine;
+        public Sprite WeaponSprite => effects.WeaponSprite;
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
 
         private void Awake()
@@ -43,6 +44,11 @@ namespace NightmareTeddy.Combat
             magazine.Tick(dt);
             if (cooldown > 0f) cooldown -= dt;
             recoil = Mathf.MoveTowards(recoil, 0f, dt / recoilRecovery);
+        }
+
+        public void TryStartReload()
+        {
+            if (magazine.TryStartReload()) effects.PlayReload();
         }
 
         public void TryFire(Vector2 groundAim)
@@ -76,6 +82,7 @@ namespace NightmareTeddy.Combat
                 wallHit && shotLength > muzzleDistance);
             recoil = 1f;
             recoilDirection = direction;
+            if (magazine.Rounds == 0) TryStartReload();
         }
 
         public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor)

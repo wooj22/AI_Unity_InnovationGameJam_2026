@@ -38,11 +38,12 @@ namespace NightmareTeddy.Combat
             return true;
         }
 
-        public void TryStartReload()
+        public bool TryStartReload()
         {
-            if (IsReloading || Rounds == capacity) return;
+            if (IsReloading || Rounds == capacity) return false;
             reloadRemaining = reloadDuration;
             Changed?.Invoke();
+            return true;
         }
 
         public void Tick(float dt)

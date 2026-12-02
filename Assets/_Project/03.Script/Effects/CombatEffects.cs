@@ -42,8 +42,10 @@ namespace NightmareTeddy.Effects
         private SpriteRenderer weapon;
         private Sprite pixel, splatter, muzzle, weaponSprite;
         private AudioSource audioSource;
-        private AudioClip fireClip, deathClip;
+        private AudioClip fireClip, reloadClip, deathClip;
         private HitCameraShake cameraShake;
+
+        public Sprite WeaponSprite => weaponSprite;
 
         private void Awake()
         {
@@ -61,7 +63,14 @@ namespace NightmareTeddy.Effects
             weapon.sortingLayerName = "Actors";
             weapon.enabled = false;
             fireClip = MakeSound("Gunshot", 0.12f, 81, 112f, 34f);
+            reloadClip = MakeReloadSound();
             deathClip = MakeSound("Death impact", 0.2f, 42, 58f, 20f);
+        }
+
+        public void PlayReload()
+        {
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(reloadClip, soundVolume);
         }
 
         public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor)
@@ -272,6 +281,27 @@ namespace NightmareTeddy.Effects
             return clip;
         }
 
+        private static AudioClip MakeReloadSound()
+        {
+            const int rate = 22050;
+            var samples = new float[rate * 3 / 10];
+            var noise = new System.Random(53);
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float time = (float)i / rate;
+                bool secondClick = time >= 0.14f;
+                float clickTime = secondClick ? time - 0.14f : time;
+                float frequency = secondClick ? 650f : 430f;
+                float metal = Mathf.Sin(2f * Mathf.PI * frequency * clickTime);
+                float rattle = (float)noise.NextDouble() * 2f - 1f;
+                float envelope = Mathf.Min(1f, clickTime * 600f) * Mathf.Exp(-clickTime * 77f);
+                samples[i] = (metal * 0.55f + rattle * 0.35f) * envelope;
+            }
+            var clip = AudioClip.Create("Temporary reload", samples.Length, 1, rate, false);
+            clip.SetData(samples, 0);
+            return clip;
+        }
+
         private void OnDestroy()
         {
             if (effectRoot != null) Destroy(effectRoot.gameObject);
@@ -280,6 +310,7 @@ namespace NightmareTeddy.Effects
             Release(muzzle);
             Release(weaponSprite);
             Destroy(fireClip);
+            Destroy(reloadClip);
             Destroy(deathClip);
         }
 
