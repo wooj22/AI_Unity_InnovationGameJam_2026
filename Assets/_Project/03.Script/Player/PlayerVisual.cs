@@ -23,11 +23,15 @@ namespace NightmareTeddy.Player
         private SpriteAnimationSet.Clip currentClip;
         private string currentClipName;
         private float clipStart;
+        private bool hasFirePose;
+        private bool hasMovingFirePose;
 
         private void Awake()
         {
             controller = GetComponent<PlayerController>();
             restingSprite = spriteRenderer.sprite;
+            hasFirePose = animations != null && animations.Find("fire") != null;
+            hasMovingFirePose = animations != null && animations.Find("fire_walk") != null;
         }
 
         private void LateUpdate()
@@ -45,7 +49,9 @@ namespace NightmareTeddy.Player
             var spriteDirection = Direction8.ToSpriteDir(visualFacing, out bool flipX);
             var clipName = state switch
             {
-                FireState => controller.Input.Move.sqrMagnitude > 0.0001f ? "walk" : "idle",
+                FireState => controller.Input.Move.sqrMagnitude > 0.0001f
+                    ? (hasMovingFirePose ? "fire_walk" : "walk")
+                    : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.Input.SprintHeld ? "run" : "walk",
                 DashState => "dash",
                 HurtState => "hurt",
