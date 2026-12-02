@@ -20,6 +20,9 @@ namespace NightmareTeddy.Player
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
         public bool WantsToFire => Input.FireHeld && Gun.Magazine.CanFire;
+        /// <summary>재장전 중에는 대시와 달리기를 막고 재장전 이동 속도로 걷는다.</summary>
+        public bool IsReloading => Gun.Magazine.IsReloading;
+        public bool IsRunning => Input.SprintHeld && !IsReloading;
 
         private void Awake()
         {
@@ -77,10 +80,10 @@ namespace NightmareTeddy.Player
 
         private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
 
-        /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다.</summary>
+        /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 재장전 중에는 불가.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
         {
-            if (!Input.DashPressed || !Motor.CanDash) return false;
+            if (!Input.DashPressed || !Motor.CanDash || IsReloading) return false;
             States.Dash.SetAttackAim(attackAim);
             Machine.ChangeState(States.Dash);
             return true;

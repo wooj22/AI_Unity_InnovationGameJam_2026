@@ -165,3 +165,11 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 23:10 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
 | 2026-12-02 23:58 | Codex (렌더링·구현·검증) | 우정이 추가한 Enemy_1~3 FBX에서 Stage 1 병정, Stage 2 깜짝 상자, Stage 3 인형의 8방향 스프라이트를 렌더링. 깜짝 상자의 닫힌 모습도 8방향으로 추가. 각 스테이지 Play Mode에서 스폰·방향 선택·상자 드러남 검증 |
 | 2026-12-03 00:11 | Claude Code (Edit) | `AGENTS.md` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponMagazine.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/MoveState.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |

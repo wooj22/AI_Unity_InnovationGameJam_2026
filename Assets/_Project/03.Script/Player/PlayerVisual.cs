@@ -69,7 +69,7 @@ namespace NightmareTeddy.Player
                 FireState => controller.Input.Move.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
-                MoveState => controller.Input.SprintHeld ? "run" : "walk",
+                MoveState => controller.IsRunning ? "run" : "walk",
                 DashState => "dash",
                 HurtState => "hurt",
                 DeadState => "dead",

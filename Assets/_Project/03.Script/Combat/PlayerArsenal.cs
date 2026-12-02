@@ -17,6 +17,10 @@ namespace NightmareTeddy.Combat
         [SerializeField, Min(0f)] private float barrelLength = 0.52f;
         [SerializeField, Min(0f)] private float recoilDistance = 0.115f;
         [SerializeField, Min(0.01f)] private float recoilRecovery = 0.085f;
+        [Header("재장전 애니메이션 (총을 아래로 기울였다가 탄창을 치고 복귀)")]
+        [SerializeField, Range(0f, 90f)] private float reloadTiltAngle = 55f;
+        [SerializeField, Range(0f, 45f)] private float reloadSlapAngle = 14f;
+        [SerializeField, Min(0f)] private float reloadPullBack = 0.1f;
         [SerializeField] private WeaponSpec[] slots = WeaponSpec.DefaultLoadout();
 
         private CombatEffects effects;
@@ -117,8 +121,20 @@ namespace NightmareTeddy.Combat
         public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor)
         {
             Vector2 direction = Direction8.ToScreen(groundAim).normalized;
+            bool flip = direction.x < 0f;
             float kick = recoil * recoilDistance * Mathf.Min(Current.Kick, 2f);
-            effects.ShowWeapon(AimOrigin - recoilDirection * kick, direction, visible, behindActor, Current.Kind);
+            Vector2 point = AimOrigin - recoilDirection * kick;
+            if (Magazine.IsReloading)
+            {
+                float p = Magazine.ReloadProgress;
+                // 0~20% 기울이기, 80~100% 복귀, 55~75% 사이 탄창을 치는 반동.
+                float tilt = Mathf.SmoothStep(0f, 1f, p / 0.2f) * Mathf.SmoothStep(0f, 1f, (1f - p) / 0.2f);
+                float slap = p > 0.55f && p < 0.75f ? Mathf.Sin((p - 0.55f) / 0.2f * Mathf.PI) : 0f;
+                float angle = (reloadTiltAngle * tilt - reloadSlapAngle * slap) * (flip ? 1f : -1f);
+                point -= direction * (reloadPullBack * tilt);
+                direction = Quaternion.Euler(0f, 0f, angle) * direction;
+            }
+            effects.ShowWeapon(point, direction, visible, behindActor, Current.Kind, flip);
         }
     }
 }

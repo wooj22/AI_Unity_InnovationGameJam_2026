@@ -23,8 +23,12 @@ namespace NightmareTeddy.Player.States
             ctx.Facing.UpdateFrom(input);
         }
 
-        public void FixedTick(float dt) =>
-            ctx.Motor.Move(Direction8.SnapInput(ctx.Input.Move), ctx.Input.SprintHeld);
+        public void FixedTick(float dt)
+        {
+            var direction = Direction8.SnapInput(ctx.Input.Move);
+            if (ctx.IsReloading) ctx.Motor.MoveReloading(direction);
+            else ctx.Motor.Move(direction, ctx.IsRunning);
+        }
 
         public void Exit() { }
     }

@@ -88,13 +88,14 @@ namespace NightmareTeddy.Effects
             audioSource.PlayOneShot(completed ? reloadCompleteClip : reloadStartClip, soundVolume);
         }
 
-        public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor, WeaponKind kind)
+        /// <summary>flip은 조준 방향 기준으로 정한다 (재장전으로 총이 돌아가도 뒤집히지 않게).</summary>
+        public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor, WeaponKind kind, bool flip)
         {
             weapon.enabled = visible;
             if (!visible) return;
             weapon.sprite = weaponSprites[Mathf.Clamp((int)kind, 0, weaponSprites.Length - 1)];
             weapon.transform.SetPositionAndRotation(point, Rotation(direction));
-            weapon.flipY = direction.x < 0f;
+            weapon.flipY = flip;
             weapon.sortingOrder = behindActor ? -1 : 1;
         }
 
