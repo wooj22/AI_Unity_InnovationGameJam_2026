@@ -33,7 +33,7 @@ namespace NightmareTeddy.Core
         }
 
         [SerializeField] private string roomName = "1. 성문 입구";
-        [Tooltip("1~4. 방 씬을 바로 재생했을 때 GameSession 방 번호")]
+        [Tooltip("GameSession 방 번호. Castle에서 Stage 1~6, Boss는 7")]
         [SerializeField] private int roomIndex = 1;
         [SerializeField] private Wave[] waves;
         [SerializeField] private ExitDoor exitDoor;
@@ -55,6 +55,7 @@ namespace NightmareTeddy.Core
 
         public string RoomName => roomName;
         public int RoomIndex => roomIndex;
+        public bool IsBossRoom => waves.Length == 0;
         public PlayerHealth Player => player;
         public int WaveIndex { get; private set; } = -1;
         public int Remaining => alive.Count;
@@ -133,7 +134,7 @@ namespace NightmareTeddy.Core
             input.SetEnabled(true);
             OnEntered?.Invoke();
             // The boss encounter starts independently of the ordinary waves.
-            if (waves.Length == 0) yield break;
+            if (IsBossRoom) yield break;
 
             // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
             foreach (var e in waves[0].entries)
@@ -312,7 +313,7 @@ namespace NightmareTeddy.Core
         /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
         private IEnumerator Leave()
         {
-            if (waves.Length > 0 && ExitInterlude != null) yield return ExitInterlude();
+            if (!IsBossRoom && ExitInterlude != null) yield return ExitInterlude();
             GameSession.Health = player.Current;
             GameSession.MagazineRounds = gun.SaveRounds();
             GameSession.WeaponSlot = gun.CurrentIndex;

@@ -297,9 +297,9 @@ namespace NightmareTeddy.UI
                 fallbackFont = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR" }, 12);
             var host = (RectTransform)root.transform;
             BuildPlayer(host);
-            if (room.RoomIndex == 4) BuildBoss(host);
+            if (room.IsBossRoom) BuildBoss(host);
             else BuildBanner(host);
-            controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
+            controlsBottom = room.IsBossRoom ? 42f : 6f;
             BuildMagazine(host);
             BuildDashGauge(host);
             var cheatRect = Place(host, "Cheat mode", TopRight, new Vector2(-6f, -6f), new Vector2(90f, 12f));

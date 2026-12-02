@@ -33,7 +33,7 @@ namespace NightmareTeddy.Core
             public float[] BaseAlpha;
         }
 
-        [Tooltip("Stage 루트. 순서대로 Stage 1, 2, 3, Boss")]
+        [Tooltip("Stage 루트. 순서대로 Stage 1~6, Boss")]
         [SerializeField] private GameObject[] stages;
         [SerializeField] private StageCameraBounds cameraBounds;
         [SerializeField] private PlayerHealth player;
