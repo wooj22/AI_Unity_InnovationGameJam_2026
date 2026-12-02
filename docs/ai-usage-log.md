@@ -91,3 +91,8 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 10:07 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
 | 2026-12-02 10:07 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/IdleState.cs` |
 | 2026-12-02 10:07 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/MoveState.cs` |
+| 2026-12-02 14:22 | Claude Code (Edit) | `Assets/_Project/02.Prefab/Player.prefab` |
+| 2026-12-02 14:22 | Claude Code (Edit) | `Assets/_Project/02.Prefab/Player.prefab` |
+| 2026-12-02 14:24 | Claude Code (Write) | `tools/placeholder-art/gen_deco.ps1` |
+| 2026-12-02 14:26 | Claude Code (Write) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-02 14:26 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |

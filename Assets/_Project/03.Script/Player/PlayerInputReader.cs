@@ -3,7 +3,10 @@ using UnityEngine.InputSystem;
 
 namespace NightmareTeddy.Player
 {
-    /// <summary>Input System 액션을 값으로 노출한다 (문서 02). Player 맵의 Move/Sprint/Dash/Slash/Charge.</summary>
+    /// <summary>
+    /// Input System 액션을 값으로 노출한다 (문서 02). Player 맵의 Move/Sprint/Dash/Slash/Charge.
+    /// Scripted를 켜면 장치 대신 Script* 값을 쓴다 (MCP 시뮬 검증용, 게임에서는 쓰지 않음).
+    /// </summary>
     public class PlayerInputReader : MonoBehaviour
     {
         [SerializeField] private InputActionAsset actions;
@@ -11,12 +14,32 @@ namespace NightmareTeddy.Player
         private InputActionMap map;
         private InputAction move, sprint, dash, slash, charge;
 
-        public Vector2 Move => move.ReadValue<Vector2>();
-        public bool SprintHeld => sprint.IsPressed();
-        public bool DashPressed => dash.WasPressedThisFrame();
-        public bool SlashPressed => slash.WasPressedThisFrame();
-        public bool ChargeHeld => charge.IsPressed();
-        public bool ChargePressed => charge.WasPressedThisFrame();
+        public Vector2 Move => Scripted ? ScriptMove : move.ReadValue<Vector2>();
+        public bool SprintHeld => Scripted ? ScriptSprint : sprint.IsPressed();
+        public bool DashPressed => Scripted ? scriptDashPressed : dash.WasPressedThisFrame();
+        public bool SlashPressed => Scripted ? scriptSlashPressed : slash.WasPressedThisFrame();
+        public bool ChargeHeld => Scripted ? ScriptCharge : charge.IsPressed();
+        public bool ChargePressed => Scripted ? ScriptCharge && !scriptChargeLast : charge.WasPressedThisFrame();
+
+        // ---- 스크립트 입력 (테스트용) ----
+        public bool Scripted { get; set; }
+        public Vector2 ScriptMove { get; set; }
+        public bool ScriptSprint { get; set; }
+        public bool ScriptCharge { get; set; }
+        private bool scriptDashPressed, scriptSlashPressed, scriptChargeLast;
+
+        /// <summary>다음 한 프레임 동안 Space 눌림.</summary>
+        public void ScriptPressDash() => scriptDashPressed = true;
+        /// <summary>다음 한 프레임 동안 좌클릭 눌림.</summary>
+        public void ScriptPressSlash() => scriptSlashPressed = true;
+
+        /// <summary>PlayerController.Tick 끝에 호출: 한 프레임짜리 눌림을 지운다.</summary>
+        public void EndFrame()
+        {
+            scriptDashPressed = false;
+            scriptSlashPressed = false;
+            scriptChargeLast = ScriptCharge;
+        }
 
         private void Awake()
         {

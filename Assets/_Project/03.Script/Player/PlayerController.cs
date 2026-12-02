@@ -49,6 +49,7 @@ namespace NightmareTeddy.Player
             Motor.Tick(dt);
             Combo.Tick(dt);
             Machine.Current?.Tick(dt);
+            Input.EndFrame();
         }
 
         private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
