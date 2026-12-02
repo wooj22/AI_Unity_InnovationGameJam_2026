@@ -10,13 +10,21 @@ namespace NightmareTeddy.Combat
         [SerializeField, Min(0.01f)] private float reloadDuration;
 
         private float reloadRemaining;
+        // 증강 보정. 직렬화하지 않는다 (PlayerArsenal이 방 입장마다 GameSession 값으로 다시 넣는다).
+        private int bonusCapacity;
+        private float reloadScale;
 
-        public int Capacity => capacity;
+        /// <summary>증강 전 기본 탄창 크기.</summary>
+        public int BaseCapacity => capacity;
+        /// <summary>증강 전 기본 장전 시간.</summary>
+        public float BaseReloadDuration => reloadDuration;
+        public int Capacity => capacity + bonusCapacity;
+        public float ReloadDuration => reloadDuration * (reloadScale > 0f ? reloadScale : 1f);
         public int Rounds { get; private set; }
         public bool IsReloading => reloadRemaining > 0f;
         public bool CanFire => Rounds > 0 && !IsReloading;
         /// <summary>장전 진행도 0~1 (장전 중이 아니면 0). 재장전 애니메이션용.</summary>
-        public float ReloadProgress => IsReloading ? 1f - reloadRemaining / reloadDuration : 0f;
+        public float ReloadProgress => IsReloading ? 1f - reloadRemaining / ReloadDuration : 0f;
         public event Action Changed;
 
         public WeaponMagazine(int capacity, float reloadDuration)
@@ -28,7 +36,18 @@ namespace NightmareTeddy.Combat
         public void Reset(int? rounds = null)
         {
             reloadRemaining = 0f;
-            Rounds = Mathf.Clamp(rounds ?? capacity, 0, capacity);
+            Rounds = Mathf.Clamp(rounds ?? Capacity, 0, Capacity);
+            Changed?.Invoke();
+        }
+
+        /// <summary>증강 보정 적용. 탄창이 늘어난 만큼 남은 탄도 더 채운다.</summary>
+        public void SetUpgrades(int extraCapacity, float reloadMultiplier)
+        {
+            extraCapacity = Mathf.Max(0, extraCapacity);
+            int gained = extraCapacity - bonusCapacity;
+            bonusCapacity = extraCapacity;
+            reloadScale = reloadMultiplier;
+            Rounds = Mathf.Clamp(Rounds + Mathf.Max(0, gained), 0, Capacity);
             Changed?.Invoke();
         }
 
@@ -42,8 +61,8 @@ namespace NightmareTeddy.Combat
 
         public bool TryStartReload()
         {
-            if (IsReloading || Rounds == capacity) return false;
-            reloadRemaining = reloadDuration;
+            if (IsReloading || Rounds == Capacity) return false;
+            reloadRemaining = ReloadDuration;
             Changed?.Invoke();
             return true;
         }

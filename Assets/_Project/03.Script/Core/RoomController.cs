@@ -66,6 +66,8 @@ namespace NightmareTeddy.Core
         public event Action<int> OnWaveStarted;
         public event Action OnEntered;
         public event Action OnRoomCleared;
+        /// <summary>문을 지난 뒤 페이드 아웃 전에 끼워 넣는 연출 (증강 카드 선택). 일반 Stage에서만 쓴다.</summary>
+        public Func<IEnumerator> ExitInterlude { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
@@ -108,7 +110,8 @@ namespace NightmareTeddy.Core
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
             player.Set(GameSession.Health);
-            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot);
+            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
+                GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
             StartCoroutine(Run());
         }
 
@@ -282,9 +285,19 @@ namespace NightmareTeddy.Core
             if (leaving || player.IsDead) return;
             leaving = true;
             input.SetEnabled(false);
+            StartCoroutine(Leave());
+        }
+
+        /// <summary>일반 Stage는 페이드 전에 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 방.</summary>
+        private IEnumerator Leave()
+        {
+            if (waves.Length > 0 && ExitInterlude != null) yield return ExitInterlude();
             GameSession.Health = player.Current;
             GameSession.MagazineRounds = gun.SaveRounds();
             GameSession.WeaponSlot = gun.CurrentIndex;
+            GameSession.OwnedWeapons = gun.SaveOwned();
+            GameSession.MagazineUpgrades = gun.MagazineUpgrades;
+            GameSession.ReloadUpgrades = gun.ReloadUpgrades;
             GameSession.RoomIndex = roomIndex + 1;
             SceneFlow.Load(GameSession.CurrentRoomScene);
         }

@@ -26,6 +26,8 @@ namespace NightmareTeddy.UI
         private static readonly Color Trim = new Color32(174, 137, 98, 255);
         private static readonly Color Light = new Color32(255, 230, 176, 255);
         private static readonly Color HealthRed = new Color32(193, 41, 58, 255);
+        private static readonly Color Locked = new Color32(25, 18, 25, 140);
+        private static readonly Color LockedText = new Color32(104, 76, 65, 255);
 
         [SerializeField] private Sprite portrait;
         [SerializeField] private Sprite healthFrame;
@@ -34,8 +36,6 @@ namespace NightmareTeddy.UI
         [SerializeField] private Sprite bossFill;
         [SerializeField] private Sprite bossNameplate;
         [SerializeField] private Font hudFont;
-
-        private RoomController room;
         [Header("'장전중' 머리 위 알림 (장전 중 사격 입력 시)")]
         [Tooltip("플레이어 스프라이트 윗변에서 띄우는 간격 (UI 픽셀). 떠오르기 시작하는 위치도 이 간격 위라 플레이어를 가리지 않는다.")]
         [SerializeField, Min(0f)] private float reloadPopupGap = 4f;
@@ -47,6 +47,8 @@ namespace NightmareTeddy.UI
         [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
         [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
         [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
+
+        private RoomController room;
         private PlayerHealth health;
         private PlayerController player;
         private PlayerArsenal arsenal;
@@ -68,8 +70,6 @@ namespace NightmareTeddy.UI
         private Text ammo;
         private Text reloadStatus;
         private Image ammoIcon;
-        private int lastHealth;
-        private float damageFlashUntil;
         private RectTransform reloadPopup;
         private CanvasGroup reloadPopupGroup;
         private Text reloadPopupText;
@@ -77,6 +77,8 @@ namespace NightmareTeddy.UI
         private bool fireBlocked;
         private SpriteRenderer playerSprite;
         private float playerTop = 1f;
+        private int lastHealth;
+        private float damageFlashUntil;
         private float bannerUntil;
         private float hintUntil;
         private float controlsBottom;
@@ -87,6 +89,10 @@ namespace NightmareTeddy.UI
         {
             room = GetComponent<RoomController>();
             Build();
+            // 스테이지 클리어 보상 카드. 씬을 고치지 않도록 HUD가 붙인다.
+            var picker = GetComponent<AugmentPicker>();
+            if (picker == null) picker = gameObject.AddComponent<AugmentPicker>();
+            picker.Font = hudFont != null ? hudFont : fallbackFont;
         }
 
         private void Start()
@@ -96,14 +102,14 @@ namespace NightmareTeddy.UI
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
             arsenal = player.Gun;
+            var visual = player.GetComponentInChildren<PlayerVisual>();
+            playerSprite = visual != null ? visual.Renderer : null;
             BuildWeaponSlots((RectTransform)canvas.transform);
             UpdateAmmo();
 
             health.OnChanged += SetHealth;
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
-            var visual = player.GetComponentInChildren<PlayerVisual>();
-            playerSprite = visual != null ? visual.Renderer : null;
             room.OnWaveStarted += OnWaveStarted;
         }
 
@@ -157,12 +163,6 @@ namespace NightmareTeddy.UI
             dashFill.fillAmount = progress;
             dashFill.color = progress >= 1f ? Light : Trim;
             dashIcon.color = progress >= 1f ? Light : Trim;
-        }
-
-        private void SetHealth(int current, int max)
-        {
-            healthFill.fillAmount = max > 0 ? (float)current / max : 0f;
-            if (current < lastHealth) damageFlashUntil = Time.unscaledTime + 0.2f;
             UpdateReloadPopup(Time.unscaledTime);
         }
 
@@ -193,6 +193,12 @@ namespace NightmareTeddy.UI
             reloadPopupGroup.alpha = Mathf.Clamp01(t / 0.12f) * Mathf.Clamp01((1f - t) / 0.3f);
             float left = magazine.Capacity > 0 ? (float)magazine.Rounds / magazine.Capacity : 0f;
             reloadPopupText.color = Color.Lerp(reloadPopupEmpty, reloadPopupFull, left);
+        }
+
+        private void SetHealth(int current, int max)
+        {
+            healthFill.fillAmount = max > 0 ? (float)current / max : 0f;
+            if (current < lastHealth) damageFlashUntil = Time.unscaledTime + 0.2f;
             lastHealth = current;
         }
 
@@ -219,11 +225,14 @@ namespace NightmareTeddy.UI
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)
             {
+                bool owned = arsenal.IsOwned(i);
                 bool selected = i == arsenal.CurrentIndex;
                 var slot = arsenal.GetSlot(i).Magazine;
-                slotPlates[i].color = selected ? Trim : Dark;
-                slotLabels[i].color = selected ? Light : Trim;
-                slotAmmo[i].fillAmount = slot.Capacity > 0 ? (float)slot.Rounds / slot.Capacity : 0f;
+                // 아직 없는 무기(증강 카드로 얻음): 어둡게, 이름 대신 잠금 표시.
+                slotPlates[i].color = selected ? Trim : owned ? Dark : Locked;
+                slotLabels[i].text = owned ? $"{i + 1} {arsenal.GetSlot(i).Label}" : $"{i + 1} --";
+                slotLabels[i].color = selected ? Light : owned ? Trim : LockedText;
+                slotAmmo[i].fillAmount = owned && slot.Capacity > 0 ? (float)slot.Rounds / slot.Capacity : 0f;
                 slotAmmo[i].color = slot.Rounds == 0 ? HealthRed : Light;
             }
         }
@@ -271,6 +280,11 @@ namespace NightmareTeddy.UI
             controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
             BuildMagazine(host);
             BuildDashGauge(host);
+            reloadPopup = Place(host, "Reload popup", Vector2.zero, Vector2.zero, new Vector2(30f, 7f));
+            reloadPopup.pivot = new Vector2(0.5f, 0f);
+            reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();
+            reloadPopupText = Label(reloadPopup, "장전중", reloadPopupFull, reloadPopupFontSize, true);
+            reloadPopup.gameObject.SetActive(false);
             if (room.RoomIndex == 1)
             {
                 var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 44), new Vector2(240, 19), Dark);
@@ -280,11 +294,6 @@ namespace NightmareTeddy.UI
         }
 
         private void BuildPlayer(RectTransform host)
-            reloadPopup = Place(host, "Reload popup", Vector2.zero, Vector2.zero, new Vector2(30f, 7f));
-            reloadPopup.pivot = new Vector2(0.5f, 0f);
-            reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();
-            reloadPopupText = Label(reloadPopup, "장전중", reloadPopupFull, reloadPopupFontSize, true);
-            reloadPopup.gameObject.SetActive(false);
         {
             Picture(host, "Teddy portrait", TopLeft, new Vector2(4, -2), new Vector2(36, 36),
                 portrait == null ? Trim : Color.white, portrait);

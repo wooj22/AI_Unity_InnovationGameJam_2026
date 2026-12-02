@@ -28,22 +28,45 @@ namespace NightmareTeddy.Combat
         [Tooltip("앞발이 새 탄창을 들고 출발하는 거리 (탄창 구멍 아래쪽)")]
         [SerializeField, Min(0f)] private float pawReach = 0.38f;
         [SerializeField] private WeaponSpec[] slots = WeaponSpec.DefaultLoadout();
+        [Header("증강 카드 (스테이지 클리어 보상)")]
+        [Tooltip("탄창 늘리기 1회당 모든 무기 기본 탄창에 더하는 비율 (최소 +1발)")]
+        [SerializeField, Range(0.05f, 2f)] private float magazineBonusPerPick = 0.3f;
+        [Tooltip("재장전 시간 줄이기 1회당 곱하는 배율 (0.8 = 20% 단축)")]
+        [SerializeField, Range(0.1f, 0.99f)] private float reloadScalePerPick = 0.8f;
 
+        private bool[] owned;
         private CombatEffects effects;
         private BulletSimulator bullets;
         private float[] cooldowns;
         private float recoil;
         private Vector2 recoilDirection;
+        private bool magazineEjected;
 
         public int SlotCount => slots.Length;
         public int CurrentIndex { get; private set; }
         public WeaponSpec Current => slots[CurrentIndex];
         public WeaponSpec GetSlot(int index) => slots[index];
         public WeaponMagazine Magazine => Current.Magazine;
-        private bool magazineEjected;
         public float MoveMultiplier => Current.MoveMultiplier;
         public Vector2 AimOrigin => (Vector2)transform.position + Vector2.up * barrelHeight;
         public Sprite WeaponSprite => effects.GetWeaponSprite(Current.Kind);
+        public Sprite GetSlotSprite(int index) => effects.GetWeaponSprite(slots[index].Kind);
+        public bool IsOwned(int index) => owned != null && index >= 0 && index < owned.Length && owned[index];
+        public int MagazineUpgrades { get; private set; }
+        public int ReloadUpgrades { get; private set; }
+        public float MagazineBonusPerPick => magazineBonusPerPick;
+        public float ReloadScalePerPick => reloadScalePerPick;
+
+        /// <summary>탄창 늘리기를 level번 받았을 때 그 슬롯의 탄창 크기.</summary>
+        public int CapacityAt(int index, int level)
+        {
+            int baseCapacity = slots[index].Magazine.BaseCapacity;
+            return baseCapacity + Mathf.Max(level, Mathf.RoundToInt(baseCapacity * magazineBonusPerPick * level));
+        }
+
+        /// <summary>재장전 시간 줄이기를 level번 받았을 때 그 슬롯의 장전 시간.</summary>
+        public float ReloadAt(int index, int level) =>
+            slots[index].Magazine.BaseReloadDuration * Mathf.Pow(reloadScalePerPick, level);
 
         /// <summary>선택한 슬롯이 바뀌었을 때 (HUD).</summary>
         public event Action WeaponChanged;
@@ -52,6 +75,8 @@ namespace NightmareTeddy.Combat
         {
             if (slots == null || slots.Length == 0) slots = WeaponSpec.DefaultLoadout();
             foreach (var slot in slots) slot.Magazine.Reset();
+            owned = new bool[slots.Length];
+            owned[0] = true; // 처음에는 AR 한 자루만
             cooldowns = new float[slots.Length];
             effects = GetComponent<CombatEffects>();
             var filter = new ContactFilter2D { useTriggers = false };
@@ -77,19 +102,65 @@ namespace NightmareTeddy.Combat
 
         public void Select(int index)
         {
-            if (index < 0 || index >= slots.Length || index == CurrentIndex) return;
+            if (index < 0 || index >= slots.Length || index == CurrentIndex || !IsOwned(index)) return;
             Magazine.CancelReload();
             CurrentIndex = index;
             WeaponChanged?.Invoke();
         }
 
-        /// <summary>방 입장 시 남은 탄수와 고른 슬롯을 되살린다. rounds가 null이면 모두 가득.</summary>
-        public void Restore(int[] rounds, int selected)
+        /// <summary>
+        /// 방 입장 시 소지 무기·증강·남은 탄수·고른 슬롯을 되살린다.
+        /// rounds가 null이면 모두 가득, ownedSlots가 null이면 AR만 소지.
+        /// </summary>
+        public void Restore(int[] rounds, int selected, bool[] ownedSlots, int magazineUpgrades, int reloadUpgrades)
         {
+            for (int i = 0; i < slots.Length; i++)
+                owned[i] = i == 0 || (ownedSlots != null && i < ownedSlots.Length && ownedSlots[i]);
+            MagazineUpgrades = Mathf.Max(0, magazineUpgrades);
+            ReloadUpgrades = Mathf.Max(0, reloadUpgrades);
+            ApplyUpgrades();
             for (int i = 0; i < slots.Length; i++)
                 slots[i].Magazine.Reset(rounds != null && i < rounds.Length ? rounds[i] : (int?)null);
             CurrentIndex = Mathf.Clamp(selected, 0, slots.Length - 1);
+            if (!IsOwned(CurrentIndex)) CurrentIndex = 0;
             WeaponChanged?.Invoke();
+        }
+
+        public bool[] SaveOwned() => (bool[])owned.Clone();
+
+        /// <summary>증강: 새 무기를 가득 찬 탄창으로 얻는다.</summary>
+        public void Grant(int index)
+        {
+            if (index < 0 || index >= slots.Length || owned[index]) return;
+            owned[index] = true;
+            slots[index].Magazine.Reset();
+            WeaponChanged?.Invoke();
+        }
+
+        /// <summary>증강: 모든 무기 탄창 늘리기. 늘어난 만큼 탄도 채운다.</summary>
+        public void UpgradeMagazine()
+        {
+            MagazineUpgrades++;
+            ApplyUpgrades();
+            WeaponChanged?.Invoke();
+        }
+
+        /// <summary>증강: 모든 무기 재장전 시간 줄이기.</summary>
+        public void UpgradeReload()
+        {
+            ReloadUpgrades++;
+            ApplyUpgrades();
+            WeaponChanged?.Invoke();
+        }
+
+        private void ApplyUpgrades()
+        {
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var magazine = slots[i].Magazine;
+                magazine.SetUpgrades(CapacityAt(i, MagazineUpgrades) - magazine.BaseCapacity,
+                    Mathf.Pow(reloadScalePerPick, ReloadUpgrades));
+            }
         }
 
         public int[] SaveRounds()
@@ -146,13 +217,8 @@ namespace NightmareTeddy.Combat
                 float angle = reloadTiltAngle * tilt + shake - reloadSlapAngle * slap - reloadCockAngle * cock;
                 angle *= flip ? 1f : -1f;
                 point -= direction * (reloadPullBack * tilt);
-                direction = Quaternion.Euler(0f, 0f, angle) * direction;
-            }
-            effects.ShowWeapon(point, direction, visible, behindActor, Current.Kind, flip);
-        }
-    }
-}
                 point += Vector2.down * (reloadDrop * tilt) + Vector2.up * (0.06f * slap);
+                direction = Quaternion.Euler(0f, 0f, angle) * direction;
 
                 // 총 기준 아래쪽 (flipY면 반대쪽 법선).
                 Vector2 down = flip ? new Vector2(-direction.y, direction.x) : new Vector2(direction.y, -direction.x);
@@ -168,8 +234,13 @@ namespace NightmareTeddy.Combat
                 bool pawVisible = visible && p > 0.38f && p < 0.86f;
                 Vector2 paw = well + down * (Mathf.Lerp(pawReach, 0.04f, reach) - 0.05f * slap);
                 effects.ShowReloadPaw(pawVisible, paw, direction, carryingMagazine: p < 0.66f, behindActor, flip);
+            }
             else effects.ShowReloadPaw(false, point, direction, false, behindActor, flip);
+            effects.ShowWeapon(point, direction, visible, behindActor, Current.Kind, flip);
+        }
 
         /// <summary>start~end 구간에서 0→1→0으로 한 번 솟는 값.</summary>
         private static float Bump(float p, float start, float end) =>
             p > start && p < end ? Mathf.Sin((p - start) / (end - start) * Mathf.PI) : 0f;
+    }
+}

@@ -15,6 +15,11 @@ namespace NightmareTeddy.Core
         /// <summary>무기 슬롯별 남은 탄수. null이면 모두 가득.</summary>
         public static int[] MagazineRounds { get; set; }
         public static int WeaponSlot { get; set; }
+        /// <summary>소지한 무기 슬롯. null이면 AR만 (새 게임).</summary>
+        public static bool[] OwnedWeapons { get; set; }
+        /// <summary>증강 카드로 받은 탄창 늘리기 / 재장전 시간 줄이기 횟수.</summary>
+        public static int MagazineUpgrades { get; set; }
+        public static int ReloadUpgrades { get; set; }
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
 
@@ -26,6 +31,9 @@ namespace NightmareTeddy.Core
             Health = MaxHealth;
             MagazineRounds = null;
             WeaponSlot = 0;
+            OwnedWeapons = null;
+            MagazineUpgrades = 0;
+            ReloadUpgrades = 0;
             RoomIndex = 1;
             PlayTime = 0f;
             Started = true;
