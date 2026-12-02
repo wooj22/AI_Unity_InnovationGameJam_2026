@@ -124,6 +124,7 @@ Assets/_Project/
 ## AI 팀 운영 (세션 역할) — 반드시 지킨다
 
 AI 에이전트 4명(기획 팀장 / 개발 팀장 / 아트 어시스트 / 운영 팀장)이 역할을 나눠 일한다. 의사결정권자는 **우정**(개발자)이다.
+**혜빈(아트)의 컴퓨터에서 혜빈을 돕는 AI는 이 역할들이 아니다.** [docs/ai-team/hyebin-guide.md](docs/ai-team/hyebin-guide.md)만 따른다 (아트 업로드, bin 브랜치, 커밋 형식).
 운영 방식의 원본은 [docs/ai-team/README.md](docs/ai-team/README.md)다. 자기 역할 문서(`docs/ai-team/<역할>.md`)를 먼저 읽고 따른다. 역할, 소통 채널, 세션 id, 대리 결정 규칙은 모두 거기 있다.
 
 - 다른 역할에 물을 때는 세션 메시지(`SendMessage`) 또는 `docs/ai-team/questions.md`를 쓰고, 답을 기다리는 동안 무관한 작업을 먼저 한다.

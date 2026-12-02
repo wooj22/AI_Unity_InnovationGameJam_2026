@@ -20,6 +20,7 @@
 2. git — `git log --all --since="4 hours ago" --format="%h %ad %an %s" --date=format:%m/%d_%H:%M`, `git status --short`, 브랜치(woo/bin/Dev_Main/main), `Assets/_Project/03.Script` 아래 스크립트, [../art-placeholders.md](../art-placeholders.md).
 3. 노션 작업 테스크 DB `collection://4296c921-e70a-80aa-ad7f-000b99ab0944` — 상태별(시작 전/진행 중/완료) 개수와 목록.
 4. [questions.md](questions.md), [proxy-decisions.md](proxy-decisions.md).
+5. `git fetch origin` 후 `git log woo..origin/bin` — 혜빈의 새 아트 커밋이 있는데 아트 어시스트가 아직 받지 않았으면, 절차 B에서 아트 어시스트에게 받으라고 지시한다.
 
 ## 절차 A: 정기 보고 (00·03·06·09·12·15·18·21시)
 
