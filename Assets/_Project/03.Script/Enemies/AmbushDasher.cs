@@ -16,6 +16,8 @@ namespace NightmareTeddy.Enemies
         public enum Phase { Hidden, Pop, Aim, Dash, Rest }
 
         [SerializeField] private bool startHidden = true;
+        [Tooltip("꺼져 있으면 숨기 단계 없이 얼굴이 나온 상태(Aim)로 등장한다. 스포너의 숨김 지정도 무시 (2026-12-03 우정: 숨기 단계 제거)")]
+        [SerializeField] private bool allowHiding = false;
         [SerializeField] private LayerMask wallLayers;
 
         private Enemy enemy;
@@ -40,13 +42,13 @@ namespace NightmareTeddy.Enemies
             enemy.CaptureBegan -= OnCaptureBegan;
         }
 
-        private void OnEnable() => SetPhase(startHidden ? Phase.Hidden : Phase.Aim);
+        private void OnEnable() => SetPhase(startHidden && allowHiding ? Phase.Hidden : Phase.Aim);
 
-        /// <summary>스포너용: 숨은 상태(Hidden) 또는 튀어나온 상태(Aim부터)로 시작.</summary>
+        /// <summary>스포너용: 숨은 상태(Hidden) 또는 튀어나온 상태(Aim부터)로 시작. allowHiding이 꺼져 있으면 항상 Aim부터.</summary>
         public void SetStartHidden(bool hidden)
         {
             startHidden = hidden;
-            SetPhase(hidden ? Phase.Hidden : Phase.Aim);
+            SetPhase(hidden && allowHiding ? Phase.Hidden : Phase.Aim);
         }
 
         private void OnDamaged(Enemy _, DamageInfo __)
