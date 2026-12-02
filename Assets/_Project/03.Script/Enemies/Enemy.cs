@@ -32,6 +32,9 @@ namespace NightmareTeddy.Enemies
         private float releaseStunLeft;
         private float knockbackLeft;
         private Vector2 knockbackVelocity;
+        private AmbushDasher ambush;
+        private SpriteAnimationSet.Clip directionalSprite;
+        private SpriteAnimationSet.Clip hiddenSprite;
 
         public EnemyData Data => data;
         public float Health { get; private set; }
@@ -70,6 +73,7 @@ namespace NightmareTeddy.Enemies
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            TryGetComponent(out ambush);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) ApplyData();
@@ -99,6 +103,9 @@ namespace NightmareTeddy.Enemies
                 contactTrigger.radius = data.bodyRadius + 0.05f;
                 contactTrigger.offset = offset;
             }
+            directionalSprite = data.spriteSet != null && data.spriteSet.EightDirectional
+                ? data.spriteSet.Find("idle") : null;
+            hiddenSprite = directionalSprite != null ? data.spriteSet.Find("hidden") : null;
             if (spriteRenderer != null) spriteRenderer.color = data.tint;
         }
 
@@ -149,8 +156,27 @@ namespace NightmareTeddy.Enemies
         private void LateUpdate()
         {
             if (spriteRenderer == null) return;
+            if (directionalSprite != null)
+            {
+                var clip = hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden
+                    ? hiddenSprite : directionalSprite;
+                var frames = clip.Frames(Facing);
+                if (frames != null && frames.Length > 0 && frames[0] != null)
+                {
+                    spriteRenderer.sprite = frames[0];
+                    spriteRenderer.flipX = false;
+                    return;
+                }
+            }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
+        }
+
+        public void FaceMovement(Vector2 direction)
+        {
+            Facing = directionalSprite != null
+                ? Direction8.FromWorld(direction, Facing)
+                : Direction8.ToFacing(direction, Facing);
         }
 
         // ---- IDamageable ----

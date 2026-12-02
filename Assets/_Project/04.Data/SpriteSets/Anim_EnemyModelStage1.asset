@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d61f5c8e1e6e64ca2a36a73e94c25f, type: 3}
+  m_Name: Anim_EnemyModelStage1
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Core.SpriteAnimationSet
+  eightDirectional: 1
+  clips:
+  - name: idle
+    fps: 10
+    loop: 1
+    se:
+    - {fileID: -890221972, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    ne:
+    - {fileID: 1814007687, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    e:
+    - {fileID: -1890350462, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    n:
+    - {fileID: -899432883, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    nw:
+    - {fileID: 2139568973, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    w:
+    - {fileID: 663704139, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    sw:
+    - {fileID: 608746034, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
+    s:
+    - {fileID: -1775171232, guid: 06557248f442fd34a8e60546e5984d87, type: 3}
