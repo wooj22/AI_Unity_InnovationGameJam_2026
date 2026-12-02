@@ -97,6 +97,7 @@ namespace NightmareTeddy.Core
             if (start > 0) PlaceAtEntry(start);
             cameraBounds.SetBounds(parts[start].Bounds, 0f);
             parts[start].Room.gameObject.SetActive(true);
+            gameObject.AddComponent<PauseScreen>().Setup(player, parts[start].Room.GetComponent<RoomHud>().MenuFont);
         }
 
         private static StagePart Collect(GameObject root)

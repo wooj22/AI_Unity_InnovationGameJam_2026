@@ -85,6 +85,7 @@ namespace NightmareTeddy.UI
         private float controlsBottom;
 
         public BossHealthBar BossBar { get; private set; }
+        internal Font MenuFont => hudFont != null ? hudFont : fallbackFont;
 
         private void Awake()
         {

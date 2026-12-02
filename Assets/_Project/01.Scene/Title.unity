@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.UI.TitleScreen
   logo: {fileID: 2800000, guid: 7b0cf6eeebdf60b488f5890024d7a621, type: 3}
-  castleArt: {fileID: 2800000, guid: b11c3dacfbdca3d41b72eb973493424a, type: 3}
+  background: {fileID: 2800000, guid: 1739ae23a1294cefa2910a9708c6c193, type: 3}
   font: {fileID: 12800000, guid: e203fc7d8bb74cf2b9a3d512e9a66b9d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

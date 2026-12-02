@@ -66,7 +66,10 @@ namespace NightmareTeddy.Player
 
         private void Start() => Machine.ChangeState(States.Idle);
 
-        private void Update() => Tick(Time.deltaTime);
+        private void Update()
+        {
+            if (Time.timeScale > 0f) Tick(Time.deltaTime);
+        }
 
         /// <summary>마지막 피격의 가해자 위치 (HurtState 넉백 방향).</summary>
         public Vector2 LastHitFrom { get; private set; }
