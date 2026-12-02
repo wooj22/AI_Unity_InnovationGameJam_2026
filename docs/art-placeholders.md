@@ -59,4 +59,4 @@
 
 | 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
 |---|---|---|---|---|---|---|
-| 바닥 장식 5종 | `05.Art/Tiles/deco_<blocks\|flag\|windup_key\|ball>.png` (32×32, 피벗 발밑), `deco_rail.png` (32×16 바닥 데칼, 피벗 중앙) | 문서 14 §4, 충돌 없음 | 운영 팀장 (12-02) | 임시 (슬라이스 대기: 지금은 유니티 자동 슬라이스 상태, SliceAll 1회 필요) | - | 생성기 `tools/placeholder-art/gen_deco.ps1`. 닫힌 상자 장식은 `jackbox_*_hidden` 재사용 |
+| 바닥 장식 5종 | `05.Art/Tiles/deco_<blocks\|flag\|windup_key\|ball>.png` (32×32, 피벗 발밑), `deco_rail.png` (32×16 바닥 데칼, 피벗 중앙) | 문서 14 §4, 충돌 없음 | 운영 팀장 (12-02) | 임시 | - | 생성기 `tools/placeholder-art/gen_deco.ps1`. 닫힌 상자 장식은 `jackbox_*_hidden` 재사용 |

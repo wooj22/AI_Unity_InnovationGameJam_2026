@@ -121,12 +121,12 @@ TextureImporter:
       name: deco_rail_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 26
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 32
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -139,33 +139,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: deco_rail_1
-      rect:
-        serializedVersion: 2
-        x: 5
-        y: 0
-        width: 26
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 85062370efc761870800000000000000
-      internalID: 8653241164523266136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5be8a4a48330117448511c2251f6dfbe
     internalID: 0
     vertices: []
     indices: 
@@ -176,7 +154,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       deco_rail_0: -4383233798920457530
-      deco_rail_1: 8653241164523266136
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
