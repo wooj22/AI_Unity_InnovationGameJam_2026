@@ -47,14 +47,8 @@ namespace NightmareTeddy.Core
             RoomIndex = roomIndex;
         }
 
-        public static string RoomScene(int index) => index switch
-        {
-            1 => "Room1_Entrance",
-            2 => "Room2_Hall",
-            3 => "Room3_Tower",
-            4 => "Room4_Boss",
-            _ => "Ending",
-        };
+        /// <summary>Stage 1~3·Boss는 모두 한 씬(Castle)에 이어져 있다. Castle은 항상 Stage 1부터 시작한다.</summary>
+        public static string RoomScene(int index) => index is >= 1 and <= 4 ? "Castle" : "Ending";
 
         public static string CurrentRoomScene => RoomScene(RoomIndex);
     }

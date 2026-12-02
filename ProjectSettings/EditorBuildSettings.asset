@@ -6,16 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Project/01.Scene/Room1_Entrance.unity
-    guid: 3de28a0383969a849b39956088ebbc09
-  - enabled: 1
-    path: Assets/_Project/01.Scene/Room2_Hall.unity
-    guid: 19d500ee48a548549d244d99b4691875
-  - enabled: 1
-    path: Assets/_Project/01.Scene/Room3_Tower.unity
-    guid: 88b911e9b9ba4fd69e553c8c48268c3b
-  - enabled: 1
-    path: Assets/_Project/01.Scene/Room4_Boss.unity
-    guid: 59351c5e62e4429f8f3c32b77420006f
+    path: Assets/_Project/01.Scene/Castle.unity
+    guid: ba93298c9cd59da47b7a31921ec2abd5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

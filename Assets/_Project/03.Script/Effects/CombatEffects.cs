@@ -343,6 +343,17 @@ namespace NightmareTeddy.Effects
             });
         }
 
+        /// <summary>남은 피·혈흔을 모두 지운다 (이어진 맵에서 다음 Stage로 넘어갈 때).</summary>
+        public void ClearParticles()
+        {
+            foreach (var particle in active)
+            {
+                particle.Renderer.enabled = false;
+                available.Push(particle.Renderer);
+            }
+            active.Clear();
+        }
+
         private void Update()
         {
             TickBloodTrail();

@@ -68,6 +68,8 @@ namespace NightmareTeddy.Core
         public event Action OnRoomCleared;
         /// <summary>문을 지난 뒤 페이드 아웃 전에 끼워 넣는 연출 (증강 카드 선택). 일반 Stage에서만 쓴다.</summary>
         public Func<IEnumerator> ExitInterlude { get; set; }
+        /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
+        public Action StageExit { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
@@ -298,7 +300,7 @@ namespace NightmareTeddy.Core
             StartCoroutine(Leave());
         }
 
-        /// <summary>일반 Stage는 페이드 전에 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 방.</summary>
+        /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
         private IEnumerator Leave()
         {
             if (waves.Length > 0 && ExitInterlude != null) yield return ExitInterlude();
@@ -309,7 +311,8 @@ namespace NightmareTeddy.Core
             GameSession.MagazineUpgrades = gun.MagazineUpgrades;
             GameSession.ReloadUpgrades = gun.ReloadUpgrades;
             GameSession.RoomIndex = roomIndex + 1;
-            SceneFlow.Load(GameSession.CurrentRoomScene);
+            if (StageExit != null) StageExit();
+            else SceneFlow.Load(GameSession.CurrentRoomScene);
         }
     }
 }
