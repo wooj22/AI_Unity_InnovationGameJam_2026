@@ -12,7 +12,9 @@ namespace NightmareTeddy.Effects
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
         [SerializeField, Min(1)] private int deathBurstMultiplier = 3;
 
-        [Header("Hit camera shake")]
+        [Header("Camera shake")]
+        [SerializeField, Min(0f)] private float shotShakeDistance = 0.035f;
+        [SerializeField, Min(0.01f)] private float shotShakeDuration = 0.06f;
         [SerializeField, Min(0f)] private float hitShakeDistance = 0.08f;
         [SerializeField, Min(0.01f)] private float hitShakeDuration = 0.09f;
         [SerializeField, Min(0f)] private float killShakeDistance = 0.18f;
@@ -73,6 +75,7 @@ namespace NightmareTeddy.Effects
 
         public void Shot(Vector2 origin, Vector2 end, Vector2 direction, bool wallHit)
         {
+            PlayCameraShake(direction, shotShakeDistance, shotShakeDuration, HitCameraShake.Priority.Shot);
             float angle = Rotation(direction).eulerAngles.z;
             Emit(muzzle, origin, Vector2.zero, new Vector2(1.3f, 1.3f), angle, Flash, 0.055f, 0.033f, "Effects");
             Emit(muzzle, origin, Vector2.zero, Vector2.one * 0.75f, angle, Color.white, 0.038f, 0.025f, "Effects");
@@ -95,6 +98,16 @@ namespace NightmareTeddy.Effects
 
         public void Hit(Vector2 foot, Vector2 direction, bool lethal)
         {
+            PlayCameraShake(direction, lethal ? killShakeDistance : hitShakeDistance,
+                lethal ? killShakeDuration : hitShakeDuration,
+                lethal ? HitCameraShake.Priority.Kill : HitCameraShake.Priority.Hit);
+            if (lethal) return;
+            Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
+        }
+
+        private void PlayCameraShake(Vector2 direction, float distance, float duration, HitCameraShake.Priority priority)
+        {
+            if (distance <= 0f) return;
             if (cameraShake == null)
             {
                 var main = Camera.main;
@@ -103,10 +116,7 @@ namespace NightmareTeddy.Effects
                     && !camera.TryGetComponent(out cameraShake))
                     cameraShake = camera.gameObject.AddComponent<HitCameraShake>();
             }
-            cameraShake?.Play(direction, lethal ? killShakeDistance : hitShakeDistance,
-                lethal ? killShakeDuration : hitShakeDuration, lethal);
-            if (lethal) return;
-            Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
+            cameraShake?.Play(direction, distance, duration, priority);
         }
 
         public void Death(Vector2 foot, bool player)
