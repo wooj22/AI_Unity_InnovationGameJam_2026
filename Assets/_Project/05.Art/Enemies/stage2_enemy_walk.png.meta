@@ -404,7 +404,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -426,7 +426,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -448,7 +448,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -470,7 +470,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -492,7 +492,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -514,7 +514,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -536,7 +536,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -558,7 +558,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 704
+        y: 448
         width: 64
         height: 64
       alignment: 9
@@ -580,7 +580,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -602,7 +602,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -624,7 +624,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -646,7 +646,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -668,7 +668,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -690,7 +690,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -712,7 +712,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -734,7 +734,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 640
+        y: 384
         width: 64
         height: 64
       alignment: 9
@@ -756,7 +756,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -778,7 +778,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -800,7 +800,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -822,7 +822,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -844,7 +844,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -866,7 +866,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -888,7 +888,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -910,7 +910,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 576
+        y: 320
         width: 64
         height: 64
       alignment: 9
@@ -932,7 +932,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -954,7 +954,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -976,7 +976,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -998,7 +998,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1020,7 +1020,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1042,7 +1042,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1064,7 +1064,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1086,7 +1086,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 512
+        y: 256
         width: 64
         height: 64
       alignment: 9
@@ -1108,7 +1108,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1130,7 +1130,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1152,7 +1152,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1174,7 +1174,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1196,7 +1196,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1218,7 +1218,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1240,7 +1240,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1262,7 +1262,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 448
+        y: 192
         width: 64
         height: 64
       alignment: 9
@@ -1284,7 +1284,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1306,7 +1306,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1328,7 +1328,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1350,7 +1350,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1372,7 +1372,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1394,7 +1394,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1416,7 +1416,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1438,7 +1438,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 384
+        y: 128
         width: 64
         height: 64
       alignment: 9
@@ -1460,7 +1460,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1482,7 +1482,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1504,7 +1504,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1526,7 +1526,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1548,7 +1548,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1570,7 +1570,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1592,7 +1592,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1614,7 +1614,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 320
+        y: 64
         width: 64
         height: 64
       alignment: 9
@@ -1636,7 +1636,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1658,7 +1658,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1680,7 +1680,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1702,7 +1702,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1724,7 +1724,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 256
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1746,7 +1746,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1768,7 +1768,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 384
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1790,7 +1790,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 256
+        y: 0
         width: 64
         height: 64
       alignment: 9
@@ -1803,710 +1803,6 @@ TextureImporter:
       bones: []
       spriteID: e692449842b1cfa4c99c965499be072d
       internalID: -1059455481
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_E_8
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c968b9796db0f984e84578b9ba3821d2
-      internalID: -2100111641
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NE_8
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 49f7a360b18dfa9498d1575b962a0d0f
-      internalID: -2096810693
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_N_8
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a8a14e523715c745953f35a91b10fbe
-      internalID: 581239018
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NW_8
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 89a9d72ff75a3644d9b8f784b06b1c84
-      internalID: 793375301
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_W_8
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eb157178735d550498957989378c2604
-      internalID: -1303726793
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SW_8
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1a8f89b81e9db2d438a64436c4c74f2d
-      internalID: -1278516705
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_S_8
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0978359ff380dbc4a865c5fe4cd6399d
-      internalID: 519605201
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SE_8
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 192
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 257c72baac5ecd24a978dda12838e714
-      internalID: 717044528
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_E_9
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4aa7a7de81b156242b1eac49b3acb05e
-      internalID: 1546903981
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NE_9
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e70a2608417d309478584d6d7392a307
-      internalID: -1536377506
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_N_9
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ca7bd60ac184e0640b6e0730b309a2b3
-      internalID: -821519765
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NW_9
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1eebbc880a2b41e4b8ff6e4c6186cc13
-      internalID: 1361018476
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_W_9
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fa45e066f8f454c42b12bb01d1c485cf
-      internalID: -72327957
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SW_9
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 466e9445a0e053d46bc59e706be23eba
-      internalID: 538703302
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_S_9
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ff09c28c956bc34eaa687df8277ea83
-      internalID: -1455149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SE_9
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 128
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 255ae4c062c724b41988f78b93358f33
-      internalID: -552222448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_E_10
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: aeeff5ec3a93ff74f9a425011cec04d0
-      internalID: -351528725
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NE_10
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 477b24b8d4eb33c4bbaad174a893a533
-      internalID: -1438863268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_N_10
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4657f5148f2e8434989759b8a6a8bb1b
-      internalID: -1986138853
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NW_10
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 287779f9da7efab4d89bf2b5bf872a23
-      internalID: -1904837387
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_W_10
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 68f8bcb7a4cc0364da0ced08d9579068
-      internalID: -858184360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SW_10
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6b85a5dcf95d4c040b58def3a1e5dd23
-      internalID: 110712803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_S_10
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a1dc335a60d68b142b2958c5d179036d
-      internalID: 1591524963
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SE_10
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 64
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7d6009e635754004784d50a27d97d3de
-      internalID: -867911548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_E_11
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ff542c77e4a29b442a2f6e97855615a3
-      internalID: 899408935
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NE_11
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0a586558c221cb94a9880e964fd2ec8c
-      internalID: 959058874
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_N_11
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0e2efa5853e342a4f80c82aa4f7e02ac
-      internalID: 989396018
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_NW_11
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7211946cd8a66c14cac0521329d7f871
-      internalID: 1816444984
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_W_11
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f217d2f8df7d3c647b51f5ee22d5198d
-      internalID: 1513482719
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SW_11
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61126f204ae304548afc3d84bc5e9f1f
-      internalID: -1636804135
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_S_11
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8916cbf66849f4e40a9a3a6f62a59be2
-      internalID: 934886120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: stage2_enemy_walk_SE_11
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 0
-        width: 64
-        height: 64
-      alignment: 9
-      pivot: {x: 0.5, y: 0.21875}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4f68dbbe91fc52e44a5805e3c2b26afd
-      internalID: 126430709
       vertices: []
       indices: 
       edges: []
@@ -2527,100 +1823,68 @@ TextureImporter:
     nameFileIdTable:
       stage2_enemy_walk_E_0: 2050921774
       stage2_enemy_walk_E_1: -330556415
-      stage2_enemy_walk_E_10: -351528725
-      stage2_enemy_walk_E_11: 899408935
       stage2_enemy_walk_E_2: 2013376487
       stage2_enemy_walk_E_3: 1558821717
       stage2_enemy_walk_E_4: 1594170249
       stage2_enemy_walk_E_5: -749820936
       stage2_enemy_walk_E_6: 41344253
       stage2_enemy_walk_E_7: -652650197
-      stage2_enemy_walk_E_8: -2100111641
-      stage2_enemy_walk_E_9: 1546903981
       stage2_enemy_walk_NE_0: -830308724
       stage2_enemy_walk_NE_1: -96312326
-      stage2_enemy_walk_NE_10: -1438863268
-      stage2_enemy_walk_NE_11: 959058874
       stage2_enemy_walk_NE_2: 1350338566
       stage2_enemy_walk_NE_3: -774804178
       stage2_enemy_walk_NE_4: -585320670
       stage2_enemy_walk_NE_5: -1218684852
       stage2_enemy_walk_NE_6: -1021902928
       stage2_enemy_walk_NE_7: -1549534759
-      stage2_enemy_walk_NE_8: -2096810693
-      stage2_enemy_walk_NE_9: -1536377506
       stage2_enemy_walk_NW_0: -1771803942
       stage2_enemy_walk_NW_1: 1849876053
-      stage2_enemy_walk_NW_10: -1904837387
-      stage2_enemy_walk_NW_11: 1816444984
       stage2_enemy_walk_NW_2: -186862113
       stage2_enemy_walk_NW_3: 1715609220
       stage2_enemy_walk_NW_4: -1809680055
       stage2_enemy_walk_NW_5: 1549188134
       stage2_enemy_walk_NW_6: 1594978211
       stage2_enemy_walk_NW_7: -775677944
-      stage2_enemy_walk_NW_8: 793375301
-      stage2_enemy_walk_NW_9: 1361018476
       stage2_enemy_walk_N_0: -795081753
       stage2_enemy_walk_N_1: -759072830
-      stage2_enemy_walk_N_10: -1986138853
-      stage2_enemy_walk_N_11: 989396018
       stage2_enemy_walk_N_2: -1442817071
       stage2_enemy_walk_N_3: 494231795
       stage2_enemy_walk_N_4: 2032874964
       stage2_enemy_walk_N_5: 1981669818
       stage2_enemy_walk_N_6: 875141238
       stage2_enemy_walk_N_7: -400880182
-      stage2_enemy_walk_N_8: 581239018
-      stage2_enemy_walk_N_9: -821519765
       stage2_enemy_walk_SE_0: -1214179690
       stage2_enemy_walk_SE_1: 282364960
-      stage2_enemy_walk_SE_10: -867911548
-      stage2_enemy_walk_SE_11: 126430709
       stage2_enemy_walk_SE_2: -1249807478
       stage2_enemy_walk_SE_3: -1921309931
       stage2_enemy_walk_SE_4: 1827239260
       stage2_enemy_walk_SE_5: -2100654214
       stage2_enemy_walk_SE_6: 806945464
       stage2_enemy_walk_SE_7: -1059455481
-      stage2_enemy_walk_SE_8: 717044528
-      stage2_enemy_walk_SE_9: -552222448
       stage2_enemy_walk_SW_0: -544323563
       stage2_enemy_walk_SW_1: -683609116
-      stage2_enemy_walk_SW_10: 110712803
-      stage2_enemy_walk_SW_11: -1636804135
       stage2_enemy_walk_SW_2: -1854076397
       stage2_enemy_walk_SW_3: -1719076478
       stage2_enemy_walk_SW_4: 1852592683
       stage2_enemy_walk_SW_5: -620252773
       stage2_enemy_walk_SW_6: 305825259
       stage2_enemy_walk_SW_7: 904198587
-      stage2_enemy_walk_SW_8: -1278516705
-      stage2_enemy_walk_SW_9: 538703302
       stage2_enemy_walk_S_0: 1279981336
       stage2_enemy_walk_S_1: 444406579
-      stage2_enemy_walk_S_10: 1591524963
-      stage2_enemy_walk_S_11: 934886120
       stage2_enemy_walk_S_2: 401907017
       stage2_enemy_walk_S_3: 914828738
       stage2_enemy_walk_S_4: -200005687
       stage2_enemy_walk_S_5: -477308859
       stage2_enemy_walk_S_6: -753812575
       stage2_enemy_walk_S_7: 485423778
-      stage2_enemy_walk_S_8: 519605201
-      stage2_enemy_walk_S_9: -1455149
       stage2_enemy_walk_W_0: 1312812318
       stage2_enemy_walk_W_1: -1228942884
-      stage2_enemy_walk_W_10: -858184360
-      stage2_enemy_walk_W_11: 1513482719
       stage2_enemy_walk_W_2: 1427563779
       stage2_enemy_walk_W_3: -136389545
       stage2_enemy_walk_W_4: 84310880
       stage2_enemy_walk_W_5: 1579376124
       stage2_enemy_walk_W_6: 737521801
       stage2_enemy_walk_W_7: 986355920
-      stage2_enemy_walk_W_8: -1303726793
-      stage2_enemy_walk_W_9: -72327957
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

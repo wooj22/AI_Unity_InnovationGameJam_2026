@@ -69,7 +69,7 @@ namespace NightmareTeddy.Editor
                 Clips = new[]
                 {
                     new ClipDef { Name = "idle", Frames = 10, Fps = 12f, Pose = JackBoxIdle },
-                    new ClipDef { Name = "walk", Frames = 12, Fps = 18f, Pose = JackBoxWalk },
+                    new ClipDef { Name = "walk", Frames = 8, Fps = 16f, Pose = JackBoxWalk },
                 },
             },
             new EnemyDef
@@ -92,6 +92,12 @@ namespace NightmareTeddy.Editor
         public static List<string> BakeAll()
         {
             var written = new List<string>();
+            // 플레이 모드에서는 Read/Write가 꺼진 메시의 uv·삼각형을 읽을 수 없어 빈 시트가 나온다
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogError("[EnemySpriteAnimBaker] 플레이 모드를 끄고 다시 실행하세요.");
+                return written;
+            }
             foreach (var def in Defs) written.AddRange(Bake(def));
             AssetDatabase.SaveAssets();
             return written;
@@ -101,6 +107,7 @@ namespace NightmareTeddy.Editor
         /// <param name="detail">1이면 실제 크기, 2 이상이면 칸·모델을 그만큼 키워 자세를 자세히 본다.</param>
         public static void Preview(int stage, string outDir, int scale = 3, int detail = 1)
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogError("[EnemySpriteAnimBaker] 플레이 모드를 끄고 다시 실행하세요."); return; }
             var def = Array.Find(Defs, d => d.Stage == stage);
             Cell = 64 * detail;
             PivotPx = 14 * detail;
@@ -292,6 +299,8 @@ namespace NightmareTeddy.Editor
             public Vector3 BodyScale = Vector3.one;
             /// <summary>바닥에 붙인 뒤 띄우는 높이 (점프).</summary>
             public float Lift;
+            /// <summary>0보다 크면 발밑에 반투명 타원 그림자를 그린다 (반지름, 유닛). 점프 높이를 읽히게 한다.</summary>
+            public float ShadowRadius;
             /// <summary>true면 가장 낮은 점을 바닥(0)에 붙인다.</summary>
             public bool Ground = true;
             /// <summary>복제 부위: 이 삼각형들을 한 벌 더 그린다 (정점 변형은 DuplicateDeform).</summary>
@@ -378,6 +387,7 @@ namespace NightmareTeddy.Editor
                 BodyPivot = Vector3.zero;
                 BodyScale = Vector3.one;
                 Lift = 0f;
+                ShadowRadius = 0f;
                 Ground = true;
             }
 
@@ -522,6 +532,20 @@ namespace NightmareTeddy.Editor
                         (byte)Mathf.Clamp(Mathf.RoundToInt(g / n), 0, 255),
                         (byte)Mathf.Clamp(Mathf.RoundToInt(b / n), 0, 255), 255);
                 }
+
+                // 바닥 그림자: 발밑(피벗) 중심의 2:1 타원, 몸이 그려지지 않은 칸에만
+                if (ShadowRadius > 0f)
+                {
+                    float rx = ShadowRadius * ppu, ry = rx * 0.5f;
+                    float cx = Cell * 0.5f, cy = PivotPx;
+                    var shadow = new Color32(30, 16, 34, 120);
+                    for (int y = 0; y < Cell; y++)
+                    for (int x = 0; x < Cell; x++)
+                    {
+                        float dx = (x + 0.5f - cx) / rx, dy = (y + 0.5f - cy) / ry;
+                        if (dx * dx + dy * dy <= 1f && outPx[y * Cell + x].a == 0) outPx[y * Cell + x] = shadow;
+                    }
+                }
                 return outPx;
             }
 
@@ -650,45 +674,53 @@ namespace NightmareTeddy.Editor
             rig.Deform = JackBoxSpring(rig, bounce, 10f * Mathf.Cos(p), 14f * Mathf.Sin(p), squash);
         }
 
-        /// <summary>깡충 이동: 상자가 진행 방향으로 기울며 뛰고, 착지 때 찌그러진다. 2번 뛰는 동안 좌우로 번갈아 기운다.</summary>
+
+        // 한 번의 돌진(dashTime 0.5초) = 큰 점프 한 번. 8프레임 × 16fps = 0.5초, walk는 돌진 시작에 0번 프레임부터 재생된다.
+        // 프레임별 키: 높이(유닛), 세로 배율, 앞으로 기울기(도), 광대 튕김(유닛), 광대 앞뒤 젖힘(도)
+        private static readonly float[] JbHopLift = { 0.00f, 0.11f, 0.26f, 0.35f, 0.35f, 0.26f, 0.11f, 0.00f };
+        private static readonly float[] JbHopScaleY = { 0.74f, 1.14f, 1.07f, 1.00f, 1.00f, 1.04f, 1.08f, 0.80f };
+        private static readonly float[] JbHopTilt = { -10f, 6f, 14f, 18f, 18f, 12f, 6f, 0f };
+        private static readonly float[] JbSpringBounce = { -0.05f, -0.03f, 0.02f, 0.05f, 0.05f, 0.03f, 0.00f, -0.06f };
+        private static readonly float[] JbSpringTilt = { 6f, -16f, -14f, -6f, -2f, 4f, 10f, 16f };
+
+        /// <summary>
+        /// 점프 이동: 웅크렸다가(예비 동작) 앞으로 기울며 높이 뛰어오르고, 착지에서 납작하게 찌그러진다.
+        /// 광대는 용수철 위에서 몸보다 늦게 따라와 뜰 때 뒤로 젖혀지고 착지에서 앞으로 튄다. 바닥 그림자가 높이를 보여 준다.
+        /// </summary>
         private static void JackBoxWalk(Rig rig, float t)
         {
-            float hop = (t * 2f) % 1f;              // 한 번 뛰기 진행 0..1
-            float side = t < 0.5f ? 1f : -1f;        // 첫 번째는 오른쪽, 두 번째는 왼쪽으로 기울기
-            float air = Mathf.Sin(hop * Mathf.PI);   // 공중 높이 곡선
-            float land = Mathf.Max(0f, Mathf.Cos(hop * Mathf.PI * 2f)) * (1f - air); // 착지·도약 순간 찌그러짐
-
+            int k = Mathf.Clamp(Mathf.RoundToInt(t * JbHopLift.Length), 0, JbHopLift.Length - 1);
+            float sy = JbHopScaleY[k];
+            float sxz = 1f / Mathf.Sqrt(sy); // 부피 유지
             rig.BodyPivot = Vector3.zero;
-            rig.BodyRot = Quaternion.Euler(16f * air, 0f, -7f * side * air);
-            rig.BodyScale = new Vector3(1f + 0.10f * land, 1f - 0.16f * land, 1f + 0.10f * land);
-            rig.Lift = 0.16f * air;
-            // 광대는 몸보다 늦게 따라와 뒤로 젖혀졌다가 착지에서 앞으로 튄다
-            rig.Deform = JackBoxSpring(rig, -0.03f * land + 0.03f * air, -14f * air + 8f * land, 6f * side * air, 1f + 0.08f * air);
+            rig.BodyRot = Quaternion.AngleAxis(JbHopTilt[k], AxisX);
+            rig.BodyScale = new Vector3(sxz, sy, sxz);
+            rig.Lift = JbHopLift[k];
+            rig.ShadowRadius = 0.30f * (1f - 0.45f * JbHopLift[k] / 0.35f);
+            rig.Deform = JackBoxSpring(rig, JbSpringBounce[k], JbSpringTilt[k], 0f, 1f + 0.6f * JbSpringBounce[k]);
         }
-        // ---------------------------------------------------------------- Enemy_3 발레리나
-        // 모델은 한 줄기 다리 + 바닥 원판이다. 두 다리로 해석해 다리 메시를 한 벌 복제하고(좌·우),
-        // 원판은 다리 끝 토슈즈 크기로 줄인다. 다리는 뼈 대신 정점 변환으로 움직인다.
 
-        private const string DollLeg = "doll.leg";      // bool[]: 다리·원판 정점
-        private const string DollBase = "doll.base";    // bool[]: 원판 정점
+        // ---------------------------------------------------------------- Enemy_3 발레리나
+        // 모델은 한 줄기 다리 + 바닥 원판(받침)이다. 원판은 그대로 두고, 다리만 두 다리로 해석해
+        // 다리 메시를 한 벌 복제(좌·우)한다. 다리는 뼈 대신 정점 변환으로 움직인다.
+
+        private const string DollLeg = "doll.leg";      // bool[]: 다리 정점 (원판 제외)
         private const string DollCenter = "doll.center"; // Vector2: 다리 중심 (x, z)
         private const float DollHip = 0.40f;     // 다리가 튀튀 안으로 들어가는 높이
-        private const float DollFootTop = 0.15f; // 원판 윗면
-        private const float DollShoe = 0.07f;    // 줄인 토슈즈 높이
-        private const float DollLegGap = 0.032f; // 다리 중심의 좌우 간격(절반)
+        private const float DollFootTop = 0.15f; // 원판 윗면 = 발끝
+        private const float DollLegGap = 0.030f; // 다리 중심의 좌우 간격(절반)
 
         private static void DollSetup(Rig rig)
         {
             int n = rig.RestVerts.Length;
             var leg = new bool[n];
-            var isBase = new bool[n];
             float cx = 0f, cz = 0f;
             int cn = 0;
             for (int i = 0; i < n; i++)
             {
                 var v = rig.RestVerts[i];
                 string bone = rig.BoneList[rig.Weights[i].boneIndex0].name;
-                if (bone.EndsWith("ToeBase")) { leg[i] = isBase[i] = true; continue; }
+                if (bone.EndsWith("ToeBase")) continue; // 원판은 그대로
                 if (v.y < DollHip + 0.02f && v.y > DollFootTop - 0.01f && bone.Contains("Calf") || bone.EndsWith("_Foot"))
                 {
                     leg[i] = true;
@@ -696,7 +728,6 @@ namespace NightmareTeddy.Editor
                 }
             }
             rig.Data[DollLeg] = leg;
-            rig.Data[DollBase] = isBase;
             rig.Data[DollCenter] = new Vector2(cx / Mathf.Max(1, cn), cz / Mathf.Max(1, cn));
 
             var tris = rig.Triangles;
@@ -707,20 +738,19 @@ namespace NightmareTeddy.Editor
             rig.DuplicateTris = dup.ToArray();
         }
 
-        /// <summary>한 다리 자세. side: -1 왼쪽, +1 오른쪽. hip: 엉덩이 앞뒤(도, −가 앞), knee: 무릎(도, +가 뒤로 접힘), splay: 옆으로 벌림(도).</summary>
+        /// <summary>한 다리 자세. hip: 엉덩이 앞뒤(도, −가 앞), knee: 무릎(도, +가 뒤로 접힘), splay: 옆으로 벌림(도).</summary>
         private struct LegPose
         {
             public float Hip, Knee, Splay;
             public LegPose(float hip, float knee, float splay = 0f) { Hip = hip; Knee = knee; Splay = splay; }
         }
 
+        /// <summary>side: -1 왼쪽, +1 오른쪽. 다리를 조금 가늘게 해 좌우로 나란히 세운 뒤 엉덩이·무릎을 돌린다.</summary>
         private static Func<Vector3, int, Vector3> DollLegXf(Rig rig, float side, LegPose pose)
         {
-            var isBase = (bool[])rig.Data[DollBase];
             var c = (Vector2)rig.Data[DollCenter];
             float sideX = side * DollLegGap;
-            float stretch = (DollHip - DollShoe) / (DollHip - DollFootTop); // 원판을 줄인 만큼 다리를 늘린다
-            float kneeY = (DollHip + DollShoe) * 0.5f;
+            float kneeY = (DollHip + DollFootTop) * 0.5f;
             var hipP = new Vector3(sideX, DollHip, c.y);
             var kneeP = new Vector3(sideX, kneeY, c.y);
             var hipRot = Quaternion.AngleAxis(pose.Hip, AxisX) * Quaternion.AngleAxis(side * pose.Splay, AxisZ);
@@ -728,26 +758,13 @@ namespace NightmareTeddy.Editor
             return (src, i) =>
             {
                 var v = rig.RestVerts[i];
-                float dx = v.x - c.x, dz = v.z - c.y;
-                float y;
-                if (isBase[i])
-                {
-                    y = v.y / DollFootTop * DollShoe;
-                    dx *= 0.32f; dz *= 0.42f;
-                    dz += 0.012f; // 발끝을 살짝 앞으로
-                }
-                else
-                {
-                    y = DollHip + (v.y - DollHip) * stretch;
-                    dx *= 0.8f; dz *= 0.8f;
-                }
-                var p = new Vector3(sideX + dx, y, c.y + dz);
+                var p = new Vector3(sideX + (v.x - c.x) * 0.8f, v.y, c.y + (v.z - c.y) * 0.8f);
                 if (p.y < kneeY) p = kneeP + kneeRot * (p - kneeP);
                 return hipP + hipRot * (p - hipP);
             };
         }
 
-        /// <summary>몸(뼈 포즈 결과)은 그대로, 원본 다리는 왼다리, 복제 다리는 오른다리로.</summary>
+        /// <summary>몸(뼈 포즈 결과)과 원판은 그대로, 원본 다리는 왼다리, 복제 다리는 오른다리로.</summary>
         private static void DollLegs(Rig rig, LegPose left, LegPose right)
         {
             var leg = (bool[])rig.Data[DollLeg];
@@ -756,7 +773,7 @@ namespace NightmareTeddy.Editor
             rig.DuplicateDeform = DollLegXf(rig, 1f, right);
         }
 
-        /// <summary>가만히 숨쉬기: 토끝으로 서서 가슴·머리가 오르내리고, 머리 위 팔이 살짝 떠오른다.</summary>
+        /// <summary>가만히 숨쉬기: 원판 위에 두 발로 서서 가슴·머리가 오르내리고, 머리 위 팔이 살짝 떠오른다.</summary>
         private static void DollIdle(Rig rig, float t)
         {
             float b = Breath(t);
@@ -768,27 +785,28 @@ namespace NightmareTeddy.Editor
         }
 
         /// <summary>
-        /// 우아한 도약 이동: 진행 방향 다리를 앞으로 들어 올리고(무릎 살짝), 뒷다리는 뒤로 뻗어 뛰어오른다.
-        /// 루프 동안 두 번 뛰며 앞다리를 번갈아 든다.
+        /// 원판 위에서 다리 들기: 한 발로 원판을 딛고, 진행 방향 다리를 앞으로 들어 올린다(무릎 살짝).
+        /// 다리를 들 때 원판째 살짝 떠올라 통통 뛰듯 나아간다. 루프 동안 두 번, 드는 다리를 번갈아 바꾼다.
         /// </summary>
         private static void DollWalk(Rig rig, float t)
         {
             float h = (t * 2f) % 1f;
             bool leftLeads = t < 0.5f;
             float air = Mathf.Sin(h * Mathf.PI);
-            float lift = Mathf.Sin(Mathf.Min(1f, h * 1.25f) * Mathf.PI); // 다리는 몸보다 조금 먼저 올라갔다 내려온다
+            float lift = Mathf.Sin(Mathf.Min(1f, h * 1.2f) * Mathf.PI); // 다리는 몸보다 조금 먼저 올라갔다 내려온다
 
-            var lead = new LegPose(-12f - 58f * lift, 10f + 30f * lift, 2f);
-            var trail = new LegPose(6f + 26f * air, 0f, 2f);
-            DollLegs(rig, leftLeads ? lead : trail, leftLeads ? trail : lead);
+            var lead = new LegPose(-8f - 74f * lift, 6f + 16f * lift, 3f);
+            var stand = new LegPose(0f, 0f, 1f); // 딛는 다리는 원판 위에 곧게
+            DollLegs(rig, leftLeads ? lead : stand, leftLeads ? stand : lead);
 
-            rig.Lift = 0.15f * air;
-            rig.BodyPivot = new Vector3(0f, DollHip, 0f);
-            rig.BodyRot = Quaternion.AngleAxis(-4f * air, AxisX) * Quaternion.AngleAxis((leftLeads ? 4f : -4f) * air, AxisZ);
-            // 팔은 머리 위에서 공중에 뜰 때 살짝 벌어진다
-            rig.Rot("L_Upperarm", AxisZ, 10f * air);
-            rig.Rot("R_Upperarm", AxisZ, -10f * air);
-            rig.Rot("Head", AxisX, 4f * air);
+            rig.Lift = 0.07f * air;
+            rig.BodyPivot = Vector3.zero;
+            rig.BodyRot = Quaternion.AngleAxis((leftLeads ? 3f : -3f) * air, AxisZ);
+            // 팔은 머리 위에서 다리를 들 때 살짝 벌어진다
+            rig.Rot("L_Upperarm", AxisZ, 10f * lift);
+            rig.Rot("R_Upperarm", AxisZ, -10f * lift);
+            rig.Rot("Waist", AxisX, -4f * lift); // 다리를 들 때 상체를 살짝 뒤로 젖혀 균형
+            rig.Rot("Head", AxisX, 4f * lift);
         }
     }
 }
