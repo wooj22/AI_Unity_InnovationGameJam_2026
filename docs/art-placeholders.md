@@ -17,9 +17,19 @@
 |---|---|---|---|---|---|---|
 | 곰인형 (플레이어) 전체 애니 | `05.Art/Player/teddy_<anim>_<SE\|NE>.png` (21장) | 48×48 가로 스트립, SE·NE, idle4 walk6 run6 dash3 slash1 4 slash2 4 slash3 5 charge3 wing4 hurt2 + dead5(SE만) = 87프레임 | 운영 팀장 (12-02) | 임시 | - | 생성기 `tools/placeholder-art/gen_teddy_soldier.ps1` |
 | 태엽 병정 빨강 | `05.Art/Enemies/soldier_red_walk_<SE\|NE>.png` (2장) | 32×32 가로 스트립, walk 4 | 운영 팀장 (12-02) | 임시 | - | 같은 생성기 |
+| 태엽 병정 파랑 (등에 건전지) | `05.Art/Enemies/soldier_blue_walk_<SE\|NE>.png` | 32×32, walk 4 | 기획서 문서 14 (12-02) | 임시 | - | 같은 생성기 |
+| 깜짝 상자 노랑·보라 | `05.Art/Enemies/jackbox_<yellow\|purple>_hidden.png`, `_pop.png`, `_<aim\|dash\|rest>_<SE\|NE>.png` (16장) | 32×32. hidden 1·pop 4(방향 없음), aim·dash·rest 각 2 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_enemies_boss.ps1` |
+| 도자기 인형 흰·금 | `05.Art/Enemies/doll_<white\|gold>_walk_<SE\|NE>.png` (4장) | 32×40, walk 4 | 〃 | 임시 | - | 같은 생성기 |
+| 보스: 악몽의 장난감 왕 | `05.Art/Boss/boss_walk_<SE\|NE>.png`, `boss_summon_SE.png`, `boss_dead_SE.png` | 80×96, walk 4 · summon 4 · dead 6 | 〃 | 임시 | - | 같은 생성기 |
+| 새장에 갇힌 아이 | `05.Art/Boss/child_caged_idle.png` | 48×64, idle 2 | 〃 | 임시 | - | 같은 생성기 |
+| 배터리 작은·큰 | `05.Art/Effects/item_battery_<small\|big>.png` | 16×16 / 24×24, 반짝임 4. 피벗 발밑 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_items_fx.ps1` |
+| 베기 궤적 | `05.Art/Effects/fx_slash_light_SE.png`(1·2타), `fx_slash_heavy_SE.png`(3타) | 64×64×3, SE만, 중앙 피벗 | 〃 (개발 팀장 콤보 작업용) | 임시 | - | 2타는 역재생, 다른 방향은 반전 |
+| 이펙트 | `05.Art/Effects/fx_wing_spark`, `fx_charge_glow`, `fx_dash_dust`(16×3), `fx_fluff_cloud`(32×4) | 문서 14 §5 | 〃 | 임시 | - | 파티클/스프라이트 여부는 개발 팀장 답 대기 |
+| 파편·바닥 잔해 | `05.Art/Effects/fx_debris_<cotton\|screw\|gear\|spring\|button\|porcelain\|gold\|paper>.png`(8×8 변형 낱장), `fx_floor_<fluff\|parts>.png`(16×16×3) | 문서 14 §5 | 〃 | 임시 | - | |
+| UI | `05.Art/UI/ui_heart_<full\|empty>`, `ui_battery_<frame\|cell>`, `ui_bossbar_<frame\|fill>`, `ui_button_<normal\|selected>`(9-슬라이스 4px), `ui_door_arrow`(16×2), `ui_title_logo`, `ui_title_illust`, `ui_ending_1` | 문서 14 §6 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_ui.ps1` |
 | 바닥 타일 4테마 × 3변형 | `05.Art/Tiles/tile_<entrance\|hall\|tower\|boss>_floor_<1..3>.png` | 32×16 마름모, 피벗 Center | 기획서 문서 14 (운영 팀장 지시, 12-02) | 임시 | - | 입구 돌바닥, 홀 퍼즐 매트, 탑 나무 마루, 보스 붉은 카펫. 생성기 `tools/placeholder-art/gen_tiles.ps1` |
 | 바닥 앞 테두리 | `05.Art/Tiles/tile_<room>_edge_<SW\|SE>.png` | 32×16, 바닥 위에 겹쳐 깜 | 〃 | 임시 | - | |
-| 뒷벽 | `05.Art/Tiles/tile_<room>_wall_<NW\|NE>.png`, `tile_<room>_wallcorner.png` | 한 칸 32×48 (아래 32×16은 바닥 마름모 자리, 투명). 벽면은 마름모 뒤쪽 변에서 32px. 모서리는 두 면을 한 장에. 피벗 Custom (0.5, 0.1667) | 개발 팀장 (12-02, 16×48에서 변경) | 임시 (32×48은 스테이징, 이전 후 반영) | - | Tilemap, Sorting Layer Default |
+| 뒷벽 | `05.Art/Tiles/tile_<room>_wall_<NW\|NE>.png`, `tile_<room>_wallcorner.png` | 한 칸 32×48 (아래 32×16은 바닥 마름모 자리, 투명). 벽면은 마름모 뒤쪽 변에서 32px. 모서리는 두 면을 한 장에. 피벗 Custom (0.5, 0.1667) | 개발 팀장 (12-02, 16×48에서 변경) | 임시 | - | Tilemap, Sorting Layer Default |
 | 출구 문 | `05.Art/Tiles/door_exit_closed.png`, `door_exit_open.png` | 32×48, 닫힘 1 / 열림 4프레임 스트립. 피벗 (0.5, 0.1667) = NE 벽 밑선 위 문 가운데 | 〃 | 임시 | - | 스프라이트로 NE 벽 칸 위에 겹쳐 놓는다 (벽 타일과 같은 위치·피벗) |
 
 벽은 Tilemap 타일(한 칸 32×48), 문은 스프라이트 (개발 팀장 답, 12-02). 피벗은 SpriteStripSlicer가 맞춘다.

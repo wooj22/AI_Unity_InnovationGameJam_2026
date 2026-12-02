@@ -29,13 +29,24 @@ namespace NightmareTeddy.Editor
             ("child_", 48, 0f),
             ("door_exit_open", 32, WallPivotY),
             ("door_exit_closed", 32, WallPivotY),
+            // 아이템·이펙트 (문서 14 §5). 바닥에 놓이는 것은 발밑, 공중 이펙트는 중앙 피벗.
+            ("item_battery_small", 16, 0f),
+            ("item_battery_big", 24, 0f),
+            ("fx_slash_", 64, 0.5f),
+            ("fx_wing_spark", 16, 0.5f),
+            ("fx_charge_glow", 16, 0.5f),
+            ("fx_dash_dust", 16, 0f),
+            ("fx_fluff_cloud", 32, 0f),
+            ("fx_debris_", 8, 0.5f),
+            ("fx_floor_", 16, 0.5f),
+            ("ui_door_arrow", 16, 0.5f),
         };
 
         [MenuItem("Nightmare Teddy/Art/Slice All Character Strips")]
         public static void SliceAll()
         {
             int count = 0;
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtRoot + "/Player", ArtRoot + "/Enemies", ArtRoot + "/Boss", ArtRoot + "/Tiles" }))
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtRoot + "/Player", ArtRoot + "/Enemies", ArtRoot + "/Boss", ArtRoot + "/Tiles", ArtRoot + "/Effects", ArtRoot + "/UI" }))
             {
                 if (Slice(AssetDatabase.GUIDToAssetPath(guid))) count++;
             }
@@ -65,10 +76,10 @@ namespace NightmareTeddy.Editor
             {
                 if (name.StartsWith(prefix)) { frameWidth = width; pivotY = py; break; }
             }
-            // 타일 폴더는 표에 있는 문만 자르고, 나머지는 단일 스프라이트로 둔다. 바닥·테두리는 중앙 피벗, 벽·모서리는 바닥 마름모 중심 피벗.
+            // 타일·UI 폴더에서 표에 없는 파일은 단일 스프라이트로 둔다. 바닥·테두리·UI는 중앙 피벗, 벽·모서리는 바닥 마름모 중심 피벗, 버튼은 9-슬라이스 테두리 4px.
             if (frameWidth == 0)
             {
-                if (path.Contains("/Tiles/"))
+                if (path.Contains("/Tiles/") || path.Contains("/UI/"))
                 {
                     importer.textureType = TextureImporterType.Sprite;
                     importer.spriteImportMode = SpriteImportMode.Single;
@@ -83,6 +94,7 @@ namespace NightmareTeddy.Editor
                     {
                         settings.spriteAlignment = (int)SpriteAlignment.Center;
                     }
+                    if (name.StartsWith("ui_button_")) settings.spriteBorder = new Vector4(4, 4, 4, 4);
                     importer.SetTextureSettings(settings);
                     importer.SaveAndReimport();
                     return true;
