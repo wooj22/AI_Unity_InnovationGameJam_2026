@@ -96,3 +96,8 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 14:24 | Claude Code (Write) | `tools/placeholder-art/gen_deco.ps1` |
 | 2026-12-02 14:26 | Claude Code (Write) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
 | 2026-12-02 14:26 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-02 14:37 | Claude Code (Write) | `harness/PROJECT_STATE.md` |
+| 2026-12-02 14:37 | Claude Code (Write) | `harness/MILESTONE.md` |
+| 2026-12-02 14:37 | Claude Code (Write) | `harness/DECISIONS.md` |
+| 2026-12-02 14:37 | Claude Code (Write) | `harness/MESSAGE_BUS.jsonl` |
+| 2026-12-02 14:38 | Claude Code (Write) | `harness/agents/operations/STATUS.md` |

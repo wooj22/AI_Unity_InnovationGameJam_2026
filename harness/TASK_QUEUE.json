@@ -1,0 +1,35 @@
+{
+  "updated": "2026-12-02T14:40+09:00",
+  "statuses": "todo | doing | review | done | blocked",
+  "rules": "담당은 자기 작업의 status와 note만 고친다. 추가·순서 변경은 operations. order가 작은 것부터.",
+  "tasks": [
+    {"id": "D-01", "owner": "development", "order": 1, "milestone": "M1", "title": "체력·피격·사망 (몸통 데미지, 무적 시간, 사망→게임오버 신호)", "status": "todo", "depends": [], "note": "PlayerHealth.cs 있음, 연결 상태 확인부터"},
+    {"id": "D-02", "owner": "development", "order": 2, "milestone": "M1", "title": "몬스터 이동 AI + EnemyData SO 6타입 (추적형 병정·도자기 먼저, 깜짝 상자 뒤)", "status": "todo", "depends": ["D-01"], "note": ""},
+    {"id": "D-03", "owner": "development", "order": 3, "milestone": "M1", "title": "배터리 드랍·줍기", "status": "todo", "depends": ["D-02"], "note": ""},
+    {"id": "D-04", "owner": "development", "order": 4, "milestone": "M1", "title": "방 진행 (웨이브 2개, 전멸 시 문 열림) — 방 1개 먼저", "status": "todo", "depends": ["D-02"], "note": ""},
+    {"id": "D-05", "owner": "development", "order": 5, "milestone": "M1", "title": "HUD 최소 (체력 하트, 배터리 게이지)", "status": "todo", "depends": ["D-01"], "note": ""},
+    {"id": "D-06", "owner": "development", "order": 6, "milestone": "M2", "title": "타이틀·게임오버·엔딩 컷, 다시 하기(방 1, 체력 5, 배터리 30)", "status": "todo", "depends": ["D-04"], "note": ""},
+    {"id": "D-07", "owner": "development", "order": 7, "milestone": "M2", "title": "아트 연동 — 코드 연결만 (에셋 세트·타일맵은 A-01·A-02)", "status": "todo", "depends": ["A-01"], "note": ""},
+    {"id": "D-08", "owner": "development", "order": 8, "milestone": "M2", "title": "나머지 방 3개 (장난감 홀, 탑, 보스방)", "status": "todo", "depends": ["D-04"], "note": ""},
+    {"id": "D-09", "owner": "development", "order": 9, "milestone": "M2", "title": "보스: 악몽의 장난감 왕 (몸통 데미지, 부하 소환, 50% 이하 소환 간격 단축)", "status": "todo", "depends": ["D-08"], "note": ""},
+    {"id": "D-10", "owner": "development", "order": 10, "milestone": "M3", "title": "타격감 (히트스톱, 화면 흔들림, 쁘띠고어 파편)", "status": "todo", "depends": [], "note": ""},
+    {"id": "D-11", "owner": "development", "order": 11, "milestone": "M3", "title": "사운드 연결 (임시 26개)", "status": "todo", "depends": [], "note": ""},
+    {"id": "D-12", "owner": "development", "order": 12, "milestone": "M3", "title": "최종 빌드 (12-03 18:00)", "status": "todo", "depends": [], "note": ""},
+
+    {"id": "A-01", "owner": "art", "order": 1, "milestone": "M2", "title": "애니메이션 세트 에셋 (DirectionalSpriteAnimator가 읽는 이름 규칙대로 몬스터·보스 세트 준비)", "status": "todo", "depends": [], "note": "규격은 development에 확인"},
+    {"id": "A-02", "owner": "art", "order": 2, "milestone": "M2", "title": "방 타일맵 깔기 (방 1부터, 마름모 바닥 + 뒷벽 2면)", "status": "todo", "depends": [], "note": "씬은 development와 동시에 고치지 않는다 — STATUS에 씬 사용 표시"},
+    {"id": "A-03", "owner": "art", "order": 3, "milestone": "M2", "title": "혜빈 리소스 검증 도구 (크기·프레임 수·파일 이름을 art-placeholders 규격과 비교, 에디터 메뉴)", "status": "todo", "depends": [], "note": ""},
+    {"id": "A-04", "owner": "art", "order": 4, "milestone": "M2", "title": "혜빈 리소스 교체 (origin/bin 새 커밋이 올 때마다)", "status": "blocked", "depends": [], "note": "업로드 0건"},
+
+    {"id": "P-01", "owner": "design", "order": 1, "milestone": "M1", "title": "차징 찌르기 검수 (5796597)", "status": "todo", "depends": [], "note": ""},
+    {"id": "P-02", "owner": "design", "order": 2, "milestone": "M1", "title": "문서 반영 요청 2건 처리", "status": "todo", "depends": [], "note": "세부는 design HANDOFF"},
+    {"id": "P-03", "owner": "design", "order": 3, "milestone": "M1", "title": "development 작업 완료마다 2건씩 묶어 검수", "status": "todo", "depends": [], "note": ""},
+    {"id": "P-04", "owner": "design", "order": 4, "milestone": "M3", "title": "발표 자료 2·4·5장, AI 활용 내역서 최종 (빌드 후)", "status": "todo", "depends": ["D-12"], "note": ""},
+
+    {"id": "O-01", "owner": "operations", "order": 1, "milestone": "-", "title": "매시 운영 보고 + 팀 관리 + 한도 관리", "status": "doing", "depends": [], "note": "예약 작업 nightmare-teddy-ops-report"}
+  ],
+  "done": [
+    "개발 환경·하네스", "이동·달리기·대시 (8be3623)", "폴더 구조 (81e82b1)", "3단 콤보 (434c9cb)", "차징 찌르기+배터리 (5796597, 검수 대기)",
+    "임시 아트 전부 + 소품 슬라이스 (60d532f)", "임시 사운드 26", "기획서 00~15 세부화", "플레이테스트 체크리스트", "내역서 골격", "발표 1·3장"
+  ]
+}

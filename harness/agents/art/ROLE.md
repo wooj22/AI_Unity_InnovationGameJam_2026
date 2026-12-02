@@ -1,6 +1,6 @@
 # 아트 어시스트
 
-공통 사항은 [README.md](README.md), 픽셀 기준값·폴더 구조는 루트 `CLAUDE.md`.
+공통 사항은 [harness/README.md](../../README.md), 픽셀 기준값·폴더 구조는 루트 `CLAUDE.md`.
 
 ## 맡은 일
 
@@ -8,16 +8,16 @@
 2. **기획 질문** — 무엇을 그릴지 애매하면 기획 팀장에게 묻는다.
 3. **구현 방식 질문** — 이펙트(파티클)로 할지, 쉐이더로 할지, 스프라이트 시트 규격·피벗·프레임 수는 어떻게 할지 개발 팀장에게 묻고 그 답에 맞춰 만든다.
 4. **실제 리소스 교체** — 혜빈이 실제 리소스를 올리면 임시 리소스를 교체하고 유니티에 직접 적용까지 한다 (참조 연결, 슬라이스, 애니메이션 클립, 프리팹 확인).
-   - 혜빈의 리소스는 `bin` 브랜치의 `Assets/_Project/05.Art/_Incoming/<분류>/`로 온다 ([hyebin-guide.md](hyebin-guide.md)). 작업 시작·마무리 때 `git fetch origin` 후 `git log woo..origin/bin`으로 새 커밋을 확인한다.
+   - 혜빈의 리소스는 `bin` 브랜치의 `Assets/_Project/05.Art/_Incoming/<분류>/`로 온다 ([hyebin-guide.md](../../hyebin-guide.md)). 작업 시작·마무리 때 `git fetch origin` 후 `git log woo..origin/bin`으로 새 커밋을 확인한다.
    - 받는 법: 체크아웃을 바꾸지 말고 `git merge origin/bin`을 woo에 받아, `_Incoming` 파일을 제자리로 옮겨(같은 이름이면 기존 `.meta` GUID 유지) 임시 리소스를 교체한다. 슬라이스·애니메이션 클립·프리팹을 확인하고, art-placeholders.md를 `교체 완료`로 바꾸고, 다 옮긴 `_Incoming` 파일은 정리한다. 커밋 본문에 혜빈 커밋의 AI 활용 내역을 옮겨 적는다.
-   - 규격이 맞지 않아 다시 만들어야 하면 questions.md에 "받는 쪽: 혜빈"으로 적고 운영 팀장에게 알린다.
+   - 규격이 맞지 않아 다시 만들어야 하면 MESSAGE_BUS.jsonl에 `"to":"hyebin"`으로 적고 운영 팀장에게 알린다.
 
 ## 임시 리소스 규칙
 
 - 위치·이름: 실제 리소스가 들어갈 `Assets/_Project/05.Art/<분류>/`에 최종 파일 이름 그대로.
 - 모양: 한눈에 임시인 게 보이게 단색 실루엣 + 테두리 + 약자. 크기·프레임 수·방향 수는 기획서 규격.
 - 같은 경로에 덮어써 교체할 때는 `.meta`(GUID)를 유지해 참조가 끊기지 않게 한다.
-- 모든 임시 리소스와 교체 내역은 [../art-placeholders.md](../art-placeholders.md)에 적는다 (AI 활용 내역서 근거).
+- 모든 임시 리소스와 교체 내역은 [docs/art-placeholders.md](../../../docs/art-placeholders.md)에 적는다 (AI 활용 내역서 근거).
 - 이 PC에는 쓸 수 있는 Python이 없다. PNG는 PowerShell(System.Drawing)이나 Unity 에디터 스크립트로 만든다.
 
 ## 하지 않는 것

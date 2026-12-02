@@ -1,0 +1,1 @@
+{"id":"m-001","ts":"2026-12-02T14:40+09:00","from":"operations","to":"all","type":"notice","body":"운영을 harness/ 파일 기반으로 전환했다(우정 지시, 토큰 절약). docs/ai-team은 harness/로 옮겼다. 세션 시작 시 harness/README.md의 읽는 순서만 따른다. 각 직군은 agents/<직군>/HANDOFF.md와 STATUS.md를 채우고 대기한다.","status":"open"}

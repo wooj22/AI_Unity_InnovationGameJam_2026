@@ -124,12 +124,13 @@ Assets/_Project/
 ## AI 팀 운영 (세션 역할) — 반드시 지킨다
 
 AI 에이전트 4명(기획 팀장 / 개발 팀장 / 아트 어시스트 / 운영 팀장)이 역할을 나눠 일한다. 의사결정권자는 **우정**(개발자)이다.
-**혜빈(아트)의 컴퓨터에서 혜빈을 돕는 AI는 이 역할들이 아니다.** [docs/ai-team/hyebin-guide.md](docs/ai-team/hyebin-guide.md)만 따른다 (아트 업로드, bin 브랜치, 커밋 형식).
-운영 방식의 원본은 [docs/ai-team/README.md](docs/ai-team/README.md)다. 자기 역할 문서(`docs/ai-team/<역할>.md`)를 먼저 읽고 따른다. 역할, 소통 채널, 세션 id, 대리 결정 규칙은 모두 거기 있다.
+**혜빈(아트)의 컴퓨터에서 혜빈을 돕는 AI는 이 역할들이 아니다.** [harness/hyebin-guide.md](harness/hyebin-guide.md)만 따른다 (아트 업로드, bin 브랜치, 커밋 형식).
+운영은 **`harness/` 파일 기반**이다 (대화 기록이 아니라 파일이 기억을 맡는다, 토큰 절약). 원본은 [harness/README.md](harness/README.md)이고, 세션을 시작하면 거기 "세션 시작" 순서대로만 읽는다: `harness/agents/<직군>/ROLE.md` → `HANDOFF.md` → `PROJECT_STATE.md`·`MILESTONE.md` → `TASK_QUEUE.json`의 자기 항목 → `MESSAGE_BUS.jsonl`의 자기 앞 열린 줄. 직군 폴더: operations(운영) / design(기획) / development(개발) / art(아트).
 
-- 다른 역할에 물을 때는 세션 메시지(`SendMessage`) 또는 `docs/ai-team/questions.md`를 쓰고, 답을 기다리는 동안 무관한 작업을 먼저 한다.
+- 다른 역할에 물을 때는 `harness/MESSAGE_BUS.jsonl`에 한 줄 덧붙이고 세션 메시지(`SendMessage`)로 한 줄 알린다. 답을 기다리는 동안 무관한 작업을 먼저 한다.
+- 큰 작업 1~2개를 끝낼 때마다, 또는 운영 팀장이 "교대"를 지시하면 자기 `HANDOFF.md`·`STATUS.md`를 쓰고 멈춘다. 운영 팀장이 세션을 비우고 다시 깨운다.
 - **우정 부재 모드**: 승인·결정 요청은 우정이 아니라 운영 팀장에게 보낸다(질문 한 문장 + 선택지 + 추천안). 운영 팀장이 결정하고, 우정만 결정할 항목은 운영 팀장이 우정을 부른다. 유니티 에디터 작업이 MCP 문제로 막히면 운영 팀장에게 대행을 요청한다.
-- 맡은 작업이 끝나면 멈추지 말고 다음 작업을 스스로 고른다(노션 테스크 순서, 기획서 제작 순서).
+- 맡은 작업이 끝나면 멈추지 말고 다음 작업을 스스로 고른다(`harness/TASK_QUEUE.json` 순서).
 - `[운영 팀장 대리 결정]`으로 시작하는 메시지는 우정의 결정과 같이 따른다. 우정이 나중에 뒤집으면 우정의 결정을 따른다.
 - 같은 체크아웃을 여러 AI가 함께 쓰므로 브랜치를 전환하지 않고, 남의 미커밋 변경은 건드리지 않는다.
 
