@@ -241,6 +241,12 @@ namespace NightmareTeddy.Effects
             Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
         }
 
+        public void BossDefeatImpact()
+        {
+            PlayCameraShake(Vector2.up, killShakeDistance * 2.6f, killShakeDuration * 2f, HitCameraShake.Priority.Kill);
+            CameraZoomPunch.Play(0.1f, 0.66f);
+        }
+
         /// <summary>
         /// 플레이어 피격: 검붉은 비네트, 맞은 방향(적→플레이어)으로 피가 원뿔 모양으로 터져 나간다.
         /// 바닥 혈흔은 여기서 찍지 않고, 깜빡이는 동안 지나간 자리에 Update가 남긴다.
