@@ -22,6 +22,8 @@ namespace NightmareTeddy.Player
         public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
         public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
         public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
+        /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
+        public bool SkipPressed => !Scripted && dash.WasPressedThisFrame();
         public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
         public bool ReloadPressed => Enabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
 

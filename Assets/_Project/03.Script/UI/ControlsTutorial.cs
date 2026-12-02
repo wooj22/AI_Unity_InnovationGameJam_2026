@@ -64,6 +64,7 @@ namespace NightmareTeddy.UI
         private bool paused;
         private float savedTimeScale = 1f;
         private bool savedInput;
+        private bool restoreInputNextFrame;
 
         public void Setup(Font hudFont, RectTransform canvasRoot, CanvasScaler canvasScaler, PlayerController owner,
             RectTransform dash, RectTransform ammo)
@@ -114,6 +115,12 @@ namespace NightmareTeddy.UI
         private void Update()
         {
             if (layer == null) return;
+            if (restoreInputNextFrame)
+            {
+                // Space로 건너뛴 다음 프레임에 입력을 돌려준다 (같은 Space가 대시로 나가지 않게).
+                restoreInputNextFrame = false;
+                player.Input.SetEnabled(savedInput);
+            }
             float elapsed = Time.unscaledTime - phaseStart;
             switch (phase)
             {
@@ -123,10 +130,12 @@ namespace NightmareTeddy.UI
                     else if (elapsed >= stepGap) ShowStep();
                     break;
                 case Phase.Show:
-                    if (elapsed >= showDuration)
+                    bool skipped = player.Input.SkipPressed;
+                    if (skipped || elapsed >= showDuration)
                     {
                         layer.gameObject.SetActive(false);
-                        Resume();
+                        if (skipped) ResumeTimeOnly();
+                        else Resume();
                         nextStep++;
                         SetPhase(Pending ? Phase.Waiting : Phase.Done);
                     }
@@ -157,10 +166,24 @@ namespace NightmareTeddy.UI
 
         private void Resume()
         {
+            if (restoreInputNextFrame)
+            {
+                restoreInputNextFrame = false;
+                if (player != null) player.Input.SetEnabled(savedInput);
+            }
             if (!paused) return;
             paused = false;
             Time.timeScale = savedTimeScale;
             if (player != null) player.Input.SetEnabled(savedInput);
+        }
+
+        /// <summary>Space 건너뛰기: 시간은 바로 풀고, 입력은 다음 프레임에 돌려준다.</summary>
+        private void ResumeTimeOnly()
+        {
+            if (!paused) return;
+            paused = false;
+            Time.timeScale = savedTimeScale;
+            restoreInputNextFrame = true;
         }
 
         // ---------- 단계 구성 ----------
@@ -254,7 +277,7 @@ namespace NightmareTeddy.UI
 
             var headerRect = Place(popup, "Header", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(60f, 10f));
             headerRect.pivot = new Vector2(0f, 0f);
-            var header = Label(headerRect, $"조작 {nextStep + 1}/{StepCount}", Trim, 9);
+            var header = Label(headerRect, $"조작 {nextStep + 1}/{StepCount} · Space 건너뛰기", Trim, 9);
             header.alignment = TextAnchor.LowerLeft;
         }
 
