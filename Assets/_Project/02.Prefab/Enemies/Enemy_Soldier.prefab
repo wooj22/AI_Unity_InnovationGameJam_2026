@@ -95,6 +95,7 @@ GameObject:
   - component: {fileID: 3186203371474488351}
   - component: {fileID: 1856838465397318727}
   - component: {fileID: 2213389166465674501}
+  - component: {fileID: 5178328869380814264}
   m_Layer: 7
   m_Name: Enemy_Soldier
   m_TagString: Untagged
@@ -214,6 +215,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.ChaseMover
   repathInterval: 0.25
   stopDistance: 0.1
+--- !u!114 &5178328869380814264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6630740355059155620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c8a0808cfe470498060811d9311285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyBatteryDrop
+  pickupPrefab: {fileID: 8883789507914735283, guid: 35f9064dc0509ec47bf256c9b7bbef0d, type: 3}
 --- !u!1 &8618778691351590118
 GameObject:
   m_ObjectHideFlags: 0

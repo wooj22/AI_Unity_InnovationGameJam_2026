@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6405456428696762109}
   - component: {fileID: 3937688888976425352}
   - component: {fileID: 8749940411661588543}
+  - component: {fileID: 3020063320715228574}
   m_Layer: 7
   m_Name: Enemy_JackBox
   m_TagString: Untagged
@@ -134,6 +135,19 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 512
+--- !u!114 &3020063320715228574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430913979998794294}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c8a0808cfe470498060811d9311285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyBatteryDrop
+  pickupPrefab: {fileID: 8883789507914735283, guid: 35f9064dc0509ec47bf256c9b7bbef0d, type: 3}
 --- !u!1 &6440244939126861158
 GameObject:
   m_ObjectHideFlags: 0

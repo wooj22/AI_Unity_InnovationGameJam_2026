@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 3527756208819868753}
   - component: {fileID: 3160686216092321840}
   - component: {fileID: 871895722763506884}
+  - component: {fileID: 2719584517844612474}
   m_Layer: 7
   m_Name: Enemy_Doll
   m_TagString: Untagged
@@ -224,6 +225,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.ChaseMover
   repathInterval: 0.25
   stopDistance: 0.1
+--- !u!114 &2719584517844612474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2741396208941206997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c8a0808cfe470498060811d9311285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyBatteryDrop
+  pickupPrefab: {fileID: 8883789507914735283, guid: 35f9064dc0509ec47bf256c9b7bbef0d, type: 3}
 --- !u!1 &5327738356425966709
 GameObject:
   m_ObjectHideFlags: 0
