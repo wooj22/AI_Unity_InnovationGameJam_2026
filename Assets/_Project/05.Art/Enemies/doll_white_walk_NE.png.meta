@@ -127,12 +127,12 @@ TextureImporter:
       name: doll_white_walk_NE_0
       rect:
         serializedVersion: 2
-        x: 6
+        x: 0
         y: 0
-        width: 22
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 32
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,12 +149,12 @@ TextureImporter:
       name: doll_white_walk_NE_1
       rect:
         serializedVersion: 2
-        x: 38
+        x: 32
         y: 0
-        width: 21
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 32
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -171,12 +171,12 @@ TextureImporter:
       name: doll_white_walk_NE_2
       rect:
         serializedVersion: 2
-        x: 69
+        x: 64
         y: 0
-        width: 21
-        height: 39
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 32
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -193,12 +193,12 @@ TextureImporter:
       name: doll_white_walk_NE_3
       rect:
         serializedVersion: 2
-        x: 102
+        x: 96
         y: 0
-        width: 21
-        height: 38
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 32
+        height: 40
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -215,7 +215,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: e55ee7341cdeca34fbaf8d723f35665e
     internalID: 0
     vertices: []
     indices: 

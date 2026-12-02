@@ -127,12 +127,12 @@ TextureImporter:
       name: boss_walk_NE_0
       rect:
         serializedVersion: 2
-        x: 12
+        x: 0
         y: 0
-        width: 56
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -149,12 +149,12 @@ TextureImporter:
       name: boss_walk_NE_1
       rect:
         serializedVersion: 2
-        x: 92
+        x: 80
         y: 0
-        width: 56
-        height: 91
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -171,12 +171,12 @@ TextureImporter:
       name: boss_walk_NE_2
       rect:
         serializedVersion: 2
-        x: 172
+        x: 160
         y: 0
-        width: 56
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -193,12 +193,12 @@ TextureImporter:
       name: boss_walk_NE_3
       rect:
         serializedVersion: 2
-        x: 252
+        x: 240
         y: 0
-        width: 56
-        height: 91
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -215,7 +215,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 19f5b285f8db17a468045c4378cacf7d
     internalID: 0
     vertices: []
     indices: 

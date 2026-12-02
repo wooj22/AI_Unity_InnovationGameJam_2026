@@ -133,12 +133,12 @@ TextureImporter:
       name: boss_dead_SE_0
       rect:
         serializedVersion: 2
-        x: 12
+        x: 0
         y: 0
-        width: 56
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: boss_dead_SE_1
       rect:
         serializedVersion: 2
-        x: 97
+        x: 80
         y: 0
-        width: 55
-        height: 95
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: boss_dead_SE_2
       rect:
         serializedVersion: 2
-        x: 170
+        x: 160
         y: 0
-        width: 68
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: boss_dead_SE_3
       rect:
         serializedVersion: 2
-        x: 239
+        x: 240
         y: 0
-        width: 82
-        height: 80
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: boss_dead_SE_4
       rect:
         serializedVersion: 2
-        x: 319
+        x: 320
         y: 0
-        width: 82
-        height: 66
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,12 +243,12 @@ TextureImporter:
       name: boss_dead_SE_5
       rect:
         serializedVersion: 2
-        x: 399
+        x: 400
         y: 0
-        width: 81
-        height: 60
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 80
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 804bc89cf0f49734385301272c797887
     internalID: 0
     vertices: []
     indices: 

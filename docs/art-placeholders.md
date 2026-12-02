@@ -24,8 +24,8 @@
 | 새장에 갇힌 아이 | `05.Art/Boss/child_caged_idle.png` | 48×64, idle 2 | 〃 | 임시 | - | 같은 생성기 |
 | 배터리 작은·큰 | `05.Art/Effects/item_battery_<small\|big>.png` | 16×16 / 24×24, 반짝임 4. 피벗 발밑 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_items_fx.ps1` |
 | 베기 궤적 | `05.Art/Effects/fx_slash_light_SE.png`(1·2타), `fx_slash_heavy_SE.png`(3타) | 64×64×3, SE만, 중앙 피벗 | 〃 (개발 팀장 콤보 작업용) | 임시 | - | 2타는 역재생, 다른 방향은 반전 |
-| 이펙트 | `05.Art/Effects/fx_wing_spark`, `fx_charge_glow`, `fx_dash_dust`(16×3), `fx_fluff_cloud`(32×4) | 문서 14 §5 | 〃 | 임시 | - | 파티클/스프라이트 여부는 개발 팀장 답 대기 |
-| 파편·바닥 잔해 | `05.Art/Effects/fx_debris_<cotton\|screw\|gear\|spring\|button\|porcelain\|gold\|paper>.png`(8×8 변형 낱장), `fx_floor_<fluff\|parts>.png`(16×16×3) | 문서 14 §5 | 〃 | 임시 | - | |
+| 이펙트 | `05.Art/Effects/fx_wing_spark`, `fx_charge_glow`, `fx_dash_dust`(16×3), `fx_fluff_cloud`(32×4) | 문서 14 §5 | 〃 | 임시 | - | 스프라이트 애니메이션으로 사용 (개발 팀장 답, 12-02). 피격 번쩍임은 셰이더라 리소스 없음 |
+| 파편·바닥 잔해 | `05.Art/Effects/fx_debris_<cotton\|screw\|gear\|spring\|button\|porcelain\|gold\|paper>.png`(8×8 변형 낱장), `fx_floor_<fluff\|parts>.png`(16×16×3) | 문서 14 §5 | 〃 | 임시 | - | 파편은 GoreSpawner가 스프라이트로 뿌리고 스트립에서 랜덤 프레임 사용 |
 | UI | `05.Art/UI/ui_heart_<full\|empty>`, `ui_battery_<frame\|cell>`, `ui_bossbar_<frame\|fill>`, `ui_button_<normal\|selected>`(9-슬라이스 4px), `ui_door_arrow`(16×2), `ui_title_logo`, `ui_title_illust`, `ui_ending_1` | 문서 14 §6 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_ui.ps1` |
 | 바닥 타일 4테마 × 3변형 | `05.Art/Tiles/tile_<entrance\|hall\|tower\|boss>_floor_<1..3>.png` | 32×16 마름모, 피벗 Center | 기획서 문서 14 (운영 팀장 지시, 12-02) | 임시 | - | 입구 돌바닥, 홀 퍼즐 매트, 탑 나무 마루, 보스 붉은 카펫. 생성기 `tools/placeholder-art/gen_tiles.ps1` |
 | 바닥 앞 테두리 | `05.Art/Tiles/tile_<room>_edge_<SW\|SE>.png` | 32×16, 바닥 위에 겹쳐 깜 | 〃 | 임시 | - | |
