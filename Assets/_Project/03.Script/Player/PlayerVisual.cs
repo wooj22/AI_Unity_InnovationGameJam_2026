@@ -1,4 +1,5 @@
 using NightmareTeddy.Core;
+using NightmareTeddy.Effects;
 using NightmareTeddy.Player.States;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -19,6 +20,7 @@ namespace NightmareTeddy.Player
         [SerializeField] private float blinkInterval = 0.08f;
 
         private PlayerController controller;
+        private DashAfterimage afterimage;
         private Sprite restingSprite;
         private SpriteAnimationSet.Clip currentClip;
         private string currentClipName;
@@ -29,6 +31,7 @@ namespace NightmareTeddy.Player
         private void Awake()
         {
             controller = GetComponent<PlayerController>();
+            afterimage = GetComponent<DashAfterimage>();
             restingSprite = spriteRenderer.sprite;
             facing.EightDirectional = animations != null && animations.EightDirectional;
             hasFirePose = animations != null && animations.Find("fire") != null;
@@ -73,6 +76,7 @@ namespace NightmareTeddy.Player
             var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, frames.Length)] : null;
             spriteRenderer.sprite = frame != null ? frame : restingSprite;
             spriteRenderer.flipX = flipX;
+            afterimage?.Tick(spriteRenderer, state is DashState, Time.deltaTime);
             // 피격 무적 동안 깜빡임 (문서 03 §1). 대시 무적은 깜빡이지 않는다.
             spriteRenderer.enabled = health == null || !health.IsBlinking
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;

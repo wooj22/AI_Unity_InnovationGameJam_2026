@@ -11,9 +11,9 @@ namespace NightmareTeddy.Player
         [SerializeField] private float runSpeed = 5.5f;
 
         [Header("대시")]
-        [SerializeField] private float dashSpeed = 12f;
-        [SerializeField] private float dashDuration = 0.15f;
-        [SerializeField] private float dashInvulnerability = 0.2f;
+        [SerializeField] private float dashSpeed = 18f;
+        [SerializeField] private float dashDuration = 0.22f;
+        [SerializeField] private float dashInvulnerability = 0.26f;
         [SerializeField] private float dashCooldown = 0.5f;
 
         private Rigidbody2D body;

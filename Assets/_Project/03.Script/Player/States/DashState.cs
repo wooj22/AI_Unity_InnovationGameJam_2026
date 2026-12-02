@@ -26,7 +26,6 @@ namespace NightmareTeddy.Player.States
 
         public void Tick(float dt)
         {
-            timer -= dt;
             if (timer <= 0f)
             {
                 ctx.ResumeMovement();
@@ -35,7 +34,19 @@ namespace NightmareTeddy.Player.States
             if (AttackAim.HasValue && ctx.Input.FireHeld) ctx.Gun.TryFire(AttackAim.Value);
         }
 
-        public void FixedTick(float dt) => ctx.Motor.Dash(direction);
+        public void FixedTick(float dt)
+        {
+            if (timer <= 0f)
+            {
+                ctx.Motor.Stop();
+                return;
+            }
+
+            // Consume movement time where the rigidbody advances, including during render hitches.
+            float duration = Mathf.Min(timer, dt);
+            ctx.Motor.Dash(direction * (duration / dt));
+            timer -= duration;
+        }
         public void Exit() => ctx.Motor.EndDash();
     }
 }
