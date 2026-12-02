@@ -32,8 +32,9 @@ namespace NightmareTeddy.Core
         [SerializeField] private GameObject[] stages;
         [SerializeField] private StageCameraBounds cameraBounds;
         [SerializeField] private PlayerHealth player;
-        [Tooltip("문 자리 벽 틈의 절반 폭 (월드 단위)")]
-        [SerializeField, Min(0.3f)] private float gapHalfWidth = 0.6f;
+        [Tooltip("문 자리 벽 틈의 절반 폭 (벽을 따라 잰 월드 단위). 벽이 26.57° 기울어 있어 오른쪽(D)만 눌러 들어갈 때 " +
+                 "틈의 세로 폭은 이 값×0.9 정도다. 플레이어 지름(0.5)보다 넉넉해야 대각선이 아니어도 통과한다.")]
+        [SerializeField, Min(0.3f)] private float gapHalfWidth = 1.5f;
         [Tooltip("벽 선을 넘은 뒤 자동으로 걸어 들어가는 깊이")]
         [SerializeField, Min(0.5f)] private float entryDepth = 1.4f;
         [Tooltip("카메라 범위 이동과 Stage 그림 교체 시간 (실시간)")]

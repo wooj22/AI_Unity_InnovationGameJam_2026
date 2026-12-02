@@ -1837,7 +1837,7 @@ MonoBehaviour:
   - {fileID: 1148592375}
   cameraBounds: {fileID: 2070982554}
   player: {fileID: 4793756123624605566}
-  gapHalfWidth: 0.6
+  gapHalfWidth: 1.5
   entryDepth: 1.4
   transitionTime: 0.6
   walkTimeout: 2
