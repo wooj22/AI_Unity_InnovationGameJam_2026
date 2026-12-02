@@ -1205,14 +1205,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4207341501748337315, guid: b7edf254fcfea6c48a1f14ba106c1c71, type: 3}
-      propertyPath: animations
-      value:
-      objectReference: {fileID: 11400000, guid: 2c4c7f476087c704a98b061336d8ee8d, type: 2}
-    - target: {fileID: 7551139701828166625, guid: b7edf254fcfea6c48a1f14ba106c1c71, type: 3}
-      propertyPath: m_Sprite
-      value:
-      objectReference: {fileID: -293896384, guid: bfad6dbb8df9ddb46bf4591ad384dd53, type: 3}
     - target: {fileID: 4897438169021973323, guid: b7edf254fcfea6c48a1f14ba106c1c71, type: 3}
       propertyPath: m_Name
       value: Player
