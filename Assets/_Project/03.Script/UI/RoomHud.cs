@@ -110,8 +110,12 @@ namespace NightmareTeddy.UI
             health.OnChanged += SetHealth;
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
+            player.DashBlockedByReload += ShowReloadPopup;
             room.OnWaveStarted += OnWaveStarted;
         }
+
+        /// <summary>장전 중 대시를 눌렀을 때도 '장전중'을 띄워 대시가 안 나가는 이유를 알린다.</summary>
+        private void ShowReloadPopup() => reloadPopupStart = Time.unscaledTime;
 
         private void OnEnable()
         {
@@ -128,6 +132,7 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             if (health != null) health.OnChanged -= SetHealth;
+            if (player != null) player.DashBlockedByReload -= ShowReloadPopup;
             if (arsenal != null)
             {
                 for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed -= UpdateAmmo;

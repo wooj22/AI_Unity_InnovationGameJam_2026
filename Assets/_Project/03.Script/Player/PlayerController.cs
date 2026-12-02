@@ -25,6 +25,9 @@ namespace NightmareTeddy.Player
         public bool IsReloading => Gun.Magazine.IsReloading;
         public bool IsRunning => Input.SprintHeld && !IsReloading;
 
+        /// <summary>장전 중이라 대시 입력이 막혔을 때 (HUD '장전중' 알림).</summary>
+        public event System.Action DashBlockedByReload;
+
         private void Awake()
         {
             if (viewConfig != null) viewConfig.Apply();
@@ -94,7 +97,13 @@ namespace NightmareTeddy.Player
         /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 재장전 중에는 불가.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
         {
-            if (!Input.DashPressed || !Motor.CanDash || IsReloading) return false;
+            if (!Input.DashPressed) return false;
+            if (IsReloading)
+            {
+                DashBlockedByReload?.Invoke();
+                return false;
+            }
+            if (!Motor.CanDash) return false;
             States.Dash.SetAttackAim(attackAim);
             Machine.ChangeState(States.Dash);
             return true;
