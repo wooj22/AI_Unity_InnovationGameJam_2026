@@ -24,13 +24,14 @@ namespace NightmareTeddy.Editor
             ("doll_", 32),
             ("boss_", 80),
             ("child_", 48),
+            ("door_exit_open", 32),
         };
 
         [MenuItem("Nightmare Teddy/Art/Slice All Character Strips")]
         public static void SliceAll()
         {
             int count = 0;
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtRoot + "/Player", ArtRoot + "/Enemies", ArtRoot + "/Boss" }))
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ArtRoot + "/Player", ArtRoot + "/Enemies", ArtRoot + "/Boss", ArtRoot + "/Tiles" }))
             {
                 if (Slice(AssetDatabase.GUIDToAssetPath(guid))) count++;
             }
@@ -54,10 +55,27 @@ namespace NightmareTeddy.Editor
             if (tex == null) return false;
 
             string name = Path.GetFileNameWithoutExtension(path);
-            int frameWidth = tex.height;
+            int frameWidth = 0;
             foreach (var (prefix, width) in FrameWidths)
             {
                 if (name.StartsWith(prefix)) { frameWidth = width; break; }
+            }
+            // 타일 폴더는 표에 있는 스트립(문 열림)만 자르고, 나머지(바닥·벽·테두리)는 단일 스프라이트 + 중앙 피벗으로 맞춘다.
+            if (frameWidth == 0)
+            {
+                if (path.Contains("/Tiles/"))
+                {
+                    if (importer.spriteImportMode == SpriteImportMode.Single) return false;
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    var settings = new TextureImporterSettings();
+                    importer.ReadTextureSettings(settings);
+                    settings.spriteAlignment = (int)SpriteAlignment.Center;
+                    importer.SetTextureSettings(settings);
+                    importer.SaveAndReimport();
+                    return true;
+                }
+                frameWidth = tex.height;
             }
             if (tex.width % frameWidth != 0)
             {

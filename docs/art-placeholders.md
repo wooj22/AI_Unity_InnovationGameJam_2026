@@ -17,6 +17,12 @@
 |---|---|---|---|---|---|---|
 | 곰인형 (플레이어) 전체 애니 | `Art/Player/teddy_<anim>_<SE\|NE>.png` (21장) | 48×48 가로 스트립, SE·NE, idle4 walk6 run6 dash3 slash1 4 slash2 4 slash3 5 charge3 wing4 hurt2 + dead5(SE만) = 87프레임 | 운영 팀장 (12-02) | 임시 | - | 생성기 `tools/placeholder-art/gen_teddy_soldier.ps1` |
 | 태엽 병정 빨강 | `Art/Enemies/soldier_red_walk_<SE\|NE>.png` (2장) | 32×32 가로 스트립, walk 4 | 운영 팀장 (12-02) | 임시 | - | 같은 생성기 |
+| 바닥 타일 4테마 × 3변형 | `Art/Tiles/tile_<entrance\|hall\|tower\|boss>_floor_<1..3>.png` | 32×16 마름모, 피벗 Center | 기획서 문서 14 (운영 팀장 지시, 12-02) | 임시 | - | 입구 돌바닥, 홀 퍼즐 매트, 탑 나무 마루, 보스 붉은 카펫. 생성기 `tools/placeholder-art/gen_tiles.ps1` |
+| 바닥 앞 테두리 | `Art/Tiles/tile_<room>_edge_<SW\|SE>.png` | 32×16, 바닥 위에 겹쳐 깜 | 〃 | 임시 | - | |
+| 뒷벽 | `Art/Tiles/tile_<room>_wall_<NW\|NE>.png`, `tile_<room>_wallcorner.png` | 벽 16×48(마름모 한 변), 모서리 기둥 8×48 | 〃 | 임시 | - | NE는 NW 좌우 반전 + 어둡게 |
+| 출구 문 | `Art/Tiles/door_exit_closed.png`, `door_exit_open.png` | 32×48 (NE 벽 2칸 폭), 닫힘 1 / 열림 4프레임 스트립 | 〃 | 임시 | - | NE 벽 위에 겹쳐 놓는다 (문 주변은 투명) |
 
-공통: 피벗 발밑 중앙(Bottom Center), PPU 32, Point. SW·NW는 코드에서 좌우 반전.
+벽·문 피벗과 배치 방식(Tilemap/스프라이트)은 개발 팀장 답을 받은 뒤 맞춘다.
+
+공통(캐릭터): 피벗 발밑 중앙(Bottom Center), PPU 32, Point. SW·NW는 코드에서 좌우 반전.
 슬라이스는 `Assets/_Project/Editor/SpriteStripSlicer.cs`(메뉴 Nightmare Teddy > Art > Slice All Character Strips)로 한다. 실제 아트도 같은 규칙(파일명 접두어로 프레임 폭 결정)으로 자르고, 같은 이름의 스프라이트 ID는 유지되므로 애니메이션 클립 참조가 그대로 이어진다.
