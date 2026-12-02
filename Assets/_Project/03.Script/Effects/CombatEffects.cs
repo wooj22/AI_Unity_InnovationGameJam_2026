@@ -22,6 +22,21 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0f)] private float killShakeDistance = 0.18f;
         [SerializeField, Min(0.01f)] private float killShakeDuration = 0.17f;
 
+        [Header("Player hit (피격 비네트, 피 분출, 깜빡임 중 혈흔 자국)")]
+        [SerializeField, Range(0f, 1f)] private float hitVignetteIntensity = 0.5f;
+        [SerializeField, Min(0.05f)] private float hitVignetteDuration = 0.55f;
+        [SerializeField, Range(0f, 1f)] private float deathVignetteIntensity = 0.65f;
+        [SerializeField, Min(0.05f)] private float deathVignetteDuration = 1.2f;
+        [SerializeField, Min(0)] private int playerHitBlood = 22;
+        [Tooltip("피가 맞은 방향으로 날아가는 기본 속도 (화면 유닛/초)")]
+        [SerializeField, Min(0f)] private float playerHitSpeed = 6f;
+        [Tooltip("분출 원뿔 반각 (도)")]
+        [SerializeField, Range(0f, 90f)] private float playerHitSpread = 35f;
+        [Tooltip("피격 깜빡임 동안 이 거리(화면 유닛)를 움직일 때마다 바닥에 혈흔을 하나 남긴다")]
+        [SerializeField, Min(0.05f)] private float bloodTrailSpacing = 0.3f;
+        [SerializeField, Min(0.05f)] private float bloodTrailDuration = 1.5f;
+        [SerializeField, Min(0.05f)] private float bloodTrailFade = 0.5f;
+
         private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
         private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
         private static readonly Color32 BloodBright = new Color32(255, 61, 67, 255);
@@ -42,6 +57,9 @@ namespace NightmareTeddy.Effects
         private Transform effectRoot;
         private SpriteRenderer weapon, reloadPaw, reloadMagazine;
         private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, magazineSprite, pawSprite;
+        private NightmareTeddy.Player.PlayerHealth playerHealth;
+        private Vector2 lastTrailPoint;
+        private bool trailing;
         private Sprite[] weaponSprites;
         private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
@@ -77,6 +95,7 @@ namespace NightmareTeddy.Effects
             weapon.enabled = false;
             magazineSprite = MakeSprite(5, 8, MagazinePixel, 32f, new Vector2(0.5f, 0.85f));
             pawSprite = MakeSprite(7, 7, PawPixel, 32f, new Vector2(0.5f, 0.5f));
+            playerHealth = GetComponent<NightmareTeddy.Player.PlayerHealth>();
             reloadMagazine = NewRenderer("Reload magazine");
             reloadMagazine.sprite = magazineSprite;
             reloadMagazine.sortingLayerName = "Actors";
@@ -207,6 +226,57 @@ namespace NightmareTeddy.Effects
             Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
         }
 
+        /// <summary>
+        /// 플레이어 피격: 검붉은 비네트, 맞은 방향(적→플레이어)으로 피가 원뿔 모양으로 터져 나간다.
+        /// 바닥 혈흔은 여기서 찍지 않고, 깜빡이는 동안 지나간 자리에 Update가 남긴다.
+        /// direction은 화면 좌표 방향.
+        /// </summary>
+        public void PlayerHit(Vector2 foot, Vector2 direction)
+        {
+            HitVignette.Play(hitVignetteIntensity, hitVignetteDuration);
+            direction = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.up;
+            PlayCameraShake(direction, hitShakeDistance * 1.5f, hitShakeDuration * 1.5f, HitCameraShake.Priority.Hit);
+            Vector2 origin = foot + Vector2.up * 0.4f;
+            for (int i = 0; i < playerHitBlood; i++)
+            {
+                Vector2 velocity = Cone(direction) * (playerHitSpeed * Random.Range(0.45f, 1.3f));
+                float scale = Random.Range(0.5f, 1.4f) * 0.12f;
+                Color color = i % 4 == 0 ? BloodBright : i % 3 == 0 ? BloodDark : BloodRed;
+                Emit(pixel, origin, velocity, new Vector2(scale, scale * 0.5f), Rotation(velocity).eulerAngles.z,
+                    color, Random.Range(0.22f, 0.4f), 0.15f, "Effects");
+            }
+        }
+
+        /// <summary>피격 깜빡임 동안 일정 거리마다 발밑에 짧게 남는 혈흔.</summary>
+        private void TickBloodTrail()
+        {
+            if (playerHealth == null) return;
+            Vector2 foot = transform.position;
+            if (!playerHealth.IsBlinking)
+            {
+                trailing = false;
+                return;
+            }
+            if (trailing && (foot - lastTrailPoint).sqrMagnitude < bloodTrailSpacing * bloodTrailSpacing) return;
+            trailing = true;
+            lastTrailPoint = foot;
+            Vector2 offset = Random.insideUnitCircle * 0.12f;
+            offset.y *= 0.5f;
+            float size = Random.Range(0.35f, 0.6f);
+            Emit(splatter, foot + offset, Vector2.zero, new Vector2(size, size * 0.7f), Random.Range(-30f, 30f),
+                Random.value < 0.35f ? BloodDark : BloodRed, bloodTrailDuration + bloodTrailFade, bloodTrailFade, "Decal");
+        }
+
+        /// <summary>플레이어 사망 때 피격보다 진하고 긴 비네트.</summary>
+        public void PlayerDeathVignette() => HitVignette.Play(deathVignetteIntensity, deathVignetteDuration);
+
+        private Vector2 Cone(Vector2 direction)
+        {
+            float angle = Random.Range(-playerHitSpread, playerHitSpread) * Mathf.Deg2Rad;
+            float c = Mathf.Cos(angle), s = Mathf.Sin(angle);
+            return new Vector2(direction.x * c - direction.y * s, direction.x * s + direction.y * c);
+        }
+
         private void PlayCameraShake(Vector2 direction, float distance, float duration, HitCameraShake.Priority priority)
         {
             if (distance <= 0f) return;
@@ -275,6 +345,7 @@ namespace NightmareTeddy.Effects
 
         private void Update()
         {
+            TickBloodTrail();
             float dt = Time.deltaTime;
             for (int i = active.Count - 1; i >= 0; i--)
             {
@@ -345,7 +416,6 @@ namespace NightmareTeddy.Effects
             return Color.clear;
         }
 
-        // 기관총: 더 길고 두꺼운 총열, 아래 탄통.
         // 탄창: 세로로 긴 어두운 상자, 위쪽 끝에 놋쇠 탄 한 줄.
         private static Color MagazinePixel(int x, int y)
         {
@@ -365,6 +435,7 @@ namespace NightmareTeddy.Effects
             return new Color32(150, 92, 52, 255);
         }
 
+        // 기관총: 더 길고 두꺼운 총열, 아래 탄통.
         private static Color MachineGunPixel(int x, int y)
         {
             if (x >= 5 && x <= 25 && y >= 4 && y <= 7) return y == 7 ? GunLight : GunMid;
@@ -483,9 +554,9 @@ namespace NightmareTeddy.Effects
             foreach (var sprite in weaponSprites) Release(sprite);
             Release(bulletSprite);
             Release(blastSprite);
-            Destroy(blastClip);
             Release(magazineSprite);
             Release(pawSprite);
+            Destroy(blastClip);
             Destroy(fireClip);
             Destroy(reloadStartClip);
             Destroy(reloadCompleteClip);

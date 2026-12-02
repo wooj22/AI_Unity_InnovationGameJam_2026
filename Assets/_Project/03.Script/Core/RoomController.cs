@@ -90,12 +90,14 @@ namespace NightmareTeddy.Core
         private void OnEnable()
         {
             player.Died += OnPlayerDied;
+            player.Damaged += OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed += OnDoorPassed;
         }
 
         private void OnDisable()
         {
             player.Died -= OnPlayerDied;
+            player.Damaged -= OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
             if (deathRoutine != null)
             {
@@ -259,6 +261,13 @@ namespace NightmareTeddy.Core
             if (exitDoor != null) exitDoor.Open();
         }
 
+        /// <summary>피격 연출: 적→플레이어 방향으로 피·솜 분출, 화면 비네트.</summary>
+        private void OnPlayerDamaged(Vector2 from)
+        {
+            Vector2 position = player.transform.position;
+            combatEffects?.PlayerHit(position, position - from);
+        }
+
         private void OnPlayerDied()
         {
             if (stopped) return;
@@ -272,6 +281,7 @@ namespace NightmareTeddy.Core
             while (SceneFlow.IsBusy) yield return null;
             Time.timeScale = deathSlowScale;
             combatEffects?.Death(player.transform.position, true);
+            combatEffects?.PlayerDeathVignette();
             yield return new WaitForSecondsRealtime(deathSlowTime);
             Time.timeScale = 1f;
             deathRoutine = null;
