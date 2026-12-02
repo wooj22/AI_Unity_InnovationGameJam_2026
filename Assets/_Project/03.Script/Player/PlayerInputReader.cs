@@ -38,14 +38,14 @@ namespace NightmareTeddy.Player
             }
         }
 
-        /// <summary>이번 프레임 마우스 휠: 올리면 +1(높은 번호 슬롯), 내리면 -1(낮은 번호 슬롯), 없으면 0.</summary>
+        /// <summary>이번 프레임 마우스 휠: 올리면 -1(낮은 번호 슬롯), 내리면 +1(높은 번호 슬롯), 없으면 0.</summary>
         public int WeaponScroll
         {
             get
             {
                 if (!Enabled || Scripted) return 0;
                 float value = weaponScroll.ReadValue<float>();
-                return value > 0.01f ? 1 : value < -0.01f ? -1 : 0;
+                return value > 0.01f ? -1 : value < -0.01f ? 1 : 0;
             }
         }
 
