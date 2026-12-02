@@ -112,7 +112,7 @@ namespace NightmareTeddy.Enemies
                     timer = d.aimTime;
                     dashDirection = Direction8.SnapWorld((Vector2)enemy.Target.transform.position - enemy.Body.position);
                     if (dashDirection == Vector2.zero) dashDirection = Direction8.ToVector(enemy.Facing);
-                    enemy.Facing = Direction8.ToFacing(dashDirection, enemy.Facing);
+                    enemy.FaceMovement(dashDirection);
                     break;
                 case Phase.Dash: timer = d.dashTime; break;
                 case Phase.Rest: timer = d.restTime; break;

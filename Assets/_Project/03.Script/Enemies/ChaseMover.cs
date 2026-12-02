@@ -36,7 +36,7 @@ namespace NightmareTeddy.Enemies
             {
                 repathLeft += repathInterval;
                 direction = Direction8.SnapWorld(toTarget);
-                enemy.Facing = Direction8.ToFacing(direction, enemy.Facing);
+                enemy.FaceMovement(direction);
             }
             bool close = Direction8.ToGround(toTarget).sqrMagnitude < stopDistance * stopDistance;
             enemy.Body.linearVelocity = close ? Vector2.zero : direction * enemy.Data.moveSpeed;
