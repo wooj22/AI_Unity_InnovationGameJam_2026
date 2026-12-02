@@ -1,4 +1,6 @@
-마지막 갱신: 12/02 14:45
-- 상태: 하네스 전환 작업 중 (docs/ai-team → harness/)
-- 세 팀: 대기 (플랜 점검으로 정지, 추천 플랜 우정 승인 대기)
-- 예약: ops-report 매시 켜짐, unblock-watch 꺼짐
+마지막 갱신: 12/02 15:58
+- 한도: 5시간 75% (리셋 19:20). 남은 한도는 development에만 (m-009).
+- development (2차, local_7dc297b4…): 15:57 교대(clear) 후 D-03 → D-04 진행 중, 화면 표시 중.
+- art (2차, local_8279a972…): A-03 완료(001fa13), 비워 둔 채 대기. design (2차, local_05f7109b…): P-01·P-02 완료(7d2ac03), 대기.
+- **리셋(19:20) 후 첫 매시 보고에서 할 일:** art에 A-01 재개("harness/README 세션 시작 순서대로 읽고 A-01, SpriteAnimationSet.cs는 36346de"), design은 clear 후 P-03(D-01·D-02 검수, m-008) 재개. 재개한 세션은 split으로 화면에 띄운다.
+- 옛 1차 세션 3개와 포크는 보관함(12/02 우정 요청).
