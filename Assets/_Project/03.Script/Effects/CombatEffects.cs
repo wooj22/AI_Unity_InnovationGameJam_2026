@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,12 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float stainDuration = 8f;
         [SerializeField, Min(0.1f)] private float stainFade = 1f;
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
+
+        [Header("Hit camera shake")]
+        [SerializeField, Min(0f)] private float hitShakeDistance = 0.08f;
+        [SerializeField, Min(0.01f)] private float hitShakeDuration = 0.09f;
+        [SerializeField, Min(0f)] private float killShakeDistance = 0.18f;
+        [SerializeField, Min(0.01f)] private float killShakeDuration = 0.17f;
 
         private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
         private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
@@ -33,6 +40,7 @@ namespace NightmareTeddy.Effects
         private Sprite pixel, splatter, muzzle, weaponSprite;
         private AudioSource audioSource;
         private AudioClip fireClip, deathClip;
+        private HitCameraShake cameraShake;
 
         private void Awake()
         {
@@ -84,8 +92,19 @@ namespace NightmareTeddy.Effects
             audioSource.PlayOneShot(fireClip, soundVolume);
         }
 
-        public void Hit(Vector2 foot, Vector2 direction)
+        public void Hit(Vector2 foot, Vector2 direction, bool lethal)
         {
+            if (cameraShake == null)
+            {
+                var main = Camera.main;
+                if (main != null && main.TryGetComponent<CinemachineBrain>(out var brain)
+                    && brain.ActiveVirtualCamera is CinemachineVirtualCameraBase camera
+                    && !camera.TryGetComponent(out cameraShake))
+                    cameraShake = camera.gameObject.AddComponent<HitCameraShake>();
+            }
+            cameraShake?.Play(direction, lethal ? killShakeDistance : hitShakeDistance,
+                lethal ? killShakeDuration : hitShakeDuration, lethal);
+            if (lethal) return;
             Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
         }
 
