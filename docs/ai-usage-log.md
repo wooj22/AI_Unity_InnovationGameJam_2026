@@ -161,4 +161,6 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 21:14 | Codex (버그 수정) | `Player.prefab`에 1스테이지의 8방향 애니메이션 세트와 기본 스프라이트를 연결하고 `Room1_Entrance.unity`의 중복 오버라이드를 제거해 모든 스테이지에서 공유 |
 | 2026-12-02 21:35 | Codex (구현·검증) | 하단 중앙 대시 게이지 오른쪽에 기관총 아이콘·잔탄 HUD 배치. 자동·수동 재장전에 임시 합성음을 적용하고 Unity Play Mode에서 50발 소진, 사격 재개, 보스 방 빈 탄창 복구를 검증. 우정의 직접 요청으로 작업하는 규칙을 문서에 반영 |
 | 2026-12-02 21:39 | Codex (구현·검증) | 기관총 재장전 시작과 완료에 서로 다른 임시 합성음을 적용. Unity Play Mode에서 시작·완료 시점의 오디오 재생, 중복 재생 방지, 재장전 취소를 검증 |
+| 2026-12-02 23:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-02 23:10 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
 | 2026-12-02 23:58 | Codex (렌더링·구현·검증) | 우정이 추가한 Enemy_1~3 FBX에서 Stage 1 병정, Stage 2 깜짝 상자, Stage 3 인형의 8방향 스프라이트를 렌더링. 깜짝 상자의 닫힌 모습도 8방향으로 추가. 각 스테이지 Play Mode에서 스폰·방향 선택·상자 드러남 검증 |
