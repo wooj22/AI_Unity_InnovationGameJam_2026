@@ -1,0 +1,1892 @@
+fileFormatVersion: 2
+guid: 0b6cbfec1f9c7a84bb1c101a16180294
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6035969537763198177
+    second: stage2_enemy_walk_0
+  - first:
+      213: -1085311993984473846
+    second: stage2_enemy_walk_1
+  - first:
+      213: -8606019159753789577
+    second: stage2_enemy_walk_2
+  - first:
+      213: -3098991264150617899
+    second: stage2_enemy_walk_3
+  - first:
+      213: 6544496838932424227
+    second: stage2_enemy_walk_4
+  - first:
+      213: 1501742664763229475
+    second: stage2_enemy_walk_5
+  - first:
+      213: -2471481093764823194
+    second: stage2_enemy_walk_6
+  - first:
+      213: -8425135007995621529
+    second: stage2_enemy_walk_7
+  - first:
+      213: -8340164576749077550
+    second: stage2_enemy_walk_8
+  - first:
+      213: 3299912315186891260
+    second: stage2_enemy_walk_9
+  - first:
+      213: -6357079052370352388
+    second: stage2_enemy_walk_10
+  - first:
+      213: -7586262131786191999
+    second: stage2_enemy_walk_11
+  - first:
+      213: -5507205841830210561
+    second: stage2_enemy_walk_12
+  - first:
+      213: -8090155453704732189
+    second: stage2_enemy_walk_13
+  - first:
+      213: 7423199209994997101
+    second: stage2_enemy_walk_14
+  - first:
+      213: -3215332244059612540
+    second: stage2_enemy_walk_15
+  - first:
+      213: -2133190769721437178
+    second: stage2_enemy_walk_16
+  - first:
+      213: 1198976012646513701
+    second: stage2_enemy_walk_17
+  - first:
+      213: 6323577297995008353
+    second: stage2_enemy_walk_18
+  - first:
+      213: 146189123433468612
+    second: stage2_enemy_walk_19
+  - first:
+      213: 940704118420905405
+    second: stage2_enemy_walk_20
+  - first:
+      213: 7015644097103731384
+    second: stage2_enemy_walk_21
+  - first:
+      213: -3792652804485440040
+    second: stage2_enemy_walk_22
+  - first:
+      213: -8388708152709585059
+    second: stage2_enemy_walk_23
+  - first:
+      213: -5336278200538856443
+    second: stage2_enemy_walk_24
+  - first:
+      213: 298838492329672785
+    second: stage2_enemy_walk_25
+  - first:
+      213: -8633605524339958081
+    second: stage2_enemy_walk_26
+  - first:
+      213: 5625741460644426391
+    second: stage2_enemy_walk_27
+  - first:
+      213: -7954594995971784654
+    second: stage2_enemy_walk_28
+  - first:
+      213: 4951449211200603217
+    second: stage2_enemy_walk_29
+  - first:
+      213: 468519983445647258
+    second: stage2_enemy_walk_30
+  - first:
+      213: 4127241042388218916
+    second: stage2_enemy_walk_31
+  - first:
+      213: 7902062207106710313
+    second: stage2_enemy_walk_32
+  - first:
+      213: -6983392600951356053
+    second: stage2_enemy_walk_33
+  - first:
+      213: 8733833253445759751
+    second: stage2_enemy_walk_34
+  - first:
+      213: -6280845114523895205
+    second: stage2_enemy_walk_35
+  - first:
+      213: -6954231695929429748
+    second: stage2_enemy_walk_36
+  - first:
+      213: -8468786039258557702
+    second: stage2_enemy_walk_37
+  - first:
+      213: 5342718885228469125
+    second: stage2_enemy_walk_38
+  - first:
+      213: -5441256481150270023
+    second: stage2_enemy_walk_39
+  - first:
+      213: -9025291389651766157
+    second: stage2_enemy_walk_40
+  - first:
+      213: 3613166848367654742
+    second: stage2_enemy_walk_41
+  - first:
+      213: -8703942353026335006
+    second: stage2_enemy_walk_42
+  - first:
+      213: -3237610239052936477
+    second: stage2_enemy_walk_43
+  - first:
+      213: -8631593223816850864
+    second: stage2_enemy_walk_44
+  - first:
+      213: 4323426408524765566
+    second: stage2_enemy_walk_45
+  - first:
+      213: -5557516731002578440
+    second: stage2_enemy_walk_46
+  - first:
+      213: -8326634338926902494
+    second: stage2_enemy_walk_47
+  - first:
+      213: 4135601528101569080
+    second: stage2_enemy_walk_48
+  - first:
+      213: 6095040730382762968
+    second: stage2_enemy_walk_49
+  - first:
+      213: -1861657582758279234
+    second: stage2_enemy_walk_50
+  - first:
+      213: 7724068760983791388
+    second: stage2_enemy_walk_51
+  - first:
+      213: -7158876522004210435
+    second: stage2_enemy_walk_52
+  - first:
+      213: 3893856513891177710
+    second: stage2_enemy_walk_53
+  - first:
+      213: -8057194495333172279
+    second: stage2_enemy_walk_54
+  - first:
+      213: -8985930255886670484
+    second: stage2_enemy_walk_55
+  - first:
+      213: 7123419546202691027
+    second: stage2_enemy_walk_56
+  - first:
+      213: 6833622667573025276
+    second: stage2_enemy_walk_57
+  - first:
+      213: -4495952393848596080
+    second: stage2_enemy_walk_58
+  - first:
+      213: 7490447301560930820
+    second: stage2_enemy_walk_59
+  - first:
+      213: 1567638731010556501
+    second: stage2_enemy_walk_60
+  - first:
+      213: -4022299482982806794
+    second: stage2_enemy_walk_61
+  - first:
+      213: -4417849846062497930
+    second: stage2_enemy_walk_62
+  - first:
+      213: -9041772690394316601
+    second: stage2_enemy_walk_63
+  - first:
+      213: 355040147861570209
+    second: stage2_enemy_walk_64
+  - first:
+      213: -7943045352692496571
+    second: stage2_enemy_walk_65
+  - first:
+      213: 4368489525963723909
+    second: stage2_enemy_walk_66
+  - first:
+      213: -524244864759340877
+    second: stage2_enemy_walk_67
+  - first:
+      213: -7528779982374236746
+    second: stage2_enemy_walk_68
+  - first:
+      213: -5138222893348651983
+    second: stage2_enemy_walk_69
+  - first:
+      213: -6340812581915107478
+    second: stage2_enemy_walk_70
+  - first:
+      213: -6249688446417456993
+    second: stage2_enemy_walk_71
+  - first:
+      213: 2308681236311910690
+    second: stage2_enemy_walk_72
+  - first:
+      213: -5641395500371700933
+    second: stage2_enemy_walk_73
+  - first:
+      213: -223435723269360152
+    second: stage2_enemy_walk_74
+  - first:
+      213: 7687632816058835564
+    second: stage2_enemy_walk_75
+  - first:
+      213: -8109819736786049641
+    second: stage2_enemy_walk_76
+  - first:
+      213: -257275574608381140
+    second: stage2_enemy_walk_77
+  - first:
+      213: -6652306945365007808
+    second: stage2_enemy_walk_78
+  - first:
+      213: -696383366324137592
+    second: stage2_enemy_walk_79
+  - first:
+      213: 5376342214169128357
+    second: stage2_enemy_walk_80
+  - first:
+      213: 4893136228740811458
+    second: stage2_enemy_walk_81
+  - first:
+      213: 7083197406515363960
+    second: stage2_enemy_walk_82
+  - first:
+      213: 8879693455629028998
+    second: stage2_enemy_walk_83
+  - first:
+      213: -7442453793279883636
+    second: stage2_enemy_walk_84
+  - first:
+      213: 9210117050225977307
+    second: stage2_enemy_walk_85
+  - first:
+      213: 2487207529820355668
+    second: stage2_enemy_walk_86
+  - first:
+      213: -546750505887510466
+    second: stage2_enemy_walk_87
+  - first:
+      213: -6813054047390803544
+    second: stage2_enemy_walk_88
+  - first:
+      213: 6457160924043137710
+    second: stage2_enemy_walk_89
+  - first:
+      213: -6901515426777312466
+    second: stage2_enemy_walk_90
+  - first:
+      213: -8209336795939300857
+    second: stage2_enemy_walk_91
+  - first:
+      213: 8967051390619314133
+    second: stage2_enemy_walk_92
+  - first:
+      213: -3807813125476637460
+    second: stage2_enemy_walk_93
+  - first:
+      213: 1691245094640511764
+    second: stage2_enemy_walk_94
+  - first:
+      213: 71821281799605246
+    second: stage2_enemy_walk_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: efe1e63c10109d545b908441818f5220
+      internalID: 2050921774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af0f9f46e6d21fb41a6dc3c352df2e9a
+      internalID: -830308724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a940e2baa86617445b7c1427e0fbc6d3
+      internalID: -795081753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_0
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b40ba0206ffb5744b516a853b1c8520
+      internalID: -1771803942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_0
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0e19c0d538acb846ae3ac9f71641d35
+      internalID: 1312812318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_0
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 893ae92275071bf42aab9322897348a7
+      internalID: -544323563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_0
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1f8ca60d67587f449684e8336cd043a
+      internalID: 1279981336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_0
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6a48e4b634b2104394d83d0df3f9298
+      internalID: -1214179690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 428dd3a5f46a52745be4bc683e509fb8
+      internalID: -330556415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d81a651f10ce097428c4917387121dd7
+      internalID: -96312326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08a1a69b5389a4a4785400b2c7b7a9aa
+      internalID: -759072830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 662206ed343b7404d88fa8611e2f71d8
+      internalID: 1849876053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 062b78096cb209f47ab890e29e0809f7
+      internalID: -1228942884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_1
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69d2dd719798745408952c34b1f2a2c8
+      internalID: -683609116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14fcc115fbc4ad840833ba181f5f53b0
+      internalID: 444406579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_1
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a2f041fdaf67c8429a40622f5c3ab3f
+      internalID: 282364960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_2
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9e0fff9e433f9d4a8ddfb82d59453c1
+      internalID: 2013376487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3adfc713ca8bb544b578360edd88376
+      internalID: 1350338566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7b553d397d1b7247831dcfda27020ac
+      internalID: -1442817071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be8329a3b75fa843b9dbb34ac6dd094
+      internalID: -186862113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43b16162e86991542839a58d32c41d5c
+      internalID: 1427563779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f569b1447f76ca44893faa9297a139a
+      internalID: -1854076397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a4812fe5c5b52546b8e5b2a5fbdc91e
+      internalID: 401907017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_2
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a570fd5e1beb6a44aff52cca35cd701
+      internalID: -1249807478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3493ff8902286804cbcf4f8ee21ae1ef
+      internalID: 1558821717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_3
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d548dd9057c900e449b99a40680807a6
+      internalID: -774804178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45b8b9f446f55e74ea0ec11a540d2933
+      internalID: 494231795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ac9be643d75deb48ad009eb35da6cf4
+      internalID: 1715609220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_3
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75e2b23652f1e4e4987e0d034248f8b4
+      internalID: -136389545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c52a9d9f69c1f514a8c4ecbea9ea0a63
+      internalID: -1719076478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2f419b000838274fa2e6176e931eb51
+      internalID: 914828738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_3
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14af01347a41db44f990bb7fc407f575
+      internalID: -1921309931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f958ba4f833b6e4e9170998ec64fb45
+      internalID: 1594170249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8fa149a1e22cb049a762e9c8fee5c55
+      internalID: -585320670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0b75b27eea6a148a90177184996084
+      internalID: 2032874964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_4
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb0f24cb6067e6c4997ab01dca8a4063
+      internalID: -1809680055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4532f12f71e64b84980173ad644339e5
+      internalID: 84310880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bac29b6d114c7954ca3a4f2692e1dba5
+      internalID: 1852592683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a76bb516046964bac7c9e907ec11ab
+      internalID: -200005687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_4
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1aaf40205dd32042affe5e013fb23d3
+      internalID: 1827239260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ec3971fa036c1b498a533dd14a9a2d6
+      internalID: -749820936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_5
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19305ddbef4c5ab46815fd1b10f5b8c7
+      internalID: -1218684852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_5
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4d634e413efbae4a9ae6f11dcf3aefd
+      internalID: 1981669818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ab443c9bed67574591f0b6bec476f89
+      internalID: 1549188134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1c5b49289a023f40b6458e0f4568f6b
+      internalID: 1579376124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b76537fd92835f0489b6d46a5d5c1710
+      internalID: -620252773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f59f10f97009249b45138b7102149a
+      internalID: -477308859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_5
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff1140af0b27dd4e8dc2671b9d413c3
+      internalID: -2100654214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d1884cfb1d1cf74ea5ab872b7be3e90
+      internalID: 41344253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_6
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a660b28ce214fcc4b85a7f62b5462705
+      internalID: -1021902928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03177480320ddb84da70d49742c33d59
+      internalID: 875141238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f27504eeb2061f40ac73353757428a1
+      internalID: 1594978211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20dc5d8ba066521469aa04ea70ce7e5a
+      internalID: 737521801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_6
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b918159450cb2cf4f99413ae2c4fd8cc
+      internalID: 305825259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01a4f140f12cb1647be8fc73589969ac
+      internalID: -753812575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_6
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d4166eecbdb60e41a96fb5db89c5f24
+      internalID: 806945464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_E_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57b8e562809dce34184b7251ffee21ec
+      internalID: -652650197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NE_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9f3a585c08426846963283f2e6419db
+      internalID: -1549534759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_N_7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8552a990b37991144b570bbdd75dd04f
+      internalID: -400880182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_NW_7
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3182b2892c040ae4784524846b4c72ff
+      internalID: -775677944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_W_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d45a96bb60369e54383b0aa50f82edb2
+      internalID: 986355920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SW_7
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c9e09d58c10aa144bddef973edfda86
+      internalID: 904198587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_S_7
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4752a804c8b9534e8f8a4c4f208a2dc
+      internalID: 485423778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stage2_enemy_walk_SE_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.21875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e692449842b1cfa4c99c965499be072d
+      internalID: -1059455481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fe828b04ac51d0048ae656c1bbca416c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stage2_enemy_walk_E_0: 2050921774
+      stage2_enemy_walk_E_1: -330556415
+      stage2_enemy_walk_E_2: 2013376487
+      stage2_enemy_walk_E_3: 1558821717
+      stage2_enemy_walk_E_4: 1594170249
+      stage2_enemy_walk_E_5: -749820936
+      stage2_enemy_walk_E_6: 41344253
+      stage2_enemy_walk_E_7: -652650197
+      stage2_enemy_walk_NE_0: -830308724
+      stage2_enemy_walk_NE_1: -96312326
+      stage2_enemy_walk_NE_2: 1350338566
+      stage2_enemy_walk_NE_3: -774804178
+      stage2_enemy_walk_NE_4: -585320670
+      stage2_enemy_walk_NE_5: -1218684852
+      stage2_enemy_walk_NE_6: -1021902928
+      stage2_enemy_walk_NE_7: -1549534759
+      stage2_enemy_walk_NW_0: -1771803942
+      stage2_enemy_walk_NW_1: 1849876053
+      stage2_enemy_walk_NW_2: -186862113
+      stage2_enemy_walk_NW_3: 1715609220
+      stage2_enemy_walk_NW_4: -1809680055
+      stage2_enemy_walk_NW_5: 1549188134
+      stage2_enemy_walk_NW_6: 1594978211
+      stage2_enemy_walk_NW_7: -775677944
+      stage2_enemy_walk_N_0: -795081753
+      stage2_enemy_walk_N_1: -759072830
+      stage2_enemy_walk_N_2: -1442817071
+      stage2_enemy_walk_N_3: 494231795
+      stage2_enemy_walk_N_4: 2032874964
+      stage2_enemy_walk_N_5: 1981669818
+      stage2_enemy_walk_N_6: 875141238
+      stage2_enemy_walk_N_7: -400880182
+      stage2_enemy_walk_SE_0: -1214179690
+      stage2_enemy_walk_SE_1: 282364960
+      stage2_enemy_walk_SE_2: -1249807478
+      stage2_enemy_walk_SE_3: -1921309931
+      stage2_enemy_walk_SE_4: 1827239260
+      stage2_enemy_walk_SE_5: -2100654214
+      stage2_enemy_walk_SE_6: 806945464
+      stage2_enemy_walk_SE_7: -1059455481
+      stage2_enemy_walk_SW_0: -544323563
+      stage2_enemy_walk_SW_1: -683609116
+      stage2_enemy_walk_SW_2: -1854076397
+      stage2_enemy_walk_SW_3: -1719076478
+      stage2_enemy_walk_SW_4: 1852592683
+      stage2_enemy_walk_SW_5: -620252773
+      stage2_enemy_walk_SW_6: 305825259
+      stage2_enemy_walk_SW_7: 904198587
+      stage2_enemy_walk_S_0: 1279981336
+      stage2_enemy_walk_S_1: 444406579
+      stage2_enemy_walk_S_2: 401907017
+      stage2_enemy_walk_S_3: 914828738
+      stage2_enemy_walk_S_4: -200005687
+      stage2_enemy_walk_S_5: -477308859
+      stage2_enemy_walk_S_6: -753812575
+      stage2_enemy_walk_S_7: 485423778
+      stage2_enemy_walk_W_0: 1312812318
+      stage2_enemy_walk_W_1: -1228942884
+      stage2_enemy_walk_W_2: 1427563779
+      stage2_enemy_walk_W_3: -136389545
+      stage2_enemy_walk_W_4: 84310880
+      stage2_enemy_walk_W_5: 1579376124
+      stage2_enemy_walk_W_6: 737521801
+      stage2_enemy_walk_W_7: 986355920
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

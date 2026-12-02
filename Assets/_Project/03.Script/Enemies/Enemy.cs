@@ -50,6 +50,8 @@ namespace NightmareTeddy.Enemies
         public bool IsSpawning => spawnLeft > 0f;
         public Dir8 Facing { get; set; } = Dir8.SE;
         public Rigidbody2D Body => body;
+        /// <summary>이동 패턴의 예고 연출(떨림·깜빡임)용.</summary>
+        public SpriteRenderer Renderer => spriteRenderer;
         /// <summary>쫓을 대상. 없거나 죽었으면 AI는 멈춘다.</summary>
         public PlayerHealth Target { get; private set; }
         public bool TargetAlive => Target != null && !Target.IsDead;

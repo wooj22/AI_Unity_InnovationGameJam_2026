@@ -22,6 +22,33 @@ namespace NightmareTeddy.Enemies
         public float bodyRadius = 0.25f;
         public float mass = 1f;
 
+        public enum MovePattern
+        {
+            /// <summary>곧장 추적 (빨강 병정, 흰 인형)</summary>
+            Chase,
+            /// <summary>걷기 → 태엽 감기(정지·떨림) → 질주 반복 (파랑 병정)</summary>
+            WindUpSprint,
+            /// <summary>걷기 → 깜빡임 예고 → 플레이어 쪽 순간이동 반복 (금색 인형)</summary>
+            Blink
+        }
+
+        [Header("추적형 이동 패턴 (ChaseMover)")]
+        public MovePattern movePattern = MovePattern.Chase;
+        [Tooltip("패턴 사이에 평범하게 걷는 시간 (초)")]
+        public float patternInterval = 2.5f;
+        [Tooltip("태엽 감기: 멈춰서 떠는 시간 (초)")]
+        public float windUpTime = 0.5f;
+        [Tooltip("태엽 감기: 질주 시간 (초)")]
+        public float sprintTime = 1f;
+        [Tooltip("태엽 감기: 질주 속도 = moveSpeed × 이 값")]
+        public float sprintMultiplier = 2f;
+        [Tooltip("순간이동: 멈춰서 깜빡이는 예고 시간 (초)")]
+        public float blinkWarnTime = 0.4f;
+        [Tooltip("순간이동: 한 번에 이동하는 최대 바닥 거리")]
+        public float blinkDistance = 2f;
+        [Tooltip("순간이동: 플레이어와 최소한 이만큼 바닥 거리를 남긴다")]
+        public float blinkKeepDistance = 1f;
+
         [Header("기습 돌진형 전용 (거리는 바닥 기준)")]
         public float detectRadius = 4f;
         public float popTime = 0.5f;
@@ -29,6 +56,10 @@ namespace NightmareTeddy.Enemies
         public float dashSpeed = 8f;
         public float dashTime = 0.5f;
         public float restTime = 1f;
+        [Tooltip("휴식 전까지 연달아 하는 돌진 횟수 (보라 상자 3)")]
+        [Min(1)] public int dashCount = 1;
+        [Tooltip("연속 돌진 사이 재조준 시간 (초)")]
+        public float chainAimTime = 0.15f;
 
         [Header("스폰")]
         [Tooltip("RoomController가 이 프리팹을 만들고 Init(this)한다")]

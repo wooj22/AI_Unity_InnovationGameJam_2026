@@ -20,12 +20,22 @@ MonoBehaviour:
   knockbackResist: 0
   bodyRadius: 0.3
   mass: 1
+  movePattern: 0
+  patternInterval: 2.5
+  windUpTime: 0.5
+  sprintTime: 1
+  sprintMultiplier: 2
+  blinkWarnTime: 0.4
+  blinkDistance: 2
+  blinkKeepDistance: 1
   detectRadius: 5
   popTime: 0.4
-  aimTime: 0.3
+  aimTime: 0.4
   dashSpeed: 10
-  dashTime: 0.5
-  restTime: 0.7
+  dashTime: 0.3
+  restTime: 1.5
+  dashCount: 3
+  chainAimTime: 0.15
   prefab: {fileID: 3937688888976425352, guid: 50c2a50514fdec847bf5795556002422, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  spriteSet: {fileID: 11400000, guid: aa9202fe30b290847855e6accd21be5a, type: 2}
+  spriteSet: {fileID: 11400000, guid: 1bf370ea90efc2c49845f3187f969e4a, type: 2}
