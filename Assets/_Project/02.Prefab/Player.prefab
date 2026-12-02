@@ -222,7 +222,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fc026f618d24d06bddb497762795722, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Combat.MachineGun
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Combat.PlayerArsenal
   targetLayers:
     serializedVersion: 2
     m_Bits: 640

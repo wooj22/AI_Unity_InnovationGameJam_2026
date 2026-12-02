@@ -69,7 +69,7 @@ namespace NightmareTeddy.Core
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
-        private MachineGun gun;
+        private PlayerArsenal gun;
         private CombatEffects combatEffects;
         private LayerMask spawnBlockers;
         private Coroutine deathRoutine;
@@ -80,7 +80,7 @@ namespace NightmareTeddy.Core
         {
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
-            gun = player.GetComponent<MachineGun>();
+            gun = player.GetComponent<PlayerArsenal>();
             combatEffects = player.GetComponent<CombatEffects>();
             spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
         }
@@ -108,7 +108,7 @@ namespace NightmareTeddy.Core
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
             player.Set(GameSession.Health);
-            gun.Magazine.Reset(GameSession.MagazineRounds);
+            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot);
             StartCoroutine(Run());
         }
 
@@ -259,7 +259,8 @@ namespace NightmareTeddy.Core
             leaving = true;
             input.SetEnabled(false);
             GameSession.Health = player.Current;
-            GameSession.MagazineRounds = gun.Magazine.Rounds;
+            GameSession.MagazineRounds = gun.SaveRounds();
+            GameSession.WeaponSlot = gun.CurrentIndex;
             GameSession.RoomIndex = roomIndex + 1;
             SceneFlow.Load(GameSession.CurrentRoomScene);
         }

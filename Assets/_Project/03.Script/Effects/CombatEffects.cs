@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using NightmareTeddy.Combat;
+using NightmareTeddy.Core;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,7 +26,6 @@ namespace NightmareTeddy.Effects
         private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
         private static readonly Color32 BloodBright = new Color32(255, 61, 67, 255);
         private static readonly Color32 Flash = new Color32(255, 206, 93, 255);
-        private static readonly Color32 Tracer = new Color32(255, 236, 175, 255);
 
         private struct Particle
         {
@@ -40,9 +41,11 @@ namespace NightmareTeddy.Effects
         private readonly Stack<SpriteRenderer> available = new Stack<SpriteRenderer>();
         private Transform effectRoot;
         private SpriteRenderer weapon;
-        private Sprite pixel, splatter, muzzle, weaponSprite;
+        private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite;
+        private Sprite[] weaponSprites;
+        private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
-        private AudioClip fireClip, deathClip;
+        private AudioClip fireClip, deathClip, blastClip;
         private HitCameraShake cameraShake;
 
         private void Awake()
@@ -55,45 +58,96 @@ namespace NightmareTeddy.Effects
             pixel = MakeSprite(1, 1, (_, _) => Color.white, 1f, new Vector2(0.5f, 0.5f));
             splatter = MakeSprite(24, 16, StainPixel, 32f, new Vector2(0.5f, 0.5f));
             muzzle = MakeSprite(19, 15, FlashPixel, 32f, new Vector2(0.2f, 0.5f));
-            weapon = NewRenderer("Machine gun");
-            weaponSprite = MakeSprite(23, 10, WeaponPixel, 32f, new Vector2(0.25f, 0.55f));
-            weapon.sprite = weaponSprite;
+            bulletSprite = MakeSprite(8, 8, BulletPixel, 8f, new Vector2(0.5f, 0.5f));
+            blastSprite = MakeSprite(32, 32, BlastPixel, 16f, new Vector2(0.5f, 0.5f));
+            weapon = NewRenderer("Player weapon");
+            weaponSprites = new[]
+            {
+                MakeSprite(23, 10, RiflePixel, 32f, new Vector2(0.25f, 0.55f)),
+                MakeSprite(27, 11, MachineGunPixel, 32f, new Vector2(0.22f, 0.55f)),
+                MakeSprite(20, 10, ShotgunPixel, 32f, new Vector2(0.28f, 0.55f)),
+                MakeSprite(28, 12, BazookaPixel, 32f, new Vector2(0.35f, 0.5f)),
+            };
+            weapon.sprite = weaponSprites[0];
             weapon.sortingLayerName = "Actors";
             weapon.enabled = false;
             fireClip = MakeSound("Gunshot", 0.12f, 81, 112f, 34f);
             deathClip = MakeSound("Death impact", 0.2f, 42, 58f, 20f);
+            blastClip = MakeSound("Explosion", 0.45f, 17, 46f, 9f);
         }
 
-        public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor)
+        public void ShowWeapon(Vector2 point, Vector2 direction, bool visible, bool behindActor, WeaponKind kind)
         {
             weapon.enabled = visible;
             if (!visible) return;
+            weapon.sprite = weaponSprites[Mathf.Clamp((int)kind, 0, weaponSprites.Length - 1)];
             weapon.transform.SetPositionAndRotation(point, Rotation(direction));
             weapon.flipY = direction.x < 0f;
             weapon.sortingOrder = behindActor ? -1 : 1;
         }
 
-        public void Shot(Vector2 origin, Vector2 end, Vector2 direction, bool wallHit)
+        /// <summary>총구 섬광, 반동 화면 흔들림, 총성. kick은 무기별 세기 배율.</summary>
+        public void Shot(Vector2 muzzlePoint, Vector2 direction, float kick)
         {
-            PlayCameraShake(direction, shotShakeDistance, shotShakeDuration, HitCameraShake.Priority.Shot);
+            PlayCameraShake(direction, shotShakeDistance * kick, shotShakeDuration * Mathf.Sqrt(kick),
+                HitCameraShake.Priority.Shot);
             float angle = Rotation(direction).eulerAngles.z;
-            Emit(muzzle, origin, Vector2.zero, new Vector2(1.3f, 1.3f), angle, Flash, 0.055f, 0.033f, "Effects");
-            Emit(muzzle, origin, Vector2.zero, Vector2.one * 0.75f, angle, Color.white, 0.038f, 0.025f, "Effects");
-            float distance = Vector2.Distance(origin, end);
-            if (distance > 0.01f)
-            {
-                Emit(pixel, (origin + end) * 0.5f, Vector2.zero, new Vector2(distance, 0.035f), angle,
-                    Tracer, 0.065f, 0.055f, "Effects");
-            }
-
-            if (wallHit)
-            {
-                for (int i = 0; i < 4; i++)
-                    Emit(pixel, end, -direction * Random.Range(0.5f, 2.7f) + Random.insideUnitCircle,
-                        new Vector2(0.12f, 0.045f), angle, Flash, 0.12f, 0.09f, "Effects");
-            }
-            audioSource.pitch = Random.Range(0.92f, 1.06f);
+            float size = Mathf.Lerp(1f, kick, 0.5f);
+            Emit(muzzle, muzzlePoint, Vector2.zero, Vector2.one * (1.3f * size), angle, Flash, 0.055f, 0.033f, "Effects");
+            Emit(muzzle, muzzlePoint, Vector2.zero, Vector2.one * (0.75f * size), angle, Color.white, 0.038f, 0.025f, "Effects");
+            audioSource.pitch = Random.Range(0.92f, 1.06f) / Mathf.Lerp(1f, kick, 0.25f);
             audioSource.PlayOneShot(fireClip, soundVolume);
+        }
+
+        /// <summary>탄이 적이나 벽에 닿은 지점의 불꽃. 적은 혈액 파티클이 따로 나오므로 작게.</summary>
+        public void Impact(Vector2 point, Vector2 direction, bool wall)
+        {
+            float angle = Rotation(direction).eulerAngles.z;
+            int sparks = wall ? 4 : 2;
+            for (int i = 0; i < sparks; i++)
+                Emit(pixel, point, -direction * Random.Range(0.5f, 2.7f) + Random.insideUnitCircle,
+                    new Vector2(0.12f, 0.045f), angle, Flash, 0.12f, 0.09f, "Effects");
+        }
+
+        /// <summary>바주카 폭발. point는 탄 위치(화면), foot은 그 아래 바닥 지점, radius는 바닥 반지름.</summary>
+        public void Explosion(Vector2 point, Vector2 foot, float radius)
+        {
+            PlayCameraShake(Vector2.up, killShakeDistance * 1.6f, killShakeDuration * 1.5f, HitCameraShake.Priority.Kill);
+            var ring = new Vector2(radius, radius * Direction8.GroundYScale);
+            Emit(blastSprite, foot, Vector2.zero, ring, 0f, new Color32(255, 140, 60, 200), 0.32f, 0.26f, "Effects");
+            Emit(blastSprite, point, Vector2.zero, Vector2.one * (radius * 0.5f), 0f, Flash, 0.18f, 0.14f, "Effects");
+            Emit(blastSprite, point, Vector2.zero, Vector2.one * (radius * 0.28f), 0f, Color.white, 0.1f, 0.08f, "Effects");
+            for (int i = 0; i < 26; i++)
+            {
+                Vector2 velocity = Random.insideUnitCircle.normalized * Random.Range(2.5f, 9f) * radius * 0.5f;
+                velocity.y *= 0.6f;
+                Color color = i % 3 == 0 ? Color.white : i % 2 == 0 ? (Color)Flash : (Color)new Color32(255, 110, 50, 255);
+                Emit(pixel, point, velocity, new Vector2(0.16f, 0.08f), Rotation(velocity).eulerAngles.z, color,
+                    Random.Range(0.2f, 0.45f), 0.2f, "Effects");
+            }
+            Emit(splatter, foot, Vector2.zero, new Vector2(radius * 1.1f, radius * 0.7f), Random.Range(-18f, 18f),
+                new Color32(38, 30, 34, 255), stainDuration + stainFade, stainFade, "Decal");
+            audioSource.pitch = Random.Range(0.85f, 0.95f);
+            audioSource.PlayOneShot(blastClip, soundVolume);
+        }
+
+        /// <summary>날아가는 원형 탄 하나. diameter는 화면 유닛.</summary>
+        public SpriteRenderer AcquireBullet(float diameter, Color color)
+        {
+            var renderer = bulletPool.Count > 0 ? bulletPool.Pop() : NewRenderer("Bullet");
+            renderer.sprite = bulletSprite;
+            renderer.sortingLayerName = "Effects";
+            renderer.transform.localScale = Vector3.one * diameter;
+            renderer.color = color;
+            renderer.enabled = false;
+            return renderer;
+        }
+
+        public void ReleaseBullet(SpriteRenderer renderer)
+        {
+            if (renderer == null) return;
+            renderer.enabled = false;
+            bulletPool.Push(renderer);
         }
 
         public void Hit(Vector2 foot, Vector2 direction, bool lethal)
@@ -226,15 +280,77 @@ namespace NightmareTeddy.Effects
             return Color.white;
         }
 
-        private static Color WeaponPixel(int x, int y)
+        private static readonly Color32 GunLight = new Color32(182, 178, 190, 255);
+        private static readonly Color32 GunMid = new Color32(65, 61, 82, 255);
+        private static readonly Color32 GunBodyLight = new Color32(149, 139, 163, 255);
+        private static readonly Color32 GunBody = new Color32(49, 39, 56, 255);
+        private static readonly Color32 GunGrip = new Color32(32, 25, 35, 255);
+        private static readonly Color32 GunTip = new Color32(40, 34, 49, 255);
+
+        // AR: 기존 기관총 그림.
+        private static Color RiflePixel(int x, int y)
         {
-            if (x >= 4 && x <= 21 && y >= 4 && y <= 6)
-                return y == 6 ? new Color32(182, 178, 190, 255) : new Color32(65, 61, 82, 255);
-            if (x >= 2 && x <= 12 && y >= 3 && y <= 8)
-                return y == 8 ? new Color32(149, 139, 163, 255) : new Color32(49, 39, 56, 255);
-            if (x >= 7 && x <= 10 && y >= 1 && y <= 3) return new Color32(32, 25, 35, 255);
-            if (x == 22 && y >= 3 && y <= 7) return new Color32(40, 34, 49, 255);
+            if (x >= 4 && x <= 21 && y >= 4 && y <= 6) return y == 6 ? GunLight : GunMid;
+            if (x >= 2 && x <= 12 && y >= 3 && y <= 8) return y == 8 ? GunBodyLight : GunBody;
+            if (x >= 7 && x <= 10 && y >= 1 && y <= 3) return GunGrip;
+            if (x == 22 && y >= 3 && y <= 7) return GunTip;
             return Color.clear;
+        }
+
+        // 기관총: 더 길고 두꺼운 총열, 아래 탄통.
+        private static Color MachineGunPixel(int x, int y)
+        {
+            if (x >= 5 && x <= 25 && y >= 4 && y <= 7) return y == 7 ? GunLight : GunMid;
+            if (x >= 1 && x <= 13 && y >= 3 && y <= 9) return y == 9 ? GunBodyLight : GunBody;
+            if (x >= 8 && x <= 12 && y >= 0 && y <= 3) return new Color32(150, 112, 52, 255);
+            if (x >= 3 && x <= 5 && y >= 1 && y <= 3) return GunGrip;
+            if (x == 26 && y >= 3 && y <= 8) return GunTip;
+            return Color.clear;
+        }
+
+        // 샷건: 짧고 굵은 쌍열.
+        private static Color ShotgunPixel(int x, int y)
+        {
+            if (x >= 6 && x <= 18 && (y == 4 || y == 6)) return GunMid;
+            if (x >= 6 && x <= 18 && (y == 5 || y == 7)) return GunLight;
+            if (x >= 1 && x <= 9 && y >= 3 && y <= 8) return y == 8 ? new Color32(176, 120, 78, 255) : new Color32(110, 66, 40, 255);
+            if (x >= 4 && x <= 6 && y >= 1 && y <= 3) return GunGrip;
+            if (x == 19 && y >= 3 && y <= 8) return GunTip;
+            return Color.clear;
+        }
+
+        // 바주카: 굵은 통, 앞쪽 탄두색 테.
+        private static Color BazookaPixel(int x, int y)
+        {
+            if (x >= 2 && x <= 25 && y >= 4 && y <= 9)
+            {
+                if (x >= 22) return y >= 8 ? new Color32(170, 255, 150, 255) : new Color32(70, 150, 70, 255);
+                return y >= 8 ? new Color32(124, 140, 104, 255) : y <= 4 ? new Color32(36, 46, 34, 255) : new Color32(74, 92, 66, 255);
+            }
+            if (x >= 9 && x <= 11 && y >= 1 && y <= 3) return GunGrip;
+            if (x >= 14 && x <= 15 && y >= 2 && y <= 3) return GunGrip;
+            if ((x == 0 || x == 1) && y >= 3 && y <= 10) return GunTip;
+            if (x >= 26 && y >= 5 && y <= 8) return GunTip;
+            return Color.clear;
+        }
+
+        // 원형 탄: 밝은 중심, 가장자리.
+        private static Color BulletPixel(int x, int y)
+        {
+            float d = new Vector2(x - 3.5f, y - 3.5f).magnitude;
+            if (d > 3.9f) return Color.clear;
+            float shade = d < 1.8f ? 1f : 0.78f;
+            return new Color(shade, shade, shade, 1f);
+        }
+
+        // 폭발 원판: 가장자리가 부서진 원.
+        private static Color BlastPixel(int x, int y)
+        {
+            float d = new Vector2(x - 15.5f, y - 15.5f).magnitude / 16f;
+            float scatter = ((x * 31 + y * 17 + x * y * 5) % 13) * 0.012f;
+            if (d + scatter > 1f) return Color.clear;
+            float alpha = d > 0.8f ? 1f : 0.55f + d * 0.4f;
+            return new Color(1f, 1f, 1f, alpha);
         }
 
         private static Sprite MakeSprite(int width, int height, System.Func<int, int, Color> paint,
@@ -278,7 +394,10 @@ namespace NightmareTeddy.Effects
             Release(pixel);
             Release(splatter);
             Release(muzzle);
-            Release(weaponSprite);
+            foreach (var sprite in weaponSprites) Release(sprite);
+            Release(bulletSprite);
+            Release(blastSprite);
+            Destroy(blastClip);
             Destroy(fireClip);
             Destroy(deathClip);
         }

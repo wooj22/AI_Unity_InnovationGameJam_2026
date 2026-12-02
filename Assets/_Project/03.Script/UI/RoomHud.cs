@@ -34,7 +34,10 @@ namespace NightmareTeddy.UI
         private RoomController room;
         private PlayerHealth health;
         private PlayerController player;
-        private WeaponMagazine magazine;
+        private PlayerArsenal arsenal;
+        private Image[] slotPlates;
+        private Text[] slotLabels;
+        private Image[] slotAmmo;
         private Canvas canvas;
         private CanvasScaler scaler;
         private Sprite solid;
@@ -67,11 +70,13 @@ namespace NightmareTeddy.UI
             player = health.GetComponent<PlayerController>();
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
-            magazine = health.GetComponent<MachineGun>().Magazine;
+            arsenal = health.GetComponent<PlayerArsenal>();
+            BuildWeaponSlots((RectTransform)canvas.transform);
             UpdateAmmo();
 
             health.OnChanged += SetHealth;
-            magazine.Changed += UpdateAmmo;
+            for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
+            arsenal.WeaponChanged += UpdateAmmo;
             room.OnWaveStarted += OnWaveStarted;
         }
 
@@ -90,7 +95,11 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             if (health != null) health.OnChanged -= SetHealth;
-            if (magazine != null) magazine.Changed -= UpdateAmmo;
+            if (arsenal != null)
+            {
+                for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed -= UpdateAmmo;
+                arsenal.WeaponChanged -= UpdateAmmo;
+            }
             room.OnWaveStarted -= OnWaveStarted;
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
@@ -144,13 +153,24 @@ namespace NightmareTeddy.UI
 
         private void UpdateAmmo()
         {
+            var magazine = arsenal.Magazine;
             string status = magazine.IsReloading ? "  장전 중" : magazine.Rounds == 0 ? "  R 장전" : string.Empty;
-            ammo.text = $"{magazine.Rounds} / {magazine.Capacity}{status}";
+            ammo.text = $"{arsenal.Current.Label} {magazine.Rounds} / {magazine.Capacity}{status}";
+            if (slotPlates == null) return;
+            for (int i = 0; i < slotPlates.Length; i++)
+            {
+                bool selected = i == arsenal.CurrentIndex;
+                var slot = arsenal.GetSlot(i).Magazine;
+                slotPlates[i].color = selected ? Trim : Dark;
+                slotLabels[i].color = selected ? Light : Trim;
+                slotAmmo[i].fillAmount = slot.Capacity > 0 ? (float)slot.Rounds / slot.Capacity : 0f;
+                slotAmmo[i].color = slot.Rounds == 0 ? HealthRed : Light;
+            }
         }
 
         private void OnWaveStarted(int wave)
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 홀드 사격 / R 장전");
+            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 사격 / R 장전 / 1~4 무기");
         }
 
         private void ShowHint(string text)
@@ -210,8 +230,27 @@ namespace NightmareTeddy.UI
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
 
-            var ammoPanel = Picture(host, "Magazine", TopLeft, new Vector2(44, -29), new Vector2(96, 16), Dark);
+            var ammoPanel = Picture(host, "Magazine", TopLeft, new Vector2(44, -29), new Vector2(124, 16), Dark);
             ammo = Label(ammoPanel.rectTransform, string.Empty, Light, 11, true);
+        }
+
+        /// <summary>무기 슬롯 4칸: 탄창 표시 아래 가로로. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
+        private void BuildWeaponSlots(RectTransform host)
+        {
+            int count = arsenal.SlotCount;
+            slotPlates = new Image[count];
+            slotLabels = new Text[count];
+            slotAmmo = new Image[count];
+            var size = new Vector2(30, 15);
+            for (int i = 0; i < count; i++)
+            {
+                var position = new Vector2(4 + i * (size.x + 2), -48);
+                slotPlates[i] = Picture(host, $"Weapon slot {i + 1}", TopLeft, position, size, Dark);
+                slotLabels[i] = Label(slotPlates[i].rectTransform, $"{i + 1} {arsenal.GetSlot(i).Label}", Trim, 10, true);
+                Picture(host, "Slot ammo track", TopLeft, position + new Vector2(0, -size.y - 1), new Vector2(size.x, 2), Dark);
+                slotAmmo[i] = Fill(Picture(host, "Slot ammo", TopLeft, position + new Vector2(0, -size.y - 1),
+                    new Vector2(size.x, 2), Light));
+            }
         }
 
         private void BuildDashGauge(RectTransform host)

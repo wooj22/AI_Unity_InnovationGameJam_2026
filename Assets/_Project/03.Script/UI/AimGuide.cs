@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace NightmareTeddy.UI
 {
     [DefaultExecutionOrder(1000)]
-    [RequireComponent(typeof(PlayerInputReader), typeof(MachineGun))]
+    [RequireComponent(typeof(PlayerInputReader), typeof(PlayerArsenal))]
     public sealed class AimGuide : MonoBehaviour
     {
         private const int ReticleSize = 24;
@@ -20,7 +20,7 @@ namespace NightmareTeddy.UI
         [SerializeField, Range(0f, 1f)] private float lineOpacity = 0.24f;
 
         private PlayerInputReader input;
-        private MachineGun gun;
+        private PlayerArsenal gun;
         private Canvas canvas;
         private RawImage reticle;
         private RawImage dottedLine;
@@ -32,7 +32,7 @@ namespace NightmareTeddy.UI
         private void Awake()
         {
             input = GetComponent<PlayerInputReader>();
-            gun = GetComponent<MachineGun>();
+            gun = GetComponent<PlayerArsenal>();
 
             var root = new GameObject("Aim Guide", typeof(RectTransform), typeof(Canvas));
             SceneManager.MoveGameObjectToScene(root, gameObject.scene);
