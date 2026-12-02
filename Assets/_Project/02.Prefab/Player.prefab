@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 4207341501748337315}
   - component: {fileID: 8756771165550120197}
   - component: {fileID: 1358623600293231815}
+  - component: {fileID: 6298583357816035536}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -132,9 +133,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerMotor
   walkSpeed: 3.5
   runSpeed: 5.5
-  dashSpeed: 12
-  dashDuration: 0.15
-  dashInvulnerability: 0.2
+  dashSpeed: 18
+  attackDashSpeedMultiplier: 0.5
+  dashDuration: 0.22
+  dashInvulnerability: 0.26
   dashCooldown: 0.5
 --- !u!114 &6217554752940942439
 MonoBehaviour:
@@ -223,6 +225,21 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 640
+--- !u!114 &6298583357816035536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4897438169021973323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2edb00e79b14e67a83861b8d3647996, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Effects.DashAfterimage
+  material: {fileID: 2100000, guid: 70cbe64778374c9a8e9684b50b50ce7c, type: 2}
+  lifetime: 0.28
+  spacing: 0.48
 --- !u!1 &6088989819160468904
 GameObject:
   m_ObjectHideFlags: 0

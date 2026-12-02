@@ -11,9 +11,10 @@ namespace NightmareTeddy.Player
         [SerializeField] private float runSpeed = 5.5f;
 
         [Header("대시")]
-        [SerializeField] private float dashSpeed = 12f;
-        [SerializeField] private float dashDuration = 0.15f;
-        [SerializeField] private float dashInvulnerability = 0.2f;
+        [SerializeField] private float dashSpeed = 18f;
+        [SerializeField, Range(0.1f, 1f)] private float attackDashSpeedMultiplier = 0.5f;
+        [SerializeField] private float dashDuration = 0.22f;
+        [SerializeField] private float dashInvulnerability = 0.26f;
         [SerializeField] private float dashCooldown = 0.5f;
 
         private Rigidbody2D body;
@@ -47,7 +48,8 @@ namespace NightmareTeddy.Player
         /// <summary>속도를 그대로 지정 (피격 넉백 등).</summary>
         public void MoveRaw(Vector2 velocity) => body.linearVelocity = velocity;
 
-        public void Dash(Vector2 direction) => body.linearVelocity = direction * dashSpeed;
+        public void Dash(Vector2 direction, bool attacking) =>
+            body.linearVelocity = direction * (dashSpeed * (attacking ? attackDashSpeedMultiplier : 1f));
 
         /// <summary>대시 종료 시점부터 쿨타임.</summary>
         public void EndDash()
