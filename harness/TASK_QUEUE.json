@@ -21,9 +21,9 @@
     {"id": "A-03", "owner": "art", "order": 3, "milestone": "M2", "title": "혜빈 리소스 검증 도구 (크기·프레임 수·파일 이름을 art-placeholders 규격과 비교, 에디터 메뉴)", "status": "todo", "depends": [], "note": ""},
     {"id": "A-04", "owner": "art", "order": 4, "milestone": "M2", "title": "혜빈 리소스 교체 (origin/bin 새 커밋이 올 때마다)", "status": "blocked", "depends": [], "note": "업로드 0건"},
 
-    {"id": "P-01", "owner": "design", "order": 1, "milestone": "M1", "title": "차징 찌르기 검수 (5796597)", "status": "todo", "depends": [], "note": ""},
-    {"id": "P-02", "owner": "design", "order": 2, "milestone": "M1", "title": "문서 반영 요청 2건 처리", "status": "todo", "depends": [], "note": "세부는 design HANDOFF"},
-    {"id": "P-03", "owner": "design", "order": 3, "milestone": "M1", "title": "development 작업 완료마다 2건씩 묶어 검수", "status": "todo", "depends": [], "note": ""},
+    {"id": "P-01", "owner": "design", "order": 1, "milestone": "M1", "title": "차징 찌르기 검수 (5796597)", "status": "todo", "depends": [], "note": "59aa7b9→65efd76→5796597. 기준 노션 04 §2·§6-4·§6-5, 05 §7-1, 15. 볼 항목은 design HANDOFF. 결과는 development에 지적 목록 + 체크리스트 결과 표 3절"},
+    {"id": "P-02", "owner": "design", "order": 2, "milestone": "M1", "title": "문서 반영 요청 2건 처리", "status": "todo", "depends": [], "note": "(1) ICapturable.EndCapture에 stun 인자 추가 → 노션 04 §3·15 (2) 테스트용 PlayerInputReader.Scripted → 체크리스트 0-1·문서 15. 세부는 design HANDOFF"},
+    {"id": "P-03", "owner": "design", "order": 3, "milestone": "M1", "title": "development 작업 완료마다 2건씩 묶어 검수", "status": "todo", "depends": [], "note": "미해결 지적 2건 확인: 피격 시 ComboTracker.Break, PlayerInputReader.SetEnabled"},
     {"id": "P-04", "owner": "design", "order": 4, "milestone": "M3", "title": "발표 자료 2·4·5장, AI 활용 내역서 최종 (빌드 후)", "status": "todo", "depends": ["D-12"], "note": ""},
 
     {"id": "O-01", "owner": "operations", "order": 1, "milestone": "-", "title": "매시 운영 보고 + 팀 관리 + 한도 관리", "status": "doing", "depends": [], "note": "예약 작업 nightmare-teddy-ops-report"}
