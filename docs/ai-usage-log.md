@@ -284,3 +284,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 02:24 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
 | 2026-12-03 02:58 | Claude Code (Write) | `docs/art-requests/stage1-floor-fix.md` |
 | 2026-12-03 03:03 | Claude Code (Edit) | `docs/art-requests/stage1-floor-fix.md` |
+| 2026-12-03 04:02 | Codex (Write/Edit/검증) | 기존 타이틀 로고와 성 입구 아트로 Title 씬 제작. 시작·종료 UI, 마우스·키보드 선택, 새 게임과 Castle 진입, 빌드 첫 씬 등록 및 Castle 재생성 시 씬 목록 보존. Unity 6000.6.11f1에서 화면 렌더링과 UI 이벤트, 빌드 순서를 확인. |

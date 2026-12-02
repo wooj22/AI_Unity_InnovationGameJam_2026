@@ -1,3 +1,4 @@
+using System;
 using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
 using NightmareTeddy.Enemies;
@@ -24,6 +25,8 @@ namespace NightmareTeddy.Editor
         [MenuItem("NightmareTeddy/Build Castle Scene")]
         public static void Build()
         {
+            var buildScenes = EditorBuildSettings.scenes;
+            int castleIndex = Array.FindIndex(buildScenes, scene => scene.path == CastlePath);
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(CastlePath) != null) AssetDatabase.DeleteAsset(CastlePath);
             AssetDatabase.CopyAsset(SceneDir + Rooms[0] + ".unity", CastlePath);
             var castle = EditorSceneManager.OpenScene(CastlePath, OpenSceneMode.Single);
@@ -76,7 +79,13 @@ namespace NightmareTeddy.Editor
 
             EditorSceneManager.MarkSceneDirty(castle);
             EditorSceneManager.SaveScene(castle);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(CastlePath, true) };
+            if (castleIndex < 0)
+            {
+                castleIndex = buildScenes.Length;
+                Array.Resize(ref buildScenes, castleIndex + 1);
+            }
+            buildScenes[castleIndex] = new EditorBuildSettingsScene(CastlePath, true);
+            EditorBuildSettings.scenes = buildScenes;
             Debug.Log("[CastleSceneBuilder] Castle 씬 생성 완료");
         }
 
