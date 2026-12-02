@@ -19,7 +19,7 @@ namespace NightmareTeddy.Player.States
 
         public void Tick(float dt)
         {
-            if (ctx.Input.FireHeld)
+            if (ctx.WantsToFire)
             {
                 ctx.Facing.UpdateFrom(ctx.Input.Move);
                 Aim = ctx.SampleAttackAim();

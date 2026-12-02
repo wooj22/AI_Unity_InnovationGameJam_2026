@@ -3,7 +3,7 @@ using UnityEngine;
 namespace NightmareTeddy.Core
 {
     /// <summary>
-    /// 씬 사이에 남는 값 (문서 09 §7-1). 방 입장 시 체력은 그대로, 다시 하기는 새 게임.
+    /// 씬 사이에 남는 값 (문서 09 §7-1). 방 입장 시 체력과 탄수는 그대로, 다시 하기는 새 게임.
     /// 도메인 리로드가 꺼져 있으므로 플레이 시작마다 Started를 지워, 방 씬을 바로 재생하면 새 게임이 된다.
     /// </summary>
     public static class GameSession
@@ -12,6 +12,7 @@ namespace NightmareTeddy.Core
 
         public static bool Started { get; private set; }
         public static int Health { get; set; } = MaxHealth;
+        public static int? MagazineRounds { get; set; }
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
 
@@ -21,6 +22,7 @@ namespace NightmareTeddy.Core
         public static void NewGame()
         {
             Health = MaxHealth;
+            MagazineRounds = null;
             RoomIndex = 1;
             PlayTime = 0f;
             Started = true;
