@@ -13,13 +13,13 @@ namespace NightmareTeddy.Enemies
     /// <summary>
     /// 보스: 악몽의 장난감 왕 (문서 07 §7). 몸통 데미지 + 일정 시간마다 부하 소환, 체력 50% 이하에서 간격·속도 강화.
     /// Enemy를 쓰지 않는 독립 컴포넌트(IDamageable). 기관총 레이가 맞도록 루트는 Enemy 레이어 + 몸 원 충돌체.
-    /// 몸통 데미지는 자식 Contact 트리거(EnemyContact 레이어) 콜백이 Rigidbody 루트로 전달되는 것을 받는다.
+    /// 몸통 데미지는 자식 Contact 트리거(EnemyContact 레이어)에서 받는다.
     /// 보스와 소환 부하는 RoomController 남은 적 수에 들어가지 않는다. 클리어는 여기서 처리한다.
     /// </summary>
-    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class BossController : MonoBehaviour, IDamageable
     {
-        public enum State { Waiting, Intro, Chase, Summon, Dying, Dead }
+        public enum State { Waiting, Intro, Chase, Summon, Dying, Dead, Teleport }
 
         [Serializable]
         public class SummonGroup
@@ -52,6 +52,20 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private float summonCast = 1f;
         [SerializeField] private int maxMinions = 8;
 
+        [Header("구덩이 소환")]
+        [SerializeField, Min(0.1f)] private float emergenceTime = 0.9f;
+        [SerializeField, Min(0f)] private float summonPlayerClearance = 3f;
+
+        [Header("연기 순간이동")]
+        [SerializeField, Min(0.1f)] private float teleportInterval = 9f;
+        [SerializeField, Min(0.1f)] private float teleportDissolveTime = 0.55f;
+        [SerializeField, Min(0.1f)] private float teleportTravelTime = 0.36f;
+        [SerializeField, Min(0.1f)] private float teleportReformTime = 0.68f;
+        [SerializeField, Min(0f)] private float teleportPlayerClearance = 4f;
+        [Tooltip("복원 연출이 플레이어 화면에 들어오도록 우선 탐색할 바닥 거리")]
+        [SerializeField, Min(0.1f)] private float teleportPreferredRange = 6.5f;
+        [SerializeField, Min(0.1f)] private float teleportMinDistance = 5f;
+
         [Header("후반 (§7-4)")]
         [SerializeField, Range(0f, 1f)] private float phase2Ratio = 0.5f;
         [SerializeField] private float phase2Speed = 1.5f;
@@ -83,10 +97,16 @@ namespace NightmareTeddy.Enemies
         public event Action OnDefeated;
 
         private readonly HashSet<Enemy> minions = new HashSet<Enemy>();
+        private readonly List<Vector2> summonPositions = new List<Vector2>();
         private Rigidbody2D body;
+        private CircleCollider2D bodyCollider;
+        private DropShadow shadow;
+        private BossArena arena;
+        private BossPatternEffects.Smoke smoke;
         private PlayerHealth player;
         private CombatEffects effects;
-        private float stateTime, repathLeft, summonLeft, flashLeft;
+        private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
+        private Vector2 teleportOrigin, teleportDestination;
         private Color flashColor;
         private Vector2 moveDir;
         private float animTime;
@@ -98,7 +118,8 @@ namespace NightmareTeddy.Enemies
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
-            DropShadow.Ensure(gameObject, spriteRenderer);
+            bodyCollider = GetComponent<CircleCollider2D>();
+            shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) body.mass = data.mass;
@@ -117,6 +138,11 @@ namespace NightmareTeddy.Enemies
             if (room != null) room.OnEntered -= BeginIntro;
         }
 
+        private void OnDisable()
+        {
+            if (smoke != null) FinishTeleport();
+        }
+
         /// <summary>보스 HUD는 RoomHud가 Start에서 만들므로 인트로 시점에 묶는다.</summary>
         private void BindHud()
         {
@@ -131,6 +157,17 @@ namespace NightmareTeddy.Enemies
         public void BeginIntro()
         {
             if (Current != State.Waiting) return;
+            var stage = room != null ? room.transform.parent : transform.parent;
+            var walls = stage != null ? stage.Find("Room_Diamond")?.GetComponent<EdgeCollider2D>() : null;
+            if (walls == null)
+            {
+                foreach (var root in gameObject.scene.GetRootGameObjects())
+                {
+                    if (root.TryGetComponent(out walls) && walls.gameObject.layer == LayerMask.NameToLayer("Wall")) break;
+                    walls = null;
+                }
+            }
+            if (walls != null) arena = new BossArena(walls);
             BindHud();
             SetState(State.Intro);
             OnIntroStart?.Invoke(bossName);
@@ -153,6 +190,7 @@ namespace NightmareTeddy.Enemies
                     if (stateTime >= introTime)
                     {
                         summonLeft = firstSummonDelay;
+                        teleportLeft = teleportInterval;
                         SetState(State.Chase);
                     }
                     break;
@@ -170,22 +208,29 @@ namespace NightmareTeddy.Enemies
                     body.linearVelocity = moveDir * Speed;
 
                     summonLeft -= dt;
+                    teleportLeft -= dt;
                     if (summonLeft <= 0f)
                     {
                         PruneMinions();
                         if (minions.Count >= maxMinions) summonLeft = Interval; // 건너뛰기, 회차 유지
                         else SetState(State.Summon);
                     }
+                    if (Current == State.Chase && teleportLeft <= 0f) BeginTeleport();
                     break;
 
                 case State.Summon:
                     body.linearVelocity = Vector2.zero;
+                    teleportLeft -= dt;
                     if (stateTime >= summonCast)
                     {
                         if (playerAlive) SummonRoundNow();
                         summonLeft = Interval;
                         SetState(State.Chase);
                     }
+                    break;
+
+                case State.Teleport:
+                    UpdateTeleport(dt);
                     break;
 
                 default:
@@ -204,32 +249,110 @@ namespace NightmareTeddy.Enemies
 
         private void SummonRoundNow()
         {
-            if (rounds == null || rounds.Length == 0 || room == null) return;
+            if (rounds == null || rounds.Length == 0 || room == null || arena == null) return;
             var round = rounds[RoundIndex % rounds.Length];
             RoundIndex++;
 
-            // 플레이어에게서 바닥 거리가 먼 지점부터
-            var points = new List<Transform>();
-            foreach (var p in summonPoints) if (p != null) points.Add(p);
-            if (points.Count == 0) return;
             Vector2 playerPos = player.transform.position;
-            points.Sort((a, b) =>
-                Direction8.ToGround((Vector2)b.position - playerPos).sqrMagnitude
-                    .CompareTo(Direction8.ToGround((Vector2)a.position - playerPos).sqrMagnitude));
-
-            int slot = 0;
+            summonPositions.Clear();
             foreach (var g in round.groups)
             {
                 if (g.data == null) continue;
-                for (int i = 0; i < g.count; i++)
+                float radius = g.data.bodyRadius;
+                Vector2 centerOffset = Vector2.up * (radius - 0.1f);
+                for (int i = 0; i < g.count && minions.Count < maxMinions; i++)
                 {
-                    var enemy = room.SpawnSummon(g.data, points[slot % points.Count].position, g.popped);
-                    slot++;
+                    if (!arena.TryFind(playerPos, summonPlayerClearance, centerOffset, radius, default, 0f,
+                            summonPositions, summonPoints, out Vector2 point)) break;
+                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime);
                     if (enemy == null) continue;
+                    summonPositions.Add(point);
                     minions.Add(enemy);
                     enemy.Died += OnMinionDied;
                 }
             }
+        }
+
+        private void BeginTeleport()
+        {
+            teleportLeft = teleportInterval;
+            if (arena == null || !FindTeleportDestination(out teleportDestination)) return;
+            teleportOrigin = body.position;
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
+            shadow.Hidden = true;
+            smoke = new BossPatternEffects.Smoke(transform);
+            SetState(State.Teleport);
+            UpdateTeleport(0f);
+        }
+
+        private bool FindTeleportDestination(out Vector2 destination)
+        {
+            Vector2 playerPosition = player.transform.position;
+            return arena.TryFind(playerPosition, teleportPlayerClearance, bodyCollider.offset, bodyCollider.radius,
+                       body.position, teleportMinDistance, null, summonPoints, out destination, teleportPreferredRange)
+                || arena.TryFind(playerPosition, teleportPlayerClearance, bodyCollider.offset, bodyCollider.radius,
+                       body.position, teleportMinDistance, null, summonPoints, out destination);
+        }
+
+        private void UpdateTeleport(float dt)
+        {
+            Vector2 height = bodyCollider.offset + Vector2.up * 0.35f;
+            if (stateTime < teleportDissolveTime)
+            {
+                float t = stateTime / teleportDissolveTime;
+                float billow = Mathf.Sin(t * Mathf.PI);
+                SetVisualAlpha(1f - Mathf.SmoothStep(0f, 1f, t * 1.9f));
+                smoke.Draw(teleportOrigin + height, 0.12f + 1.1f * billow, 0.55f + 0.7f * billow,
+                    Mathf.SmoothStep(0f, 1f, t * 4f), t * 1.2f);
+                return;
+            }
+
+            float elapsed = stateTime - teleportDissolveTime;
+            if (elapsed < teleportTravelTime)
+            {
+                // The destination can become occupied during dissolve. Recheck before the smoke departs.
+                if (elapsed <= dt && !arena.HasClearance(teleportDestination, bodyCollider.offset, bodyCollider.radius)
+                    && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
+                float t = elapsed / teleportTravelTime;
+                Vector2 center = Vector2.Lerp(teleportOrigin, teleportDestination, Mathf.SmoothStep(0f, 1f, t));
+                SetVisualAlpha(0f);
+                smoke.Draw(center + height + Vector2.up * (Mathf.Sin(t * Mathf.PI) * 0.65f), 0.12f, 0.55f, 0.9f, 1.2f + t);
+                return;
+            }
+
+            float reform = Mathf.Clamp01((elapsed - teleportTravelTime) / teleportReformTime);
+            if (body.position != teleportDestination)
+            {
+                transform.position = new Vector3(teleportDestination.x, teleportDestination.y, transform.position.z);
+                body.position = teleportDestination;
+                Facing = Direction8.ToFacing((Vector2)player.transform.position - teleportDestination, Facing);
+                UpdateVisual(0f);
+            }
+            float grow = Mathf.SmoothStep(0f, 1f, reform / 0.65f);
+            float fade = Mathf.SmoothStep(0f, 1f, (reform - 0.48f) / 0.52f);
+            SetVisualAlpha(fade);
+            smoke.Draw(teleportDestination + height, 0.12f + 1.4f * grow, 0.55f + 1.05f * grow, 1f - fade, 2.2f + reform);
+            if (reform >= 1f) FinishTeleport();
+        }
+
+        private void FinishTeleport()
+        {
+            smoke.Finish();
+            smoke = null;
+            SetVisualAlpha(1f);
+            body.simulated = true;
+            shadow.Hidden = false;
+            repathLeft = 0f;
+            SetState(State.Chase);
+        }
+
+        private void SetVisualAlpha(float fraction)
+        {
+            if (spriteRenderer == null) return;
+            Color color = baseColor;
+            color.a *= fraction;
+            spriteRenderer.color = color;
         }
 
         private void OnMinionDied(Enemy e)
@@ -243,7 +366,7 @@ namespace NightmareTeddy.Enemies
         // ---- IDamageable ----
         public void TakeDamage(DamageInfo info)
         {
-            if (Current == State.Waiting || Current == State.Intro || Current == State.Dying || Current == State.Dead) return;
+            if (!ContactActive) return;
             Health = Mathf.Max(0f, Health - info.Amount);
             Flash(Color.white, hitFlashTime);
             OnHealthChanged?.Invoke(Health, MaxHealth);
@@ -303,15 +426,10 @@ namespace NightmareTeddy.Enemies
             SceneFlow.Load(GameSession.RoomScene(5), SceneFlow.FadeColor.White, endingFade);
         }
 
-        // ---- 몸통 데미지: 자식 Contact 트리거 콜백이 Rigidbody 루트로 온다 ----
-        private void OnTriggerStay2D(Collider2D other) => TryContact(other);
-        private void OnTriggerEnter2D(Collider2D other) => TryContact(other);
-
-        private void TryContact(Collider2D other)
+        internal void TryContact(PlayerHealth health)
         {
             if (!ContactActive || data == null) return;
-            var health = other.GetComponentInParent<PlayerHealth>();
-            if (health != null) health.TakeDamage(data.contactDamage, transform.position);
+            health.TakeDamage(data.contactDamage, transform.position);
         }
 
         // ---- 표시: Anim_Boss (walk / summon / dead), SE·NE + 반전 ----
@@ -326,11 +444,11 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             animTime += dt;
             if (flashLeft > 0f) flashLeft -= dt;
-            spriteRenderer.color = flashLeft > 0f ? flashColor : baseColor;
+            if (Current != State.Teleport) spriteRenderer.color = flashLeft > 0f ? flashColor : baseColor;
 
             var set = data != null ? data.spriteSet : null;
             if (set == null) return;
-            string clipName = Current == State.Summon ? "summon" : Current >= State.Dying ? "dead" : "walk";
+            string clipName = Current == State.Summon ? "summon" : Current is State.Dying or State.Dead ? "dead" : "walk";
             var clip = set.Find(clipName);
             if (clip == null) return;
             Dir8 dir = Direction8.ToSpriteDir(Facing, out bool flip);
@@ -338,7 +456,7 @@ namespace NightmareTeddy.Enemies
             if (frames == null || frames.Length == 0) return;
             bool moving = Current == State.Chase && body.linearVelocity.sqrMagnitude > 0.001f;
             int frame = clip.fps <= 0f ? 0 : Mathf.FloorToInt(animTime * clip.fps);
-            if (Current == State.Intro || (Current == State.Chase && !moving)) frame = 0;
+            if (Current is State.Intro or State.Teleport || (Current == State.Chase && !moving)) frame = 0;
             frame = clip.loop ? frame % frames.Length : Mathf.Min(frame, frames.Length - 1);
             spriteRenderer.sprite = frames[frame];
             spriteRenderer.flipX = flip;

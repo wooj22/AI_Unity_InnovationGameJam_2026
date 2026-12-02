@@ -11,10 +11,12 @@ namespace NightmareTeddy.Enemies
     public class EnemyContactDamage : MonoBehaviour
     {
         [SerializeField] private Enemy enemy;
+        private BossController boss;
 
         private void Awake()
         {
             if (enemy == null) enemy = GetComponentInParent<Enemy>();
+            if (enemy == null) boss = GetComponentInParent<BossController>();
             GetComponent<Collider2D>().isTrigger = true;
         }
 
@@ -24,9 +26,12 @@ namespace NightmareTeddy.Enemies
 
         private void TryHit(Collider2D other)
         {
-            if (!enemy.ContactActive) return;
             var health = other.GetComponentInParent<PlayerHealth>();
-            if (health != null) health.TakeDamage(enemy.Data.contactDamage, enemy.transform.position);
+            if (health == null) return;
+            if (enemy != null && enemy.ContactActive)
+                health.TakeDamage(enemy.Data.contactDamage, enemy.transform.position);
+            else if (boss != null)
+                boss.TryContact(health);
         }
     }
 }

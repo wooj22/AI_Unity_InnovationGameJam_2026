@@ -39,6 +39,9 @@ namespace NightmareTeddy.Enemies
 
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
+        private DropShadow shadow;
+        private BossPatternEffects.Emergence emergence;
+        private float emergenceDuration;
         private float spawnLeft;
         private float stunLeft;
         private float releaseStunLeft;
@@ -99,7 +102,7 @@ namespace NightmareTeddy.Enemies
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
             TryGetComponent(out ambush);
-            DropShadow.Ensure(gameObject, spriteRenderer);
+            shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) ApplyData();
@@ -140,6 +143,7 @@ namespace NightmareTeddy.Enemies
         private void ResetRuntime()
         {
             if (data == null) return;
+            FinishEmergence();
             Health = data.maxHealth;
             IsDead = false;
             IsCaptured = false;
@@ -158,7 +162,29 @@ namespace NightmareTeddy.Enemies
         public void SetTarget(PlayerHealth target) => Target = target;
 
         /// <summary>등장 연출을 건너뛴다 (테스트, 미리 배치된 숨은 상자).</summary>
-        public void SkipSpawn() => spawnLeft = 0f;
+        public void SkipSpawn()
+        {
+            spawnLeft = 0f;
+            FinishEmergence();
+        }
+
+        internal void EmergeFromPit(float duration)
+        {
+            if (spriteRenderer == null) return;
+            emergenceDuration = spawnLeft = duration;
+            body.simulated = false;
+            shadow.Hidden = true;
+            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f);
+        }
+
+        private void FinishEmergence()
+        {
+            if (emergence == null) return;
+            emergence.Finish();
+            emergence = null;
+            body.simulated = true;
+            shadow.Hidden = false;
+        }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
@@ -172,6 +198,7 @@ namespace NightmareTeddy.Enemies
                 return;
             }
             if (spawnLeft > 0f) spawnLeft -= dt;
+            if (!IsSpawning) FinishEmergence();
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;
             if (IsCaptured) return; // 위치는 ChainsawWing이 SetCapturedPosition으로 정한다
@@ -232,11 +259,13 @@ namespace NightmareTeddy.Enemies
                     int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
                     if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
                     spriteRenderer.flipX = false;
+                    emergence?.Draw(1f - spawnLeft / emergenceDuration);
                     return;
                 }
             }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
+            emergence?.Draw(1f - spawnLeft / emergenceDuration);
         }
 
         /// <summary>

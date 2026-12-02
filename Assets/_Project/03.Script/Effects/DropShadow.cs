@@ -27,6 +27,7 @@ namespace NightmareTeddy.Effects
         private Collider2D body;
         private SpriteRenderer shadow;
         private float hiddenFor;
+        public bool Hidden { get; set; }
 
         public static DropShadow Ensure(GameObject owner, SpriteRenderer source)
         {
@@ -55,7 +56,7 @@ namespace NightmareTeddy.Effects
 
             var sourceVisible = source == null || (source.enabled && source.gameObject.activeInHierarchy);
             hiddenFor = sourceVisible ? 0f : hiddenFor + Time.deltaTime;
-            shadow.enabled = hiddenFor <= hideAfterHidden;
+            shadow.enabled = !Hidden && hiddenFor <= hideAfterHidden;
         }
 
         /// <summary>가장자리가 부드럽게 빠지는 지름 1유닛 원. 픽셀 아트에 맞춰 Point 필터.</summary>

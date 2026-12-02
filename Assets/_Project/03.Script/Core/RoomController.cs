@@ -218,14 +218,15 @@ namespace NightmareTeddy.Core
         /// 보스 소환 부하 (문서 07 §7-1·7-3). 피격·사망 연출은 일반 몬스터와 같고, 남은 적 수에는 넣지 않는다.
         /// 플레이어가 죽었으면 내지 않는다.
         /// </summary>
-        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped)
+        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime)
         {
             if (stopped || data == null || data.prefab == null) return null;
-            var enemy = Instantiate(data.prefab, position, Quaternion.identity);
+            var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
             enemy.Init(data);
             enemy.SetTarget(player);
             var dasher = enemy.GetComponent<AmbushDasher>();
             if (dasher != null) dasher.SetStartHidden(!popped);
+            enemy.EmergeFromPit(emergenceTime);
             enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnSummonDied;
             return enemy;

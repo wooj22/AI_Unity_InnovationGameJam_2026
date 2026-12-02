@@ -166,6 +166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7547188719597072555}
   - component: {fileID: 8921885664814808787}
+  - component: {fileID: 3857232586689738018}
   m_Layer: 8
   m_Name: Contact
   m_TagString: Untagged
@@ -224,6 +225,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.7}
   m_Radius: 0.85
+--- !u!114 &3857232586689738018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6331524907271080807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b01d6686d3b8284f86d8f34807f006e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyContactDamage
+  enemy: {fileID: 0}
 --- !u!1 &8091823769264369438
 GameObject:
   m_ObjectHideFlags: 0
