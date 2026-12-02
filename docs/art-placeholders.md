@@ -15,7 +15,7 @@
 
 | 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
 |---|---|---|---|---|---|---|
-| 곰인형 (플레이어) 전체 애니 | `05.Art/Player/teddy_<anim>_<SE\|NE>.png` (21장) | 48×48 가로 스트립, SE·NE, idle4 walk6 run6 dash3 slash1 4 slash2 4 slash3 5 charge3 wing4 hurt2 + dead5(SE만) = 87프레임 | 운영 팀장 (12-02) | 임시 | - | 생성기 `tools/placeholder-art/gen_teddy_soldier.ps1` |
+| 곰인형 (플레이어) 전체 애니 | `05.Art/Player/teddy_<anim>_<SE\|NE>.png` (21장) | 48×48 가로 스트립, SE·NE, idle4 walk6 run6 dash3 slash1 4 slash2 4 slash3 5 charge3 wing4 hurt2 + dead5(SE만) = 87프레임 | 우정·운영 팀장 (12-02) | 임시 | - | 패치워크 곰·긴 톱날 전투 프로토타입. PPU 32, 하단 중앙 피벗, 좌측 방향 반전. `PlayerVisual`에서 `Anim_Teddy` 재생. 생성기는 `tools/placeholder-art/gen_teddy_soldier.ps1 -PlayerOnly`. 혜빈 아트 교체 시 동일 GUID·프레임 순서 유지 |
 | 태엽 병정 빨강 | `05.Art/Enemies/soldier_red_walk_<SE\|NE>.png` (2장) | 32×32 가로 스트립, walk 4 | 운영 팀장 (12-02) | 임시 | - | 같은 생성기 |
 | 태엽 병정 파랑 (등에 건전지) | `05.Art/Enemies/soldier_blue_walk_<SE\|NE>.png` | 32×32, walk 4 | 기획서 문서 14 (12-02) | 임시 | - | 같은 생성기 |
 | 깜짝 상자 노랑·보라 | `05.Art/Enemies/jackbox_<yellow\|purple>_hidden.png`, `_pop.png`, `_<aim\|dash\|rest>_<SE\|NE>.png` (16장) | 32×32. hidden 1·pop 4(방향 없음), aim·dash·rest 각 2 | 〃 | 임시 | - | 생성기 `tools/placeholder-art/gen_enemies_boss.ps1` |

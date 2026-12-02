@@ -20,6 +20,8 @@ namespace NightmareTeddy.Player.States
         public SlashState(PlayerController ctx) => this.ctx = ctx;
 
         public int Step => step;
+        public Dir8 VisualFacing => ctx.Facing.Current;
+        public float Elapsed { get; private set; }
 
         public void Enter()
         {
@@ -28,6 +30,7 @@ namespace NightmareTeddy.Player.States
             phase = Phase.Startup;
             timer = ctx.Hitbox.Data.slashSteps[step].startup;
             ctx.Facing.UpdateFrom(ctx.Input.Move);
+            Elapsed = 0f;
         }
 
         public void Tick(float dt)
@@ -41,6 +44,7 @@ namespace NightmareTeddy.Player.States
             if (ctx.Input.SlashPressed) queued = true;
 
             var s = ctx.Hitbox.Data.slashSteps[step];
+            Elapsed += dt;
             timer -= dt;
             if (timer > 0f) return;
 

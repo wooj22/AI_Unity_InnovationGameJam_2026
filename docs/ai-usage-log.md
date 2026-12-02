@@ -102,3 +102,5 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 14:37 | Claude Code (Write) | `harness/MESSAGE_BUS.jsonl` |
 | 2026-12-02 14:38 | Claude Code (Write) | `harness/agents/operations/STATUS.md` |
 | 2026-12-02 14:40 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
+| 2026-12-02 17:06 | Codex 아트 어시스트 | 사용자 곰인형 시안 기반 플레이어 전투 프로토타입 제작: teddy PNG 21장·87프레임과 PowerShell 생성기, PlayerVisual 상태·타격 타이밍 적용. PNG·스프라이트 ID·프리팹 참조 및 Unity C# 컴파일 검증 |
+| 2026-12-02 17:21 | Codex 아트 어시스트 | 방 1 실제 Play Mode 전투 연출 검증. Input System 마우스 이벤트로 3타와 차징·연속 찌르기 재생, Game View 프레임 비교, 배터리 30→10·Idle 복귀 확인. Player 프리팹의 Anim_Teddy 참조와 대기 프레임 명시 |

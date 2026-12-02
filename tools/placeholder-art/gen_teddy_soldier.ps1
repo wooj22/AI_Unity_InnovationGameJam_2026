@@ -1,7 +1,7 @@
 ﻿# 임시 리소스 생성기: 곰인형(플레이어) + 빨강 태엽 병정
 # 규격: 노션 개발 기획서 문서 14 (아이소메트릭, SE/NE 2방향, 가로 스트립, 피벗 발밑 중앙)
 # 실행: powershell -ExecutionPolicy Bypass -File tools/placeholder-art/gen_teddy_soldier.ps1
-param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path)
+param([string]$Root = (Resolve-Path "$PSScriptRoot/../..").Path, [switch]$PlayerOnly)
 
 Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
@@ -58,91 +58,175 @@ function Save-Strip($frames, $path) {
 
 # ---------------- 곰인형 48x48 ----------------
 # 전기톱: 손 위치(hx,hy)에서 angle(도, 화면 기준 y 아래가 +) 방향으로
-function Draw-Saw($g, $hx, $hy, $angle, $len) {
-    $a = $angle * [Math]::PI / 180; $dx = [Math]::Cos($a); $dy = [Math]::Sin($a); $px = -$dy; $py = $dx
-    $q = { param($s, $t) , @(($hx + $dx * $s + $px * $t), ($hy + $dy * $s + $py * $t)) }
-    Poly $g '#C0C4C8' @((& $q 5 -1.5), (& $q (5 + $len) -1.5), (& $q (6 + $len) 0), (& $q (5 + $len) 1.5), (& $q 5 1.5))    # 날
-    Line $g '#E87722' ($hx + $dx * 5 + $px * 2) ($hy + $dy * 5 + $py * 2) ($hx + $dx * (5 + $len) + $px * 2) ($hy + $dy * (5 + $len) + $py * 2)   # 체인
-    Poly $g '#D23C2C' @((& $q -2 -3), (& $q 6 -3), (& $q 6 3), (& $q -2 3))   # 몸통(빨강 모터)
-    Rect $g '#3A3A3A' ($hx - 1) ($hy - 1) 2 2
-    return @(($hx + $dx * ($len + 7)), ($hy + $dy * ($len + 7)))
-}
-function Spark($g, $x, $y, $r) {
-    Poly $g '#FFE35A' @(@($x, ($y - $r)), @(($x + $r / 3), ($y - $r / 3)), @(($x + $r), $y), @(($x + $r / 3), ($y + $r / 3)), @($x, ($y + $r)), @(($x - $r / 3), ($y + $r / 3)), @(($x - $r), $y), @(($x - $r / 3), ($y - $r / 3)))
-    Rect $g '#FFFFFF' ($x - 1) ($y - 1) 2 2
+function Draw-Saw($g, $hx, $hy, $angle, $length, $spin) {
+    $a = $angle * [Math]::PI / 180
+    $dx = [Math]::Cos($a); $dy = [Math]::Sin($a)
+    $q = { param($s, $t) , @(($hx + $dx * $s - $dy * $t), ($hy + $dy * $s + $dx * $t)) }
+    Poly $g '#332639' @((& $q 4 -4), (& $q $length -4), (& $q ($length + 2) -2), (& $q ($length + 2) 2), (& $q $length 4), (& $q 4 4))
+    Poly $g '#B7A0BE' @((& $q 5 -3), (& $q $length -3), (& $q ($length + 1) 0), (& $q $length 3), (& $q 5 3))
+    Poly $g '#FCE4E4' @((& $q 5 -2), (& $q ($length - 1) -2), (& $q $length 0), (& $q 5 1))
+    for ($i = (7 + ($spin % 2)); $i -lt $length; $i += 3) {
+        foreach ($side in -1, 1) {
+            Poly $g '#A78BA7' @((& $q ($i - 1) ($side * 3)), (& $q $i ($side * 5)), (& $q ($i + 2) ($side * 3)))
+            $p = & $q $i ($side * 4)
+            Rect $g '#EFE1ED' $p[0] $p[1] 1 1
+        }
+    }
+    Poly $g '#472840' @((& $q -4 -5), (& $q 3 -5), (& $q 6 -2), (& $q 5 4), (& $q -3 4), (& $q -5 1))
+    Poly $g '#BF5B83' @((& $q -3 -4), (& $q 3 -4), (& $q 5 -2), (& $q 4 3), (& $q -3 3))
+    Poly $g '#F19CB4' @((& $q -3 -3), (& $q 3 -3), (& $q 4 -2), (& $q 3 -1), (& $q -3 0))
+    $m = & $q 1 0
+    Line $g '#653555' ($m[0] - 1) ($m[1] - 1) ($m[0] + 1) ($m[1] + 1)
+    Line $g '#653555' ($m[0] + 1) ($m[1] - 1) ($m[0] - 1) ($m[1] + 1)
+    return (& $q ($length + 1) 0)
 }
 
-# o: bob, leg(-1..1), lean, sawRel, sawLen, handDx, glow, spark, speed, rot
-function Draw-Teddy($dir, $o) {
+function Draw-TeddyEffect($g, $effect, $se) {
+    switch ($effect) {
+        'sweep' {
+            $y = if ($se) { 34 } else { 22 }
+            Poly $g '#A74679' @(@(3, ($y - 3)), @(12, ($y + 1)), @(26, ($y + 4)), @(40, $y), @(47, ($y - 4)), @(44, ($y + 3)), @(34, ($y + 7)), @(19, ($y + 7)), @(8, ($y + 2)))
+            Poly $g '#FFBEAE' @(@(6, ($y - 1)), @(16, ($y + 3)), @(29, ($y + 5)), @(43, $y), @(46, ($y - 2)), @(43, ($y + 3)), @(32, ($y + 6)), @(20, ($y + 6)))
+        }
+        'backsweep' {
+            $y = if ($se) { 21 } else { 15 }
+            Poly $g '#7655AC' @(@(46, ($y + 11)), @(37, ($y + 3)), @(27, $y), @(15, ($y - 1)), @(5, ($y + 3)), @(11, ($y - 3)), @(25, ($y - 4)), @(39, $y))
+            Poly $g '#DDB1F6' @(@(44, ($y + 8)), @(33, ($y + 2)), @(23, ($y - 1)), @(11, $y), @(7, ($y + 2)), @(13, ($y - 2)), @(25, ($y - 3)), @(38, ($y + 1)))
+        }
+        'slam' {
+            Poly $g '#A74679' @(@(17, 4), @(27, 6), @(37, 15), @(41, 28), @(39, 40), @(33, 45), @(35, 32), @(34, 19), @(29, 10))
+            Poly $g '#FFBEAE' @(@(22, 5), @(31, 9), @(37, 17), @(39, 27), @(38, 37), @(35, 42), @(36, 28), @(35, 19), @(29, 11))
+        }
+        'dust' {
+            Poly $g '#FFBEAE' @(@(16, 45), @(21, 42), @(31, 40), @(43, 43), @(47, 46), @(37, 44), @(27, 43))
+            Line $g '#FFF4DF' 40 39 46 36
+            Ell $g '#F5DCE3' 35 34 4 3
+            Ell $g '#E1BBF6' 43 31 3 2
+            Rect $g '#DDB1F6' 17 41 2 1
+        }
+        'dash' {
+            Line $g '#CBA3DD' 5 29 15 28
+            Line $g '#FFBEAE' 2 34 13 33
+            Line $g '#CBA3DD' 7 38 16 37
+        }
+    }
+}
+
+function Draw-Teddy($dir, $pose) {
     $f = New-Frame 48 48; $g = $f.g
     $se = $dir -eq 'SE'
-    $base = if ($se) { 26.57 } else { -26.57 }
-    if ($o.rot) { $g.TranslateTransform(24, 46); $g.RotateTransform([single]$o.rot); $g.TranslateTransform(-24, -46) }
-    $b = [int]$o.bob; $l = [int]$o.leg; $ln = [int]$o.lean
-    $hx = 30 + $ln + [int]$o.handDx; $hy = if ($se) { 33 + $b } else { 29 + $b }
-    $sawAng = $base + [double]$o.sawRel; $sawLen = if ($o.sawLen) { $o.sawLen } else { 8 }
-    if (-not $se -and -not $o.noSaw) { $tip = Draw-Saw $g $hx $hy $sawAng $sawLen }   # NE: 톱이 몸 뒤쪽
-
-    if ($o.speed) { foreach ($k in 0..2) { Line $g '#E8E0D0' (4 + $k) (24 + $k * 6) (11 + $k) (24 + $k * 6) } }
-    Ell $g '#5C3A1E' (17) (42 - [Math]::Max(0, $l)) 7 4          # 발
-    Ell $g '#5C3A1E' (25) (42 - [Math]::Max(0, -$l)) 7 4
-    Ell $g '#8B5A2B' (14 + $ln / 2) (26 + $b) 20 18             # 몸
-    if ($se) { Ell $g '#C89A64' (20 + $ln / 2) (31 + $b) 10 9 } # 배
-    else { Ell $g '#C89A64' (22 + $ln / 2) (39 + $b) 4 4 }      # 꼬리
-    Ell $g '#8B5A2B' (13 + $ln) (8 + $b) 8 8                     # 귀
-    Ell $g '#8B5A2B' (27 + $ln) (8 + $b) 8 8
-    if ($se) { Ell $g '#E3A0A0' (15 + $ln) (10 + $b) 4 4; Ell $g '#E3A0A0' (29 + $ln) (10 + $b) 4 4 }
-    Ell $g '#8B5A2B' (13 + $ln) (10 + $b) 22 19                  # 머리
-    if ($se) {
-        Ell $g '#C89A64' (24 + $ln) (20 + $b) 9 6                # 주둥이
-        Rect $g '#111111' (28 + $ln) (20 + $b) 2 2               # 코
-        Rect $g '#111111' (23 + $ln) (16 + $b) 2 2               # 단추 눈
-        Rect $g '#111111' (30 + $ln) (16 + $b) 2 2
-        Line $g '#5C3A1E' (17 + $ln) (24 + $b) (19 + $ln) (22 + $b) # 꿰맨 자국
-    } else {
-        Line $g '#5C3A1E' (24 + $ln) (12 + $b) (24 + $ln) (26 + $b) # 등 솔기
+    Draw-TeddyEffect $g $pose.effect $se
+    if ($pose.fall) {
+        $g.TranslateTransform(25, 46)
+        $g.RotateTransform([single]$pose.fall)
+        $g.ScaleTransform(0.8, 0.67)
+        $g.TranslateTransform(-23, -46)
     }
-    if ($se -and -not $o.noSaw) { $tip = Draw-Saw $g $hx $hy $sawAng $sawLen }
-    Ell $g '#8B5A2B' ($hx - 3) ($hy - 3) 6 6                     # 앞발(손)
+
+    $ink = '#2C2037'; $plum = '#694365'; $rose = '#C7789B'; $pink = '#E8A9BF'
+    $mauve = '#A997C9'; $lilac = '#C8B5DD'; $cream = '#F8DEDC'
+    $x = 22 + [int]$pose.lean; $b = [int]$pose.bob; $stride = [int]$pose.stride
+    $hx = 26 + [int]$pose.hand; $hy = 27 + $b + [int]$pose.raise
+    $angle = if ($null -ne $pose.angle) { $pose.angle } else { 32 }
+    $length = if ($pose.length) { $pose.length } else { 18 }
+    if (-not $se) { $hy -= 3; $angle = if ($null -ne $pose.neAngle) { $pose.neAngle } else { $angle - 55 } }
+    if (-not $se -and -not $pose.noSaw) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
+
+    # Foot placement, contrasting fabric patches, and exposed stuffing.
+    Ell $g $plum (15 - $stride) (35 + $b) 9 (12 - $b - [Math]::Max(0, $stride))
+    Ell $g $mauve (23 + $stride) (35 + $b) 9 (12 - $b - [Math]::Max(0, -$stride))
+    Ell $g $pink (15 - $stride) (43 - [Math]::Max(0, $stride)) 8 4
+    Ell $g $cream (24 + $stride) (43 - [Math]::Max(0, -$stride)) 7 4
+    Ell $g $plum ($x - 8) (23 + $b) 17 19
+    Ell $g $rose ($x - 6) (23 + $b) 13 17
+    Ell $g $lilac ($x - 10) (24 + $b) 6 12
+    Ell $g $cream ($x - 10) (31 + $b) 4 5
+    Rect $g $plum ($x + 1) (29 + $b) 6 6
+    Rect $g $mauve ($x + 2) (30 + $b) 4 4
+    if (-not $se) { Ell $g $pink ($x - 3) (36 + $b) 7 5 }
+    foreach ($s in 28, 32, 36) { Line $g $cream ($x - 3) ($s + $b) ($x - 2) ($s + $b + 1) }
+
+    Ell $g $plum ($x - 11) (7 + $b) 9 9
+    Ell $g $plum ($x + 3) (5 + $b) 9 9
+    Ell $g $pink ($x - 9) (8 + $b) 5 5
+    Ell $g $cream ($x + 5) (6 + $b) 5 5
+    Ell $g $plum ($x - 10) (9 + $b) 23 17
+    Ell $g $rose ($x - 9) (9 + $b) 21 15
+    Ell $g $lilac ($x - 5) (9 + $b) 17 14
+    Line $g $plum $x (10 + $b) $x (21 + $b)
+    foreach ($s in 11, 14, 17) { Line $g $cream ($x - 1) ($s + $b) ($x + 1) ($s + $b + 1) }
+    if ($se) {
+        Ell $g '#653251' ($x - 7) (14 + $b) 7 7
+        Ell $g '#D96894' ($x - 6) (15 + $b) 5 5
+        Line $g $ink ($x - 5) (16 + $b) ($x - 3) (18 + $b)
+        Line $g $ink ($x - 3) (16 + $b) ($x - 5) (18 + $b)
+        Poly $g $ink @(@(($x + 2), (17 + $b)), @(($x + 10), (13 + $b)), @(($x + 9), (18 + $b)), @(($x + 5), (20 + $b)))
+        Poly $g $cream @(@(($x + 4), (17 + $b)), @(($x + 9), (14 + $b)), @(($x + 8), (18 + $b)), @(($x + 5), (19 + $b)))
+        Ell $g $cream ($x + 1) (19 + $b) 7 5
+        Rect $g $ink ($x + 4) (19 + $b) 2 2
+    }
+
+    if (-not $pose.noSaw) {
+        $arm = New-Object System.Drawing.Pen (C $plum), 5
+        $g.DrawLine($arm, [single]($x + 4), [single](28 + $b), [single]($hx - 2), [single]$hy)
+        $arm.Dispose()
+        if ($se) { $tip = Draw-Saw $g $hx $hy $angle $length $pose.spin }
+        Ell $g $cream ($hx - 5) ($hy - 2) 4 4
+    }
     $g.ResetTransform()
-    if ($o.glow -and $tip) { Ell $g '#FFE35A' ($tip[0] - $o.glow) ($tip[1] - $o.glow) ($o.glow * 2) ($o.glow * 2); Rect $g '#FFFFFF' ($tip[0] - 1) ($tip[1] - 1) 2 2 }
-    if ($o.spark -and $tip) { Spark $g $tip[0] $tip[1] $o.spark }
-    if ($o.fluff) { foreach ($p in $o.fluff) { Ell $g '#F4F1EA' $p[0] $p[1] $p[2] $p[2] } }
+
+    if ($pose.glow -and $tip) {
+        $tx = [Math]::Max(4, [Math]::Min(43, [int]$tip[0]))
+        $ty = [Math]::Max(4, [Math]::Min(43, [int]$tip[1]))
+        $r = [int]$pose.glow
+        Line $g '#F4A4D8' ($tx - $r) $ty ($tx + $r) $ty
+        Line $g '#F4A4D8' $tx ($ty - $r) $tx ($ty + $r)
+        Rect $g '#FFF4DF' $tx $ty 1 1
+        if ($pose.spin) {
+            Line $g '#FFD4A3' ($tx - 2) ($ty + 3) ($tx - 6) ($ty + 5)
+            Line $g '#FFF4DF' ($tx - 2) ($ty - 2) ($tx - 5) ($ty - 4)
+            Rect $g '#F8DEE9' ($tx - 3) ($ty + 5) 2 2
+            Rect $g '#D676AE' ($tx - 6) ($ty - 5) 2 1
+        }
+    }
+    if ($pose.fluff) { Ell $g $cream 29 34 4 3; Ell $g $pink 35 37 3 2; Rect $g $cream 40 41 2 1 }
     $g.Dispose()
     Add-Outline $f.bmp
-    if ($o.tint) { Tint $f.bmp $o.tint[0] $o.tint[1] }
+    if ($pose.flash) { Tint $f.bmp '#FFE6EE' 0.45 }
     return $f.bmp
 }
 
 $teddyAnims = [ordered]@{
-    idle   = @(@{bob = 0 }, @{bob = 0 }, @{bob = 1 }, @{bob = 1 })
-    walk   = @(@{leg = 1; bob = 0 }, @{leg = 1; bob = 1 }, @{leg = 0; bob = 0 }, @{leg = -1; bob = 0 }, @{leg = -1; bob = 1 }, @{leg = 0; bob = 0 })
-    run    = @(@{leg = 2; bob = 0; lean = 2 }, @{leg = 2; bob = 2; lean = 2 }, @{leg = 0; bob = 0; lean = 2 }, @{leg = -2; bob = 0; lean = 2 }, @{leg = -2; bob = 2; lean = 2 }, @{leg = 0; bob = 0; lean = 2 })
-    dash   = @(@{lean = 3; speed = 1 }, @{lean = 4; speed = 1; bob = 1 }, @{lean = 2 })
-    slash1 = @(@{sawRel = -70 }, @{sawRel = -20; handDx = 1 }, @{sawRel = 30; handDx = 2; spark = 3 }, @{sawRel = 60; handDx = 1 })
-    slash2 = @(@{sawRel = 60 }, @{sawRel = 20; handDx = 1 }, @{sawRel = -30; handDx = 2; spark = 3 }, @{sawRel = -70; handDx = 1 })
-    slash3 = @(@{sawRel = -100; bob = -1 }, @{sawRel = -80; bob = -2 }, @{sawRel = 0; handDx = 2; spark = 4 }, @{sawRel = 40; handDx = 2; bob = 1; spark = 6 }, @{sawRel = 40; handDx = 1; bob = 1 })
-    charge = @(@{handDx = -3; sawRel = 10 }, @{handDx = -4; sawRel = 10; glow = 2 }, @{handDx = -4; sawRel = 10; glow = 3; bob = 1 })
-    wing   = @(@{handDx = 2; sawLen = 9 }, @{handDx = 4; sawLen = 9; spark = 4 }, @{handDx = 4; sawLen = 9; spark = 6 }, @{handDx = 3; sawLen = 9; spark = 2 })
-    hurt   = @(@{lean = -2; tint = @('#FFFFFF', 0.7) }, @{lean = -2; tint = @('#FF4040', 0.4) })
+    idle   = @(@{}, @{bob = -1}, @{bob = -1; angle = 29}, @{angle = 34})
+    walk   = @(@{stride = -2}, @{stride = -1; bob = -1}, @{bob = -2}, @{stride = 2}, @{stride = 1; bob = -1}, @{bob = -2; angle = 32})
+    run    = @(@{stride = -3; lean = 2; angle = 15}, @{stride = -2; bob = -2; lean = 3; angle = 5}, @{bob = -3; lean = 2; angle = 2}, @{stride = 3; lean = 2; angle = 15}, @{stride = 2; bob = -2; lean = 3; angle = 5}, @{bob = -3; lean = 2; angle = 3})
+    dash   = @(@{stride = -2; lean = 4; bob = 3; angle = 18; effect = 'dash'}, @{stride = 3; lean = 5; bob = 4; hand = 3; angle = 14; effect = 'dash'}, @{lean = 3; bob = 2; angle = 21})
+    slash1 = @(@{lean = -3; hand = -5; raise = -3; angle = 172}, @{lean = 3; hand = 1; raise = 1; angle = 25; length = 19; effect = 'sweep'}, @{lean = 2; hand = 1; angle = 53}, @{angle = 48})
+    slash2 = @(@{lean = 2; hand = 1; angle = 55}, @{lean = -1; raise = -5; angle = -13; neAngle = -38; length = 19; effect = 'backsweep'}, @{lean = -3; hand = -4; raise = -4; angle = 168}, @{angle = 25})
+    slash3 = @(@{lean = -2; raise = -3; angle = -88; neAngle = -110}, @{lean = -3; bob = -2; hand = -2; raise = -3; angle = -112; neAngle = -126}, @{lean = 3; bob = 4; hand = 3; raise = -2; angle = 49; neAngle = 29; effect = 'slam'}, @{lean = 3; bob = 4; hand = 2; raise = -2; angle = 46; neAngle = 23; effect = 'dust'}, @{lean = 1; bob = 2; angle = 43})
+    charge = @(@{lean = -2; bob = 2; hand = -3; angle = 22}, @{lean = -3; bob = 3; hand = -4; angle = 18; glow = 1}, @{lean = -3; bob = 3; hand = -3; angle = 18; glow = 2})
+    wing   = @(@{lean = 4; bob = 2; hand = 2; angle = 28; neAngle = -28; length = 19; glow = 3; spin = 1}, @{lean = 5; bob = 2; hand = 2; angle = 24; neAngle = -24; length = 19; glow = 4; spin = 2}, @{lean = 3; bob = 2; hand = 2; angle = 30; neAngle = -30; length = 19; glow = 3; spin = 1}, @{lean = 1; bob = 2; hand = 1; angle = 25; glow = 1})
+    hurt   = @(@{lean = -4; bob = -1; angle = -19; flash = 1}, @{lean = -3; bob = 2; angle = 57})
 }
+
 $playerDir = Join-Path $Root 'Assets/_Project/05.Art/Player'
 foreach ($dir in 'SE', 'NE') {
     foreach ($name in $teddyAnims.Keys) {
         $frames = @($teddyAnims[$name] | ForEach-Object { Draw-Teddy $dir $_ })
-        Save-Strip $frames (Join-Path $playerDir "teddy_${name}_$dir.png")
+        Save-Strip $frames (Join-Path $playerDir "teddy_$($name)_$dir.png")
     }
 }
 $dead = @(
-    @{lean = -2; tint = @('#FFFFFF', 0.6) },
-    @{rot = -25; noSaw = 1 },
-    @{rot = -60; noSaw = 1; fluff = @(, @(30, 20, 4)) },
-    @{rot = -90; noSaw = 1; fluff = @(@(30, 26, 5), @(36, 32, 4)) },
-    @{rot = -90; noSaw = 1; fluff = @(@(29, 34, 5), @(35, 38, 4), @(40, 36, 3)) }
+    @{lean = -3; flash = 1; angle = 64},
+    @{fall = -20; angle = 75},
+    @{fall = -42; bob = 3; noSaw = 1},
+    @{fall = -60; bob = 5; noSaw = 1; fluff = 1},
+    @{fall = -64; bob = 7; noSaw = 1; fluff = 1}
 )
 Save-Strip @($dead | ForEach-Object { Draw-Teddy 'SE' $_ }) (Join-Path $playerDir 'teddy_dead_SE.png')
+if ($PlayerOnly) { return }
 
-# ---------------- 태엽 병정 32x32 ----------------
+# ---------------- Soldier 32x32 ----------------
 function Draw-Soldier($dir, $o, $main, $dark, $battery) {
     $f = New-Frame 32 32; $g = $f.g
     $se = $dir -eq 'SE'; $b = [int]$o.bob; $l = [int]$o.leg

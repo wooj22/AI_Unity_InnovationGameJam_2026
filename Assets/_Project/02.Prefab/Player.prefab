@@ -196,6 +196,7 @@ MonoBehaviour:
   facing: {fileID: 6217554752940942439}
   spriteRenderer: {fileID: 7551139701828166625}
   health: {fileID: 6366287866223942983}
+  animations: {fileID: 11400000, guid: db6d3a160dbb7964a90e27c273400294, type: 2}
   blinkInterval: 0.08
 --- !u!114 &8756771165550120197
 MonoBehaviour:
@@ -335,7 +336,7 @@ SpriteRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6146815114632854496, guid: ca0a60089ea2ba34b8b44094a039ad2a, type: 3}
+  m_Sprite: {fileID: -774480426091613498, guid: aaf217b9ba9eef548a6baa675425606d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
