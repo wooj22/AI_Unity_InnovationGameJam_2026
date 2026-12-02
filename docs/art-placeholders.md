@@ -36,3 +36,21 @@
 
 공통(캐릭터): 피벗 발밑 중앙(Bottom Center), PPU 32, Point. SW·NW는 코드에서 좌우 반전.
 슬라이스는 `Assets/_Project/03.Script/Editor/SpriteStripSlicer.cs`(메뉴 Nightmare Teddy > Art > Slice All Character Strips)로 한다. 실제 아트도 같은 규칙(파일명 접두어로 프레임 폭 결정)으로 자르고, 같은 이름의 스프라이트 ID는 유지되므로 애니메이션 클립 참조가 그대로 이어진다.
+
+## 임시 사운드
+
+노션 개발 기획서 문서 12 기준. AI(Claude)가 `tools/placeholder-art/gen_audio.ps1`(C# 합성기)로 만든 16-bit mono 22050 Hz WAV. 파일 이름 = 문서 12의 id.
+
+| 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
+|---|---|---|---|---|---|---|
+| BGM 4곡 | `08.Audio/BGM/bgm_<title\|stage\|boss\|ending>.wav` | 12~24초 루프 (ending은 1회) | 운영 팀장 (12-02) | 임시 | - | 문서 12는 .ogg인데 이 PC에 인코더가 없어 .wav. 실제 .ogg가 오면 파일이 달라지므로 SoundLibrary 연결을 새 파일로 바꾼다 |
+| SFX 우선 1 (11개) | `08.Audio/SFX/sfx_slash_1`, `sfx_slash_2`, `sfx_slash_3`, `sfx_hit`, `sfx_wing`, `sfx_charge`(1초 루프), `sfx_charge_done`, `sfx_enemy_die_clockwork`, `sfx_enemy_die_box`, `sfx_enemy_die_porcelain`, `sfx_player_hurt` | 짧은 합성음 .wav | 〃 | 임시 | - | |
+| SFX 우선 2·3 (11개) | `08.Audio/SFX/sfx_dash`, `sfx_box_pop`, `sfx_battery_pickup`, `sfx_battery_empty`, `sfx_door_open`, `sfx_enemy_spawn`, `sfx_boss_summon`, `sfx_boss_die`, `sfx_player_die`, `sfx_gameover`, `sfx_ui_click` | 〃 | 〃 | 임시 | - | |
+
+## 중단 지점 (12-02, 사용 한도로 정리)
+
+- 만든 것: 문서 14 임시 리소스 전부(장식 제외, 05.Art, 슬라이스 완료 ae4b621), 문서 12 임시 사운드 26개(BGM 4 + SFX 22, 목록 전부)를 08.Audio에 넣음.
+- 남은 것:
+  - 사운드 .wav의 `.meta`: 유니티가 아직 임포트하지 않아 이번 커밋에 없다. 에디터가 임포트하면 아트 어시스트가 커밋한다. 임포트 설정(BGM Streaming, SFX Decompress On Load + Force To Mono)도 그때 맞춘다.
+  - 장식 소품 4~6개 (문서 14 §4: 장난감 블록, 기차 레일, 깃발, 태엽 장식 등) — 시작 전.
+  - 애니메이션 클립은 만들지 않는다 (개발이 DirectionalSpriteAnimator로 스프라이트 이름 순서대로 재생).
