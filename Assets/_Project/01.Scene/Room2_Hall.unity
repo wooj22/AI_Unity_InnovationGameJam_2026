@@ -435,6 +435,7 @@ MonoBehaviour:
   firstWaveDelay: 1
   nextWaveDelay: 1
   spawnStagger: 0.08
+  enemiesPerSpawn: 3
   safeSpawnDistance: 3
   clearSlowScale: 0.3
   clearSlowTime: 0.4

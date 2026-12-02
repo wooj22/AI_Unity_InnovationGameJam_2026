@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_SoldierBlue
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uD30C\uB791 \uAC74\uC804\uC9C0 \uBCD1\uC815"
-  maxHealth: 20
+  maxHealth: 6
   moveSpeed: 2
   contactDamage: 1
   batteryDrop: 10

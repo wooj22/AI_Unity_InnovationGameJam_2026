@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_JackBoxPurple
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uBCF4\uB77C \uC0C1\uC790"
-  maxHealth: 50
+  maxHealth: 9
   moveSpeed: 0
   contactDamage: 1
   batteryDrop: 0

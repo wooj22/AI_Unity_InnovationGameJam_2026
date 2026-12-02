@@ -43,6 +43,8 @@ namespace NightmareTeddy.Core
         [SerializeField] private float firstWaveDelay = 1f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
+        [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
+        [SerializeField, Min(0.1f)] private float formationSpacing = 0.9f;
         [Tooltip("이 바닥 거리 안에 플레이어가 있으면 반대편 지점에 낸다")]
         [SerializeField] private float safeSpawnDistance = 3f;
         [SerializeField] private float clearSlowScale = 0.3f;
@@ -68,6 +70,7 @@ namespace NightmareTeddy.Core
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
         private CombatEffects combatEffects;
+        private LayerMask spawnBlockers;
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
@@ -77,6 +80,7 @@ namespace NightmareTeddy.Core
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
             combatEffects = player.GetComponent<CombatEffects>();
+            spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
         }
 
         private void OnEnable()
@@ -123,7 +127,7 @@ namespace NightmareTeddy.Core
 
             // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
             foreach (var e in waves[0].entries)
-                if (e.mode == SpawnMode.Hidden) Spawn(e);
+                if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
 
             yield return new WaitForSeconds(firstWaveDelay);
@@ -137,7 +141,7 @@ namespace NightmareTeddy.Core
                 {
                     if (w == 0 && e.mode == SpawnMode.Hidden) continue; // 이미 배치함
                     if (stopped) yield break;
-                    Spawn(e);
+                    SpawnGroup(e);
                     if (spawnStagger > 0f) yield return new WaitForSeconds(spawnStagger);
                 }
                 while (alive.Count > 0 && !stopped) yield return null;
@@ -148,7 +152,7 @@ namespace NightmareTeddy.Core
             if (!stopped) yield return Clear();
         }
 
-        private void Spawn(SpawnEntry entry)
+        private void SpawnGroup(SpawnEntry entry)
         {
             if (entry.data == null || entry.data.prefab == null || entry.point == null) return;
 
@@ -157,6 +161,35 @@ namespace NightmareTeddy.Core
             float dist = Direction8.ToGround((Vector2)player.transform.position - pos).magnitude;
             if (dist < safeSpawnDistance) pos = center - (pos - center); // 반대편 (−u, −v)
 
+            Spawn(entry, pos);
+            Vector2 inward = (center - pos).normalized;
+            if (inward == Vector2.zero) inward = Vector2.up;
+            for (int i = 1; i < enemiesPerSpawn; i++)
+                Spawn(entry, FindFormationPosition(pos, inward, entry.data.bodyRadius, i));
+        }
+
+        private Vector2 FindFormationPosition(Vector2 anchor, Vector2 inward, float radius, int index)
+        {
+            float side = index % 2 == 1 ? 1f : -1f;
+            float spacing = formationSpacing * ((index + 1) / 2);
+            Vector2 preferred = anchor + (Vector2)(Quaternion.Euler(0f, 0f, side * 65f) * inward) * spacing;
+            Vector2 fallback = anchor;
+            float safeDistanceSquared = safeSpawnDistance * safeSpawnDistance;
+            for (int attempt = 0; attempt < 5; attempt++)
+            {
+                Vector2 candidate = preferred + inward * (attempt * formationSpacing * 0.5f);
+                Vector2 bodyCenter = candidate + Vector2.up * (radius - 0.1f);
+                if (Physics2D.OverlapCircle(bodyCenter, radius + 0.04f, spawnBlockers) != null) continue;
+                fallback = candidate;
+                if (Direction8.ToGround(candidate - (Vector2)player.transform.position).sqrMagnitude >= safeDistanceSquared)
+                    return candidate;
+            }
+
+            return fallback;
+        }
+
+        private void Spawn(SpawnEntry entry, Vector2 pos)
+        {
             var enemy = Instantiate(entry.data.prefab, pos, Quaternion.identity);
             enemy.Init(entry.data);
             enemy.SetTarget(player);

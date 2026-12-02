@@ -10,6 +10,7 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float stainDuration = 8f;
         [SerializeField, Min(0.1f)] private float stainFade = 1f;
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
+        [SerializeField, Min(1)] private int deathBurstMultiplier = 3;
 
         [Header("Hit camera shake")]
         [SerializeField, Min(0f)] private float hitShakeDistance = 0.08f;
@@ -110,27 +111,32 @@ namespace NightmareTeddy.Effects
 
         public void Death(Vector2 foot, bool player)
         {
-            float size = player ? 2.15f : 1.65f;
+            float size = player ? 2.8f : 2.15f;
             Emit(splatter, foot, Vector2.zero, new Vector2(size, size * 0.8f), Random.Range(-18f, 18f),
                 BloodRed, stainDuration + stainFade, stainFade, "Decal");
-            for (int i = 0; i < 3; i++)
+            for (int i = 1; i < 4 * deathBurstMultiplier; i++)
             {
-                Vector2 offset = Random.insideUnitCircle * 0.65f;
+                Vector2 offset = Random.insideUnitCircle * 1.05f;
                 offset.y *= 0.5f;
-                Emit(splatter, foot + offset, Vector2.zero, Vector2.one * Random.Range(0.35f, 0.8f),
-                    Random.Range(-30f, 30f), BloodDark, stainDuration + stainFade, stainFade, "Decal");
+                Emit(splatter, foot + offset, Vector2.zero, Vector2.one * Random.Range(0.35f, 0.95f),
+                    Random.Range(-30f, 30f), i % 3 == 0 ? BloodRed : BloodDark,
+                    stainDuration + stainFade, stainFade, "Decal");
             }
 
-            Spray(foot + Vector2.up * 0.25f, Vector2.zero, player ? 36 : 25, 0.16f, 0.43f);
+            int particles = (player ? 36 : 25) * deathBurstMultiplier;
+            int heavyParticles = particles / 3;
+            Vector2 burstOrigin = foot + Vector2.up * 0.25f;
+            Spray(burstOrigin, Vector2.zero, particles - heavyParticles, 0.14f, 0.47f, 1.45f);
+            Spray(burstOrigin, Vector2.up * 0.65f, heavyParticles, 0.25f, 0.58f, 1.15f);
             audioSource.pitch = player ? 0.75f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }
 
-        private void Spray(Vector2 point, Vector2 bias, int count, float size, float duration)
+        private void Spray(Vector2 point, Vector2 bias, int count, float size, float duration, float spread = 1f)
         {
             for (int i = 0; i < count; i++)
             {
-                Vector2 velocity = bias + Random.insideUnitCircle * Random.Range(1.7f, 6.5f);
+                Vector2 velocity = bias + Random.insideUnitCircle * Random.Range(1.7f, 6.5f) * spread;
                 float scale = Random.Range(0.4f, 1.35f) * size;
                 Color color = i % 4 == 0 ? BloodBright : i % 3 == 0 ? BloodDark : BloodRed;
                 Emit(pixel, point, velocity, new Vector2(scale, scale * 0.5f),

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_DollWhite
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uD770 \uC778\uD615"
-  maxHealth: 90
+  maxHealth: 9
   moveSpeed: 1.2
   contactDamage: 1
   batteryDrop: 0

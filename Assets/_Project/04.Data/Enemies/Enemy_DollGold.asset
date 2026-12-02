@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_DollGold
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uAE08\uC0C9 \uC778\uD615"
-  maxHealth: 160
+  maxHealth: 12
   moveSpeed: 1.5
   contactDamage: 2
   batteryDrop: 30
