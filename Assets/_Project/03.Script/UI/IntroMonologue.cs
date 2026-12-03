@@ -8,8 +8,7 @@ using UnityEngine.UI;
 namespace NightmareTeddy.UI
 {
     /// <summary>
-    /// Stage 1 입장 직후 곰인형의 독백 (NPC 대화가 아님). HUD 아래쪽 대화창에 한 줄씩 타이핑하고 Space로 넘긴다.
-    /// 타이핑 중 Space는 그 줄을 바로 다 보여 주고, 다 나온 줄에서 Space는 다음 줄로 간다.
+    /// HUD 아래쪽 대화창에 한 줄씩 타이핑한다. Space나 좌클릭으로 현재 줄을 완성하거나 다음 줄로 넘긴다.
     /// 끝까지 보면 그 실행 동안 다시 나오지 않는다 (사망 후 재시작에도 다시 나오지 않음).
     /// RoomHud가 붙이고, RoomController.EntryInterlude로 Play를 돌린다. 연출은 실시간(unscaled)으로 돈다.
     /// </summary>
@@ -215,14 +214,14 @@ namespace NightmareTeddy.UI
                 beforeLine?.Invoke(index);
                 body.text = string.Empty;
                 nextMark.gameObject.SetActive(false);
-                yield return null; // 이전 줄을 넘긴 Space가 이번 줄을 건너뛰지 않게
+                yield return null; // 이전 줄을 넘긴 입력이 이번 줄을 건너뛰지 않게
 
                 yield return TypeLine(line, input);
 
-                // 다 나온 줄: 깜빡이는 표시를 띄우고 Space를 기다린다.
+                // 다 나온 줄: 깜빡이는 표시를 띄우고 다음 입력을 기다린다.
                 nextMark.gameObject.SetActive(true);
                 float shown = Time.unscaledTime;
-                while (Paused || !input.SkipPressed)
+                while (Paused || !input.TryAdvanceDialogue())
                 {
                     float blink = Mathf.Repeat(Time.unscaledTime - shown, 0.8f);
                     nextMark.anchoredPosition = new Vector2(-8f, 5f + (blink < 0.4f ? 0f : -1f));
@@ -251,7 +250,7 @@ namespace NightmareTeddy.UI
                 {
                     yield return null;
                     if (Paused) continue;
-                    if (input != null && input.SkipPressed)
+                    if (input != null && input.TryAdvanceDialogue())
                     {
                         body.text = line;
                         yield return null;
@@ -331,8 +330,8 @@ namespace NightmareTeddy.UI
             body.horizontalOverflow = HorizontalWrapMode.Wrap;
             body.lineSpacing = 1.1f;
 
-            nextMark = Place(box, "Next", new Vector2(1f, 0f), new Vector2(-8f, 5f), new Vector2(40f, 9f));
-            var hint = Label(nextMark, "[Space]", Trim, 9);
+            nextMark = Place(box, "Next", new Vector2(1f, 0f), new Vector2(-8f, 5f), new Vector2(84f, 9f));
+            var hint = Label(nextMark, "[Space / 좌클릭]", Trim, 9);
             hint.alignment = TextAnchor.LowerRight;
             nextMark.gameObject.SetActive(false);
 

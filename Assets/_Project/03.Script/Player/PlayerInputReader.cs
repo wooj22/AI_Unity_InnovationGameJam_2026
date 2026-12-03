@@ -16,6 +16,7 @@ namespace NightmareTeddy.Player
         private readonly InputAction[] weaponSlots = new InputAction[4];
         private InputControl<Vector2> lastAimControl;
         private bool rescuePressed;
+        private bool suppressFireUntilRelease;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
         public bool Enabled { get; private set; } = true;
@@ -29,6 +30,18 @@ namespace NightmareTeddy.Player
         public bool DashPressed => CombatEnabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
         /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
         public bool SkipPressed => !Scripted && dash.WasPressedThisFrame();
+
+        /// <summary>대화 중에는 Space와 좌클릭을 같은 진행 입력으로 처리한다.</summary>
+        internal bool TryAdvanceDialogue()
+        {
+            if (Scripted) return false;
+            if (!fire.WasPressedThisFrame()) return SkipPressed;
+
+            // 대화가 닫혀도 이 클릭을 놓기 전까지는 사격하지 않는다.
+            suppressFireUntilRelease = fire.IsPressed();
+            return true;
+        }
+
         /// <summary>
         /// 튜토리얼 팝업의 체험 키를 이번 프레임에 눌렀는가. 입력이 막혀 있어도 읽는다.
         /// 1 대시(Space), 2 사격(좌클릭), 3 재장전(R), -1 레일 모드(Ctrl)·이동.
@@ -46,7 +59,7 @@ namespace NightmareTeddy.Player
             }
         }
 
-        public bool FireHeld => CombatEnabled && (Scripted ? ScriptFire : fire.IsPressed());
+        public bool FireHeld => CombatEnabled && (Scripted ? ScriptFire : !suppressFireUntilRelease && fire.IsPressed());
         public bool ReloadPressed => WeaponHandlingEnabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
         public bool RailPressed => CombatEnabled && (Scripted ? scriptRailPressed : rail.WasPressedThisFrame());
 
@@ -174,6 +187,7 @@ namespace NightmareTeddy.Player
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
             dash.performed += OnRescuePress;
+            fire.canceled += OnFireReleased;
         }
 
         private void OnAimPosition(InputAction.CallbackContext context) =>
@@ -184,6 +198,8 @@ namespace NightmareTeddy.Player
             if (Enabled && MovementOnly && !Scripted) rescuePressed = true;
         }
 
+        private void OnFireReleased(InputAction.CallbackContext context) => suppressFireUntilRelease = false;
+
         private void OnEnable() => map.Enable();
 
         private void OnDisable() => map.Disable();
@@ -192,6 +208,7 @@ namespace NightmareTeddy.Player
         {
             aimPosition.performed -= OnAimPosition;
             dash.performed -= OnRescuePress;
+            fire.canceled -= OnFireReleased;
             Destroy(actions);
         }
     }
