@@ -66,6 +66,14 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.02f)] private float railTrackHalfWidth = 0.29f;
         [SerializeField, Min(0.05f)] private float railTrackDuration = 1.45f;
         [SerializeField, Min(0.1f)] private float bloodyTrackCarryDistance = 1.5f;
+        [Header("Gore extras (벽 혈흔, 오버킬, 화면 피)")]
+        [SerializeField, Min(0f), Tooltip("초과 피해 ≥ 최대 체력 × 이 값이면 오버킬")] private float overkillRatio = 0.3f;
+        [SerializeField, Min(0f), Tooltip("이 거리(유닛) 안에서 샷건으로 처치하면 오버킬")] private float pointBlankDistance = 1.8f;
+        [SerializeField, Min(1f)] private float overkillBloodMultiplier = 2.2f;
+        [SerializeField, Min(0f)] private float wallSplatterReach = 2.4f;
+        [SerializeField, Min(0.1f)] private float wallSplatterLifetime = 12f;
+        [SerializeField, Min(0f), Tooltip("이 거리 안 처치·레일 처치·오버킬이면 화면에 피가 묻는다")] private float screenSplatterDistance = 1.7f;
+
         [Header("Player footprints")]
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
         [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
@@ -925,7 +933,12 @@ namespace NightmareTeddy.Effects
             bool blast = hit.Kind == AttackKind.Explosion;
             bool machineGun = hit.Weapon == WeaponKind.MachineGun;
             bool finale = finaleDuration > 0f;
-            bool heavy = finale || shotgun || blast || hit.Kind == AttackKind.Rail;
+            bool rail = hit.Kind == AttackKind.Rail;
+            float playerDistance = Direction8.ToGround(foot - (Vector2)transform.position).magnitude;
+            // Health는 죽은 뒤 음수: 남은 체력보다 넘친 피해가 오버킬 양.
+            bool overkill = (enemy.Data != null && -enemy.Health >= enemy.Data.maxHealth * overkillRatio)
+                            || (shotgun && playerDistance <= pointBlankDistance);
+            bool heavy = finale || shotgun || blast || rail || overkill;
             float hold = finale ? 0.095f : heavy ? 0.05f : 0f;
             float style = (blast ? 3f : shotgun ? 2f : machineGun ? 1f : 0f) + 4f * (int)material;
             if (finale)
@@ -966,6 +979,22 @@ namespace NightmareTeddy.Effects
             EmitBloodPool(foot + seam * 0.53f, new Vector2(1.46f, 0.42f), Rotation(seam).eulerAngles.z,
                 stainDuration + stainFade, stainFade, hold + 0.13f, finale);
             int droplets = finale ? 46 : blast ? 31 : shotgun ? 25 : machineGun ? 17 : 13;
+            if (overkill)
+            {
+                droplets = Mathf.RoundToInt(droplets * overkillBloodMultiplier);
+                PlayCameraShake(direction, killShakeDistance * 1.25f, killShakeDuration * 1.3f, HitCameraShake.Priority.Kill);
+                EmitBloodPool(foot + direction * 0.4f, new Vector2(2.6f, 1.8f), Rotation(direction).eulerAngles.z,
+                    stainDuration + stainFade, stainFade, hold + 0.09f, finale);
+                // 붉은 핏빛 안개
+                for (int i = 0; i < 7; i++)
+                    Emit(dustSprite, wound + Random.insideUnitCircle * 0.25f,
+                        direction * Random.Range(0.6f, 2.4f) + Random.insideUnitCircle * 0.7f,
+                        Vector2.one * Random.Range(1.1f, 1.8f), Random.Range(0f, 360f), new Color32(120, 6, 12, 150),
+                        0.95f * Random.Range(0.8f, 1.2f), 0.6f, "Effects", grow: 1.4f, delay: hold + i * 0.012f, finale: finale);
+            }
+            WallSplatter(foot, direction, overkill ? 6 : heavy ? 4 : 2, hold, finale);
+            if (overkill || rail || playerDistance <= screenSplatterDistance)
+                ScreenBloodSplatter.Play(splatter, foot - (Vector2)transform.position, overkill || rail ? 5 : 3);
             Vector2 side = new Vector2(-direction.y, direction.x);
             for (int i = 0; i < droplets; i++)
             {
@@ -992,6 +1021,29 @@ namespace NightmareTeddy.Effects
             if (GameAudio.Play(deathSound)) return;
             audioSource.pitch = heavy ? 0.88f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
+        }
+
+        /// <summary>처치 방향 앞쪽 뒷벽에 피가 튀어 붙고 아래로 흘러내린다.</summary>
+        private void WallSplatter(Vector2 foot, Vector2 direction, int count, float delay, bool finale)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(foot, direction, wallSplatterReach, LayerMask.GetMask("Wall"));
+            // 화면 아래를 향한 면(그림으로 보이는 뒷벽)만. 앞쪽 경계는 벽 그림이 없다.
+            if (hit.collider == null || hit.normal.y > -0.2f) return;
+            Vector2 along = new Vector2(-hit.normal.y, hit.normal.x).normalized;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 point = hit.point + along * Random.Range(-0.45f, 0.45f) + Vector2.up * Random.Range(0.25f, 1.35f);
+                float size = Random.Range(0.45f, 1.05f);
+                float wait = delay + 0.07f + i * 0.02f;
+                Emit(splatter, point, Vector2.zero, new Vector2(size, size * 0.75f), Random.Range(-35f, 35f),
+                    i % 3 == 0 ? BloodDark : BloodRed, wallSplatterLifetime, stainFade, "Decal",
+                    expandTo: 1.3f, delay: wait, finale: finale);
+                float length = Random.Range(0.25f, 0.8f);
+                var drip = Emit(pixel, point + Vector2.down * length * 0.5f, Vector2.down * Random.Range(0.4f, 1.1f),
+                    new Vector2(Random.Range(0.04f, 0.075f), length), 0f, BloodRed, wallSplatterLifetime, stainFade, "Decal",
+                    delay: wait + 0.05f, finale: finale);
+                drip.sortingOrder = -1; // 얼룩 뒤에서 흘러나오게
+            }
         }
 
         private void ThrowDebris(EnemyData.ImpactMaterial material, Vector2 wound, Vector2 foot, Vector2 direction, bool heavy,
