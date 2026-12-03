@@ -34,6 +34,38 @@ namespace NightmareTeddy.Core
         private readonly Dictionary<Sfx, float> lastPlayed = new Dictionary<Sfx, float>();
         private readonly Dictionary<SoundBank.SfxEntry, AudioClip> trimmed = new Dictionary<SoundBank.SfxEntry, AudioClip>();
         private readonly Dictionary<Sfx, AudioSource> loops = new Dictionary<Sfx, AudioSource>();
+        private const string BgmKey = "Menu.BgmVolume", SfxKey = "Menu.SfxVolume";
+        private float bgmScale = 1f, sfxScale = 1f;
+
+        /// <summary>설정 화면의 배경음 볼륨 (0~100). 바꾸면 저장한다.</summary>
+        public static int BgmSetting
+        {
+            get => PlayerPrefs.GetInt(BgmKey, 100);
+            set
+            {
+                PlayerPrefs.SetInt(BgmKey, Mathf.Clamp(value, 0, 100));
+                PlayerPrefs.Save();
+                if (instance != null) instance.bgmScale = BgmSetting / 100f;
+            }
+        }
+
+        /// <summary>설정 화면의 효과음 볼륨 (0~100). 반복 효과음(레일·환경음)에도 바로 반영된다.</summary>
+        public static int SfxSetting
+        {
+            get => PlayerPrefs.GetInt(SfxKey, 100);
+            set
+            {
+                PlayerPrefs.SetInt(SfxKey, Mathf.Clamp(value, 0, 100));
+                PlayerPrefs.Save();
+                if (instance == null || instance.bank == null) return;
+                instance.sfxScale = SfxSetting / 100f;
+                foreach (var loop in instance.loops)
+                {
+                    var e = instance.bank.Find(loop.Key);
+                    if (e != null) loop.Value.volume = e.volume * instance.bank.sfxVolume * instance.sfxScale;
+                }
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Boot()
@@ -49,6 +81,8 @@ namespace NightmareTeddy.Core
             // 첫 씬의 sceneLoaded가 Boot의 대입보다 먼저 올 수 있어 여기서 바로 정한다 (타이틀곡 무음 원인).
             instance = this;
             bank = Resources.Load<SoundBank>("SoundBank");
+            bgmScale = BgmSetting / 100f;
+            sfxScale = SfxSetting / 100f;
             sfxSources = new AudioSource[12];
             for (int i = 0; i < sfxSources.Length; i++)
             {
@@ -109,7 +143,7 @@ namespace NightmareTeddy.Core
             var source = instance.sfxSources[instance.nextSource];
             instance.nextSource = (instance.nextSource + 1) % instance.sfxSources.Length;
             source.pitch = Random.Range(e.pitch.x, e.pitch.y);
-            source.PlayOneShot(instance.Trimmed(e), e.volume * instance.bank.sfxVolume * volumeScale);
+            source.PlayOneShot(instance.Trimmed(e), e.volume * instance.bank.sfxVolume * instance.sfxScale * volumeScale);
             return true;
         }
 
@@ -126,7 +160,7 @@ namespace NightmareTeddy.Core
                 source.loop = true;
                 instance.loops[id] = source;
             }
-            source.volume = e.volume * instance.bank.sfxVolume;
+            source.volume = e.volume * instance.bank.sfxVolume * instance.sfxScale;
             if (source.isPlaying) return;
             source.clip = instance.Trimmed(e);
             source.pitch = 1f;
@@ -238,7 +272,7 @@ namespace NightmareTeddy.Core
                     t.source.Stop();
                     continue;
                 }
-                t.source.volume = t.gain * t.entry.volume * bank.bgmVolume * duckLevel;
+                t.source.volume = t.gain * t.entry.volume * bank.bgmVolume * bgmScale * duckLevel;
 
                 // 도입부가 있는 곡의 반복 구간: 도입부는 [0, introEnd), 본편은 [introEnd, 끝).
                 int introEnd = t.IntroEndSample;

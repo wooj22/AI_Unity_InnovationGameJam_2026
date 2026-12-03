@@ -27,7 +27,7 @@ namespace NightmareTeddy.UI
             menu.Dim(0.72f);
             main = menu.Page("Pause");
             menu.Panel(main, "일시 정지");
-            (RectTransform page, Button first) settings = default;
+            (RectTransform page, Selectable first) settings = default;
             buttons = menu.Buttons(main, ("계속하기", Resume),
                 ("설정", () =>
                 {

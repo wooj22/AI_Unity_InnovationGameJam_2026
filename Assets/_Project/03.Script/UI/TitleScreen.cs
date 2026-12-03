@@ -71,7 +71,7 @@ namespace NightmareTeddy.UI
             shadow.effectColor = new Color(0.05f, 0.015f, 0.08f, 0.85f);
             shadow.effectDistance = new Vector2(3f, -4f);
 
-            (RectTransform page, Button first) settings = default;
+            (RectTransform page, Selectable first) settings = default;
             buttons = menu.Buttons(main, ("게임 시작", StartGame),
                 ("설정", () => ShowPage(settings.page, settings.first)), ("종료", Quit));
             settings = menu.SettingsPage(() => ShowPage(main, buttons[1]));
@@ -84,7 +84,7 @@ namespace NightmareTeddy.UI
             backKey.Enable();
         }
 
-        private void ShowPage(RectTransform page, Button first)
+        private void ShowPage(RectTransform page, Selectable first)
         {
             pageOpenedAt = Time.unscaledTime;
             menu.Show(page, first);
