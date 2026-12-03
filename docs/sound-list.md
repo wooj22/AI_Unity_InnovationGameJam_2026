@@ -192,3 +192,9 @@ BGM 5, SFX 60, 앰비언스 1, 대사 6. 우선 1만 하면 BGM 3 + SFX 24.
 - `sfx_doll_die` (DollDie): "Fragile porcelain cracking then bursting into small pieces, delicate ceramic shards raining down, with a detuned music box chime snapping off. Creepy and sad." 1.6초
 - `sfx_doll_blink` (DollBlink, 이제 금색 인형 **돌진음**): "A gentle real breeze brushing past the ear as a figure glides by, soft airy hwiik with a light fabric flutter, smooth and graceful, realistic field recording." 0.7초 (우정: 휘두르는 소리가 아닌 우아하고 현실적인 휘익). 뱅크 trimStart 0.05, 볼륨 0.9. "soft·gentle·quiet" 류 문구는 거의 무음이 나오기 쉬워 후보 여럿이 탈락했다 (dash6/Q·R·U)
 - 후보와 이전 파일: `Logs/elevenlabs/doll2/{die,dash,dash2~dash6}/` (dash6/S 적용, old.mp3는 교체 전)
+
+### 2026-12-04 기초 조작 팝업 소리 교체 (우정 B 선택)
+
+- `sfx_tutorial_pop` (TutorialPop): 깜짝 상자 용수철 소리가 어색하다는 의견으로 교체. "A paper note card snapping open in front of you, crisp paper flick with a light whoosh, short UI popup sound, realistic." 0.5초
+- 앞 무음 0.1초를 잘라 내고 피크 0.89로 맞춘 WAV(`sfx_tutorial_pop.wav`, 0.17초)로 넣었다. mp3는 지웠고 `SoundBankBuilder`의 WAV 목록에 TutorialPop을 추가. 뱅크 볼륨 0.7, trimStart 0
+- 후보 A(오르골 한 음)·C(시간 정지 유리 종)·D(나무 실로폰)와 교체 전 파일: `Logs/elevenlabs/tutpop/`

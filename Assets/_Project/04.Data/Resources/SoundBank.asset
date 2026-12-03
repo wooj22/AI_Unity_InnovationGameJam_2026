@@ -376,11 +376,11 @@ MonoBehaviour:
     trimStart: 0.035
     trimLength: 0
   - id: 51
-    clip: {fileID: 8300000, guid: ab39e3a019b813b428cb870349138139, type: 3}
+    clip: {fileID: 8300000, guid: fd698a5e89b08e2439a8d4bea6bd78a0, type: 3}
     volume: 0.7
     minInterval: 0.1
     pitch: {x: 0.95, y: 1.05}
-    trimStart: 0.035
+    trimStart: 0
     trimLength: 0
   - id: 52
     clip: {fileID: 8300000, guid: 3f3c8088bd0aab844bd6dbc34945f8cc, type: 3}
