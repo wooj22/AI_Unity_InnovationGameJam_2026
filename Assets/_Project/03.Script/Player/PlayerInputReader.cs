@@ -30,19 +30,19 @@ namespace NightmareTeddy.Player
         /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
         public bool SkipPressed => !Scripted && dash.WasPressedThisFrame();
         /// <summary>
-        /// 튜토리얼 팝업이 안내하는 키를 이번 프레임에 눌렀는가. 입력이 막혀 있어도 읽는다.
-        /// 0 이동(WASD)·달리기(Shift), 1 대시(Space), 2 사격(좌클릭), 3 재장전(R), 그 밖은 레일 모드(Ctrl)·이동.
+        /// 튜토리얼 팝업의 체험 키를 이번 프레임에 눌렀는가. 입력이 막혀 있어도 읽는다.
+        /// 1 대시(Space), 2 사격(좌클릭), 3 재장전(R), -1 레일 모드(Ctrl)·이동.
         /// </summary>
         public bool TutorialKeyPressed(int step)
         {
             if (Scripted) return false;
             switch (step)
             {
-                case 0: return move.WasPerformedThisFrame() || sprint.WasPressedThisFrame();
                 case 1: return dash.WasPressedThisFrame();
                 case 2: return fire.WasPressedThisFrame();
                 case 3: return reload.WasPressedThisFrame();
-                default: return rail.WasPressedThisFrame() || move.WasPerformedThisFrame();
+                case -1: return rail.WasPressedThisFrame() || move.WasPerformedThisFrame();
+                default: return false;
             }
         }
 

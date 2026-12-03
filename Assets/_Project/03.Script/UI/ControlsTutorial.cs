@@ -13,8 +13,8 @@ namespace NightmareTeddy.UI
     /// 진행 단계는 씬을 넘어가도 남으며, 사망 후 재시작할 때는 남은 기본 조작 단계를 건너뛴다.
     /// 레일 모드를 습득하면 다음 Stage에 들어간 뒤 [Ctrl] 레일 모드 안내 팝업 하나를 같은 방식으로 띄운다 (그 실행 동안 한 번).
     /// 팝업 상자는 HUD 위 층에 그리고, 위쪽 HUD(초상화·체력바·지역 이름)와 아래쪽 HUD(탄창·다이얼) 사이에만 놓는다.
-    /// 팝업은 Space(건너뛰기, 입력은 다음 프레임에 돌려줌) 또는 그 팝업이 안내하는 키(이동·대시·사격·재장전·레일)로 닫는다.
-    /// 안내 키로 닫으면 같은 프레임에 입력을 돌려줘 그 동작이 바로 실행된다 (그래서 PlayerController보다 먼저 돈다).
+    /// 첫 이동·달리기 팝업은 Space로만 건너뛰며 입력은 다음 프레임에 돌려준다.
+    /// 이후 팝업은 안내 키로 닫을 때 같은 프레임에 입력을 돌려준다 (PlayerController보다 먼저 돈다).
     /// RoomHud가 붙이고 Setup·Begin을 부른다. 모든 연출은 실시간(unscaled)으로 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -176,7 +176,6 @@ namespace NightmareTeddy.UI
                     else if (elapsed >= (shownHere ? stepGap : firstDelay)) ShowStep();
                     break;
                 case Phase.Show:
-                    // 안내한 키를 누르면 입력을 바로 돌려줘 그 동작(이동·대시·사격·재장전·레일)이 이번 프레임에 실행된다.
                     bool acted = player.Input.TutorialKeyPressed(railOnly ? -1 : nextStep);
                     bool skipped = !acted && player.Input.SkipPressed;
                     if (acted || skipped || elapsed >= showDuration)
@@ -334,7 +333,8 @@ namespace NightmareTeddy.UI
             var headerRect = Place(popup, "Header", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(60f, 10f));
             headerRect.pivot = new Vector2(0f, 0f);
             string title = railOnly ? "새 능력 · 레일 모드" : $"조작 {nextStep + 1}/{StepCount}";
-            var header = Label(headerRect, $"{title} · 키를 눌러 해 보기 / Space 건너뛰기", Trim, 9);
+            string hint = !railOnly && nextStep == 0 ? "Space 건너뛰기" : "키를 눌러 해 보기 / Space 건너뛰기";
+            var header = Label(headerRect, $"{title} · {hint}", Trim, 9);
             header.alignment = TextAnchor.LowerLeft;
         }
 
