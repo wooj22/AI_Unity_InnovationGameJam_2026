@@ -53,6 +53,7 @@ namespace NightmareTeddy.Editor
             public string SpriteSetPath;
             public bool TrimFrames;
             public float TargetHeightPx; // 쉬는 자세 S 방향 화면 높이(px). 기존 스프라이트 크기에 맞춘다.
+            public Func<Color32, Color32> GradePixel;
             public Action<Rig> Setup;
             public ClipDef[] Clips;
         }
@@ -150,7 +151,7 @@ namespace NightmareTeddy.Editor
                 foreach (var clip in def.Clips)
                 {
                     var rects = def.TrimFrames ? new RectInt[clip.Frames, Columns.Length] : null;
-                    var sheet = RenderClip(rig, clip, rects);
+                    var sheet = RenderClip(rig, clip, rects, def.GradePixel);
                     string path = SheetPath(def, clip);
                     File.WriteAllBytes(path, sheet.EncodeToPNG());
                     Object.DestroyImmediate(sheet);
@@ -166,7 +167,8 @@ namespace NightmareTeddy.Editor
             return paths;
         }
 
-        private static Texture2D RenderClip(Rig rig, ClipDef clip, RectInt[,] frameRects = null)
+        private static Texture2D RenderClip(Rig rig, ClipDef clip, RectInt[,] frameRects = null,
+            Func<Color32, Color32> gradePixel = null)
         {
             var sheet = new Texture2D(Cell * Columns.Length, Cell * clip.Frames, TextureFormat.RGBA32, false);
             sheet.SetPixels32(new Color32[sheet.width * sheet.height]);
@@ -179,7 +181,7 @@ namespace NightmareTeddy.Editor
                 for (int c = 0; c < Columns.Length; c++)
                 {
                     float groundAngle = c * 45f; // E=0, NE=45, ... 반시계
-                    var px = rig.Render(90f - groundAngle);
+                    var px = rig.Render(90f - groundAngle, gradePixel);
                     int columnX = c * Cell;
                     sheet.SetPixels32(columnX, rowY, Cell, Cell, px);
                     if (frameRects != null) frameRects[f, c] = TrimFrame(px, columnX, rowY);
@@ -526,7 +528,7 @@ namespace NightmareTeddy.Editor
             // 화면 공간 조명 방향 (왼쪽 위 앞에서)
             private static readonly Vector3 LightDir = new Vector3(-0.45f, 0.75f, -0.5f).normalized;
 
-            public Color32[] Render(float yawDeg)
+            public Color32[] Render(float yawDeg, Func<Color32, Color32> gradePixel)
             {
                 int size = Cell * SS;
                 var colR = new float[size * size];
@@ -582,10 +584,11 @@ namespace NightmareTeddy.Editor
                         r += colR[k]; g += colG[k]; b += colB[k];
                     }
                     if (n < need) continue;
-                    outPx[y * Cell + x] = new Color32(
+                    var pixel = new Color32(
                         (byte)Mathf.Clamp(Mathf.RoundToInt(r / n), 0, 255),
                         (byte)Mathf.Clamp(Mathf.RoundToInt(g / n), 0, 255),
                         (byte)Mathf.Clamp(Mathf.RoundToInt(b / n), 0, 255), 255);
+                    outPx[y * Cell + x] = gradePixel?.Invoke(pixel) ?? pixel;
                 }
 
                 // 바닥 그림자: 발밑(피벗) 중심의 2:1 타원, 몸이 그려지지 않은 칸에만

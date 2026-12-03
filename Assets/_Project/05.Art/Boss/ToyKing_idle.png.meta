@@ -307,12 +307,12 @@ TextureImporter:
       name: ToyKing_idle_E_0
       rect:
         serializedVersion: 2
-        x: 43
-        y: 912
-        width: 46
-        height: 78
+        x: 32
+        y: 686
+        width: 34
+        height: 57
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -329,12 +329,12 @@ TextureImporter:
       name: ToyKing_idle_NE_0
       rect:
         serializedVersion: 2
-        x: 166
-        y: 912
-        width: 64
-        height: 78
+        x: 125
+        y: 685
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -351,12 +351,12 @@ TextureImporter:
       name: ToyKing_idle_N_0
       rect:
         serializedVersion: 2
-        x: 293
-        y: 914
-        width: 60
-        height: 76
+        x: 220
+        y: 687
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -373,12 +373,12 @@ TextureImporter:
       name: ToyKing_idle_NW_0
       rect:
         serializedVersion: 2
-        x: 426
-        y: 912
-        width: 48
-        height: 77
+        x: 320
+        y: 686
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.45833334, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -395,12 +395,12 @@ TextureImporter:
       name: ToyKing_idle_W_0
       rect:
         serializedVersion: 2
-        x: 551
-        y: 912
-        width: 46
-        height: 76
+        x: 414
+        y: 686
+        width: 34
+        height: 56
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -417,12 +417,12 @@ TextureImporter:
       name: ToyKing_idle_SW_0
       rect:
         serializedVersion: 2
-        x: 666
-        y: 910
-        width: 64
-        height: 78
+        x: 500
+        y: 684
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -439,12 +439,12 @@ TextureImporter:
       name: ToyKing_idle_S_0
       rect:
         serializedVersion: 2
-        x: 799
-        y: 913
-        width: 60
-        height: 75
+        x: 600
+        y: 686
+        width: 44
+        height: 55
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -461,12 +461,12 @@ TextureImporter:
       name: ToyKing_idle_SE_0
       rect:
         serializedVersion: 2
-        x: 934
-        y: 911
-        width: 48
-        height: 78
+        x: 701
+        y: 685
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -483,12 +483,12 @@ TextureImporter:
       name: ToyKing_idle_E_1
       rect:
         serializedVersion: 2
-        x: 43
-        y: 784
-        width: 46
-        height: 78
+        x: 32
+        y: 590
+        width: 34
+        height: 57
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -505,12 +505,12 @@ TextureImporter:
       name: ToyKing_idle_NE_1
       rect:
         serializedVersion: 2
-        x: 166
-        y: 784
-        width: 64
-        height: 78
+        x: 125
+        y: 589
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -527,12 +527,12 @@ TextureImporter:
       name: ToyKing_idle_N_1
       rect:
         serializedVersion: 2
-        x: 293
-        y: 786
-        width: 60
-        height: 76
+        x: 220
+        y: 591
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -549,12 +549,12 @@ TextureImporter:
       name: ToyKing_idle_NW_1
       rect:
         serializedVersion: 2
-        x: 426
-        y: 784
-        width: 48
-        height: 77
+        x: 320
+        y: 590
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.45833334, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -571,12 +571,12 @@ TextureImporter:
       name: ToyKing_idle_W_1
       rect:
         serializedVersion: 2
-        x: 551
-        y: 784
-        width: 46
-        height: 76
+        x: 414
+        y: 590
+        width: 34
+        height: 56
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -593,12 +593,12 @@ TextureImporter:
       name: ToyKing_idle_SW_1
       rect:
         serializedVersion: 2
-        x: 666
-        y: 782
-        width: 64
-        height: 78
+        x: 500
+        y: 588
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -615,12 +615,12 @@ TextureImporter:
       name: ToyKing_idle_S_1
       rect:
         serializedVersion: 2
-        x: 799
-        y: 785
-        width: 60
-        height: 75
+        x: 600
+        y: 590
+        width: 44
+        height: 55
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -637,12 +637,12 @@ TextureImporter:
       name: ToyKing_idle_SE_1
       rect:
         serializedVersion: 2
-        x: 934
-        y: 783
-        width: 48
-        height: 78
+        x: 701
+        y: 589
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -659,12 +659,12 @@ TextureImporter:
       name: ToyKing_idle_E_2
       rect:
         serializedVersion: 2
-        x: 43
-        y: 656
-        width: 46
-        height: 78
+        x: 32
+        y: 494
+        width: 34
+        height: 57
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -681,12 +681,12 @@ TextureImporter:
       name: ToyKing_idle_NE_2
       rect:
         serializedVersion: 2
-        x: 166
-        y: 656
-        width: 64
-        height: 78
+        x: 125
+        y: 493
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -703,12 +703,12 @@ TextureImporter:
       name: ToyKing_idle_N_2
       rect:
         serializedVersion: 2
-        x: 293
-        y: 658
-        width: 60
-        height: 76
+        x: 220
+        y: 495
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -725,12 +725,12 @@ TextureImporter:
       name: ToyKing_idle_NW_2
       rect:
         serializedVersion: 2
-        x: 426
-        y: 656
-        width: 47
-        height: 77
+        x: 320
+        y: 494
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -747,12 +747,12 @@ TextureImporter:
       name: ToyKing_idle_W_2
       rect:
         serializedVersion: 2
-        x: 552
-        y: 656
-        width: 45
-        height: 76
+        x: 414
+        y: 494
+        width: 34
+        height: 56
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -769,12 +769,12 @@ TextureImporter:
       name: ToyKing_idle_SW_2
       rect:
         serializedVersion: 2
-        x: 666
-        y: 654
-        width: 64
-        height: 78
+        x: 500
+        y: 492
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -791,12 +791,12 @@ TextureImporter:
       name: ToyKing_idle_S_2
       rect:
         serializedVersion: 2
-        x: 799
-        y: 657
-        width: 60
-        height: 75
+        x: 600
+        y: 494
+        width: 44
+        height: 55
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -813,12 +813,12 @@ TextureImporter:
       name: ToyKing_idle_SE_2
       rect:
         serializedVersion: 2
-        x: 935
-        y: 655
-        width: 47
-        height: 78
+        x: 701
+        y: 493
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -835,12 +835,12 @@ TextureImporter:
       name: ToyKing_idle_E_3
       rect:
         serializedVersion: 2
-        x: 43
-        y: 528
-        width: 45
-        height: 78
+        x: 32
+        y: 397
+        width: 34
+        height: 58
       alignment: 9
-      pivot: {x: 0.46666667, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -857,12 +857,12 @@ TextureImporter:
       name: ToyKing_idle_NE_3
       rect:
         serializedVersion: 2
-        x: 166
-        y: 528
-        width: 64
-        height: 78
+        x: 125
+        y: 397
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -879,12 +879,12 @@ TextureImporter:
       name: ToyKing_idle_N_3
       rect:
         serializedVersion: 2
-        x: 293
-        y: 530
-        width: 60
-        height: 76
+        x: 220
+        y: 399
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -901,12 +901,12 @@ TextureImporter:
       name: ToyKing_idle_NW_3
       rect:
         serializedVersion: 2
-        x: 426
-        y: 528
-        width: 47
-        height: 77
+        x: 320
+        y: 398
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -923,12 +923,12 @@ TextureImporter:
       name: ToyKing_idle_W_3
       rect:
         serializedVersion: 2
-        x: 552
-        y: 528
-        width: 45
-        height: 76
+        x: 414
+        y: 398
+        width: 34
+        height: 55
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -945,12 +945,12 @@ TextureImporter:
       name: ToyKing_idle_SW_3
       rect:
         serializedVersion: 2
-        x: 666
-        y: 526
-        width: 64
-        height: 78
+        x: 500
+        y: 396
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -967,12 +967,12 @@ TextureImporter:
       name: ToyKing_idle_S_3
       rect:
         serializedVersion: 2
-        x: 799
-        y: 529
-        width: 60
-        height: 75
+        x: 600
+        y: 398
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -989,12 +989,12 @@ TextureImporter:
       name: ToyKing_idle_SE_3
       rect:
         serializedVersion: 2
-        x: 935
-        y: 527
-        width: 47
-        height: 78
+        x: 701
+        y: 397
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1011,12 +1011,12 @@ TextureImporter:
       name: ToyKing_idle_E_4
       rect:
         serializedVersion: 2
-        x: 43
-        y: 400
-        width: 45
-        height: 78
+        x: 33
+        y: 301
+        width: 33
+        height: 58
       alignment: 9
-      pivot: {x: 0.46666667, y: 0.115384616}
+      pivot: {x: 0.45454547, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1033,12 +1033,12 @@ TextureImporter:
       name: ToyKing_idle_NE_4
       rect:
         serializedVersion: 2
-        x: 166
-        y: 400
-        width: 64
-        height: 78
+        x: 125
+        y: 301
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1055,12 +1055,12 @@ TextureImporter:
       name: ToyKing_idle_N_4
       rect:
         serializedVersion: 2
-        x: 293
-        y: 402
-        width: 60
-        height: 76
+        x: 220
+        y: 303
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1077,12 +1077,12 @@ TextureImporter:
       name: ToyKing_idle_NW_4
       rect:
         serializedVersion: 2
-        x: 426
-        y: 400
-        width: 47
-        height: 77
+        x: 320
+        y: 302
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1099,12 +1099,12 @@ TextureImporter:
       name: ToyKing_idle_W_4
       rect:
         serializedVersion: 2
-        x: 552
-        y: 400
-        width: 45
-        height: 76
+        x: 414
+        y: 301
+        width: 33
+        height: 56
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.118421055}
+      pivot: {x: 0.54545456, y: 0.125}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1121,12 +1121,12 @@ TextureImporter:
       name: ToyKing_idle_SW_4
       rect:
         serializedVersion: 2
-        x: 666
-        y: 398
-        width: 64
-        height: 78
+        x: 500
+        y: 300
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1143,12 +1143,12 @@ TextureImporter:
       name: ToyKing_idle_S_4
       rect:
         serializedVersion: 2
-        x: 799
-        y: 401
-        width: 60
-        height: 75
+        x: 600
+        y: 302
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1165,12 +1165,12 @@ TextureImporter:
       name: ToyKing_idle_SE_4
       rect:
         serializedVersion: 2
-        x: 935
-        y: 399
-        width: 47
-        height: 78
+        x: 701
+        y: 301
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1187,12 +1187,12 @@ TextureImporter:
       name: ToyKing_idle_E_5
       rect:
         serializedVersion: 2
-        x: 43
-        y: 272
-        width: 45
-        height: 78
+        x: 32
+        y: 205
+        width: 34
+        height: 58
       alignment: 9
-      pivot: {x: 0.46666667, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1209,12 +1209,12 @@ TextureImporter:
       name: ToyKing_idle_NE_5
       rect:
         serializedVersion: 2
-        x: 166
-        y: 272
-        width: 64
-        height: 78
+        x: 125
+        y: 205
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1231,12 +1231,12 @@ TextureImporter:
       name: ToyKing_idle_N_5
       rect:
         serializedVersion: 2
-        x: 293
-        y: 274
-        width: 60
-        height: 76
+        x: 220
+        y: 207
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1253,12 +1253,12 @@ TextureImporter:
       name: ToyKing_idle_NW_5
       rect:
         serializedVersion: 2
-        x: 426
-        y: 272
-        width: 47
-        height: 77
+        x: 320
+        y: 206
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1275,12 +1275,12 @@ TextureImporter:
       name: ToyKing_idle_W_5
       rect:
         serializedVersion: 2
-        x: 552
-        y: 272
-        width: 45
-        height: 76
+        x: 414
+        y: 206
+        width: 34
+        height: 55
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1297,12 +1297,12 @@ TextureImporter:
       name: ToyKing_idle_SW_5
       rect:
         serializedVersion: 2
-        x: 666
-        y: 270
-        width: 64
-        height: 78
+        x: 500
+        y: 204
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1319,12 +1319,12 @@ TextureImporter:
       name: ToyKing_idle_S_5
       rect:
         serializedVersion: 2
-        x: 799
-        y: 273
-        width: 60
-        height: 75
+        x: 600
+        y: 206
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1341,12 +1341,12 @@ TextureImporter:
       name: ToyKing_idle_SE_5
       rect:
         serializedVersion: 2
-        x: 935
-        y: 271
-        width: 47
-        height: 78
+        x: 701
+        y: 205
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1363,12 +1363,12 @@ TextureImporter:
       name: ToyKing_idle_E_6
       rect:
         serializedVersion: 2
-        x: 43
-        y: 144
-        width: 46
-        height: 78
+        x: 32
+        y: 110
+        width: 34
+        height: 57
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1385,12 +1385,12 @@ TextureImporter:
       name: ToyKing_idle_NE_6
       rect:
         serializedVersion: 2
-        x: 166
-        y: 144
-        width: 64
-        height: 78
+        x: 125
+        y: 109
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1407,12 +1407,12 @@ TextureImporter:
       name: ToyKing_idle_N_6
       rect:
         serializedVersion: 2
-        x: 293
-        y: 146
-        width: 60
-        height: 76
+        x: 220
+        y: 111
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1429,12 +1429,12 @@ TextureImporter:
       name: ToyKing_idle_NW_6
       rect:
         serializedVersion: 2
-        x: 426
-        y: 144
-        width: 47
-        height: 77
+        x: 320
+        y: 110
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.4680851, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1451,12 +1451,12 @@ TextureImporter:
       name: ToyKing_idle_W_6
       rect:
         serializedVersion: 2
-        x: 552
-        y: 144
-        width: 45
-        height: 76
+        x: 414
+        y: 110
+        width: 34
+        height: 56
       alignment: 9
-      pivot: {x: 0.53333336, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1473,12 +1473,12 @@ TextureImporter:
       name: ToyKing_idle_SW_6
       rect:
         serializedVersion: 2
-        x: 666
-        y: 142
-        width: 64
-        height: 78
+        x: 500
+        y: 108
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1495,12 +1495,12 @@ TextureImporter:
       name: ToyKing_idle_S_6
       rect:
         serializedVersion: 2
-        x: 799
-        y: 145
-        width: 60
-        height: 75
+        x: 600
+        y: 110
+        width: 44
+        height: 55
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1517,12 +1517,12 @@ TextureImporter:
       name: ToyKing_idle_SE_6
       rect:
         serializedVersion: 2
-        x: 935
-        y: 143
-        width: 47
-        height: 78
+        x: 701
+        y: 109
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5319149, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1539,12 +1539,12 @@ TextureImporter:
       name: ToyKing_idle_E_7
       rect:
         serializedVersion: 2
-        x: 43
-        y: 16
-        width: 46
-        height: 78
+        x: 32
+        y: 14
+        width: 34
+        height: 57
       alignment: 9
-      pivot: {x: 0.45652175, y: 0.115384616}
+      pivot: {x: 0.47058824, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1561,12 +1561,12 @@ TextureImporter:
       name: ToyKing_idle_NE_7
       rect:
         serializedVersion: 2
-        x: 166
-        y: 16
-        width: 64
-        height: 78
+        x: 125
+        y: 13
+        width: 47
+        height: 58
       alignment: 9
-      pivot: {x: 0.40625, y: 0.115384616}
+      pivot: {x: 0.40425533, y: 0.12068965}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1583,12 +1583,12 @@ TextureImporter:
       name: ToyKing_idle_N_7
       rect:
         serializedVersion: 2
-        x: 293
-        y: 18
-        width: 60
-        height: 76
+        x: 220
+        y: 15
+        width: 44
+        height: 56
       alignment: 9
-      pivot: {x: 0.45, y: 0.09210526}
+      pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1605,12 +1605,12 @@ TextureImporter:
       name: ToyKing_idle_NW_7
       rect:
         serializedVersion: 2
-        x: 426
-        y: 16
-        width: 48
-        height: 77
+        x: 320
+        y: 14
+        width: 35
+        height: 56
       alignment: 9
-      pivot: {x: 0.45833334, y: 0.116883114}
+      pivot: {x: 0.45714286, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1627,12 +1627,12 @@ TextureImporter:
       name: ToyKing_idle_W_7
       rect:
         serializedVersion: 2
-        x: 551
-        y: 16
-        width: 46
-        height: 76
+        x: 414
+        y: 14
+        width: 34
+        height: 56
       alignment: 9
-      pivot: {x: 0.54347825, y: 0.118421055}
+      pivot: {x: 0.5294118, y: 0.10714286}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1649,12 +1649,12 @@ TextureImporter:
       name: ToyKing_idle_SW_7
       rect:
         serializedVersion: 2
-        x: 666
-        y: 14
-        width: 64
-        height: 78
+        x: 500
+        y: 12
+        width: 47
+        height: 57
       alignment: 9
-      pivot: {x: 0.59375, y: 0.14102565}
+      pivot: {x: 0.59574467, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1671,12 +1671,12 @@ TextureImporter:
       name: ToyKing_idle_S_7
       rect:
         serializedVersion: 2
-        x: 799
-        y: 17
-        width: 60
-        height: 75
+        x: 600
+        y: 14
+        width: 44
+        height: 55
       alignment: 9
-      pivot: {x: 0.55, y: 0.10666667}
+      pivot: {x: 0.54545456, y: 0.10909091}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1693,12 +1693,12 @@ TextureImporter:
       name: ToyKing_idle_SE_7
       rect:
         serializedVersion: 2
-        x: 934
-        y: 15
-        width: 48
-        height: 78
+        x: 701
+        y: 13
+        width: 35
+        height: 57
       alignment: 9
-      pivot: {x: 0.5416667, y: 0.12820514}
+      pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

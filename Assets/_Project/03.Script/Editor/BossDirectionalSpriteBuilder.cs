@@ -9,8 +9,8 @@ namespace NightmareTeddy.Editor
     public static partial class EnemySpriteAnimBaker
     {
         private const string BossPrefabPath = "Assets/_Project/02.Prefab/Boss/Boss.prefab";
-        private const int BossCell = 128;
-        private const int BossPivot = 25;
+        private const int BossCell = 96;
+        private const int BossPivot = 20;
 
         private static EnemyDef Boss => new EnemyDef
         {
@@ -18,12 +18,13 @@ namespace NightmareTeddy.Editor
             TexturePath = ModelDir + "/tripo_image_e5c941e1-97b7-44d8-990b-6d6562cd71db_0_0.jpg",
             OutputPrefix = "Assets/_Project/05.Art/Boss/ToyKing",
             SpriteSetPath = SetDir + "/Anim_Boss.asset",
-            TargetHeightPx = 76f,
+            TargetHeightPx = 56f,
             TrimFrames = true,
+            GradePixel = GradeBossPixel,
             Clips = new[]
             {
                 new ClipDef { Name = "idle", Frames = 8, Fps = 8f, Pose = BossIdle },
-                new ClipDef { Name = "walk", Frames = 10, Fps = 12f, Pose = BossWalk },
+                new ClipDef { Name = "walk", Frames = 8, Fps = 10f, Pose = BossWalk },
                 new ClipDef { Name = "summon", Frames = 12, Fps = 12f, Loop = false, Pose = BossSummon },
                 new ClipDef { Name = "dead", Frames = 10, Fps = 10f, Loop = false, Pose = BossDown },
             },
@@ -91,17 +92,27 @@ namespace NightmareTeddy.Editor
             BossArms(rig, -4f, -4f, 5f);
         }
 
+        private static Color32 GradeBossPixel(Color32 pixel)
+        {
+            const float valueSteps = 16f;
+            Color.RGBToHSV(pixel, out float hue, out float saturation, out float value);
+            // Compress deep shadows and group highlights into broader areas of color.
+            value = Mathf.Lerp(0.08f, 0.96f, value);
+            value = Mathf.Round(value * valueSteps) / valueSteps;
+            return Color.HSVToRGB(hue, saturation * 0.87f, value);
+        }
+
         private static void BossWalk(Rig rig, float t)
         {
             float step = Mathf.Sin(t * Tau);
-            rig.Rot("Hips", AxisZ, 5f * step);
-            rig.Rot("Left_UpperLeg", AxisX, -24f * step);
-            rig.Rot("Right_UpperLeg", AxisX, 24f * step);
+            rig.Rot("Hips", AxisZ, 3f * step);
+            rig.Rot("Left_UpperLeg", AxisX, -20f * step);
+            rig.Rot("Right_UpperLeg", AxisX, 20f * step);
             rig.Rot("Left_LowerLeg", AxisX, 16f * Mathf.Max(0f, -step));
             rig.Rot("Right_LowerLeg", AxisX, 16f * Mathf.Max(0f, step));
-            rig.Rot("Chest", AxisZ, -4f * step);
+            rig.Rot("Chest", AxisZ, -3f * step);
             rig.Rot("Head", AxisZ, -2f * step);
-            BossArms(rig, 20f * step - 4f, -20f * step - 4f, 8f);
+            BossArms(rig, 12f * step - 4f, -12f * step - 4f, 8f);
         }
 
         private static void BossSummon(Rig rig, float t)
