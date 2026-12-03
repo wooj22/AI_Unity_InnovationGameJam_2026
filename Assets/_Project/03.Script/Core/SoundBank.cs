@@ -18,6 +18,10 @@ namespace NightmareTeddy.Core
         WeaponSwitch, DryFire, BulletWall,
         RailDeploy, RailLoop, RailRetract, RailRam, RailReady,
         SoldierSpawn, BoxLand, DollSpawn,
+        // 남은 사운드 (세션별 분담): 흐름·UI / 플레이어·무기 / 몬스터·보스·환경
+        StageBanner, WaveStart, GameOver, UiMove, UiPause, TutorialPop, LastKill, LowHealth,
+        ReloadInsert, ShotgunPump, Casing, Footstep, DashShoot,
+        SoldierWindup, BoxDash, DollBlink, BossShadow, AmbCastle,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>
