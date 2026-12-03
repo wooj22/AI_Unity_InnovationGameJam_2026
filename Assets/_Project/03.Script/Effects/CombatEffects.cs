@@ -646,10 +646,6 @@ namespace NightmareTeddy.Effects
             Emit(muzzleGlow, head, Vector2.zero, new Vector2(1.9f, 0.92f), 0f,
                 new Color32(243, 192, 255, 235), 0.34f, 0.26f, "Effects", expandTo: 1.45f);
 
-        internal void GateGlow(Vector2 gate) =>
-            Emit(muzzleGlow, gate, Vector2.zero, new Vector2(4.5f, 1.8f), 0f,
-                new Color32(255, 194, 113, 180), 1.8f, 0.95f, "Decal", expandTo: 1.6f);
-
         /// <summary>날아가는 탄 하나. diameter는 화면 유닛. 레이저는 1×1 픽셀을 BulletSimulator가 길이·두께로 늘린다.</summary>
         public SpriteRenderer AcquireBullet(float diameter, Color color, bool laser = false)
         {

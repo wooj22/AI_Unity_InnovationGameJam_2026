@@ -133,10 +133,7 @@ namespace NightmareTeddy.Core
         {
             if (part.Gate == null) BuildGateAt(part, center, segment);
             if (!part.Gate.IsOpen)
-            {
                 yield return part.Gate.Open(gateOpenTime);
-                effects?.GateGlow(center);
-            }
             OpenGap(part, segment, center, part.Gate.OpeningHalfWidth);
         }
 
@@ -306,7 +303,6 @@ namespace NightmareTeddy.Core
             if (vcam == null || playerTarget == null)
             {
                 yield return gate.Open(gateOpenTime);
-                effects?.GateGlow(gate.Center);
                 yield break;
             }
 
@@ -321,7 +317,6 @@ namespace NightmareTeddy.Core
 
             yield return MoveFocus(focus, () => playerTarget.position, () => gatePoint, cameraToGateTime);
             yield return gate.Open(gateOpenTime);
-            effects?.GateGlow(gate.Center);
             yield return new WaitForSecondsRealtime(cameraHoldTime);
             yield return MoveFocus(focus, () => gatePoint, () => playerTarget.position, cameraBackTime);
 
