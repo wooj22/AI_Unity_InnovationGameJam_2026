@@ -10,11 +10,14 @@ namespace NightmareTeddy.UI
     {
         private static readonly Color Amber = new Color32(255, 153, 63, 255);
         private static readonly Color Violet = new Color32(137, 65, 199, 255);
+        private static readonly Color Blood = new Color32(196, 22, 48, 255);
         [SerializeField] private Texture2D logo;
         [SerializeField] private Texture2D background;
         [SerializeField] private Font font;
         [SerializeField] private float logoWidth = 540f;
         [SerializeField] private float logoHeightOffset = 119f;
+        [Tooltip("첫 메뉴 버튼 중심 높이 (기준 해상도 960×540, 0이 화면 중앙)")]
+        [SerializeField] private float buttonsTopY = -70f;
 
         private MenuView menu;
         private Button[] buttons;
@@ -58,10 +61,10 @@ namespace NightmareTeddy.UI
 
             main = menu.Page("Title");
             var logoCenter = new Vector2(0f, logoHeightOffset);
-            logoGlow = Glow(main, "Logo backlight", logoCenter, new Vector2(690f, 277f), Violet);
+            logoGlow = Glow(main, "Logo backlight", logoCenter, new Vector2(690f, 277f), Blood);
             logoRule = MenuView.Place(main, "Logo light streak", logoCenter + Vector2.down * 85f,
                 new Vector2(300f, 2f));
-            Solid(logoRule, new Color32(218, 137, 74, 220));
+            Solid(logoRule, new Color32(230, 70, 80, 220));
             logoRect = MenuView.Place(main, "Nightmare Teddy logo", logoCenter,
                 new Vector2(logoWidth, logoWidth * logo.height / logo.width));
             logoImage = logoRect.gameObject.AddComponent<RawImage>();
@@ -72,7 +75,7 @@ namespace NightmareTeddy.UI
             shadow.effectDistance = new Vector2(3f, -4f);
 
             (RectTransform page, Selectable first) settings = default;
-            buttons = menu.Buttons(main, ("게임 시작", StartGame),
+            buttons = menu.ButtonsFrom(main, buttonsTopY, ("게임 시작", StartGame),
                 ("설정", () => ShowPage(settings.page, settings.first)), ("종료", Quit));
             settings = menu.SettingsPage(() => ShowPage(main, buttons[1]));
             settingsPage = settings.page;
@@ -115,7 +118,7 @@ namespace NightmareTeddy.UI
                     logoHeightOffset + (1f - reveal) * 28f + Mathf.Sin(time * 1.8f) * 2f);
                 logoRect.localScale = Vector3.one * Mathf.Lerp(1.13f, 1f, reveal);
                 logoImage.color = WithAlpha(Color.white, reveal);
-                logoGlow.color = WithAlpha(Violet, reveal * (0.55f + Mathf.Sin(time * 2f) * 0.12f));
+                logoGlow.color = WithAlpha(Blood, reveal * (0.55f + Mathf.Sin(time * 2f) * 0.12f));
                 logoRule.localScale = new Vector3(reveal * (0.94f + 0.06f * Mathf.Sin(time * 2.4f)), 1f, 1f);
             }
             else
@@ -135,8 +138,6 @@ namespace NightmareTeddy.UI
             var effects = new MenuButtonEffects[buttons.Length + settingsButtons.Length];
             for (int i = 0; i < buttons.Length; i++)
             {
-                var rect = (RectTransform)buttons[i].transform;
-                rect.anchoredPosition += Vector2.down * 36f;
                 effects[i] = new MenuButtonEffects(this, buttons[i], i, Amber);
             }
             for (int i = 0; i < settingsButtons.Length; i++)
