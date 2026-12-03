@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>Nightmare Teddy 발표 자료</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+section { background:#1B1026; color:#F4ECF2; padding:128px; font-family:'Noto Sans KR', Arial, sans-serif; display:flex; flex-direction:column; gap:40px; }
+section.light { background:#F4ECF2; color:#1B1026; }
+section.accent { background:#E0559A; color:#1B1026; justify-content:center; }
+h1, h2, h3 { font-family:'Do Hyeon', 'Noto Sans KR', Arial, sans-serif; font-weight:400; margin:0; line-height:1.1; }
+h1 { font-size:120px; }
+h2 { font-size:72px; }
+h3 { font-size:44px; }
+p { margin:0; font-size:32px; line-height:1.5; }
+.eyebrow { font-size:24px; font-weight:700; color:#E0559A; letter-spacing:4px; }
+.light .eyebrow { color:#A8256A; }
+.accent .eyebrow { color:#1B1026; }
+.body { color:#CDBBD6; }
+.light .body { color:#4A3B55; }
+.small { font-size:24px; line-height:1.5; }
+.cards { display:flex; gap:32px; flex:1; }
+.card { flex:1; background:#2A1A3A; border-top:6px solid #E0559A; padding:40px; display:flex; flex-direction:column; gap:16px; }
+.light .card { background:#FBF6F9; border-top-color:#A8256A; }
+.card .tag { font-size:24px; font-weight:700; color:#E8B04A; }
+.light .card .tag { color:#A8256A; }
+.card .body { font-size:24px; line-height:1.5; }
+.split { display:flex; gap:64px; flex:1; align-items:center; }
+.split .text { flex:1; display:flex; flex-direction:column; gap:32px; }
+.card .big { font-family:'Do Hyeon', Arial, sans-serif; font-size:120px; line-height:1; color:#E8B04A; }
+table { border-collapse:collapse; width:100%; font-size:24px; }
+th { text-align:left; padding:16px 20px; border-bottom:3px solid #A8256A; font-weight:700; }
+td { padding:14px 20px; border-bottom:1px solid #D9C8D6; color:#4A3B55; }
+.steps { display:flex; align-items:center; gap:20px; }
+.step { flex:1; background:#2A1A3A; padding:32px 24px; display:flex; flex-direction:column; gap:12px; }
+.step.boss { background:#E0559A; color:#1B1026; }
+.step .body { font-size:24px; line-height:1.4; }
+.step.boss .body { color:#1B1026; }
+.rise { animation:rise 0.6s ease-out both; }
+.d1 { animation-delay:0.15s; }
+.d2 { animation-delay:0.3s; }
+.d3 { animation-delay:0.45s; }
+.d4 { animation-delay:0.6s; }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+.fade { animation:fadein 1s ease-out both; }
+@keyframes fadein { from { opacity:0; } to { opacity:1; } }
+.quote { font-family:'Do Hyeon', Arial, sans-serif; font-size:72px; line-height:1.25; }
+.center { text-align:center; }
+.shot { object-fit:cover; border:4px solid #3A2550; image-rendering:pixelated; }
+.light .shot { border-color:#D9C8D6; }
+.fit { object-fit:contain; background:#140B1D; image-rendering:pixelated; }
+.cap { font-size:24px; line-height:1.4; color:#CDBBD6; }
+.light .cap { color:#4A3B55; }
+.cap b { color:#E8B04A; }
+.light .cap b { color:#A8256A; }
+.row { display:flex; gap:32px; }
+.col { display:flex; flex-direction:column; gap:16px; }
+.list { display:flex; flex-direction:column; gap:20px; }
+.item { display:flex; gap:24px; align-items:baseline; }
+.item .k { font-family:'Do Hyeon', Arial, sans-serif; font-size:32px; color:#E8B04A; flex:0 0 200px; }
+.light .item .k { color:#A8256A; }
+.item .v { font-size:24px; line-height:1.5; color:#CDBBD6; flex:1; }
+.light .item .v { color:#4A3B55; }
+.stat { font-family:'Do Hyeon', Arial, sans-serif; font-size:72px; line-height:1; color:#E8B04A; }
+.light .stat { color:#A8256A; }
+.time { font-size:24px; font-weight:700; color:#E0559A; }
+.accent .card { background:#1B1026; border-top-color:#E8B04A; color:#F4ECF2; }
+.accent .card .body { color:#CDBBD6; }
+.light th, .light td { font-size:24px; }
+td b { color:#1B1026; }
+/* 단독 HTML·PDF용 */
+@page { size:1920px 1080px; margin:0; }
+html, body { margin:0; background:#0E0816; }
+section { width:1920px; height:1080px; box-sizing:border-box; position:relative; overflow:hidden; break-after:page; }
+section * { animation:none !important; }
+aside { display:none; }
+x-shape { display:block; flex:0 0 auto; clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%); }
+</style></head><body>
+<section id="cover" style="padding:0;" data-transition="fade">
+<img src="images/castle.png" alt="장난감 성 앞에서 총을 든 곰인형 테디" style="position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover;" class="fade">
+<div style="position:absolute; left:0; top:560px; width:1920px; height:520px; background:linear-gradient(to bottom, rgba(27,16,38,0), rgba(27,16,38,0.92));"></div>
+<div style="position:absolute; left:128px; top:700px; width:1664px; display:flex; flex-direction:column; gap:20px;" class="rise d2">
+<p class="eyebrow">게임인재원 AI 게임잼 2026</p>
+<h1>나이트메어 테디</h1>
+<p class="body">악몽의 장난감 성을 총으로 돌파하는 아이소메트릭 고어 건슈팅</p>
+</div>
+<aside>인사 후 한 줄 소개. 팀: 개발 우정, 아트 혜빈.</aside>
+</section>
+
+<section id="intro">
+<div class="split">
+<div class="text">
+<p class="eyebrow rise">게임 소개</p>
+<h2 class="rise d1">곰인형이 총을 들고<br>악몽 속 장난감 성으로</h2>
+<p class="body rise d2">악몽의 장난감 왕에게 끌려간 아이를 구하러, 테디가 성의 일곱 방을 총으로 뚫고 올라간다.</p>
+<div class="list rise d3">
+<div class="item"><p class="k">장르</p><p class="v">아이소메트릭 2:1 고어 건슈팅</p></div>
+<div class="item"><p class="k">구성</p><p class="v">일반 Stage 6개 + 보스방, 구출 엔딩</p></div>
+<div class="item"><p class="k">팀 · 기간</p><p class="v">개발 1(우정) · 아트 1(혜빈), 12월 1일–4일</p></div>
+</div>
+</div>
+<img src="images/teddy.png" alt="총을 든 테디 타이틀 일러스트" class="shot fade" style="width:760px; height:620px;">
+</div>
+</section>
+
+<section id="play-loop">
+<p class="eyebrow">플레이 ① 진행</p>
+<h2>방 7개를 이어 붙인 성을 올라간다</h2>
+<div class="row" style="flex:1; align-items:center;">
+<img src="images/bg_after.png" alt="Stage 1 성문 입구 배경" class="fit rise" style="width:640px; height:526px;">
+<div class="list" style="flex:1;">
+<div class="item rise d1"><p class="k">Stage 1–2</p><p class="v">태엽 로봇 병정 (빨강 추적 · 파랑 질주)</p></div>
+<div class="item rise d1"><p class="k">Stage 3–4</p><p class="v">깜짝 상자 (노랑 1회 · 보라 3연속 돌진)</p></div>
+<div class="item rise d2"><p class="k">Stage 5–6</p><p class="v">도자기 인형 (흰색 회전 추적 · 금색 돌진)</p></div>
+<div class="item rise d2"><p class="k">Stage 7</p><p class="v">악몽의 장난감 왕, 그리고 아이 구출</p></div>
+<p class="cap rise d3">방마다 3웨이브 처치 → <b>증강 카드 4장 중 1장</b> → 대문이 열리면 걸어서 다음 방으로. 같은 몬스터 방을 두 번 이어 배치해 패턴을 읽고 대응하게 했다.</p>
+</div>
+</div>
+</section>
+
+<section id="play-combat">
+<p class="eyebrow">플레이 ② 전투</p>
+<h2>무기 4종, 탄창과 재장전, 그리고 레일 모드</h2>
+<div class="cards" style="flex:0 0 auto;">
+<div class="card rise"><p class="tag">1 · AR</p><p class="body">초당 10발 기본 연사</p></div>
+<div class="card rise d1"><p class="tag">2 · SMG</p><p class="body">3발씩 흩뿌리는 레이저</p></div>
+<div class="card rise d2"><p class="tag">3 · 샷건</p><p class="body">12발 산탄, 강한 반동</p></div>
+<div class="card rise d3"><p class="tag">4 · 바주카</p><p class="body">범위 폭발, 보스 3배</p></div>
+</div>
+<div class="row" style="flex:1;">
+<div class="col" style="flex:1;"><img src="images/reload_hud.png" alt="재장전 HUD가 보이는 플레이 화면" class="shot rise d2" style="width:100%; height:340px;"><p class="cap">무기 슬롯 4칸, 남은 탄과 장전 시간, 대시·레일 다이얼</p></div>
+<div class="col" style="flex:0 0 520px;"><img src="images/rail8.png" alt="레일 모드 8방향 스프라이트" class="fit rise d3" style="width:520px; height:340px;"><p class="cap"><b>[Ctrl] 레일 모드</b>: 다리를 접고 궤도로 질주, 몬스터를 갈아 버림</p></div>
+</div>
+</section>
+
+<section id="play-enemies">
+<p class="eyebrow">플레이 ③ 적과 보스</p>
+<h2>장난감 3종 × 2타입, 그리고 장난감 왕</h2>
+<div class="row" style="flex:1;">
+<div class="col" style="flex:1;"><img src="images/enemies.png" alt="깜짝 상자와 발레리나 인형의 8방향 애니메이션" class="fit rise" style="width:100%; height:450px;"><p class="cap">3D 모델을 8방향 픽셀 스프라이트로 구웠다. 변형 타입은 색을 바꾼 사본을 다시 구움</p></div>
+<div class="col" style="flex:1;"><img src="images/boss_dirs.png" alt="보스의 대기·걷기·소환·처치 8방향 시트" class="fit rise d1" style="width:100%; height:450px;"><p class="cap">보스: 부하 소환, 연기 순간이동, 체력 ⅔·⅓에서 분노의 포효</p></div>
+</div>
+</section>
+
+<section id="play-feel">
+<p class="eyebrow">플레이 ④ 연출</p>
+<h2>피는 바닥에 남고, 대문이 열리고, 왕이 기다린다</h2>
+<div class="row" style="flex:1;">
+<div class="col" style="flex:1;"><img src="images/gate_open.png" alt="혈흔이 남은 바닥과 열린 대문" class="shot rise" style="width:100%; height:300px;"><p class="cap"><b>혈흔</b>: 튀고 번지고 마른다. 클리어하면 대문이 열린다</p></div>
+<div class="col" style="flex:1;"><img src="images/boss_hit.png" alt="피격되어 붉게 물든 보스" class="shot rise d1" style="width:100%; height:300px;"><p class="cap"><b>피격</b>: 보스는 붉게 물들고 핏방울을 뿜는다</p></div>
+<div class="col" style="flex:1;"><img src="images/boss_room.png" alt="왕좌 앞의 보스와 새장에 갇힌 아이" class="shot rise d2" style="width:100%; height:300px;"><p class="cap"><b>보스방</b>: 새장 속 아이를 구하면 엔딩으로</p></div>
+</div>
+<p class="cap">마지막 적은 슬로모션으로 터지고, 체력이 절반 아래면 테디의 왼팔이 떨어져 나간다.</p>
+</section>
+
+<section id="innovation" class="accent">
+<p class="eyebrow">게임잼 주제 · 혁신</p>
+<h2>정해진 것을 뒤집었다</h2>
+<div class="cards" style="flex:0 0 auto;">
+<div class="card rise"><p class="tag">캐릭터</p><h3>지켜 주던 인형이 싸운다</h3><p class="body">아이 곁의 곰인형이 스스로를 개조한다. 증강 카드로 무기를 늘리고, 다리를 접어 무한궤도로 변신한다.</p></div>
+<div class="card rise d1"><p class="tag">이야기</p><h3>구출 엔딩을 뒤집는다</h3><p class="body">아이는 현실로 돌아가지만 테디는 악몽의 일부로 남는다. 엔딩을 보면 타이틀 화면까지 악몽 색으로 물든다.</p></div>
+<div class="card rise d2"><p class="tag">만드는 방식</p><h3>두 명이 AI로 만든다</h3><p class="body">사람은 방향을 정하고 검토했다. 코드·리소스·사운드·밸런스 검증은 AI가 맡아 4일 만에 7개 방을 완성했다.</p></div>
+</div>
+<aside>[주제 해석 확인 필요: OT에서 받은 공통 주제 문구에 맞춰 제목을 다듬기]</aside>
+</section>
+
+<section id="ai-tools" class="light">
+<p class="eyebrow">AI 활용 ① 사용한 AI</p>
+<h2>일마다 맞는 AI를 붙였다</h2>
+<table>
+<tr><th>AI</th><th>맡은 일</th><th>기록에 남은 예</th></tr>
+<tr><td><b>Claude Code</b></td><td>게임 코드, 에디터 도구, Unity MCP로 에디터 조작·캡처 확인</td><td>배경 원근 보정, 타이틀 곰 재색칠, 보스 연기 연출</td></tr>
+<tr><td><b>Codex</b></td><td>리소스 제작, 자동 검증, 시뮬레이션, 브랜치 병합</td><td>30판 × 3 밸런스 시뮬레이션, 사망 연출, 레일 모드</td></tr>
+<tr><td><b>ImageGen</b></td><td>Codex 안에서 픽셀 리소스 생성</td><td>마우스 커서, Stage별 대문 7종, 테디 사망 파츠</td></tr>
+<tr><td><b>ElevenLabs</b></td><td>BGM과 효과음 생성 (API 직접 호출)</td><td>지역별 BGM 3곡, 엔딩곡, 카드·타이핑 효과음</td></tr>
+<tr><td><b>[아트 툴]</b></td><td>캐릭터·배경 원화 (혜빈)</td><td>[혜빈 확인 후 기입]</td></tr>
+</table>
+<aside>아트 툴 이름은 혜빈에게 확인해서 채우기.</aside>
+</section>
+
+<section id="ai-harness">
+<p class="eyebrow">AI 활용 ② 하네스</p>
+<h2>AI 팀 4명을 꾸렸다가, 토큰이 녹아서 접었다</h2>
+<div class="steps">
+<div class="step rise"><p class="time">12/02 00:05</p><h3>하네스 구성</h3><p class="body">기획·개발·아트·운영 에이전트 4명, Unity MCP, 자동 기록 훅</p></div>
+<x-shape kind="arrow-right" style="background:#E8B04A; width:40px; height:32px;"></x-shape>
+<div class="step rise d1"><p class="time">12/02 14:40</p><h3>토큰 급증</h3><p class="body">세션이 길어져 대화 대신 파일이 기억하게 전환</p></div>
+<x-shape kind="arrow-right" style="background:#E8B04A; width:40px; height:32px;"></x-shape>
+<div class="step rise d2"><p class="time">12/02 15:55</p><h3>한도 75%</h3><p class="body">남은 한도를 개발 에이전트에만 배분</p></div>
+<x-shape kind="arrow-right" style="background:#E8B04A; width:40px; height:32px;"></x-shape>
+<div class="step boss rise d3"><p class="time" style="color:#1B1026;">12/03 00:16</p><h3>운영 중지</h3><p class="body">우정이 작업마다 직접 요청</p></div>
+</div>
+<div class="row">
+<div class="card" style="flex:0 0 420px;"><p class="stat">21 · 27</p><p class="body">작업 큐 21개, 에이전트끼리 주고받은 메시지 27줄</p></div>
+<div class="card"><p class="tag">배운 점</p><p class="body">역할을 나누면 서로 읽고, 보고하고, 교대하는 데 토큰이 더 들었다. 2인 잼에서는 사람이 바로 지시하고 AI 한 명이 바로 만드는 편이 빨랐다. 커밋도 이날부터 늘었다(12/02 97개 → 12/03 122개).</p></div>
+</div>
+</section>
+
+<section id="ai-notion" class="light">
+<p class="eyebrow">AI 활용 ③ 기록</p>
+<h2>요청 하나마다 노션 테스크 하나</h2>
+<div class="row" style="flex:1; align-items:stretch;">
+<div class="col" style="flex:0 0 440px;">
+<div class="card rise"><p class="stat">76</p><p class="body">개발 테스크 (완료 70)</p></div>
+<div class="card rise d1"><p class="stat">52</p><p class="body">AI가 직접 작성·갱신한 테스크 본문</p></div>
+</div>
+<div class="col" style="flex:1;">
+<p class="body rise d1">AI가 작업을 시작할 때 테스크를 만들고, 끝나면 본문을 채운다.</p>
+<div class="list rise d2">
+<div class="item"><p class="k">요청</p><p class="v">우정이 말한 내용과 날짜</p></div>
+<div class="item"><p class="k">문제와 해결</p><p class="v">막힌 점과 푼 방법</p></div>
+<div class="item"><p class="k">결과 / 검증</p><p class="v">컴파일·캡처·플레이 확인, 못 한 것은 못 했다고</p></div>
+<div class="item"><p class="k">AI 활용</p><p class="v">AI가 한 일과 사람이 지시·검토한 일을 나눠 적음</p></div>
+<div class="item"><p class="k">커밋</p><p class="v">해시와 메시지</p></div>
+</div>
+<p class="cap rise d3">예: “우정이 재현 증상을 전달하고 수정·검증 결과 기록과 커밋을 승인했다. Codex가 원인 분석, 수정, 플레이 테스트를 수행했다.”</p>
+</div>
+</div>
+<aside>52는 노션 보드에서 본문을 읽어 온 테스크 수. 숫자는 발표 직전에 보드에서 다시 확인.</aside>
+</section>
+
+<section id="ai-bg">
+<p class="eyebrow">AI 활용 ④ 수정 요청 · 배경</p>
+<h2>뒷벽이 바닥과 안 맞았다 → 7번 고쳤다</h2>
+<div class="row" style="flex:1; align-items:flex-start;">
+<div class="col" style="flex:0 0 560px;"><img src="images/bg_before.png" alt="처음 생성된 Stage 1 배경, 원근이 섞인 뒷벽" class="fit rise" style="width:560px; height:460px;"><p class="cap"><b>처음</b>: 원근이 섞인 벽, 격자와 안 맞는 바닥</p></div>
+<div class="col" style="flex:0 0 560px;"><img src="images/bg_after.png" alt="수정된 Stage 1 배경, 2:1 아이소메트릭" class="fit rise d1" style="width:560px; height:460px;"><p class="cap"><b>최종</b>: 2:1 아이소메트릭 벽과 바닥</p></div>
+<div class="list rise d2" style="flex:1; gap:12px;">
+<p class="cap">바닥 격자 다시 깔기</p>
+<p class="cap">뒷벽 원근 왜곡 펴기</p>
+<p class="cap">벽 밑단 경계 정리</p>
+<p class="cap">모서리 벽 재구성</p>
+<p class="cap">벽–바닥 틈 제거</p>
+<p class="cap">원본 병정 벽으로 되돌림</p>
+<p class="cap">병정 비율·몰딩 보정</p>
+</div>
+</div>
+<aside>우정이 왜곡을 지적 → Claude가 왜곡을 측정하고 Unity C# 스크립트로 변환(로컬에 Python이 없어서). 한 번에 안 돼서 커밋 7번.</aside>
+</section>
+
+<section id="ai-teddy" class="light">
+<p class="eyebrow">AI 활용 ⑤ 수정 요청 · 타이틀</p>
+<h2>타이틀 곰이 게임 속 테디와 달랐다</h2>
+<div class="row" style="align-items:center;">
+<div class="col" style="flex:1;"><img src="images/teddy_brown.png" alt="갈색 곰 타이틀 원본" class="shot rise" style="width:100%; height:290px;"><p class="cap"><b>1</b> 원본: 갈색 곰, 단추 눈</p></div>
+<x-shape kind="arrow-right" style="background:#A8256A; width:40px; height:32px;"></x-shape>
+<div class="col" style="flex:1;"><img src="images/teddy_pink.png" alt="핑크로 재색칠한 곰" class="shot rise d1" style="width:100%; height:290px;"><p class="cap"><b>2</b> 플레이어 핑크로 재색칠</p></div>
+<x-shape kind="arrow-right" style="background:#A8256A; width:40px; height:32px;"></x-shape>
+<div class="col" style="flex:1;"><img src="images/teddy.png" alt="플레이어와 같은 비대칭 눈을 가진 최종 곰" class="shot rise d2" style="width:100%; height:290px;"><p class="cap"><b>3</b> 플레이어 모델의 비대칭 눈 반영</p></div>
+</div>
+<div class="list rise d3" style="gap:12px;">
+<div class="item"><p class="k">막힘</p><p class="v">이미지 편집 AI 모델이 없음 → Claude가 Unity C#으로 직접 재색칠</p></div>
+<div class="item"><p class="k">버그</p><p class="v">총의 노란 부분까지 같이 물듦 → 총 윤곽 마스크로 보호, 4번 보정</p></div>
+</div>
+</section>
+
+<section id="ai-bugs" class="light">
+<p class="eyebrow">AI 활용 ⑥ 버그 수정 요청</p>
+<h2>내가 증상을 말하면, AI가 원인을 찾았다</h2>
+<table>
+<tr><th>우정이 본 증상</th><th>AI가 찾은 원인</th><th>수정</th></tr>
+<tr><td>다음 방에 들어가면 바꾼 무기와 재장전이 사라짐</td><td>카드 고를 때 저장한 상태를 문 통과 뒤 다시 복원</td><td>같은 플레이어 전환은 초기화하지 않음</td></tr>
+<tr><td>보스가 연기로 변할 때 상반신만 투명</td><td>연기 높이를 발 위 1유닛 충돌체로 계산</td><td>스프라이트 높이 기준으로 덮음</td></tr>
+<tr><td>레일 한 번에 보스 체력이 크게 깎임</td><td>0.05초마다 피해가 들어감</td><td>보스 전용 타격 간격</td></tr>
+<tr><td>보스 체력바 오른쪽이 붉게 남음 (화면 첨부)</td><td>체력 계산이 아니라 프레임 그림의 장식</td><td>붉은 픽셀 48개만 제거</td></tr>
+<tr><td>레일로 몬스터에 막혀 답답함</td><td>일반 적과 보스가 같은 충돌 처리</td><td>일반은 통과하며 베기, 보스는 연속 타격</td></tr>
+</table>
+</section>
+
+<section id="ai-sound">
+<p class="eyebrow">AI 활용 ⑦ 사운드</p>
+<h2>듣고, 별로면 다시 만들게 했다</h2>
+<div class="cards">
+<div class="card rise"><p class="tag">스테이지 BGM</p><h3>3번 만에 확정</h3><p class="body">v1 “클럽 같음” → v2 “방향은 괜찮은데 너무 디지털” → v3 오르골·어쿠스틱·라이브 드럼으로 확정</p></div>
+<div class="card rise d1"><p class="tag">증강 카드 효과음</p><h3>“너무 화사하고 귀엽다”</h3><p class="body">AI가 원인을 카드와 함께 울리는 승리 화음으로 짚고, 어두운 레트로 신스로 다시 생성</p></div>
+<div class="card rise d2"><p class="tag">대사 타이핑음</p><h3>소리가 글자보다 길다</h3><p class="body">생성음 앞 무음과 꼬리가 글자 간격(0.045초)보다 길어, 0.05초부터 0.08초만 잘라 재생</p></div>
+</div>
+<p class="cap">ElevenLabs MCP를 앱이 불러오지 못해 API 직접 호출 스크립트로 전환했다. 첫 묶음에 크레딧 약 3,100 사용.</p>
+</section>
+
+<section id="ai-sim" class="light">
+<p class="eyebrow">AI 활용 ⑧ 밸런스</p>
+<h2>Codex가 게임을 90판 돌렸다</h2>
+<div class="cards" style="flex:0 0 auto;">
+<div class="card rise"><p class="stat">30 × 3</p><p class="body">같은 시드로 기준·중간·최종판 실행</p></div>
+<div class="card rise d1"><p class="stat">2 / 30</p><p class="body">기준판 보스 처치. 사망 28판</p></div>
+<div class="card rise d2"><p class="stat">15 → 13</p><p class="body">Stage 3–4 사망 (보라 상자 조정 뒤)</p></div>
+<div class="card rise d3"><p class="stat">1</p><p class="body">돌리다 찾은 버그: 입력 잠금 중 재장전 취소</p></div>
+</div>
+<div class="list rise d3" style="gap:16px;">
+<div class="item"><p class="k">우정 지시</p><p class="v">main까지 올리고, 새 브랜치에서 30판 시뮬레이션으로 밸런스를 잡고, 찾은 버그는 고쳐라</p></div>
+<div class="item"><p class="k">Codex 조정</p><p class="v">보라 상자 첫 조준 0.40→0.55초 · 돌진 속도 10→9, 보스 체력 3000→2550 후보 검증</p></div>
+<div class="item"><p class="k">후속</p><p class="v">“수치는 낮추지 말고” → 무기 4종 상향 (AR 피해 3→4, 샷건 간격 0.75→0.65초 등)</p></div>
+</div>
+<aside>보스 체력 2550이 최종 빌드에 들어갔는지 확인하고 말하기.</aside>
+</section>
+
+<section id="ai-verify">
+<p class="eyebrow">AI 활용 ⑨ 검증</p>
+<h2>AI가 직접 캡처해서 확인했다</h2>
+<div class="row">
+<div class="col" style="flex:1;"><img src="images/gate_closed.png" alt="닫힌 대문 캡처" class="shot rise" style="width:100%; height:300px;"><p class="cap">닫힘</p></div>
+<div class="col" style="flex:1;"><img src="images/gate_mid.png" alt="열리는 중인 대문 캡처" class="shot rise d1" style="width:100%; height:300px;"><p class="cap">열리는 중</p></div>
+<div class="col" style="flex:1;"><img src="images/gate_open.png" alt="열린 대문 캡처" class="shot rise d2" style="width:100%; height:300px;"><p class="cap">열림</p></div>
+</div>
+<div class="list rise d3" style="gap:12px;">
+<div class="item"><p class="k">대문</p><p class="v">문짝이 경첩으로 도는지 단계별로 캡처해 확인</p></div>
+<div class="item"><p class="k">구출 엔딩</p><p class="v">첫 캡처에서 침실 컷이 테디를 가린 걸 AI가 먼저 찾아 깊이 정렬을 고침</p></div>
+<div class="item"><p class="k">격리 검증</p><p class="v">작업 중인 에디터와 따로 Unity 사본을 띄워 플레이 모드로 검증</p></div>
+</div>
+</section>
+
+<section id="numbers">
+<p class="eyebrow">AI 활용 ⑩ 숫자</p>
+<h2>4일 동안 쌓인 것</h2>
+<div class="cards">
+<div class="card rise"><p class="big">247</p><p class="body">커밋 (12/02 97개, 12/03 122개)</p></div>
+<div class="card rise d1"><p class="big">92</p><p class="body">C# 스크립트, 약 18,100줄</p></div>
+<div class="card rise d2"><p class="big">76</p><p class="body">노션 개발 테스크</p></div>
+<div class="card rise d3"><p class="big">90</p><p class="body">효과음 파일 + BGM 7곡</p></div>
+</div>
+<p class="small body">파일 변경은 훅이 자동으로 기록했고, 커밋마다 무엇을 만들었는지 남겼다. 이 기록이 AI 활용 내역서의 근거다.</p>
+</section>
+
+<section id="end" style="padding:0;">
+<img src="images/teddy.png" alt="총을 든 테디 일러스트" style="position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; opacity:0.4;" class="fade">
+<div style="position:absolute; left:128px; top:380px; width:1664px; display:flex; flex-direction:column; gap:24px; align-items:center;" class="rise d1">
+<p class="eyebrow center">이제 직접 보여 드리겠습니다</p>
+<h1 class="center">플레이 시연</h1>
+<p class="body center">감사합니다 · 나이트메어 테디</p>
+</div>
+</section>
+
+</body></html>

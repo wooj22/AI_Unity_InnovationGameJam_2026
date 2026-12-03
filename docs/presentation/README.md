@@ -1,6 +1,11 @@
 # 발표 자료 (슬라이드 원본)
 
-최종 제출(12-04)용 발표 자료. 원본은 claude.ai 아티팩트이고, 여기는 그 슬라이드 파일의 사본이다(2026-12-04 기준).
+최종 제출(12-04)용 발표 자료.
+
+- **발표·제출용 파일: `presentation.pdf`** (18장, 1920×1080). 브라우저로 보려면 `presentation.html` (그림은 `images/`)
+- 슬라이드를 고친 뒤 다시 만들기: 레포 루트에서 `bash docs/presentation/build.sh` (Edge로 PDF 출력)
+
+원본은 claude.ai 아티팩트이고, 아래 `slides/` 등은 그 사본이다(2026-12-04 기준).
 
 - 보기·편집·PDF/PPTX 내보내기: https://claude.ai/artifact/EbKvo55ZeQ66hWEZaRCQ4J
 - `deck.json`: 슬라이드 순서와 섹션, `deck.css`: 공용 스타일, `slides/<id>.html`: 슬라이드 한 장씩
