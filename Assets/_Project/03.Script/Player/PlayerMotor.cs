@@ -90,5 +90,11 @@ namespace NightmareTeddy.Player
         }
 
         public void Stop() => body.linearVelocity = recoilVelocity;
+
+        internal void StopImmediately()
+        {
+            recoilVelocity = Vector2.zero;
+            Stop();
+        }
     }
 }

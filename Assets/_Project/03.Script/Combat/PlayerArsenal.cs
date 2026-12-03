@@ -106,8 +106,10 @@ namespace NightmareTeddy.Combat
         private void OnDisable()
         {
             CheatMode.Changed -= OnCheatChanged;
-            bullets?.Clear();
+            ClearProjectiles();
         }
+
+        internal void ClearProjectiles() => bullets?.Clear();
 
         /// <summary>치트를 끄면 소지하지 않은 무기를 들고 있던 경우 AR로 돌아간다.</summary>
         private void OnCheatChanged()

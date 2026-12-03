@@ -104,7 +104,7 @@ namespace NightmareTeddy.Player
                 && (Machine.Current == States.Idle || Machine.Current == States.Move || Machine.Current == States.Fire);
             if (enteringRail) Machine.ChangeState(States.Rail);
 
-            bool canReload = Input.Enabled && !Health.IsDead && !Rail.Engaged;
+            bool canReload = Input.Enabled && !Input.MovementOnly && !Health.IsDead && !Rail.Engaged;
             if (!canReload) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
             int slot = Input.WeaponSlotPressed;
@@ -176,6 +176,14 @@ namespace NightmareTeddy.Player
             if (TryStartFire()) return;
             if (Input.Move.sqrMagnitude > 0.0001f) Machine.ChangeState(States.Move);
             else Machine.ChangeState(States.Idle);
+        }
+
+        internal void StopForRescue()
+        {
+            Machine.ChangeState(States.Idle);
+            Motor.StopImmediately();
+            Gun.Magazine.CancelReload();
+            Gun.ClearProjectiles();
         }
 
         /// <summary>총의 중심에서 커서를 향하는 바닥 좌표 단위 벡터.</summary>

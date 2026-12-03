@@ -139,6 +139,14 @@ namespace NightmareTeddy.UI
         public BossHealthBar BossBar { get; private set; }
         internal Font MenuFont => hudFont != null ? hudFont : fallbackFont;
 
+        internal IntroMonologue BeginRescueDialogue()
+        {
+            var dialogue = gameObject.AddComponent<IntroMonologue>();
+            dialogue.Setup(MenuFont, portrait, scaler);
+            enabled = false;
+            return dialogue;
+        }
+
         private void Awake()
         {
             room = GetComponent<RoomController>();

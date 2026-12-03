@@ -32,6 +32,7 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private string bossName = "악몽의 장난감 왕";
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private RoomController room;
+        [SerializeField] private BossRescue rescue;
         [SerializeField] private RoomHud hud;
         [SerializeField] private Transform[] summonPoints;
         [SerializeField, Min(0.1f)] private float railFootRadius = 0.8f;
@@ -578,9 +579,18 @@ namespace NightmareTeddy.Enemies
             OnDefeated?.Invoke();
 
             yield return new WaitForSecondsRealtime(clearDelay);
-            // 게임 클리어 → 타이틀 (엔딩 컷씬은 추가 예정, GameSession.VictoryScene에서 바꾼다).
-            GameSession.CompleteGame();
-            SceneFlow.Load(GameSession.VictoryScene, SceneFlow.FadeColor.White, endingFade);
+            if (player != null && player.IsDead)
+            {
+                deathRoutine = null;
+                yield break;
+            }
+            if (rescue != null && player != null && hud != null)
+                yield return rescue.Play(player.GetComponent<PlayerController>(), hud, endingFade);
+            else
+            {
+                GameSession.CompleteGame();
+                SceneFlow.Load(GameSession.TitleScene, SceneFlow.FadeColor.White, endingFade);
+            }
             deathRoutine = null;
         }
 

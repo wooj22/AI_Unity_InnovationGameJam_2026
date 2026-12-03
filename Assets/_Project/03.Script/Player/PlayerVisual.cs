@@ -115,7 +115,7 @@ namespace NightmareTeddy.Player
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
-                    spriteRenderer.enabled && !rolling && !rail.Engaged && state is not DeadState,
+                    spriteRenderer.enabled && !rolling && !rail.Engaged && !controller.Input.MovementOnly && state is not DeadState,
                     visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
         }
 
