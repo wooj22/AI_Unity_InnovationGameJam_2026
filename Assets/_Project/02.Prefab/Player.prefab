@@ -199,7 +199,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf2e5c2279494068853f4caeb41a9d2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerRailMode
-  driveDuration: 9
+  driveDuration: 4.5
   cooldown: 9
   runSpeedMultiplier: 1.15
   contactDamage: 2

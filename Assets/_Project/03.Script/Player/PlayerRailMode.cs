@@ -10,7 +10,7 @@ namespace NightmareTeddy.Player
     [RequireComponent(typeof(PlayerMotor), typeof(CircleCollider2D))]
     public sealed class PlayerRailMode : MonoBehaviour
     {
-        [SerializeField, Min(0.02f)] private float driveDuration = 9f;
+        [SerializeField, Min(0.02f)] private float driveDuration = 4.5f;
         [SerializeField, Min(0.01f)] private float cooldown = 9f;
         [SerializeField, Min(1f)] private float runSpeedMultiplier = 1.15f;
         [Header("일반 몬스터: 막히지 않고 통과하며 발동당 1회 베기")]
