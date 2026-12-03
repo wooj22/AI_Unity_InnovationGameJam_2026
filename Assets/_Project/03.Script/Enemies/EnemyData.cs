@@ -65,7 +65,10 @@ namespace NightmareTeddy.Enemies
         [Tooltip("RoomController가 이 프리팹을 만들고 Init(this)한다")]
         public Enemy prefab;
 
+        public enum ImpactMaterial { Generic, Wood, Spring, Cloth }
+
         [Header("표시")]
+        public ImpactMaterial impactMaterial;
         public Color tint = Color.white;
         public SpriteAnimationSet spriteSet;
     }

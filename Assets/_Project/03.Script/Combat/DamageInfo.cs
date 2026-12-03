@@ -15,13 +15,18 @@ namespace NightmareTeddy.Combat
         public readonly Vector2 KnockbackDirection;
         public readonly float KnockbackDistance;
         public readonly AttackKind Kind;
+        public readonly WeaponKind? Weapon;
+        public readonly Vector2? ImpactPoint;
 
-        public DamageInfo(int amount, Vector2 knockbackDirection, float knockbackDistance, AttackKind kind)
+        public DamageInfo(int amount, Vector2 knockbackDirection, float knockbackDistance, AttackKind kind,
+            WeaponKind? weapon = null, Vector2? impactPoint = null)
         {
             Amount = amount;
             KnockbackDirection = knockbackDirection;
             KnockbackDistance = knockbackDistance;
             Kind = kind;
+            Weapon = weapon;
+            ImpactPoint = impactPoint;
         }
 
         /// <summary>화면(월드) 좌표에서의 넉백 변위.</summary>

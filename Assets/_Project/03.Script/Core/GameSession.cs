@@ -65,8 +65,23 @@ namespace NightmareTeddy.Core
             RoomIndex = roomIndex;
         }
 
-        /// <summary>Stage 1~3·Boss는 모두 한 씬(Castle)에 이어져 있다. Castle은 항상 Stage 1부터 시작한다.</summary>
-        public static string RoomScene(int index) => index is >= 1 and <= 4 ? "Castle" : "Ending";
+        /// <summary>Stage 1~6·Boss는 모두 한 씬(Castle)에 이어져 있다. Castle은 항상 Stage 1부터 시작한다.</summary>
+        public static string RoomScene(int index) => index is >= 1 and <= 7 ? "Castle" : TitleScene;
+
+        public const string TitleScene = "Title";
+
+        /// <summary>
+        /// 보스를 처치한 뒤 갈 씬. 지금은 타이틀로 돌아가 게임 루프를 닫는다.
+        /// 엔딩 컷씬을 추가하면 여기만 그 씬 이름으로 바꾸고, 컷씬이 끝날 때 TitleScene을 부른다.
+        /// </summary>
+        public static string VictoryScene => TitleScene;
+
+        /// <summary>보스 처치(게임 클리어). 진행 기록을 비워, 타이틀에서 이어지는 값이 남지 않게 한다.</summary>
+        public static void CompleteGame()
+        {
+            NewGame();
+            Started = false;
+        }
 
         public static string CurrentRoomScene => RoomScene(RoomIndex);
     }

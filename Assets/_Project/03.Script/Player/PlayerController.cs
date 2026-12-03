@@ -28,6 +28,7 @@ namespace NightmareTeddy.Player
         public bool IsRunning => Input.SprintHeld && !IsReloading;
 
         private CombatEffects effects;
+        private StageCameraBounds framing;
 
         private void Awake()
         {
@@ -70,6 +71,7 @@ namespace NightmareTeddy.Player
 
         private void OnDisable()
         {
+            framing?.SetAim(Vector2.zero);
             if (Rail != null && Rail.Engaged) Machine.ChangeState(States.Idle);
         }
 
@@ -112,14 +114,40 @@ namespace NightmareTeddy.Player
             if (canReload && !dashing && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             if (!enteringRail) Machine.Current?.Tick(dt);
-            // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
-            var current = Machine.Current;
-            bool sliding = !Rail.Engaged && current != States.Dash && current != States.Hurt && current != States.Dead;
-            effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding);
+            UpdateAimCamera();
             Input.EndFrame();
         }
 
-        private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
+        private void UpdateAimCamera()
+        {
+            var camera = Camera.main;
+            var active = StageCameraBounds.ForCamera(camera, transform);
+            if (active != framing) framing?.SetAim(Vector2.zero);
+            framing = active;
+            if (framing == null) return;
+
+            bool shooting = Machine.Current == States.Fire
+                || (Machine.Current == States.Dash && States.Dash.AttackAim.HasValue);
+            if (shooting && WantsToFire && Input.Enabled && !Input.Scripted
+                && Input.TryGetAimPosition(out var cursor) && camera.pixelRect.Contains(cursor))
+            {
+                Vector2 origin = Gun.AimOrigin;
+                framing.SetAim(camera, cursor, new Vector3(origin.x, origin.y, transform.position.z));
+            }
+            else framing.SetAim(Vector2.zero);
+        }
+
+        private void FixedUpdate()
+        {
+            var current = Machine.Current;
+            Vector2 recoil = Motor.RecoilVelocity;
+            bool canSlide = current == States.Idle || current == States.Move || current == States.Fire;
+            effects?.TickRecoilScuffs(Motor.Position, canSlide ? recoil : Vector2.zero);
+            bool walking = (current == States.Move || current == States.Fire)
+                && Input.Move.sqrMagnitude > 0.0001f && recoil.sqrMagnitude < 2.25f;
+            effects?.TickFootprints(Motor.Position, walking);
+            current?.FixedTick(Time.fixedDeltaTime);
+        }
 
         /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 진행 중인 재장전은 취소된다.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
@@ -137,6 +165,9 @@ namespace NightmareTeddy.Player
             Machine.ChangeState(States.Fire);
             return true;
         }
+
+        internal void DashWake(Vector2 direction, bool shooting, bool landing) =>
+            effects?.DashWake(transform.position, direction, shooting, landing);
 
         public void ResumeMovement()
         {

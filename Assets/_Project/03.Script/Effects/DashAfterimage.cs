@@ -68,7 +68,7 @@ namespace NightmareTeddy.Effects
             renderer.flipX = source.flipX;
             renderer.flipY = source.flipY;
             renderer.sortingLayerID = source.sortingLayerID;
-            renderer.sortingOrder = source.sortingOrder - 1;
+            renderer.sortingOrder = ActorDepth.OrderAt(transform.position.y) - 1;
             renderer.enabled = true;
             ghost.Elapsed = 0f;
             SetProgress(ghost);

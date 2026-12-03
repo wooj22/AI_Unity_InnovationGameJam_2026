@@ -284,6 +284,10 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 02:24 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
 | 2026-12-03 02:58 | Claude Code (Write) | `docs/art-requests/stage1-floor-fix.md` |
 | 2026-12-03 03:03 | Claude Code (Edit) | `docs/art-requests/stage1-floor-fix.md` |
+| 2026-12-03 03:10 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-03 03:15 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 03:15 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 03:15 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
 | 2026-12-03 03:19 | Codex (Write/Edit) | 레일 모드 이동기 추가. Ctrl 입력, 7초 무한궤도 주행·접촉 피해·무적, 진입/복원 연출, 증강 카드와 HUD 쿨타임, 치트 연동, 플레이어 프리팹과 게임 사양 갱신. |
 | 2026-12-03 03:22 | Codex (Edit) | 클리어 보상에서 증강 카드 4장을 중복 없이 표시. 무기 피해·발사 간격·사거리, 이동 속도·대시 쿨타임·최대 체력 강화와 카드 UI, 게임 사양을 업데이트. |
 | 2026-12-03 03:24 | Codex (검증) | Unity 6000.6.11f1 Castle 헤드리스 플레이 테스트 통과. 증강 카드 잠금/습득, HUD, 변형 전환, 치트, 7초 주행, 다중 접촉 및 중복 방지, 무적, 사격·대시 제한, 쿨타임, 새 게임 초기화 확인. |
@@ -291,8 +295,49 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 03:39 | Codex (Write/Edit) | 보스 몸통 피해를 Contact 트리거에 연결하고 방 바닥 무작위 구덩이 동시 소환, 몬스터 상승 연출, 연기 순간이동과 충돌·피격 차단을 구현. |
 | 2026-12-03 03:45 | Codex (검증) | Unity 6000.6.11f1에서 Castle 4단계와 Room4_Boss 플레이 검증 통과. 몸통 피해 2, 3마리 동시 소환, 등장 완료 시 물리 복원, 연기 중 충돌·피격 차단, 다른 방향으로 이동 후 피격 복원을 확인하고 구덩이와 연기 렌더링을 확인. |
 | 2026-12-03 04:02 | Codex (Write/Edit/검증) | 기존 타이틀 로고와 성 입구 아트로 Title 씬 제작. 시작·종료 UI, 마우스·키보드 선택, 새 게임과 Castle 진입, 빌드 첫 씬 등록 및 Castle 재생성 시 씬 목록 보존. Unity 6000.6.11f1에서 화면 렌더링과 UI 이벤트, 빌드 순서를 확인. |
+| 2026-12-03 04:15 | Codex (Write/Edit/검증) | 타이틀에서 게임 시작 시 성 입구의 기존 문짝을 양쪽 경첩으로 돌려 열고 잠시 보여 준 뒤 Stage 1로 페이드하도록 연결. Unity 렌더링과 타이틀에서 진입한 Stage 1의 대문 열림 경로를 확인. |
 | 2026-12-03 04:35 | Codex·ImageGen (Write/Edit) | 내장 이미지 생성으로 정면에서 장난감 총을 든 곰인형과 어두운 태엽 성을 16:9 픽셀 아트로 제작. 타이틀 중앙 메뉴, 방향키·Space 선택, 볼륨·화면 모드, ESC 일시 정지 패널을 연결.<br>생성 프롬프트: Use case: stylized-concept. Asset type: background for the title screen of the original indie game Nightmare Teddy. Create a full-bleed 16:9 landscape pixel-art illustration. One worn caramel-brown patchwork plush teddy bear, seen from directly in front, grips a clearly readable fictional chunky toy rifle with both plush paws, held horizontally across its chest at a low-ready angle. Frame the bear's face and torso large enough to dominate the whole frame, looking straight forward, rounded ears visible, tan muzzle, simple black button eyes and stitched patches. No people. Behind it is a very dark gothic clockwork toy castle with a few dim amber lights. Style: richly detailed hand-pixelled dark-fantasy game key art, visible crisp pixel clusters, deep purple and charcoal shadows, amber rim lighting. Face near the upper center; set the muzzle and hands into shadow enough that separately overlaid UI can be legible. No text, logos, lettering, watermark, borders, blood, or UI. Render the environment to the very edges. |
 | 2026-12-03 04:39 | Codex (검증) | NIGHTMENU 검증 통과. Unity 6000.6.11f1에서 전체 화면 타이틀 렌더링, 방향키와 Space 입력, 볼륨 저장, 새 게임 진입, Esc 시간·오디오 정지, Space로 대시 없이 재개 및 타이틀 복귀를 확인. |
 | 2026-12-03 04:47 | Codex (검증) | 재장전 대시와 일반 몬스터 피격 밀림 검증 통과. Unity 6000.6.11f1에서 대시가 재장전을 취소하고 빈 탄창은 대시 종료 후 자동 재장전하는지, 일반 몬스터의 한 발 피격 속도 4와 중첩 상한 7을 확인. |
-| 2026-12-02 20:26 | Codex 아트 어시스트 | Stage1.png 병정 테마 배경 갱신: 1040×854 투명 PNG, 32×16 바닥, PPU 32·Point·중앙 피벗·배치 Y 유지, 기존 .meta GUID 보존. Unity 재임포트·씬 시각 검증은 미실행 |
-| 2026-12-02 20:33 | Codex 아트 어시스트 | Stage1.png 내부 병정·수납 상자·북·무기 소품을 48×48 플레이어 스프라이트 기준으로 확대. 캔버스 1040×854, 바닥 32×16, 투명도, 임포트 설정, 기존 GUID 유지. Unity 재임포트·씬 시각 검증은 미실행 |
+| 2026-12-03 04:58 | Codex (Write/Edit/검증) | 기존 장난감 왕을 기준으로 8방향 걷기·소환 64프레임을 생성하고 Unity 스프라이트 세트를 연결. 보스 처치 시 카메라 집중, 슬로모션, 붕괴, 연기·파편·충격파, 왕관 낙하와 기존 사망 효과음을 추가. Castle 보스전에서 방향별 표시와 처치 시퀀스, 카메라·시간 복원, OnDefeated 1회 호출을 검증. |
+| 2026-12-03 05:09 | Codex (검토·제안) | woo 작업 트리의 사격·피격·대시·레일·보스·카메라 연출을 코드로 검토하고, 기존 효과를 활용한 전투 폴리시 후보와 적용 우선순위를 제안. |
+| 2026-12-03 05:13 | Codex (Write/Edit/검증) | 보스 발밑 원형에 레일 주행 전용 충돌을 추가하고 지속 충돌마다 평균 0.05초 간격 피해·플레이어 반동·불꽃을 적용. 플레이어와 장착 부품, 보스·일반 몬스터를 발 Y값으로 정렬. Unity 실험에서 연속 피해와 통과 방지, 연기 중 판정 해제 및 겹친 픽셀의 앞뒤 전환을 확인. |
+| 2026-12-03 05:13 | Codex (Write/Edit) | 타이틀 로고를 중앙 쪽으로 이동하고 35% 확대. 메인·설정 메뉴의 순차 등장, 선택 발광, 배경 불씨를 추가하고, 곰인형 원본을 스프라이트로 사용해 얼굴과 몸이 움직이는 12fps 반복 포즈를 구현. Unity 6000.6.11f1의 프로젝트 컴파일러로 런타임 C# 컴파일 확인. |
+| 2026-12-03 05:15 | Codex (Edit) | Castle 일반 스테이지를 병정·깜짝 상자·인형 방 두 개씩 총 6개로 배치하고 보스 방으로 연결. 같은 테마의 배경과 웨이브를 재사용하고, 매 클리어 보상에 미소지 무기 카드를 중복 없이 1~2장 표시하도록 변경. |
+| 2026-12-03 05:19 | Codex (검증) | Unity 6000.6.11f1 격리 프로젝트에서 Castle 생성 및 컴파일, 각 방의 2웨이브와 클리어 보상 6회, 대문 6개 통과 및 보스 HUD 진입 확인. 소지 무기 1~4종과 레일 모드 습득 여부의 조합별로 카드 100세트를 뽑아 무기 수, 실제 미소지 슬롯, 중복 방지, 레일 카드 조건 검증. |
+| 2026-12-03 05:20 | Codex (Edit) | 전투 연출 우선순위 4종 적용. 바주카 비행 연기와 3단 폭발, 레일 이동 거리 기반 궤도와 먼지, 보스 2페이즈 보라색 충격파·팔레트, 벽 탄흔과 병정·상자·인형 재질별 파편을 연결. |
+| 2026-12-03 05:22 | Codex (검증) | Unity 6000.6.11f1 헤드리스 타이틀 플레이 테스트 통과. 확대된 로고 위치, 곰 스프라이트의 프레임 이동과 4초 루프, 버튼 등장·선택 발광, 설정 진입 및 메뉴 복귀 후 선택 복원을 확인. |
+| 2026-12-03 05:25 | Codex (검증) | Unity 6000.6.11f1 보스 방 헤드리스 플레이 검증 통과. 레일 정지 시 자국 없음과 평행 궤도, 재질 6종 설정과 3종 파편, 벽 탄흔, 보스 페이즈 전환 1회, 폭발 섬광·충격파·연기 순서와 파티클 정리 확인. |
+| 2026-12-03 05:26 | Codex (렌더링 검증) | Unity Direct3D 11 보스 방에서 바주카 충격파·연기와 레일의 평행 자국을 캡처해 확인. 어두운 바닥에서 궤도 자국 대비를 높인 뒤 렌더링과 플레이 검증을 다시 통과. |
+| 2026-12-03 08:58 | Codex (Edit) | 조준 방향 카메라와 방 경계·복귀, 무기 4종 총구와 반동, 탄피·예광탄·산탄 집중, 구르기/장전/잔탄·피격 연출, 보스와 클리어 연출, 바닥 굴절·피격 가장자리 셰이더를 추가. |
+| 2026-12-03 08:59 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 08:59 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 08:59 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:02 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11 플레이 검증 통과. Input System 사격·해제와 카메라 이동·복귀·방 경계, 무기별 반동·섬광, 대시·장전, 명중 가장자리·바닥 굴절 실제 렌더, 저체력 해제, 보스 소환·순간이동 예고, 마지막 적 클리어 파동과 카메라 확인. |
+| 2026-12-03 09:04 | Codex (Edit/검증) | 탄창 HUD에 0.1초 단위 장전 잔여 시간과 막대 추가. Castle 대문 메시 전용 셰이더와 텍스처 수명 관리, 대문을 먼저 비추도록 연출 중 카메라 추적 감쇠 해제. Unity 6000.6.11f1 Direct3D 11에서 수동·자동 장전, 일시 정지·대시·무기 교체·완료와 타이틀 시작 후 Stage 1~6의 웨이브·증강 선택·대문 렌더링·통과 및 보스 방 HUD 진입을 검증. |
+| 2026-12-03 09:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 09:06 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:06 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:06 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:12 | Codex (검토·제안) | 전투 연출 변경을 92034c7로 커밋하고, 장난감 소재별 파열·처치 파편과 고어 셰이더 후보를 제안. |
+| 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
+| 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/StageCameraBounds.cs` |
+| 2026-12-03 09:22 | Codex (Edit) | 소재·무기별 피격 파열과 처치 파편, 파열·피웅덩이 셰이더, 보스 균열·솜·최종 파열, 양쪽 독립 레일 혈흔 전이와 거리 기반 감쇠를 구현. |
+| 2026-12-03 09:26 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11 보스 방에서 소재별 파편, 무기 네 종류의 파열 프로필, 피웅덩이 변화, 보스 균열·처치, 레일 실제 주행의 한쪽 혈흔 전이와 거리 감쇠를 확인. 파열·혈흔·레일·보스 프레임을 캡처해 읽히는지 확인. |
+| 2026-12-03 | Codex (Edit) | Stage 2~6의 첫 웨이브 소환을 지역 이름 배너 종료 3초 뒤에서 1초 뒤로 조정하고 게임 사양에 반영. |
+| 2026-12-03 | Codex (코드 검토) | 기본 플레이어 체력과 피격 무적 시간, Castle의 스테이지별 적 및 보스의 접촉 피해량을 코드·에셋에서 확인. |
+| 2026-12-03 | Codex (Edit) | 튼튼한 솜 카드에 최대 체력 증가와 즉시 회복을 표시하고 효과량을 병정과의 충돌 한 번으로 설명. |
+| 2026-12-03 09:38 | Codex (Edit) | 마지막 적 클리어 파동을 처치 순간 9% 속도의 슬로모션·카메라 집중·확대된 파열로 교체. 물리 이동 거리에 따라 좌우 발자국을 번갈아 찍고 페이드하는 효과 추가. |
+| 2026-12-03 | Codex (Edit) | 튼튼한 솜 선택 시 증가한 최대 체력까지 즉시 회복하도록 변경하고 카드 설명과 게임 사양을 갱신. |
+| 2026-12-03 09:42 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-03 09:44 | Codex (Edit) | 플레이어 발자국 유지 시간을 2.8초에서 1.4초로 변경하고, 혈흔 위를 디딘 발의 자국만 붉게 남으며 깨끗한 바닥에서 점차 옅어지도록 연결. |
+| 2026-12-03 09:44 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11에서 물리 이동과 발자국 번갈아 찍기, 정지·위치 이동 시 미생성, 1.4초 페이드, 발별 핏색 전이와 감쇠를 확인. 이전 웨이브 및 최종 웨이브의 남은 스폰에는 슬로모션이 없고, 방의 마지막 처치에만 파열·9% 속도·정상 복구가 이어짐을 검증. |
+| 2026-12-03 | Codex (문서 정리) | woo의 코드·씬·프리팹·에셋을 대조해 README, 작업 안내, 건슈팅 사양, 전환 설계·구현 계획과 아트 문서를 갱신. |
+| 2026-12-03 | Codex (Edit) | 샷건 사거리를 6에서 12로 늘리고 플레이어 반동·카메라 흔들림·줌아웃을 강화. 샷건과 바주카의 반동 먼지를 총구 화염·연기로 옮기고, 실제로 밀린 경로에 두 발의 바닥 쓸림 자국을 추가. |
+| 2026-12-03 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11 Play Mode에서 플레이어 프리팹으로 산탄 8발의 바닥 사거리 12, 샷건 반동·카메라 수치, 양 무기의 총구 화염·연기 파티클, 실제 이동 경로의 바닥 자국과 시간 경과 후 소멸, 변위 0일 때 미생성을 확인. |

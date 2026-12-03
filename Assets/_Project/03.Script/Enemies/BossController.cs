@@ -43,6 +43,7 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private RoomHud hud;
         [SerializeField] private Transform[] summonPoints;
         [SerializeField] private SummonRound[] rounds;
+        [SerializeField, Min(0.1f)] private float railFootRadius = 0.8f;
 
         [Header("타이밍 (문서 07 §7-2·7-3)")]
         [SerializeField] private float introTime = 1.5f;
@@ -74,6 +75,8 @@ namespace NightmareTeddy.Enemies
         [Header("처치 (§7-5)")]
         [SerializeField] private float deathSlowScale = 0.3f;
         [SerializeField] private float deathSlowTime = 1.5f;
+        [SerializeField, Min(0.1f)] private float deathDuration = 2.6f;
+        [SerializeField] private AudioClip deathSound;
         [SerializeField] private float clearDelay = 2f;
         [SerializeField] private float endingFade = 1f;
 
@@ -81,6 +84,9 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private Color baseColor = new Color(0.85f, 0.85f, 0.85f, 1f);
         [SerializeField] private float hitFlashTime = 0.08f;
         [SerializeField] private float phaseFlashTime = 0.3f;
+        [SerializeField] private Color phase2Color = new Color(0.8f, 0.72f, 1f, 1f);
+        [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
+        [SerializeField, Min(0.05f)] private float phaseSeepInterval = 0.24f;
 
         public State Current { get; private set; } = State.Waiting;
         public float Health { get; private set; }
@@ -100,12 +106,22 @@ namespace NightmareTeddy.Enemies
         private readonly List<Vector2> summonPositions = new List<Vector2>();
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
+        private CircleCollider2D railFeet;
+        private bool railBlocking;
         private DropShadow shadow;
         private BossArena arena;
         private BossPatternEffects.Smoke smoke;
+        private BossDefeatEffects deathEffects;
+        private Coroutine deathRoutine;
+        private float timeScaleBeforeDeath;
+        private bool ownsSlowMotion;
         private PlayerHealth player;
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
+        private bool introFramed, destinationMarked;
+        private SpriteRenderer crackOverlay;
+        private MaterialPropertyBlock crackProperties;
+        private float phaseCrackOpenedAt, seepAt;
         private Vector2 teleportOrigin, teleportDestination;
         private Color flashColor;
         private Vector2 moveDir;
@@ -114,11 +130,26 @@ namespace NightmareTeddy.Enemies
         private float Speed => InPhase2 ? phase2Speed : data.moveSpeed;
         private float Interval => InPhase2 ? phase2Interval : summonInterval;
         private bool ContactActive => Current == State.Chase || Current == State.Summon;
+        internal CircleCollider2D RailFeet => railFeet;
+        internal Vector2 RailFootCenter => body.position;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            }
+            var feet = new GameObject("Boss rail feet") { layer = LayerMask.NameToLayer("BossRailFeet") };
+            feet.transform.SetParent(transform, false);
+            railFeet = feet.AddComponent<CircleCollider2D>();
+            railFeet.radius = railFootRadius;
+            railFeet.includeLayers = LayerMask.GetMask("Player");
+            railFeet.excludeLayers = ~railFeet.includeLayers.value;
+            railFeet.layerOverridePriority = 10;
+            railFeet.enabled = false;
             shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -140,7 +171,13 @@ namespace NightmareTeddy.Enemies
 
         private void OnDisable()
         {
+            if (crackOverlay != null) crackOverlay.enabled = false;
             if (smoke != null) FinishTeleport();
+            if (deathRoutine != null) StopCoroutine(deathRoutine);
+            deathRoutine = null;
+            deathEffects?.Finish(false);
+            deathEffects = null;
+            RestoreDeathTimeScale();
         }
 
         /// <summary>보스 HUD는 RoomHud가 Start에서 만들므로 인트로 시점에 묶는다.</summary>
@@ -170,15 +207,52 @@ namespace NightmareTeddy.Enemies
             if (walls != null) arena = new BossArena(walls);
             BindHud();
             SetState(State.Intro);
+            if (player != null) FaceMovement((Vector2)player.transform.position - body.position);
             OnIntroStart?.Invoke(bossName);
             OnHealthChanged?.Invoke(Health, MaxHealth);
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
+        private void LateUpdate()
+        {
+            if (spriteRenderer != null) spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            if (!InPhase2 || Current is State.Dying or State.Dead) return;
+            float opening = Mathf.Clamp01((Time.time - phaseCrackOpenedAt) / 0.42f);
+            float pulse = 0.22f + 0.70f * Mathf.Pow(0.5f + 0.5f * Mathf.Sin(Time.time * 12f), 2f);
+            DrawCrack(opening * 0.36f, pulse);
+            if (effects == null || spriteRenderer == null || Current != State.Chase ||
+                body.linearVelocity.sqrMagnitude < 0.1f || Time.time < seepAt) return;
+            seepAt = Time.time + phaseSeepInterval;
+            effects.BossSeep(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.center.y), body.position);
+        }
+
+        private void DrawCrack(float length, float pulse)
+        {
+            if (spriteRenderer == null || spriteRenderer.sprite == null) return;
+            if (crackOverlay == null)
+            {
+                var material = Resources.Load<Material>("CombatGore");
+                if (material == null) return;
+                crackOverlay = new GameObject("Boss exposed seam").AddComponent<SpriteRenderer>();
+                crackOverlay.transform.SetParent(spriteRenderer.transform, false);
+                crackOverlay.sharedMaterial = material;
+                crackProperties = new MaterialPropertyBlock();
+            }
+            crackOverlay.enabled = spriteRenderer.enabled && spriteRenderer.color.a > 0.01f;
+            crackOverlay.sprite = spriteRenderer.sprite;
+            crackOverlay.flipX = spriteRenderer.flipX;
+            crackOverlay.flipY = spriteRenderer.flipY;
+            crackOverlay.sortingLayerID = spriteRenderer.sortingLayerID;
+            crackOverlay.sortingOrder = spriteRenderer.sortingOrder + 1;
+            crackOverlay.color = new Color(1f, 1f, 1f, spriteRenderer.color.a);
+            GoreSurface.Draw(crackOverlay, crackProperties, GoreVisual.BossCrack, length, default, pulse: pulse);
+        }
+
         /// <summary>테스트에서 직접 부를 수 있게 분리.</summary>
         public void Step(float dt)
         {
+            if (Current is State.Dying or State.Dead) return;
             stateTime += dt;
             UpdateVisual(dt);
 
@@ -187,6 +261,13 @@ namespace NightmareTeddy.Enemies
             {
                 case State.Intro:
                     body.linearVelocity = Vector2.zero;
+                    if (!introFramed && playerAlive && StageCameraBounds.ForCamera(Camera.main, player.transform) is { } framing)
+                    {
+                        introFramed = true;
+                        Vector2 frameCenter = Vector2.Lerp(player.transform.position, body.position, 0.5f) + Vector2.up * 0.65f;
+                        framing.Focus(frameCenter, Mathf.Max(0.15f, introTime - stateTime), 1f);
+                        CameraZoomPunch.Play(0.09f, Mathf.Max(0.15f, introTime - stateTime));
+                    }
                     if (stateTime >= introTime)
                     {
                         summonLeft = firstSummonDelay;
@@ -203,7 +284,7 @@ namespace NightmareTeddy.Enemies
                         repathLeft += repathInterval;
                         Vector2 toPlayer = (Vector2)player.transform.position - body.position;
                         moveDir = Direction8.SnapWorld(toPlayer);
-                        Facing = Direction8.ToFacing(moveDir, Facing);
+                        FaceMovement(moveDir);
                     }
                     body.linearVelocity = moveDir * Speed;
 
@@ -244,7 +325,14 @@ namespace NightmareTeddy.Enemies
             Current = next;
             stateTime = 0f;
             animTime = 0f;
+            railFeet.enabled = railBlocking && ContactActive;
             // TODO D-11: Summon 진입 시 sfx_boss_summon
+        }
+
+        internal void SetRailBlocking(bool value)
+        {
+            railBlocking = value;
+            railFeet.enabled = railBlocking && ContactActive;
         }
 
         private void SummonRoundNow()
@@ -264,7 +352,7 @@ namespace NightmareTeddy.Enemies
                 {
                     if (!arena.TryFind(playerPos, summonPlayerClearance, centerOffset, radius, default, 0f,
                             summonPositions, summonPoints, out Vector2 point)) break;
-                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime);
+                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime, InPhase2);
                     if (enemy == null) continue;
                     summonPositions.Add(point);
                     minions.Add(enemy);
@@ -281,7 +369,8 @@ namespace NightmareTeddy.Enemies
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
             shadow.Hidden = true;
-            smoke = new BossPatternEffects.Smoke(transform);
+            smoke = new BossPatternEffects.Smoke(transform, InPhase2);
+            destinationMarked = false;
             SetState(State.Teleport);
             UpdateTeleport(0f);
         }
@@ -312,8 +401,12 @@ namespace NightmareTeddy.Enemies
             if (elapsed < teleportTravelTime)
             {
                 // The destination can become occupied during dissolve. Recheck before the smoke departs.
-                if (elapsed <= dt && !arena.HasClearance(teleportDestination, bodyCollider.offset, bodyCollider.radius)
-                    && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
+                if (!destinationMarked)
+                {
+                    if (elapsed <= dt && !arena.HasClearance(teleportDestination, bodyCollider.offset, bodyCollider.radius)
+                        && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
+                    MarkTeleportDestination(teleportTravelTime + teleportReformTime * 0.35f);
+                }
                 float t = elapsed / teleportTravelTime;
                 Vector2 center = Vector2.Lerp(teleportOrigin, teleportDestination, Mathf.SmoothStep(0f, 1f, t));
                 SetVisualAlpha(0f);
@@ -321,12 +414,13 @@ namespace NightmareTeddy.Enemies
                 return;
             }
 
+            if (!destinationMarked) MarkTeleportDestination(teleportReformTime);
             float reform = Mathf.Clamp01((elapsed - teleportTravelTime) / teleportReformTime);
             if (body.position != teleportDestination)
             {
                 transform.position = new Vector3(teleportDestination.x, teleportDestination.y, transform.position.z);
                 body.position = teleportDestination;
-                Facing = Direction8.ToFacing((Vector2)player.transform.position - teleportDestination, Facing);
+                FaceMovement((Vector2)player.transform.position - teleportDestination);
                 UpdateVisual(0f);
             }
             float grow = Mathf.SmoothStep(0f, 1f, reform / 0.65f);
@@ -334,6 +428,12 @@ namespace NightmareTeddy.Enemies
             SetVisualAlpha(fade);
             smoke.Draw(teleportDestination + height, 0.12f + 1.4f * grow, 0.55f + 1.05f * grow, 1f - fade, 2.2f + reform);
             if (reform >= 1f) FinishTeleport();
+        }
+
+        private void MarkTeleportDestination(float seconds)
+        {
+            destinationMarked = true;
+            effects?.BossTeleportWarning(teleportDestination, bodyCollider.radius * 1.65f, seconds);
         }
 
         private void FinishTeleport()
@@ -350,7 +450,7 @@ namespace NightmareTeddy.Enemies
         private void SetVisualAlpha(float fraction)
         {
             if (spriteRenderer == null) return;
-            Color color = baseColor;
+            Color color = InPhase2 ? phase2Color : baseColor;
             color.a *= fraction;
             spriteRenderer.color = color;
         }
@@ -368,28 +468,37 @@ namespace NightmareTeddy.Enemies
         {
             if (!ContactActive) return;
             Health = Mathf.Max(0f, Health - info.Amount);
-            Flash(Color.white, hitFlashTime);
+            bool railHit = info.Kind == AttackKind.Rail;
+            Flash(railHit ? new Color32(154, 242, 221, 255) : Color.white, railHit ? 0.035f : hitFlashTime);
             OnHealthChanged?.Invoke(Health, MaxHealth);
 
             Vector2 dir = Direction8.ToScreen(info.KnockbackDirection).normalized;
-            effects?.Hit(transform.position, dir, false);
-
-            if (Health <= 0f) { StartCoroutine(Die()); return; }
+            if (Health <= 0f)
+            {
+                deathRoutine = StartCoroutine(Die(dir));
+                return;
+            }
+            if (!railHit) effects?.Hit(transform.position, dir, false);
 
             if (!InPhase2 && Health <= MaxHealth * phase2Ratio)
             {
                 InPhase2 = true;
+                phaseCrackOpenedAt = Time.time;
+                seepAt = Time.time + 0.15f;
                 if (summonLeft > phase2Interval) summonLeft = phase2Interval;
-                Flash(new Color(1f, 0.35f, 0.35f, 1f), phaseFlashTime);
-                effects?.Hit(transform.position, Vector2.up, true); // 강한 흔들림 (Kill 우선순위)
+                Flash(new Color(0.92f, 0.73f, 1f, 1f), phaseFlashTime);
+                effects?.BossPhaseImpact(body.position, phase2WaveRadius);
+                if (spriteRenderer != null)
+                    effects?.BossCrownFlash(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y - 0.26f));
                 OnPhase2?.Invoke();
             }
         }
 
-        private IEnumerator Die()
+        private IEnumerator Die(Vector2 hitDirection)
         {
             SetState(State.Dying);
             body.linearVelocity = Vector2.zero;
+            body.simulated = false;
             if (player != null)
             {
                 player.GrantInvulnerability(999f);
@@ -397,8 +506,10 @@ namespace NightmareTeddy.Enemies
                 if (input != null) input.SetEnabled(false);
             }
 
-            Flash(Color.white, 0.2f);
+            timeScaleBeforeDeath = Time.timeScale;
+            ownsSlowMotion = true;
             Time.timeScale = deathSlowScale;
+            if (spriteRenderer != null) deathEffects = new BossDefeatEffects(transform, spriteRenderer, hitDirection);
 
             // 살아 있는 부하 동시 처치 (드랍 없음)
             PruneMinions();
@@ -410,20 +521,52 @@ namespace NightmareTeddy.Enemies
                 m.TakeDamage(new DamageInfo(99999, Vector2.zero, 0f, AttackKind.Bullet));
             }
 
-            yield return new WaitForSecondsRealtime(deathSlowTime);
-            Time.timeScale = 1f;
-
-            effects?.Death(transform.position, true); // 큰 폭발 (플레이어 규모 분출)
-            effects?.Hit(transform.position, Vector2.up, true);
-            // TODO D-10/D-11: 왕관 스프라이트 떨굼, sfx_boss_die
+            float duration = Mathf.Max(0.1f, deathDuration);
+            bool burst = false;
+            double started = Time.unscaledTimeAsDouble;
+            while (true)
+            {
+                float elapsed = (float)(Time.unscaledTimeAsDouble - started);
+                float progress = Mathf.Clamp01(elapsed / duration);
+                if (elapsed >= deathSlowTime) RestoreDeathTimeScale();
+                deathEffects?.Draw(progress);
+                if (progress < BossDefeatEffects.BurstAt)
+                {
+                    float open = progress / BossDefeatEffects.BurstAt;
+                    DrawCrack(Mathf.Lerp(0.28f, 1f, open), (0.52f + Mathf.Sin(progress * 65f) * 0.4f) * (1f - open * 0.86f));
+                }
+                if (!burst && progress >= BossDefeatEffects.BurstAt)
+                {
+                    burst = true;
+                    shadow.Hidden = true;
+                    if (crackOverlay != null) crackOverlay.enabled = false;
+                    effects?.BossGoreBurst(body.position, hitDirection);
+                    effects?.BossDefeatImpact();
+                    if (deathSound != null) gameObject.AddComponent<AudioSource>().PlayOneShot(deathSound);
+                }
+                if (progress >= 1f) break;
+                yield return null;
+            }
+            RestoreDeathTimeScale();
+            deathEffects?.Finish(true);
+            deathEffects = null;
             if (spriteRenderer != null) spriteRenderer.enabled = false;
             foreach (var c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
             Current = State.Dead;
             OnDefeated?.Invoke();
 
             yield return new WaitForSecondsRealtime(clearDelay);
-            // 종료 화면은 기획 중 (CLAUDE.md). Ending 씬이 빌드에 없으면 SceneFlow가 경고만 한다.
-            SceneFlow.Load(GameSession.RoomScene(5), SceneFlow.FadeColor.White, endingFade);
+            // 게임 클리어 → 타이틀 (엔딩 컷씬은 추가 예정, GameSession.VictoryScene에서 바꾼다).
+            GameSession.CompleteGame();
+            SceneFlow.Load(GameSession.VictoryScene, SceneFlow.FadeColor.White, endingFade);
+            deathRoutine = null;
+        }
+
+        private void RestoreDeathTimeScale()
+        {
+            if (!ownsSlowMotion) return;
+            Time.timeScale = timeScaleBeforeDeath;
+            ownsSlowMotion = false;
         }
 
         internal void TryContact(PlayerHealth health)
@@ -432,7 +575,14 @@ namespace NightmareTeddy.Enemies
             health.TakeDamage(data.contactDamage, transform.position);
         }
 
-        // ---- 표시: Anim_Boss (walk / summon / dead), SE·NE + 반전 ----
+        // ---- 표시: Anim_Boss (walk / summon) ----
+        private void FaceMovement(Vector2 direction)
+        {
+            Facing = data != null && data.spriteSet != null && data.spriteSet.EightDirectional
+                ? Direction8.FromWorld(direction, Facing)
+                : Direction8.ToFacing(direction, Facing);
+        }
+
         private void Flash(Color color, float time)
         {
             flashColor = color;
@@ -444,14 +594,19 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             animTime += dt;
             if (flashLeft > 0f) flashLeft -= dt;
-            if (Current != State.Teleport) spriteRenderer.color = flashLeft > 0f ? flashColor : baseColor;
+            if (Current != State.Teleport)
+            {
+                Color phaseColor = InPhase2 ? phase2Color : baseColor;
+                spriteRenderer.color = flashLeft > 0f ? flashColor : phaseColor;
+            }
 
             var set = data != null ? data.spriteSet : null;
             if (set == null) return;
-            string clipName = Current == State.Summon ? "summon" : Current is State.Dying or State.Dead ? "dead" : "walk";
+            string clipName = Current == State.Summon ? "summon" : "walk";
             var clip = set.Find(clipName);
             if (clip == null) return;
-            Dir8 dir = Direction8.ToSpriteDir(Facing, out bool flip);
+            bool flip = false;
+            Dir8 dir = set.EightDirectional ? Facing : Direction8.ToSpriteDir(Facing, out flip);
             var frames = clip.Frames(dir);
             if (frames == null || frames.Length == 0) return;
             bool moving = Current == State.Chase && body.linearVelocity.sqrMagnitude > 0.001f;

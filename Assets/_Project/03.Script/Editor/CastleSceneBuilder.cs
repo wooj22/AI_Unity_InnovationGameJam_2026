@@ -11,15 +11,21 @@ using UnityEngine.SceneManagement;
 namespace NightmareTeddy.Editor
 {
     /// <summary>
-    /// 방 씬 4개(Room1~4)를 Castle 씬 하나로 잇는다. Room1을 복사해 플레이어·카메라를 쓰고,
+    /// 일반 방 씬을 두 번씩 배치한 뒤 보스 방을 Castle 씬 하나에 잇는다. Room1의 플레이어·카메라를 쓰고,
     /// 각 방의 그림·벽·문·RoomController를 Stage 루트로 묶어, 앞 방 문(북동쪽 벽)과 다음 방 남서쪽 가장자리
-    /// 가운데가 맞닿게 놓는다. Stage 2~4 루트와 모든 RoomController 오브젝트는 꺼 둔다(StageSequence가 켠다).
+    /// 가운데가 맞닿게 놓는다. Stage 2~7 루트와 모든 RoomController 오브젝트는 꺼 둔다(StageSequence가 켠다).
     /// </summary>
     public static class CastleSceneBuilder
     {
         private const string SceneDir = "Assets/_Project/01.Scene/";
         private const string CastlePath = SceneDir + "Castle.unity";
-        private static readonly string[] Rooms = { "Room1_Entrance", "Room2_Hall", "Room3_Tower", "Room4_Boss" };
+        private static readonly string[] Rooms =
+        {
+            "Room1_Entrance", "Room1_Entrance",
+            "Room2_Hall", "Room2_Hall",
+            "Room3_Tower", "Room3_Tower",
+            "Room4_Boss"
+        };
         private static readonly string[] Shared = { "Main Camera", "Player", "CM Follow" };
 
         [MenuItem("NightmareTeddy/Build Castle Scene")]
@@ -27,8 +33,9 @@ namespace NightmareTeddy.Editor
         {
             var buildScenes = EditorBuildSettings.scenes;
             int castleIndex = Array.FindIndex(buildScenes, scene => scene.path == CastlePath);
-            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(CastlePath) != null) AssetDatabase.DeleteAsset(CastlePath);
-            AssetDatabase.CopyAsset(SceneDir + Rooms[0] + ".unity", CastlePath);
+            var firstRoom = EditorSceneManager.OpenScene(SceneDir + Rooms[0] + ".unity", OpenSceneMode.Single);
+            if (!EditorSceneManager.SaveScene(firstRoom, CastlePath, saveAsCopy: true))
+                throw new InvalidOperationException("Castle 씬을 저장할 수 없습니다.");
             var castle = EditorSceneManager.OpenScene(CastlePath, OpenSceneMode.Single);
 
             var player = GameObject.Find("Player").GetComponent<PlayerHealth>();
@@ -52,16 +59,22 @@ namespace NightmareTeddy.Editor
                 if (i < Rooms.Length - 1) exit = DoorPoint(root);
             }
 
-            foreach (var stage in stages)
+            for (int i = 0; i < stages.Length; i++)
             {
+                var stage = stages[i];
                 var controller = stage.GetComponentInChildren<RoomController>(true);
-                SetReference(controller, "player", player);
+                var room = new SerializedObject(controller);
+                string name = controller.RoomName;
+                room.FindProperty("roomName").stringValue = $"{i + 1}. {name.Substring(name.IndexOf('.') + 1).TrimStart()}";
+                room.FindProperty("roomIndex").intValue = i + 1;
+                room.FindProperty("player").objectReferenceValue = player;
+                room.ApplyModifiedPropertiesWithoutUndo();
                 foreach (var boss in stage.GetComponentsInChildren<BossController>(true))
                 {
                     SetReference(boss, "room", controller);
                 }
                 controller.gameObject.SetActive(false);
-                stage.SetActive(stage == stages[0]);
+                stage.SetActive(i == 0);
             }
 
             var bounds = follow.GetComponent<StageCameraBounds>();

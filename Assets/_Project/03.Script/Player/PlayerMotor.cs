@@ -40,6 +40,7 @@ namespace NightmareTeddy.Player
         public float MovementBonusPerPick => movementBonusPerPick;
         public float DashCooldownScalePerPick => dashCooldownScalePerPick;
         public float RunSpeed => runSpeed * MovementScale;
+        internal Vector2 Position => body.position;
         private float MovementScale => 1f + movementBonusPerPick * GameSession.MovementUpgrades;
 
         /// <summary>쿨타임 진행. PlayerController.Update가 deltaTime으로 부른다.</summary>
@@ -52,7 +53,7 @@ namespace NightmareTeddy.Player
         /// <summary>사격 반동: 걷기·정지 속도 위에 더해져 감속하며 사라진다. 대시·피격 넉백 중에는 무시된다.</summary>
         public void AddRecoil(Vector2 velocity) => recoilVelocity += velocity;
 
-        /// <summary>지금 남아 있는 반동 속도 (발밑 먼지 연출용).</summary>
+        /// <summary>지금 남아 있는 반동 속도.</summary>
         public Vector2 RecoilVelocity => recoilVelocity;
 
         private void Awake()

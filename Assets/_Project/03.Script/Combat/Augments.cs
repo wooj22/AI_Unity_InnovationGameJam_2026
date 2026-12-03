@@ -46,8 +46,13 @@ namespace NightmareTeddy.Combat
 
             var cards = new AugmentCard[OfferCount];
             int next = 0;
-            if (missing.Count > 0)
-                cards[next++] = new AugmentCard(AugmentKind.NewWeapon, missing[Random.Range(0, missing.Count)]);
+            int weaponCount = missing.Count > 1 ? Random.Range(1, 3) : missing.Count;
+            for (; next < weaponCount; next++)
+            {
+                int index = Random.Range(0, missing.Count);
+                cards[next] = new AugmentCard(AugmentKind.NewWeapon, missing[index]);
+                missing.RemoveAt(index);
+            }
 
             // 레일 모드는 기존과 같은 네 번째 칸에 둔다.
             int upgradeEnd = GameSession.RailModeUnlocked ? OfferCount : OfferCount - 1;

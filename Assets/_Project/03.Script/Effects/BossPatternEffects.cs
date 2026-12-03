@@ -5,7 +5,7 @@ namespace NightmareTeddy.Effects
 {
     internal static class BossPatternEffects
     {
-        private static Sprite puff, mask;
+        private static Sprite puff, mask, cracks;
 
         private static SpriteRenderer MakeRenderer(Transform parent, string name, Sprite sprite, string layer)
         {
@@ -41,14 +41,42 @@ namespace NightmareTeddy.Effects
             return puff;
         }
 
+        private static Sprite Cracks()
+        {
+            if (cracks != null) return cracks;
+            const int size = 48;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+            {
+                name = "Summon cracks",
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                var point = (new Vector2(x, y) + Vector2.one * 0.5f) / (size * 0.5f) - Vector2.one;
+                float radius = point.magnitude;
+                float angle = Mathf.Atan2(point.y, point.x);
+                float branch = Mathf.Sin(angle * 9f + Mathf.Sin(radius * 26f) * 0.5f);
+                float length = 0.8f + Mathf.Sin(angle * 4f + 0.7f) * 0.16f;
+                float alpha = radius > 0.37f && radius < length && Mathf.Abs(branch) < 0.2f ? 1f : 0f;
+                texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
+            }
+            texture.Apply(false, true);
+            cracks = Sprite.Create(texture, new Rect(0, 0, size, size), Vector2.one * 0.5f, size);
+            return cracks;
+        }
+
         internal sealed class Emergence
         {
             private readonly GameObject root;
-            private readonly SpriteRenderer source, rising, pit, rim;
+            private readonly SpriteRenderer source, rising, pit, rim, cracksView;
+            private readonly SpriteRenderer[] embers = new SpriteRenderer[6];
             private readonly Transform opening;
             private readonly float width;
+            private readonly Color magic;
 
-            public Emergence(Transform owner, SpriteRenderer source, float width)
+            public Emergence(Transform owner, SpriteRenderer source, float width, bool enraged)
             {
                 this.source = source;
                 this.width = width;
@@ -57,10 +85,15 @@ namespace NightmareTeddy.Effects
 
                 rim = MakeRenderer(root.transform, "Pit rim", Puff(), "Decal");
                 pit = MakeRenderer(root.transform, "Pit interior", Puff(), "Decal");
+                cracksView = MakeRenderer(root.transform, "Violet floor cracks", Cracks(), "Decal");
+                cracksView.sortingOrder = 996;
                 rim.sortingOrder = 997;
                 pit.sortingOrder = 998;
-                rim.color = new Color(0.28f, 0.12f, 0.37f);
+                rim.color = enraged ? new Color(0.70f, 0.36f, 0.92f) : new Color(0.28f, 0.12f, 0.37f);
                 pit.color = new Color(0.015f, 0.008f, 0.022f);
+                magic = enraged ? new Color(0.9f, 0.56f, 1f) : new Color(0.66f, 0.33f, 0.88f);
+                for (int i = 0; i < embers.Length; i++)
+                    embers[i] = MakeRenderer(root.transform, "Summoning ember", Puff(), "Effects");
 
                 // The mask belongs to this sorting group, so it only clips the emerging sprite.
                 var group = new GameObject("Emerging silhouette").AddComponent<SortingGroup>();
@@ -91,6 +124,21 @@ namespace NightmareTeddy.Effects
                 float size = width * open * close;
                 rim.transform.localScale = new Vector3(size, size * 0.46f, 1f);
                 pit.transform.localScale = new Vector3(size * 0.88f, size * 0.36f, 1f);
+                cracksView.transform.localScale = new Vector3(size * 1.75f, size * 0.82f, 1f);
+                Color crackColor = magic;
+                crackColor.a = open * close * 0.72f;
+                cracksView.color = crackColor;
+                for (int i = 0; i < embers.Length; i++)
+                {
+                    float flight = Mathf.Clamp01((progress - 0.07f - i * 0.038f) / 0.48f);
+                    float angle = i * 2.399963f;
+                    var offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.45f) * (size * (0.43f + flight * 0.24f));
+                    embers[i].transform.localPosition = offset + Vector2.up * (flight * 0.62f);
+                    embers[i].transform.localScale = new Vector3(0.063f, 0.12f, 1f);
+                    Color emberColor = magic;
+                    emberColor.a = Mathf.Sin(flight * Mathf.PI) * 0.9f;
+                    embers[i].color = emberColor;
+                }
 
                 rising.sprite = source.sprite;
                 rising.flipX = source.flipX;
@@ -126,9 +174,11 @@ namespace NightmareTeddy.Effects
         {
             private readonly GameObject root;
             private readonly SpriteRenderer[] clouds = new SpriteRenderer[16];
+            private readonly Color bright;
 
-            public Smoke(Transform owner)
+            public Smoke(Transform owner, bool enraged = false)
             {
+                bright = enraged ? new Color(0.76f, 0.47f, 0.94f) : new Color(0.57f, 0.39f, 0.68f);
                 root = new GameObject("Teleport smoke");
                 root.transform.SetParent(owner, false);
                 for (int i = 0; i < clouds.Length; i++)
@@ -147,7 +197,7 @@ namespace NightmareTeddy.Effects
                     cloud.transform.localRotation = Quaternion.Euler(0f, 0f, i * 37f + swirl * 25f);
                     cloud.transform.localScale = Vector3.one * (size * (0.72f + 0.13f * (i % 5)));
                     cloud.sortingOrder = i;
-                    Color color = Color.Lerp(new Color(0.12f, 0.08f, 0.18f), new Color(0.57f, 0.39f, 0.68f), (i % 5) * 0.25f);
+                    Color color = Color.Lerp(new Color(0.12f, 0.08f, 0.18f), bright, (i % 5) * 0.25f);
                     color.a = opacity * 0.82f;
                     cloud.color = color;
                 }

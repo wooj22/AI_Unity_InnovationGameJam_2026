@@ -36,6 +36,7 @@ MonoBehaviour:
   restTime: 1.5
   dashCount: 3
   chainAimTime: 0.15
+  impactMaterial: 2
   prefab: {fileID: 3937688888976425352, guid: 50c2a50514fdec847bf5795556002422, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
   spriteSet: {fileID: 11400000, guid: 1bf370ea90efc2c49845f3187f969e4a, type: 2}

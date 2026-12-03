@@ -437,8 +437,8 @@ MonoBehaviour:
   spawnStagger: 0.08
   enemiesPerSpawn: 3
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!114 &1115135929

@@ -8,6 +8,7 @@ namespace NightmareTeddy.Player.States
         private readonly PlayerController ctx;
         private Vector2 direction;
         private float timer;
+        private bool streakEmitted;
 
         public Vector2? AttackAim { get; private set; }
         public DashState(PlayerController ctx) => this.ctx = ctx;
@@ -28,15 +29,23 @@ namespace NightmareTeddy.Player.States
                     : Direction8.ToVector(ctx.Facing.Current);
             }
             timer = ctx.Motor.DashDuration;
+            streakEmitted = false;
             ctx.Health.GrantInvulnerability(ctx.Motor.DashInvulnerability);
+            ctx.DashWake(direction, AttackAim.HasValue, false);
         }
 
         public void Tick(float dt)
         {
             if (timer <= 0f)
             {
+                ctx.DashWake(direction, AttackAim.HasValue, true);
                 ctx.ResumeMovement();
                 return;
+            }
+            if (!streakEmitted && AttackAim.HasValue && timer <= ctx.Motor.DashDuration * 0.5f)
+            {
+                streakEmitted = true;
+                ctx.DashWake(direction, true, false);
             }
             if (AttackAim.HasValue && ctx.WantsToFire) ctx.Gun.TryFire(AttackAim.Value);
         }

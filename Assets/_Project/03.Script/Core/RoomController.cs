@@ -33,7 +33,7 @@ namespace NightmareTeddy.Core
         }
 
         [SerializeField] private string roomName = "1. 성문 입구";
-        [Tooltip("1~4. 방 씬을 바로 재생했을 때 GameSession 방 번호")]
+        [Tooltip("GameSession 방 번호. Castle에서 Stage 1~6, Boss는 7")]
         [SerializeField] private int roomIndex = 1;
         [SerializeField] private Wave[] waves;
         [SerializeField] private ExitDoor exitDoor;
@@ -41,20 +41,25 @@ namespace NightmareTeddy.Core
 
         [Header("타이밍 (문서 08 §6-4)")]
         [SerializeField] private float firstWaveDelay = 1f;
+        [Tooltip("배너가 사라진 뒤 첫 웨이브까지의 추가 대기 시간")]
+        [SerializeField, Min(0f)] private float extraFirstWaveDelay = 3f;
+        [Tooltip("Stage 2부터 첫 웨이브의 추가 대기 시간에서 뺄 시간")]
+        [SerializeField, Min(0f)] private float laterStageFirstWaveAdvance = 2f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
         [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
         [SerializeField, Min(0.1f)] private float formationSpacing = 0.9f;
         [Tooltip("이 바닥 거리 안에 플레이어가 있으면 반대편 지점에 낸다")]
         [SerializeField] private float safeSpawnDistance = 3f;
-        [SerializeField] private float clearSlowScale = 0.3f;
-        [SerializeField] private float clearSlowTime = 0.4f;
+        [SerializeField, Range(0.01f, 1f)] private float clearSlowScale = 0.09f;
+        [SerializeField, Min(0f)] private float clearSlowTime = 0.85f;
         [Header("사망 연출 (문서 09 §7-4)")]
         [SerializeField, Range(0.01f, 1f)] private float deathSlowScale = 0.5f;
         [SerializeField, Min(0f)] private float deathSlowTime = 1f;
 
         public string RoomName => roomName;
         public int RoomIndex => roomIndex;
+        public bool IsBossRoom => waves.Length == 0;
         public PlayerHealth Player => player;
         public int WaveIndex { get; private set; } = -1;
         public int Remaining => alive.Count;
@@ -70,15 +75,24 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> ExitInterlude { get; set; }
         /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
         public Action StageExit { get; set; }
+        /// <summary>입장 직후 입력을 막은 채 끼워 넣는 연출 (Stage 1 독백). 끝나면 입력을 풀고 OnEntered를 부른다.</summary>
+        public Func<IEnumerator> EntryInterlude { get; set; }
+        /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
+        public float EntryHold { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
         private PlayerArsenal gun;
         private CombatEffects combatEffects;
         private LayerMask spawnBlockers;
+        private LayerMask wallMask;
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
+        private bool finalWaveSpawned;
+        private bool ownsClearSlow;
+        private float timeScaleBeforeClear;
+        private double finalKillUntil;
 
         private void Awake()
         {
@@ -87,6 +101,7 @@ namespace NightmareTeddy.Core
             gun = player.GetComponent<PlayerArsenal>();
             combatEffects = player.GetComponent<CombatEffects>();
             spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
+            wallMask = LayerMask.GetMask("Wall");
         }
 
         private void OnEnable()
@@ -98,6 +113,7 @@ namespace NightmareTeddy.Core
 
         private void OnDisable()
         {
+            RestoreClearTimeScale();
             player.Died -= OnPlayerDied;
             player.Damaged -= OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
@@ -130,30 +146,46 @@ namespace NightmareTeddy.Core
             input.SetEnabled(false);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
             if (stopped) yield break;
+            if (EntryInterlude != null) yield return EntryInterlude();
+            if (stopped) yield break;
             input.SetEnabled(true);
             OnEntered?.Invoke();
             // The boss encounter starts independently of the ordinary waves.
-            if (waves.Length == 0) yield break;
+            if (IsBossRoom) yield break;
 
             // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
             foreach (var e in waves[0].entries)
                 if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
 
-            yield return new WaitForSeconds(firstWaveDelay);
+            float extraDelay = roomIndex > 1
+                ? Mathf.Max(0f, extraFirstWaveDelay - laterStageFirstWaveAdvance)
+                : extraFirstWaveDelay;
+            yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraDelay);
 
             for (int w = 0; w < waves.Length; w++)
             {
                 if (stopped) yield break;
                 WaveIndex = w;
                 OnWaveStarted?.Invoke(w);
-                foreach (var e in waves[w].entries)
+                var entries = waves[w].entries;
+                int finalGroup = w == waves.Length - 1 ? Array.FindLastIndex(entries,
+                    entry => (w != 0 || entry.mode != SpawnMode.Hidden) &&
+                        entry.data != null && entry.data.prefab != null && entry.point != null) : -1;
+                for (int i = 0; i < entries.Length; i++)
                 {
+                    var e = entries[i];
                     if (w == 0 && e.mode == SpawnMode.Hidden) continue; // 이미 배치함
                     if (stopped) yield break;
                     SpawnGroup(e);
+                    if (i == finalGroup)
+                    {
+                        finalWaveSpawned = true;
+                        break;
+                    }
                     if (spawnStagger > 0f) yield return new WaitForSeconds(spawnStagger);
                 }
+                if (w == waves.Length - 1) finalWaveSpawned = true;
                 while (alive.Count > 0 && !stopped) yield return null;
                 if (stopped) yield break;
                 if (w < waves.Length - 1) yield return new WaitForSeconds(nextWaveDelay);
@@ -166,10 +198,8 @@ namespace NightmareTeddy.Core
         {
             if (entry.data == null || entry.data.prefab == null || entry.point == null) return;
 
-            Vector2 pos = entry.point.position;
             Vector2 center = transform.position;
-            float dist = Direction8.ToGround((Vector2)player.transform.position - pos).magnitude;
-            if (dist < safeSpawnDistance) pos = center - (pos - center); // 반대편 (−u, −v)
+            Vector2 pos = SafeAnchor(entry.point.position, entry.data.bodyRadius);
 
             Spawn(entry, pos);
             Vector2 inward = (center - pos).normalized;
@@ -183,20 +213,53 @@ namespace NightmareTeddy.Core
             float side = index % 2 == 1 ? 1f : -1f;
             float spacing = formationSpacing * ((index + 1) / 2);
             Vector2 preferred = anchor + (Vector2)(Quaternion.Euler(0f, 0f, side * 65f) * inward) * spacing;
-            Vector2 fallback = anchor;
-            float safeDistanceSquared = safeSpawnDistance * safeSpawnDistance;
             for (int attempt = 0; attempt < 5; attempt++)
             {
                 Vector2 candidate = preferred + inward * (attempt * formationSpacing * 0.5f);
-                Vector2 bodyCenter = candidate + Vector2.up * (radius - 0.1f);
-                if (Physics2D.OverlapCircle(bodyCenter, radius + 0.04f, spawnBlockers) != null) continue;
-                fallback = candidate;
-                if (Direction8.ToGround(candidate - (Vector2)player.transform.position).sqrMagnitude >= safeDistanceSquared)
-                    return candidate;
+                if (IsSafeFromPlayer(candidate) && IsOpen(candidate, radius)) return candidate;
             }
 
-            return fallback;
+            // 안전한 빈자리가 없으면 플레이어 가까이에 내지 않고 안전한 기준점에 겹쳐 낸다 (물리로 서로 밀려난다).
+            return anchor;
         }
+
+        /// <summary>
+        /// 플레이어 반경(safeSpawnDistance, 바닥 거리) 밖의 스폰 기준점. 원래 지점 → 방 중심 반대편 →
+        /// 플레이어에게서 바깥으로 밀어낸 지점(여러 방향) 순으로 방 안의 빈자리를 찾는다.
+        /// </summary>
+        private Vector2 SafeAnchor(Vector2 desired, float radius)
+        {
+            if (IsSafeFromPlayer(desired)) return desired;
+            Vector2 center = transform.position;
+            Vector2 mirrored = center - (desired - center); // 반대편 (−u, −v)
+            if (IsSafeFromPlayer(mirrored) && IsInsideRoom(mirrored) && IsOpen(mirrored, radius)) return mirrored;
+
+            Vector2 playerPos = player.transform.position;
+            Vector2 away = Direction8.ToGround(desired - playerPos);
+            if (away.sqrMagnitude < 0.0001f) away = Direction8.ToGround(center - playerPos);
+            if (away.sqrMagnitude < 0.0001f) away = Vector2.right;
+            away.Normalize();
+            float distance = safeSpawnDistance + 0.5f;
+            for (int i = 0; i < 16; i++)
+            {
+                // 0, +22.5, −22.5, +45, … 순으로 원래 방향에서 점점 벌어진다 (바닥 좌표 기준).
+                float angle = (i + 1) / 2 * 22.5f * (i % 2 == 1 ? 1f : -1f);
+                Vector2 ground = (Vector2)(Quaternion.Euler(0f, 0f, angle) * away) * distance;
+                Vector2 candidate = playerPos + Direction8.ToScreen(ground);
+                if (IsInsideRoom(candidate) && IsOpen(candidate, radius)) return candidate;
+            }
+            return mirrored;
+        }
+
+        private bool IsSafeFromPlayer(Vector2 position) =>
+            Direction8.ToGround(position - (Vector2)player.transform.position).sqrMagnitude >= safeSpawnDistance * safeSpawnDistance;
+
+        private bool IsOpen(Vector2 foot, float radius) =>
+            Physics2D.OverlapCircle(foot + Vector2.up * (radius - 0.1f), radius + 0.04f, spawnBlockers) == null;
+
+        /// <summary>방 중심에서 그 지점까지 벽을 지나지 않으면 방 안이다.</summary>
+        private bool IsInsideRoom(Vector2 position) =>
+            Physics2D.Linecast(transform.position, position, wallMask).collider == null;
 
         private void Spawn(SpawnEntry entry, Vector2 pos)
         {
@@ -218,7 +281,7 @@ namespace NightmareTeddy.Core
         /// 보스 소환 부하 (문서 07 §7-1·7-3). 피격·사망 연출은 일반 몬스터와 같고, 남은 적 수에는 넣지 않는다.
         /// 플레이어가 죽었으면 내지 않는다.
         /// </summary>
-        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime)
+        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime, bool enraged = false)
         {
             if (stopped || data == null || data.prefab == null) return null;
             var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
@@ -226,7 +289,7 @@ namespace NightmareTeddy.Core
             enemy.SetTarget(player);
             var dasher = enemy.GetComponent<AmbushDasher>();
             if (dasher != null) dasher.SetStartHidden(!popped);
-            enemy.EmergeFromPit(emergenceTime);
+            enemy.EmergeFromPit(emergenceTime, enraged);
             enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnSummonDied;
             return enemy;
@@ -236,7 +299,7 @@ namespace NightmareTeddy.Core
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnSummonDied;
-            combatEffects?.Death(e.transform.position, false);
+            combatEffects?.EnemyDeath(e);
         }
 
         private void OnEnemyDamaged(Enemy enemy, DamageInfo damage)
@@ -249,17 +312,38 @@ namespace NightmareTeddy.Core
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnEnemyDied;
-            combatEffects?.Death(e.transform.position, false);
-            if (alive.Remove(e)) OnRemainingChanged?.Invoke(alive.Count);
+            if (!alive.Remove(e)) return;
+            bool finalKill = finalWaveSpawned && alive.Count == 0 && !stopped && !player.IsDead && clearSlowTime > 0f;
+            if (finalKill) BeginFinalKill(e);
+            combatEffects?.EnemyDeath(e, finalKill ? clearSlowTime : 0f);
+            OnRemainingChanged?.Invoke(alive.Count);
+        }
+
+        private void BeginFinalKill(Enemy enemy)
+        {
+            finalKillUntil = Time.unscaledTimeAsDouble + clearSlowTime;
+            timeScaleBeforeClear = Time.timeScale;
+            ownsClearSlow = true;
+            Time.timeScale = Mathf.Min(timeScaleBeforeClear, clearSlowScale);
+            input.SetEnabled(false);
+            Vector2 focus = enemy.transform.position;
+            if (enemy.GoreSprite != null) focus = enemy.GoreSprite.bounds.center;
+            StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(focus, clearSlowTime, 0.82f);
+        }
+
+        private void RestoreClearTimeScale()
+        {
+            if (!ownsClearSlow) return;
+            ownsClearSlow = false;
+            Time.timeScale = timeScaleBeforeClear;
         }
 
         private IEnumerator Clear()
         {
             Cleared = true;
-            Time.timeScale = clearSlowScale;
-            yield return new WaitForSecondsRealtime(clearSlowTime);
+            while (ownsClearSlow && Time.unscaledTimeAsDouble < finalKillUntil && !stopped) yield return null;
+            RestoreClearTimeScale();
             if (stopped) yield break;
-            Time.timeScale = 1f;
             OnRoomCleared?.Invoke();
             if (StageExit != null)
             {
@@ -269,7 +353,11 @@ namespace NightmareTeddy.Core
                 input.SetEnabled(false);
                 yield return Leave();
             }
-            else if (exitDoor != null) exitDoor.Open();
+            else
+            {
+                input.SetEnabled(true);
+                if (exitDoor != null) exitDoor.Open();
+            }
         }
 
         /// <summary>피격 연출: 적→플레이어 방향으로 피·솜 분출, 화면 비네트.</summary>
@@ -283,6 +371,7 @@ namespace NightmareTeddy.Core
         {
             if (stopped) return;
             stopped = true;
+            RestoreClearTimeScale();
             input.SetEnabled(false);
             deathRoutine = StartCoroutine(RestartAfterDeath());
         }
@@ -312,7 +401,7 @@ namespace NightmareTeddy.Core
         /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
         private IEnumerator Leave()
         {
-            if (waves.Length > 0 && ExitInterlude != null) yield return ExitInterlude();
+            if (!IsBossRoom && ExitInterlude != null) yield return ExitInterlude();
             GameSession.Health = player.Current;
             GameSession.MagazineRounds = gun.SaveRounds();
             GameSession.WeaponSlot = gun.CurrentIndex;

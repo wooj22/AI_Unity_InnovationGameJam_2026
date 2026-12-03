@@ -50,6 +50,12 @@ namespace NightmareTeddy.Enemies
         private Vector2 nudgeVelocity;
         private float flashLeft;
         private bool flashing;
+        private static readonly int HitSideId = Shader.PropertyToID("_HitSide");
+        private SpriteRenderer hitEdge;
+        private MaterialPropertyBlock hitProperties;
+        private Vector2 hitSide;
+        private bool heavyImpact;
+        private Vector3 spriteBaseScale;
         private readonly RaycastHit2D[] nudgeHits = new RaycastHit2D[4];
         private AmbushDasher ambush;
         [Header("스프라이트 애니메이션")]
@@ -63,6 +69,8 @@ namespace NightmareTeddy.Enemies
         private float clipTime;
 
         public EnemyData Data => data;
+        internal SpriteRenderer GoreSprite => spriteRenderer;
+        internal DamageInfo LastHit { get; private set; }
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
         public bool IsCaptured { get; private set; }
@@ -101,6 +109,12 @@ namespace NightmareTeddy.Enemies
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+                spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+                spriteBaseScale = spriteRenderer.transform.localScale;
+            }
             TryGetComponent(out ambush);
             shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
@@ -145,6 +159,7 @@ namespace NightmareTeddy.Enemies
             if (data == null) return;
             FinishEmergence();
             Health = data.maxHealth;
+            LastHit = default;
             IsDead = false;
             IsCaptured = false;
             spawnLeft = spawnTime;
@@ -152,6 +167,7 @@ namespace NightmareTeddy.Enemies
             nudgeVelocity = Vector2.zero;
             flashLeft = 0f;
             if (flashing && spriteRenderer != null) spriteRenderer.color = data.tint;
+            ResetHitOverlay();
             flashing = false;
             ContactSuppressed = false;
             KnockbackAllowed = true;
@@ -168,13 +184,13 @@ namespace NightmareTeddy.Enemies
             FinishEmergence();
         }
 
-        internal void EmergeFromPit(float duration)
+        internal void EmergeFromPit(float duration, bool enraged)
         {
             if (spriteRenderer == null) return;
             emergenceDuration = spawnLeft = duration;
             body.simulated = false;
             shadow.Hidden = true;
-            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f);
+            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f, enraged);
         }
 
         private void FinishEmergence()
@@ -239,7 +255,13 @@ namespace NightmareTeddy.Enemies
         private void LateUpdate()
         {
             if (spriteRenderer == null) return;
+            spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            UpdateSprite();
             UpdateHitFlash();
+        }
+
+        private void UpdateSprite()
+        {
             if (directionalSprite != null)
             {
                 var clip = SelectClip();
@@ -283,6 +305,7 @@ namespace NightmareTeddy.Enemies
                 color.a = spriteRenderer.color.a;
                 spriteRenderer.color = color;
                 flashing = true;
+                DrawHitOverlay(t);
             }
             else if (flashing)
             {
@@ -290,7 +313,48 @@ namespace NightmareTeddy.Enemies
                 color.a = spriteRenderer.color.a;
                 spriteRenderer.color = color;
                 flashing = false;
+                ResetHitOverlay();
             }
+        }
+
+        private void DrawHitOverlay(float strength)
+        {
+            if (spriteRenderer.transform != transform)
+            {
+                float squeeze = strength * (heavyImpact ? 0.15f : 0.085f);
+                float horizontal = Mathf.Abs(hitSide.x);
+                spriteRenderer.transform.localScale = Vector3.Scale(spriteBaseScale,
+                    new Vector3(1f + squeeze * (1f - 2f * horizontal), 1f + squeeze * (2f * horizontal - 1f), 1f));
+            }
+
+            if (hitEdge == null)
+            {
+                var material = Resources.Load<Material>("CombatHitEdge");
+                if (material == null) return;
+                hitEdge = new GameObject("Directional hit edge").AddComponent<SpriteRenderer>();
+                hitEdge.transform.SetParent(spriteRenderer.transform, false);
+                hitEdge.sharedMaterial = material;
+                hitProperties = new MaterialPropertyBlock();
+            }
+
+            hitEdge.enabled = spriteRenderer.enabled && spriteRenderer.sprite != null;
+            hitEdge.sprite = spriteRenderer.sprite;
+            hitEdge.flipX = spriteRenderer.flipX;
+            hitEdge.flipY = spriteRenderer.flipY;
+            hitEdge.sortingLayerID = spriteRenderer.sortingLayerID;
+            hitEdge.sortingOrder = spriteRenderer.sortingOrder + 1;
+            hitEdge.color = new Color(1f, 0.97f, 0.9f, strength * spriteRenderer.color.a);
+            hitProperties.SetVector(HitSideId, new Vector4(
+                hitSide.x * (spriteRenderer.flipX ? -1f : 1f), hitSide.y * (spriteRenderer.flipY ? -1f : 1f),
+                heavyImpact ? 1f : 0f, 0f));
+            hitEdge.SetPropertyBlock(hitProperties);
+        }
+
+        private void ResetHitOverlay()
+        {
+            if (hitEdge != null) hitEdge.enabled = false;
+            if (spriteRenderer != null && spriteRenderer.transform != transform)
+                spriteRenderer.transform.localScale = spriteBaseScale;
         }
 
         /// <summary>숨은 상자 → hidden, 움직이는 중 → walk, 그 외 → idle.</summary>
@@ -313,10 +377,14 @@ namespace NightmareTeddy.Enemies
         public void TakeDamage(DamageInfo info)
         {
             if (IsDead || IsSpawning) return;
+            LastHit = info;
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
             flashLeft = hitFlashTime;
+            hitSide = -Direction8.ToScreen(info.KnockbackDirection).normalized;
+            if (hitSide == Vector2.zero) hitSide = Vector2.up;
+            heavyImpact = info.Kind is AttackKind.Explosion or AttackKind.Rail;
             if (info.Kind == AttackKind.Bullet)
             {
                 // 총알은 경직 없이 탄 방향으로 살짝 밀기만 한다 (연사에 묶이지 않게).

@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
+using NightmareTeddy.Effects;
 using NightmareTeddy.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -58,6 +60,20 @@ namespace NightmareTeddy.UI
         [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
         [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
         [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
+        [Header("지역 이름 배너 (화면 중앙)")]
+        [Tooltip("떠 있는 전체 시간 (초). 첫 웨이브는 배너가 사라진 뒤 나온다.")]
+        [SerializeField, Min(0.5f)] private float bannerDuration = 2.8f;
+        [Tooltip("픽셀 배율 (정수 권장)")]
+        [SerializeField, Min(1f)] private float bannerScale = 2f;
+        [Tooltip("화면 중앙에서의 위치 (UI 픽셀). 위로 올려 플레이어를 가리지 않게 한다.")]
+        [SerializeField] private Vector2 bannerOffset = new Vector2(0f, 28f);
+        [Header("오프닝 독백 (Stage 1)")]
+        [Tooltip("독백 동안 카메라 크기 배율. 0.5 = 플레이어에게 2배 확대")]
+        [SerializeField, Range(0.2f, 1f)] private float introZoomScale = 0.5f;
+        [Tooltip("독백이 끝난 뒤 기존 뷰로 돌아오며 HUD가 나타나는 시간 (초)")]
+        [SerializeField, Min(0.05f)] private float introReturnTime = 0.8f;
+        [Tooltip("배너가 뜬 뒤 조작 튜토리얼을 시작하는 시점 (초). 첫 팝업은 여기서 ControlsTutorial.firstDelay 뒤")]
+        [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
 
         private RoomController room;
         private PlayerHealth health;
@@ -86,6 +102,9 @@ namespace NightmareTeddy.UI
         private RectTransform dashPlate;
         private Text ammo;
         private Text reloadStatus;
+        private RectTransform reloadTrack;
+        private Image reloadRemainingFill;
+        private int displayedReloadTenths;
         private Text cheatLabel;
         private Image ammoIcon;
         private RectTransform reloadPopup;
@@ -99,6 +118,9 @@ namespace NightmareTeddy.UI
         private float damageFlashUntil;
         private float bannerUntil;
         private float controlsBottom;
+        private ControlsTutorial tutorial;
+        private CanvasGroup hudGroup;
+        private CameraIntroFocus introFocus;
 
         public BossHealthBar BossBar { get; private set; }
         internal Font MenuFont => hudFont != null ? hudFont : fallbackFont;
@@ -111,6 +133,32 @@ namespace NightmareTeddy.UI
             var picker = GetComponent<AugmentPicker>();
             if (picker == null) picker = gameObject.AddComponent<AugmentPicker>();
             picker.Font = hudFont != null ? hudFont : fallbackFont;
+
+            // 입장 순서: (Stage 1 독백: HUD 숨김 + 플레이어 확대) → 기존 뷰 복귀·HUD 표시 → 중앙 지역 이름 배너
+            // → (Stage 1 조작 튜토리얼) → 배너가 사라지고 extraFirstWaveDelay 뒤 첫 웨이브
+            if (room.IsBossRoom) return;
+            room.EntryHold = bannerDuration;
+            if (room.RoomIndex == 1 && IntroMonologue.Pending)
+            {
+                var monologue = gameObject.AddComponent<IntroMonologue>();
+                monologue.Setup(MenuFont, portrait, scaler);
+                hudGroup.alpha = 0f;
+                var target = room.Player != null ? room.Player : FindAnyObjectByType<PlayerHealth>();
+                introFocus = CameraIntroFocus.Hold(target != null ? target.transform : null, introZoomScale);
+                room.EntryInterlude = () => PlayIntro(monologue);
+            }
+        }
+
+        private IEnumerator PlayIntro(IntroMonologue monologue)
+        {
+            yield return monologue.Play(room.Player.GetComponent<PlayerInputReader>());
+            if (introFocus != null) introFocus.Release(introReturnTime);
+            for (float t = 0f; t < introReturnTime; t += Time.unscaledDeltaTime)
+            {
+                hudGroup.alpha = Mathf.SmoothStep(0f, 1f, t / introReturnTime);
+                yield return null;
+            }
+            hudGroup.alpha = 1f;
         }
 
         private void Start()
@@ -129,14 +177,19 @@ namespace NightmareTeddy.UI
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
 
-            // Stage 1 조작 튜토리얼: 팝업을 하나씩 띄우고 관련 HUD 요소까지 선을 잇는다.
+            // Stage 1 조작 튜토리얼: 배너가 뜨고 tutorialStartDelay 뒤 팝업을 하나씩 띄우고 관련 HUD 요소까지 선을 잇는다.
             if (room.RoomIndex == 1 && ControlsTutorial.Pending)
             {
-                var tutorial = gameObject.AddComponent<ControlsTutorial>();
+                tutorial = gameObject.AddComponent<ControlsTutorial>();
                 tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
                     dashPlate, magazinePanel);
-                tutorial.Begin();
             }
+        }
+
+        private IEnumerator BeginTutorialLater()
+        {
+            yield return new WaitForSecondsRealtime(tutorialStartDelay);
+            if (tutorial != null) tutorial.Begin();
         }
 
         private void OnEnable()
@@ -198,7 +251,27 @@ namespace NightmareTeddy.UI
                 Color color = rail.Engaged || rail.CanStart ? RailAccent : Trim;
                 railFill.color = railIcon.color = railKey.color = color;
             }
+            UpdateReloadStatus();
             UpdateReloadPopup(Time.unscaledTime);
+        }
+
+        private void UpdateReloadStatus()
+        {
+            var magazine = arsenal.Magazine;
+            bool show = magazine.IsReloading && !health.IsDead;
+            if (reloadStatus.enabled != show)
+            {
+                reloadStatus.enabled = show;
+                reloadTrack.gameObject.SetActive(show);
+                ammo.rectTransform.anchoredPosition = new Vector2(17f, show ? 5f : 0f);
+            }
+            if (!show) return;
+
+            reloadRemainingFill.fillAmount = 1f - magazine.ReloadProgress;
+            int tenths = Mathf.CeilToInt(magazine.ReloadRemaining * 10f);
+            if (tenths == displayedReloadTenths) return;
+            displayedReloadTenths = tenths;
+            reloadStatus.text = $"장전 중 {tenths / 10}.{tenths % 10}s";
         }
 
         /// <summary>
@@ -245,17 +318,16 @@ namespace NightmareTeddy.UI
 
         private void OnEntered()
         {
-            if (banner != null) bannerUntil = Time.unscaledTime + 2.8f;
+            if (banner != null) bannerUntil = Time.unscaledTime + bannerDuration;
+            if (tutorial != null) StartCoroutine(BeginTutorialLater());
         }
 
         private void UpdateAmmo()
         {
             var magazine = arsenal.Magazine;
-            bool reloading = magazine.IsReloading;
             ammoIcon.sprite = arsenal.WeaponSprite;
             ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
-            ammo.rectTransform.anchoredPosition = new Vector2(17f, reloading ? 5f : 0f);
-            reloadStatus.enabled = reloading;
+            ammo.color = AimGuide.AmmoWarning(magazine);
             cheatLabel.enabled = CheatMode.Enabled;
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)
@@ -276,8 +348,13 @@ namespace NightmareTeddy.UI
         {
             if (banner != null)
             {
+                // 중앙에서 살짝 크게 튀어나왔다가 자리 잡고, 끝에서 조금 커지며 사라진다.
                 float left = bannerUntil - time;
-                banner.alpha = Mathf.Clamp01(Mathf.Min((2.8f - left) / 0.3f, left / 0.5f));
+                float shown = bannerDuration - left;
+                banner.alpha = Mathf.Clamp01(Mathf.Min(shown / 0.3f, left / 0.5f));
+                float pop = 1f - Mathf.Clamp01(shown / 0.3f);
+                float fade = 1f - Mathf.Clamp01(left / 0.5f);
+                banner.transform.localScale = Vector3.one * (bannerScale * (1f + 0.25f * pop * pop + 0.1f * fade));
             }
         }
 
@@ -291,15 +368,18 @@ namespace NightmareTeddy.UI
             scaler = root.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
             SetIntegerScale();
+            hudGroup = root.AddComponent<CanvasGroup>();
+            hudGroup.blocksRaycasts = false;
+            hudGroup.interactable = false;
 
             solid = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.zero, 1);
             if (hudFont == null)
                 fallbackFont = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR" }, 12);
             var host = (RectTransform)root.transform;
             BuildPlayer(host);
-            if (room.RoomIndex == 4) BuildBoss(host);
+            if (room.IsBossRoom) BuildBoss(host);
             else BuildBanner(host);
-            controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
+            controlsBottom = room.IsBossRoom ? 42f : 6f;
             BuildMagazine(host);
             BuildDashGauge(host);
             var cheatRect = Place(host, "Cheat mode", TopRight, new Vector2(-6f, -6f), new Vector2(90f, 12f));
@@ -364,10 +444,15 @@ namespace NightmareTeddy.UI
 
             ammo = Label(panel, string.Empty, Light, 12, true);
             ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
-            reloadStatus = Label(panel, "장전 중", Trim, 9, true);
+            ammo.rectTransform.anchoredPosition = new Vector2(17f, 0f);
+            reloadStatus = Label(panel, string.Empty, Light, 8, true);
             reloadStatus.rectTransform.sizeDelta = new Vector2(48f, 10f);
-            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -7f);
+            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -5f);
             reloadStatus.enabled = false;
+            var trackSize = new Vector2(44f, 2f);
+            reloadTrack = Picture(panel, "Reload track", Center, new Vector2(17f, -11f), trackSize, LockedText).rectTransform;
+            reloadRemainingFill = Fill(Picture(reloadTrack, "Reload time remaining", Center, Vector2.zero, trackSize, Light));
+            reloadTrack.gameObject.SetActive(false);
         }
 
         /// <summary>대시 쿨타임 다이얼: 탄창 패널 바로 오른쪽.</summary>
@@ -455,8 +540,9 @@ namespace NightmareTeddy.UI
 
         private void BuildBanner(RectTransform host)
         {
-            var plaque = Picture(host, "Room name", TopCenter, new Vector2(0, -8), new Vector2(82, 18),
+            var plaque = Picture(host, "Room name", Center, bannerOffset, new Vector2(82, 18),
                 roomPlaque == null ? Light : Color.white, roomPlaque);
+            plaque.rectTransform.localScale = Vector3.one * bannerScale;
             banner = plaque.gameObject.AddComponent<CanvasGroup>();
             banner.alpha = 0f;
             Picture(plaque.rectTransform, "Left trim", TopCenter, new Vector2(-55, -8), new Vector2(24, 1), Light);

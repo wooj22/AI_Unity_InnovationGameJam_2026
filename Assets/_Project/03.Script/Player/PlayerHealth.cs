@@ -73,7 +73,7 @@ namespace NightmareTeddy.Player
         public void UpgradeMaxHealth()
         {
             GameSession.MaxHealthUpgrades++;
-            Set(Current + 1);
+            Set(Max);
         }
     }
 }
