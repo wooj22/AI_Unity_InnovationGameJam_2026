@@ -34,6 +34,8 @@ namespace NightmareTeddy.Combat
         [SerializeField] private BulletShape bulletShape;
         [Tooltip("레이저 줄기 최대 길이 (화면 유닛). bulletSize는 판정 지름이고 레이저 두께는 그 절반.")]
         [SerializeField, Min(0f)] private float laserLength;
+        [Tooltip("둥근 탄 뒤에 끌리는 꼬리 최대 길이 (화면 유닛). 0이면 꼬리 없음.")]
+        [SerializeField, Min(0f)] private float trailLength;
         [Tooltip("쏠 때 플레이어를 조준 반대로 밀어내는 초기 속도 (유닛/초). 0이면 반동 없음.")]
         [SerializeField, Min(0f)] private float playerRecoil;
         [Tooltip("쏠 때 카메라가 잠깐 줌아웃했다가 돌아오는 정도 (0.08 = 화면 8% 넓어짐). 0이면 없음.")]
@@ -58,6 +60,7 @@ namespace NightmareTeddy.Combat
         public Color BulletColor => bulletColor;
         public BulletShape BulletShape => bulletShape;
         public float LaserLength => laserLength;
+        public float TrailLength => trailLength;
         public float PlayerRecoil => playerRecoil;
         public float PelletSpeedJitter => pelletSpeedJitter;
         public float PelletSizeJitter => pelletSizeJitter;
@@ -94,7 +97,7 @@ namespace NightmareTeddy.Combat
                 label = "SG", kind = WeaponKind.Shotgun, damage = 4, shotInterval = 0.75f, pellets = 12,
                 spreadAngle = 38f, spreadJitter = 1f, pelletSpeedJitter = 0.35f, pelletSizeJitter = 0.45f,
                 groundRange = 15f, bulletSpeed = 26f, bulletSize = 0.14f,
-                bulletColor = new Color32(255, 150, 90, 255), moveMultiplier = 0.75f, kick = 2.5f, playerRecoil = 14.5f,
+                bulletColor = new Color32(255, 150, 90, 255), trailLength = 1.1f, moveMultiplier = 0.75f, kick = 2.5f, playerRecoil = 14.5f,
                 zoomPunch = 0.105f, zoomPunchDuration = 0.4f,
                 magazine = new WeaponMagazine(6, 1.44f)
             },

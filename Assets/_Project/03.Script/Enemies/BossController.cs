@@ -102,7 +102,7 @@ namespace NightmareTeddy.Enemies
         [SerializeField, Min(0f)] private float railPushSpeed = 1.4f;
         [Tooltip("마지막 레일 타격 뒤 밀림·피격 자세를 유지하는 시간")]
         [SerializeField, Min(0.02f)] private float railPushHold = 0.12f;
-        [Tooltip("피격 자세로 멈춰 보일 dead 클립 위치(0~1)")]
+        [Tooltip("stagger 클립이 없을 때 대신 멈춰 보일 dead 클립 위치(0~1)")]
         [SerializeField, Range(0f, 1f)] private float railHitPose = 0.15f;
         [SerializeField, Min(0.02f)] private float railBloodInterval = 0.06f;
         [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
@@ -146,8 +146,6 @@ namespace NightmareTeddy.Enemies
         private bool introFramed, destinationMarked;
         private SpriteRenderer crackOverlay;
         private MaterialPropertyBlock crackProperties;
-        private SpriteRenderer bloodOverlay;
-        private MaterialPropertyBlock bloodProperties;
         private float nextHitBloodAt;
         private float seepAt;
         private Vector2 teleportOrigin, teleportDestination;
@@ -207,7 +205,6 @@ namespace NightmareTeddy.Enemies
         private void OnDisable()
         {
             if (crackOverlay != null) crackOverlay.enabled = false;
-            if (bloodOverlay != null) bloodOverlay.enabled = false;
             ClearSummon();
             if (smoke != null) FinishTeleport();
             if (deathRoutine != null) StopCoroutine(deathRoutine);
@@ -257,8 +254,6 @@ namespace NightmareTeddy.Enemies
         {
             if (spriteRenderer != null) spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             if (Current == State.Summon) DrawSummon();
-            if (Enraged) DrawBossSurface(ref bloodOverlay, ref bloodProperties, "Boss bloodstains",
-                GoreVisual.BossBlood, Phase == 2 ? 0.5f : 1f, 1);
             if (!Enraged || Current is State.Dying or State.Dead) return;
             if (effects == null || spriteRenderer == null || Current != State.Chase ||
                 body.linearVelocity.sqrMagnitude < 0.1f || Time.time < seepAt) return;
@@ -772,7 +767,8 @@ namespace NightmareTeddy.Enemies
                 spriteRenderer.color = Color.Lerp(baseColor, baseColor * flashColor, flashWeight);
             }
 
-            if (railPushLeft > 0f && ContactActive && ApplySpriteFrame("dead", railHitPose, normalized: true)) return;
+            if (railPushLeft > 0f && ContactActive &&
+                (ApplySpriteFrame("stagger", animTime) || ApplySpriteFrame("dead", railHitPose, normalized: true))) return;
             if (Current == State.Summon)
             {
                 ApplySpriteFrame("summon", SummonProgress, normalized: true);

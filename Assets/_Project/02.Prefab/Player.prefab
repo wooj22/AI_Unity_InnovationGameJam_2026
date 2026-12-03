@@ -135,11 +135,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerMotor
   walkSpeed: 3.5
   runSpeed: 5.5
+  reloadMoveSpeed: 2.5
   dashSpeed: 18
   attackDashSpeedMultiplier: 0.5
   dashDuration: 0.22
   dashInvulnerability: 0.26
   dashCooldown: 0.5
+  movementBonusPerPick: 0.15
+  dashCooldownScalePerPick: 0.8
+  recoilDeceleration: 50
 --- !u!114 &6217554752940942439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,7 +197,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf2e5c2279494068853f4caeb41a9d2a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Player.PlayerRailMode
   driveDuration: 7
   cooldown: 12
@@ -205,6 +209,7 @@ MonoBehaviour:
   bossImpactVolumeScale: 0.5
   deployTime: 0.35
   retractTime: 0.28
+  trackSpacing: 0.21
 --- !u!114 &4207341501748337315
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,7 +239,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ae4e42c48be41d5903becda6ffbe6ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Effects.CombatEffects
+  stainDuration: 8
+  stainFade: 1
+  soundVolume: 0.45
+  deathBurstMultiplier: 3
   boxPopClip: {fileID: 8300000, guid: 463674b0767c8044eb22d33f08232df9, type: 3}
+  shotShakeDistance: 0.035
+  shotShakeDuration: 0.06
+  shotgunShakeMultiplier: 1.65
+  shotgunShakeDuration: 0.2
+  hitShakeDistance: 0.08
+  hitShakeDuration: 0.09
+  killShakeDistance: 0.18
+  killShakeDuration: 0.17
+  hitVignetteIntensity: 0.5
+  hitVignetteDuration: 0.55
+  deathVignetteIntensity: 0.65
+  deathVignetteDuration: 1.2
+  playerHitBlood: 22
+  playerHitSpeed: 6
+  playerHitSpread: 35
+  bloodTrailSpacing: 0.3
+  bloodTrailDuration: 1.5
+  bloodTrailFade: 0.5
+  bossHitBlood: 14
+  bossExitBloodMultiplier: 3
+  bossHitBloodSize: 0.16
+  bossHitBloodLifetime: 0.32
+  bossBloodStainInterval: 0.35
+  heavyMuzzleSmokeLifetime: 0.55
+  heavyMuzzleSmokeGrow: 2.2
+  recoilScuffMinSpeed: 1.5
+  recoilScuffLifetime: 0.42
+  recoilScuffHalfStance: 0.16
+  recoilScuffWidth: 0.15
+  recoilScuffColor: {r: 0.6431373, g: 0.54509807, b: 0.52156866, a: 0.83137256}
+  groundDustColor: {r: 0.76862746, g: 0.7058824, b: 0.627451, a: 0.5882353}
+  blastRingDuration: 0.36
+  blastSmokeDuration: 0.9
+  railTrackHalfWidth: 0.29
+  railTrackDuration: 1.45
+  bloodyTrackCarryDistance: 1.5
+  footprintSpacing: 0.47
+  footprintLifetime: 0.47
+  footprintColor: {r: 0.6039216, g: 0.5137255, b: 0.50980395, a: 0.59607846}
+  bloodyFootprintColor: {r: 0.8117647, g: 0.11764706, b: 0.11372549, a: 0.89411765}
 --- !u!114 &1358623600293231815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,6 +299,128 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 640
+  barrelHeight: 0.58
+  barrelLength: 0.52
+  recoilDistance: 0.115
+  recoilRecovery: 0.085
+  reloadTiltAngle: 70
+  reloadSlapAngle: 32
+  reloadCockAngle: 22
+  reloadPullBack: 0.16
+  reloadDrop: 0.12
+  magazineWellOffset: 0.14
+  pawReach: 0.38
+  slots:
+  - label: AR
+    kind: 0
+    damage: 3
+    shotInterval: 0.1
+    pellets: 1
+    spreadAngle: 0
+    spreadJitter: 0
+    pelletSpeedJitter: 0
+    pelletSizeJitter: 0
+    groundRange: 18
+    bulletSpeed: 32
+    bulletSize: 0.16
+    bulletColor: {r: 1, g: 0.9254902, b: 0.6862745, a: 1}
+    bulletShape: 0
+    laserLength: 0
+    trailLength: 0
+    playerRecoil: 0
+    zoomPunch: 0
+    zoomPunchDuration: 0.3
+    explosionRadius: 0
+    explosionKnockback: 0
+    moveMultiplier: 0.8
+    kick: 1
+    magazine:
+      capacity: 50
+      reloadDuration: 1.2
+  - label: SMG
+    kind: 1
+    damage: 2
+    shotInterval: 0.09
+    pellets: 3
+    spreadAngle: 16
+    spreadJitter: 0.6
+    pelletSpeedJitter: 0
+    pelletSizeJitter: 0
+    groundRange: 16
+    bulletSpeed: 28
+    bulletSize: 0.13
+    bulletColor: {r: 1, g: 0.47058824, b: 0.27450982, a: 1}
+    bulletShape: 1
+    laserLength: 0.9
+    trailLength: 0
+    playerRecoil: 0
+    zoomPunch: 0
+    zoomPunchDuration: 0.3
+    explosionRadius: 0
+    explosionKnockback: 0
+    moveMultiplier: 0.65
+    kick: 1.15
+    magazine:
+      capacity: 100
+      reloadDuration: 1.92
+  - label: SG
+    kind: 2
+    damage: 4
+    shotInterval: 0.75
+    pellets: 12
+    spreadAngle: 38
+    spreadJitter: 1
+    pelletSpeedJitter: 0.35
+    pelletSizeJitter: 0.45
+    groundRange: 15
+    bulletSpeed: 26
+    bulletSize: 0.14
+    bulletColor: {r: 1, g: 0.5882353, b: 0.3529412, a: 1}
+    bulletShape: 0
+    laserLength: 0
+    trailLength: 1.1
+    playerRecoil: 14.5
+    zoomPunch: 0.105
+    zoomPunchDuration: 0.4
+    explosionRadius: 0
+    explosionKnockback: 0
+    moveMultiplier: 0.75
+    kick: 2.5
+    magazine:
+      capacity: 6
+      reloadDuration: 1.44
+  - label: BZ
+    kind: 3
+    damage: 14
+    shotInterval: 1
+    pellets: 1
+    spreadAngle: 0
+    spreadJitter: 0
+    pelletSpeedJitter: 0
+    pelletSizeJitter: 0
+    groundRange: 18
+    bulletSpeed: 13
+    bulletSize: 0.42
+    bulletColor: {r: 0.54901963, g: 1, b: 0.47058824, a: 1}
+    bulletShape: 0
+    laserLength: 0
+    trailLength: 0
+    playerRecoil: 14
+    zoomPunch: 0.1
+    zoomPunchDuration: 0.4
+    explosionRadius: 2.4
+    explosionKnockback: 0.8
+    moveMultiplier: 0.6
+    kick: 3
+    magazine:
+      capacity: 3
+      reloadDuration: 1.76
+  shotgunPumpDelay: 0.32
+  magazineBonusPerPick: 0.3
+  reloadScalePerPick: 0.8
+  damageBonusPerPick: 1
+  shotIntervalScalePerPick: 0.85
+  rangeBonusPerPick: 0.25
 --- !u!114 &6298583357816035536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,7 +431,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b2edb00e79b14e67a83861b8d3647996, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Effects.DashAfterimage
   material: {fileID: 2100000, guid: 70cbe64778374c9a8e9684b50b50ce7c, type: 2}
   lifetime: 0.28
@@ -275,7 +446,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0deaa7788fd64c00932c6a98dd237496, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.UI.AimGuide
   lineOpacity: 0.24
 --- !u!1 &6088989819160468904

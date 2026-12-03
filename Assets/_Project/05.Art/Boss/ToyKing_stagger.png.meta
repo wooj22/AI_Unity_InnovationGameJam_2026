@@ -1,0 +1,964 @@
+fileFormatVersion: 2
+guid: 586f0e485ee554545bf86b5aa4a1052e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2726890816329218219
+    second: ToyKing_stagger_0
+  - first:
+      213: -1620940204097061087
+    second: ToyKing_stagger_1
+  - first:
+      213: -4368334136678671875
+    second: ToyKing_stagger_2
+  - first:
+      213: 5132555185236070878
+    second: ToyKing_stagger_3
+  - first:
+      213: 1084643108320726315
+    second: ToyKing_stagger_4
+  - first:
+      213: 3860615969348237620
+    second: ToyKing_stagger_5
+  - first:
+      213: 3159484387518948142
+    second: ToyKing_stagger_6
+  - first:
+      213: 4468828876036596692
+    second: ToyKing_stagger_7
+  - first:
+      213: 3439785713397036552
+    second: ToyKing_stagger_8
+  - first:
+      213: -2955217179636967661
+    second: ToyKing_stagger_9
+  - first:
+      213: -5991376915461989867
+    second: ToyKing_stagger_10
+  - first:
+      213: 3618730921854821468
+    second: ToyKing_stagger_11
+  - first:
+      213: -8409334802459891098
+    second: ToyKing_stagger_12
+  - first:
+      213: 6253824776821395219
+    second: ToyKing_stagger_13
+  - first:
+      213: 5916982211700268802
+    second: ToyKing_stagger_14
+  - first:
+      213: 1926698642547760593
+    second: ToyKing_stagger_15
+  - first:
+      213: 5953050584663447944
+    second: ToyKing_stagger_16
+  - first:
+      213: -3473351504186432498
+    second: ToyKing_stagger_17
+  - first:
+      213: 2948140777565150700
+    second: ToyKing_stagger_18
+  - first:
+      213: 5393888604938988899
+    second: ToyKing_stagger_19
+  - first:
+      213: -8357538078391380682
+    second: ToyKing_stagger_20
+  - first:
+      213: 6148013298024999374
+    second: ToyKing_stagger_21
+  - first:
+      213: -7012651104020954721
+    second: ToyKing_stagger_22
+  - first:
+      213: 7116928191572371033
+    second: ToyKing_stagger_23
+  - first:
+      213: 5938808151199312074
+    second: ToyKing_stagger_24
+  - first:
+      213: 8288829219732505635
+    second: ToyKing_stagger_25
+  - first:
+      213: -4053319010691684146
+    second: ToyKing_stagger_26
+  - first:
+      213: 9110572089464730194
+    second: ToyKing_stagger_27
+  - first:
+      213: 6739913232661798607
+    second: ToyKing_stagger_28
+  - first:
+      213: 7794103023533791756
+    second: ToyKing_stagger_29
+  - first:
+      213: 8045640393402918545
+    second: ToyKing_stagger_30
+  - first:
+      213: 7570006578567685898
+    second: ToyKing_stagger_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 56
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ToyKing_stagger_E_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 502
+        width: 77
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5974026, y: 0.13541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 404b8ef0c94cf9f4c85a38296790d313
+      internalID: -1642581950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NE_0
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 503
+        width: 79
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4177215, y: 0.13953489}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fb9403616d225d418e842842476bd86
+      internalID: 1632363266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_N_0
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 507
+        width: 86
+        height: 83
+      alignment: 9
+      pivot: {x: 0.38372093, y: 0.09638554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 369db03ae3cd4644195a78ca9d33b0c2
+      internalID: -1925849283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NW_0
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 510
+        width: 71
+        height: 95
+      alignment: 9
+      pivot: {x: 0.35211268, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9640f6706bf80d24eaf5f23c446a03fb
+      internalID: 949693137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_W_0
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 513
+        width: 77
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4025974, y: 0.021276595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f81e43e9dff6c24fa75b3b51dee094d
+      internalID: 1247703535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SW_0
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 513
+        width: 79
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5822785, y: 0.01980198}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20cfa840ab85e5648b442744d8cfd5fd
+      internalID: 12737077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_S_0
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 515
+        width: 85
+        height: 98
+      alignment: 9
+      pivot: {x: 0.6117647, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ae552efb6c0296408e98bc2e31ff8ab
+      internalID: -1710424589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SE_0
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 508
+        width: 71
+        height: 99
+      alignment: 9
+      pivot: {x: 0.64788735, y: 0.07070707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdc47b52975fabe49a29db9ba5a24c32
+      internalID: -776812459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_E_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 343
+        width: 82
+        height: 91
+      alignment: 9
+      pivot: {x: 0.63414633, y: 0.13186814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e24a06ece2d44fb489557447e1827390
+      internalID: -1209759842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NE_1
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 344
+        width: 82
+        height: 82
+      alignment: 9
+      pivot: {x: 0.42682928, y: 0.13414635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb1529ddb4567884286d459dfbe15518
+      internalID: -963931270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_N_1
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 348
+        width: 89
+        height: 75
+      alignment: 9
+      pivot: {x: 0.37078652, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ca2374a4a9dab459ecabed7f9fe4a8
+      internalID: -1819713783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NW_1
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 351
+        width: 76
+        height: 88
+      alignment: 9
+      pivot: {x: 0.31578946, y: 0.045454547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ce50f260ea97a145ab70885d44c619e
+      internalID: -576835157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_W_1
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 354
+        width: 82
+        height: 91
+      alignment: 9
+      pivot: {x: 0.36585367, y: 0.010989011}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2da6d804dbce5eb40ac33fb55705f4e7
+      internalID: -1463396486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SW_1
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 355
+        width: 82
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5731707, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d53a888391bce74f8fa8d4146ed0020
+      internalID: 611346052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_S_1
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 355
+        width: 89
+        height: 100
+      alignment: 9
+      pivot: {x: 0.6292135, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ec0f8eb5525c84fa2154e7a21524f0
+      internalID: -333201634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SE_1
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 348
+        width: 76
+        height: 99
+      alignment: 9
+      pivot: {x: 0.68421054, y: 0.07070707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ce58030d87f3445b1bcc21f91048e5
+      internalID: 1441664553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_E_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 182
+        width: 77
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5974026, y: 0.13541667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b00718fed3678143a65aaa49d17bd80
+      internalID: 1752404322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NE_2
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 183
+        width: 79
+        height: 86
+      alignment: 9
+      pivot: {x: 0.4177215, y: 0.13953489}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7af2cb153866e7e4db8d90b19ba31b18
+      internalID: -863936936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_N_2
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 187
+        width: 86
+        height: 83
+      alignment: 9
+      pivot: {x: 0.38372093, y: 0.09638554}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1473c66b319b02479bdfcac9233aa76
+      internalID: 1208497183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NW_2
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 190
+        width: 71
+        height: 95
+      alignment: 9
+      pivot: {x: 0.35211268, y: 0.05263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fdc7c97eabcdb84ca92230c31c13bd5
+      internalID: -1639955872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_W_2
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 193
+        width: 77
+        height: 94
+      alignment: 9
+      pivot: {x: 0.4025974, y: 0.021276595}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f31c51b761d774b97ea9952e76b681
+      internalID: 108682053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SW_2
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 193
+        width: 79
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5822785, y: 0.01980198}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c25a4521a0045604dab0c90fad1eb26e
+      internalID: -948473427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_S_2
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 195
+        width: 85
+        height: 98
+      alignment: 9
+      pivot: {x: 0.6117647, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db0d966372313c749946b15ace5fffe8
+      internalID: 2113421279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SE_2
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 188
+        width: 71
+        height: 99
+      alignment: 9
+      pivot: {x: 0.64788735, y: 0.07070707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcdf103724cf35b42bf6cbf6b121b4f3
+      internalID: 695501252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_E_3
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 22
+        width: 69
+        height: 98
+      alignment: 9
+      pivot: {x: 0.5507246, y: 0.13265306}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca3949c2c98d0a149ae510bfb6851df6
+      internalID: -380990050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NE_3
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 22
+        width: 75
+        height: 92
+      alignment: 9
+      pivot: {x: 0.42666668, y: 0.14130434}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d34d977dd2dad064dacd3d9f94a664a5
+      internalID: -1383184324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_N_3
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 26
+        width: 82
+        height: 89
+      alignment: 9
+      pivot: {x: 0.41463414, y: 0.101123594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4490d251f8907d4fb3e6ef342820bb0
+      internalID: 910916570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_NW_3
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 28
+        width: 68
+        height: 100
+      alignment: 9
+      pivot: {x: 0.42647058, y: 0.07}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e64a37e42fc491b43b0be801dba2314e
+      internalID: -946554554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_W_3
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 31
+        width: 69
+        height: 98
+      alignment: 9
+      pivot: {x: 0.44927537, y: 0.040816326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 113c97499e437b3458a559ffc987991f
+      internalID: 1537350449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SW_3
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 30
+        width: 75
+        height: 101
+      alignment: 9
+      pivot: {x: 0.5733333, y: 0.04950495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 781398a9caa5eb840999ac9644eae891
+      internalID: 976317467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_S_3
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 33
+        width: 82
+        height: 98
+      alignment: 9
+      pivot: {x: 0.58536583, y: 0.020408163}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459184a60c2f57246a7aaa5867230a9d
+      internalID: 1960779676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_stagger_SE_3
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 28
+        width: 68
+        height: 99
+      alignment: 9
+      pivot: {x: 0.5735294, y: 0.07070707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50c147701626de9468feef0aab7f2c02
+      internalID: 600999124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c5c7426d50f834e4b86fca9d69420f1a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ToyKing_stagger_E_0: -1642581950
+      ToyKing_stagger_E_1: -1209759842
+      ToyKing_stagger_E_2: 1752404322
+      ToyKing_stagger_E_3: -380990050
+      ToyKing_stagger_NE_0: 1632363266
+      ToyKing_stagger_NE_1: -963931270
+      ToyKing_stagger_NE_2: -863936936
+      ToyKing_stagger_NE_3: -1383184324
+      ToyKing_stagger_NW_0: 949693137
+      ToyKing_stagger_NW_1: -576835157
+      ToyKing_stagger_NW_2: -1639955872
+      ToyKing_stagger_NW_3: -946554554
+      ToyKing_stagger_N_0: -1925849283
+      ToyKing_stagger_N_1: -1819713783
+      ToyKing_stagger_N_2: 1208497183
+      ToyKing_stagger_N_3: 910916570
+      ToyKing_stagger_SE_0: -776812459
+      ToyKing_stagger_SE_1: 1441664553
+      ToyKing_stagger_SE_2: 695501252
+      ToyKing_stagger_SE_3: 600999124
+      ToyKing_stagger_SW_0: 12737077
+      ToyKing_stagger_SW_1: 611346052
+      ToyKing_stagger_SW_2: -948473427
+      ToyKing_stagger_SW_3: 976317467
+      ToyKing_stagger_S_0: -1710424589
+      ToyKing_stagger_S_1: -333201634
+      ToyKing_stagger_S_2: 2113421279
+      ToyKing_stagger_S_3: 1960779676
+      ToyKing_stagger_W_0: 1247703535
+      ToyKing_stagger_W_1: -1463396486
+      ToyKing_stagger_W_2: 108682053
+      ToyKing_stagger_W_3: 1537350449
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

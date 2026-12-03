@@ -25,6 +25,8 @@ namespace NightmareTeddy.Combat
             public float DistanceToSmoke;
             public SpriteRenderer Renderer;
             public SpriteRenderer Glow;
+            public SpriteRenderer Streak;  // 꼬리 안쪽의 밝은 줄 (trailLength가 있는 둥근 탄)
+            public float SizeScale;
             public bool Tracer;
             public Dictionary<IDamageable, int> Volley;
         }
@@ -54,6 +56,9 @@ namespace NightmareTeddy.Combat
         {
             Vector2 screenDirection = Direction8.ToScreen(groundAim);
             float screenScale = screenDirection.magnitude;
+            bool laser = spec.BulletShape == BulletShape.Laser;
+            bool trail = !laser && !tracer && spec.TrailLength > 0f;
+            Color color = spec.BulletColor;
             bullets.Add(new Bullet
             {
                 Spec = spec,
@@ -66,8 +71,12 @@ namespace NightmareTeddy.Combat
                 HiddenFor = muzzleDistance,
                 Tracer = tracer,
                 Volley = volley,
-                Glow = spec.BulletShape == BulletShape.Laser
-                    ? effects.AcquireBullet(spec.BulletSize, new Color32(255, 64, 48, 90), laser: true) : null,
+                SizeScale = sizeScale,
+                Glow = laser ? effects.AcquireBullet(spec.BulletSize, new Color32(255, 64, 48, 90), laser: true)
+                    : trail ? effects.AcquireBullet(spec.BulletSize, new Color(color.r, color.g * 0.75f, color.b * 0.5f, 0.38f), laser: true)
+                    : null,
+                Streak = trail ? effects.AcquireBullet(spec.BulletSize,
+                    new Color(1f, Mathf.Lerp(color.g, 1f, 0.6f), Mathf.Lerp(color.b, 1f, 0.45f), 0.85f), laser: true) : null,
                 Renderer = effects.AcquireBullet(spec.BulletSize * sizeScale, spec.BulletColor,
                     spec.BulletShape == BulletShape.Laser || tracer),
             });
@@ -168,10 +177,31 @@ namespace NightmareTeddy.Combat
                     bullet.Glow.enabled = tail > 0f;
                 }
             }
-            else view.position = bullet.Position;
+            else
+            {
+                view.position = bullet.Position;
+                if (bullet.Streak != null)
+                {
+                    // 긴 흐린 꼬리 위에 짧고 밝은 줄을 겹쳐 뒤로 갈수록 옅어지게 보인다.
+                    float muzzleOut = Mathf.Max(0f, -bullet.HiddenFor);
+                    float tail = Mathf.Min(bullet.Spec.TrailLength * bullet.SizeScale, muzzleOut);
+                    float width = bullet.Spec.BulletSize * bullet.SizeScale;
+                    Stretch(bullet.Glow, bullet.Position, bullet.Direction, tail, width * 0.6f, -2);
+                    Stretch(bullet.Streak, bullet.Position, bullet.Direction, tail * 0.45f, width * 0.32f, -1);
+                }
+            }
             bullet.Renderer.enabled = bullet.HiddenFor <= 0f;
             bullets[index] = bullet;
             return true;
+        }
+
+        private static void Stretch(SpriteRenderer renderer, Vector2 head, Vector2 direction, float length, float width, int order)
+        {
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            renderer.transform.SetPositionAndRotation(head - direction * (length * 0.5f), Quaternion.Euler(0f, 0f, angle));
+            renderer.transform.localScale = new Vector3(length, width, 1f);
+            renderer.sortingOrder = order;
+            renderer.enabled = length > 0f;
         }
 
         private void TrailRocket(ref Bullet bullet, float step)
@@ -205,6 +235,7 @@ namespace NightmareTeddy.Combat
         {
             effects.ReleaseBullet(bullets[index].Renderer);
             if (bullets[index].Glow != null) effects.ReleaseBullet(bullets[index].Glow);
+            if (bullets[index].Streak != null) effects.ReleaseBullet(bullets[index].Streak);
             bullets[index] = bullets[bullets.Count - 1];
             bullets.RemoveAt(bullets.Count - 1);
         }

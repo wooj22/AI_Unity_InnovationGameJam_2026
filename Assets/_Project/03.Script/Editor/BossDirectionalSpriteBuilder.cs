@@ -39,8 +39,33 @@ namespace NightmareTeddy.Editor
                 new ClipDef { Name = "walk", Frames = 8, Fps = 10f, Pose = BossWalk },
                 new ClipDef { Name = "summon", Frames = 12, Fps = 12f, Loop = false, Pose = BossSummon, StaffTipsPath = StaffTipsPath },
                 new ClipDef { Name = "dead", Frames = 10, Fps = 10f, Loop = false, Pose = BossDown },
+                new ClipDef { Name = "stagger", Frames = 4, Fps = 8f, Pose = BossStagger },
             },
         };
+
+        [MenuItem("Nightmare Teddy/Art/Bake Boss Stagger")]
+        public static void BakeBossStagger()
+        {
+            var boss = Boss;
+            boss.Clips = Array.FindAll(boss.Clips, clip => clip.Name == "stagger");
+            BakeBossClips(boss, updatePreview: false);
+        }
+
+        /// <summary>레일에 밀릴 때: 뒤로 젖혀 한 발이 들린 채 버둥거린다.</summary>
+        private static void BossStagger(Rig rig, float t)
+        {
+            float wobble = Mathf.Sin(t * Tau);
+            // Tip back and sideways onto the left foot so the right foot leaves the ground.
+            rig.BodyRot = Quaternion.AngleAxis(-15f - 4f * wobble, AxisX) * Quaternion.AngleAxis(-9f - 2f * wobble, AxisZ);
+            rig.Rot("Chest", AxisX, -10f - 3f * wobble);
+            rig.Rot("Head", AxisX, -14f - 4f * wobble);
+            rig.Rot("Right_UpperLeg", AxisX, -58f - 8f * wobble);
+            rig.Rot("Right_UpperLeg", AxisZ, -14f);
+            rig.Rot("Right_LowerLeg", AxisX, 42f + 6f * wobble);
+            rig.Rot("Left_UpperLeg", AxisX, 8f);
+            PoseBossArm(rig, "Left", -64f - 14f * wobble, 18f, 0.75f);
+            PoseBossArm(rig, "Right", -50f + 14f * wobble, 22f, 0.75f);
+        }
 
         [MenuItem("Nightmare Teddy/Art/Bake Boss Animations")]
         public static void BakeBoss() => BakeBossClips(Boss, updatePreview: true);
