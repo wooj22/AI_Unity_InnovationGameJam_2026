@@ -354,21 +354,97 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11의 Castle Stage 7 Play Mode에서 세 페이즈의 체력 경계·소환 구성·대기 시간, 그림자 예고부터 몬스터별 등장과 전투 판정 복귀까지, 부하 8마리 상한과 보스 격파 시 정리를 확인. |
 | 2026-12-03 13:14 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
 | 2026-12-03 13:14 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 13:38 | Claude Code (Write) | `docs/sound-list.md` |
+| 2026-12-03 13:38 | Claude Code (Edit) | `docs/sound-list.md` |
+| 2026-12-03 13:47 | Claude Code (Write) | `.mcp.json` |
 | 2026-12-03 | Codex (기획·Notion) | 보스 처치 뒤 플레이어가 아이를 구출하고, 개조로 악몽에 물든 테디가 성에 남는 엔딩의 장면 순서·대사·성공 조건을 기획했다. woo의 현재 승리 전환과 에셋을 확인하고 기존 [구출 연출 태스크](https://app.notion.com/p/42b6c921e70a81a89654ec0330f8d628)에 기록했다. |
 | 2026-12-03 | Codex (콘티·Notion) | 엔딩 8컷 이미지 시안과 컷별 타이밍을 작성했다. 우정의 인게임 화면 요청을 반영해 Castle Stage 7 실제 배경·스프라이트를 합성한 6컷 콘티로 수정하고, 카메라·입력·대사를 [기존 구출 연출 태스크](https://app.notion.com/p/42b6c921e70a81a89654ec0330f8d628)에 기록했다. |
 | 2026-12-03 | Codex (콘티·Notion) | 우정의 요청에 따라 인게임 엔딩 콘티에서 결과 UI와 복귀 입력을 없앴다. 아이가 깨어나는 모습과 테디가 남은 보스방을 연출로 보여준 뒤 자동으로 타이틀에 복귀하도록 시안과 노션 태스크를 갱신했다. |
+| 2026-12-03 14:04 | Claude Code (Write) | `tools/elevenlabs/gen_sound.ps1` |
 | 2026-12-03 | Codex (콘티·Notion) | 인게임 엔딩 마지막 컷에 테디가 악몽에서 돌아갈 수 없음을 깨닫는 독백을 추가했다. 콘티와 노션 태스크에 대사, 타이핑, 자동 복귀의 타이밍을 기록했다. |
+| 2026-12-03 14:08 | Claude Code (Write) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:08 | Claude Code (Write) | `Assets/_Project/03.Script/Editor/SoundBankBuilder.cs` |
+| 2026-12-03 14:08 | Claude Code (Edit) | `docs/sound-list.md` |
+| 2026-12-03 14:09 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/DashState.cs` |
+| 2026-12-03 14:09 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 14:09 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 14:09 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CastleGate.cs` |
+| 2026-12-03 14:09 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
+| 2026-12-03 14:21 | Claude Code (Edit) | `tools/elevenlabs/gen_sound.ps1` |
+| 2026-12-03 14:21 | Claude Code (Edit) | `tools/elevenlabs/gen_sound.ps1` |
+| 2026-12-03 14:21 | Claude Code (Edit) | `tools/elevenlabs/gen_sound.ps1` |
+| 2026-12-03 14:21 | Claude Code (Write) | `tools/elevenlabs/plan_bgm_area1.json` |
+| 2026-12-03 14:22 | Claude Code (Write) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 14:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 14:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/SoundBankBuilder.cs` |
+| 2026-12-03 14:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/SoundBankBuilder.cs` |
+| 2026-12-03 14:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/SoundBankBuilder.cs` |
 | 2026-12-03 | Codex (구현·검증·Notion) | Castle Stage 7 새장 상호작용, 아이 구출과 테디 독백, 결과 UI 없는 자동 타이틀 복귀를 코드·씬·임시 픽셀 아트로 구현했다. Unity 6000.6.11f1 Direct3D 11 Play Mode에서 레일 미사용 및 전개 중 보스 처치 두 경로를 검증했다. |
-| 2026-12-03 | Codex (구현·검증·Notion) | 우정 요청으로 샷건·바주카 발사 반동 동안 이동 입력을 차단하고 발사 방향 기준으로 반동 자세를 연결했다. HUD 2번 표기를 SMG로 바꾸고 혈액 색상을 적색 계열로 조정했다. Unity 6000.6.11f1 Play Mode에서 두 무기의 반동·이동 재개, HUD 글자 폭, 피 셰이더 오류 여부를 확인했다. |
 | 2026-12-03 | Codex (원인 분석·수정·Notion) | Castle 스테이지 전환에서 이전 방의 무기 상태 복원으로 총기 교체와 재장전이 사라지는 원인을 찾아, 같은 플레이어의 무기 상태를 이어가도록 수정했다. 격리된 Unity Play Mode에서 Stage 5→6과 Stage 6→보스 방의 재장전 유지와 완료를 검증했다. |
+| 2026-12-03 14:59 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 14:59 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 | Codex (구현·검증·Notion) | 우정 요청으로 샷건·바주카 발사 반동 동안 이동 입력을 차단하고 발사 방향 기준으로 반동 자세를 연결했다. HUD 2번 표기를 SMG로 바꾸고 혈액 색상을 적색 계열로 조정했다. Unity 6000.6.11f1 Play Mode에서 두 무기의 반동·이동 재개, HUD 글자 폭, 피 셰이더 오류 여부를 확인했다. |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/BossDefeatEffects.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/BossDefeatEffects.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/BossDefeatEffects.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/BossRescue.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/BossRescue.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/BossRescue.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/BossRescue.cs` |
+| 2026-12-03 15:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 15:19 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 15:19 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
 | 2026-12-03 | Codex + 내장 ImageGen (구현·에셋·검증·Notion) | 우정 요청으로 기존 테디를 참조해 곰인형 사망 파츠 스프라이트 6종을 생성하고, 솜 분출·생존 적 최대 5마리의 파츠 선점과 문 운반·페이드 후 튜토리얼 없는 Stage 1 재시작을 구현했다. Unity 6000.6.11f1 격리 Play Mode에서 생존 적 6·2·0마리 경로를 검증했다. |
 | 2026-12-03 | Codex (구현·검증·Notion) | 우정 요청으로 장전 중 Shift 달리기를 허용하고, 총을 든 8방향 이동 스프라이트에 달리기 재생 속도를 적용했다. Unity 6000.6.11f1 격리 Play Mode에서 걷기·달리기 전환, 장전 진행도와 앞발 애니메이션, 사격 차단, 장전 완료 및 대시 취소를 확인했다. |
+| 2026-12-03 15:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/DashState.cs` |
+| 2026-12-03 15:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 15:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 15:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/HitVignette.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/HitVignette.cs` |
+| 2026-12-03 15:34 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 후속 요청으로 문턱을 넘는 사망 운반 연출을 구현했다. 기존 대문이 열린 뒤 몬스터가 파츠를 들고 문 안에서 사라지고 카메라는 문 앞에 남는다. Unity 격리 Play Mode에서 Stage 1·5·보스 방의 대문 열림, 몬스터 통과, 실제 카메라 정지, 페이드와 Stage 1 재시작을 검증했다. |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 후속 요청으로 대문이 열릴 때의 바닥 원형 이펙트를 일반 스테이지 전환과 플레이어 사망 경로 모두에서 제거했다. C# 컴파일을 통과하고 GateGlow 참조가 남아 있지 않음을 확인했다. |
+| 2026-12-03 15:55 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
+| 2026-12-03 15:55 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 15:56 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정이 제보한 Stage 1 ‘온다...’ 직전 이전 대사 노출을 대화창 활성화 전 본문 초기화로 수정했다. Unity C# 컴파일과 초기화 순서를 확인하고 기존 웨이브 등장 태스크에 기록했다. |
+| 2026-12-03 16:01 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:03 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 요청으로 기초 조작 팝업의 수동 건너뛰기를 Space로 제한하고 안내 문구를 갱신했다. Unity C# 컴파일을 통과하고 Space 바인딩과 팝업 종료 조건을 확인했다. |
+| 2026-12-03 16:13 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 16:13 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 16:13 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 16:13 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 16:13 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 요청에 따라 Space 전용 건너뛰기를 첫 이동·달리기 팝업에만 적용했다. 후속 팝업의 기존 체험 입력을 복원하고 Unity C# 컴파일을 확인했다. |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:19 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameAudio.cs` |
+| 2026-12-03 16:19 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
+| 2026-12-03 16:19 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
+| 2026-12-03 16:19 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
+| 2026-12-03 16:19 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/MenuView.cs` |
 | 2026-12-03 | Codex (스프라이트 제작·Unity 적용·검증·Notion) | 우정이 추가한 보스 FBX와 텍스처에서 대기·걷기·소환·처치의 8방향 스프라이트 320장을 생성해 Anim_Boss와 보스 프리팹에 연결했다. 격리한 Castle 7스테이지 플레이 모드에서 8방향 전환, 2페이즈, 순간이동, 소환과 처치 재생을 검증했다. |
 | 2026-12-03 | Codex (3D 에셋 렌더링·구현·검증·Notion) | 우정 요청으로 기존 테디 FBX와 원본 포즈에서 사망 파츠 6개와 한 팔 스프라이트 424프레임을 다시 구웠다. 반피 왼팔 분리, 다음 방 부상 유지와 체력 증강 회복, 여섯 마리 개별 또는 한 마리 묶음 운반을 구현했다. Unity Play Mode에서 부상·전환·회복·재부상과 적 7·5·0마리 사망 경로를 확인했다. |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 후속 요청으로 반피에 팔이 뜯어질 때 어깨 혈액 분출, 최대 3.8유닛 비산, 회전 및 착지 반동을 추가했다. 격리 Unity Play Mode에서 추가 혈액 분출과 실제 비산 거리 3.8유닛을 확인했다. |
 | 2026-12-03 | Codex (수정·검증·Notion) | 우정 후속 요청으로 증강 카드가 내려간 뒤 밝은 어깨 섬광과 솜으로 왼팔 복구를 보여 주는 연출을 추가했다. Unity Play Mode에서 카드가 닫힌 뒤 원래 스프라이트로 돌아오고 문 카메라가 넘어가기 전 복구 연출이 재생되는 것을 확인했다. |
+| 2026-12-03 | Codex (변경 정리·통합) | 우정 요청으로 ElevenLabs MCP 환경변수 설정과 남은 AI 활용 기록을 확인해 커밋하고, woo 작업의 Dev_Main 및 main 통합을 진행했다. |
