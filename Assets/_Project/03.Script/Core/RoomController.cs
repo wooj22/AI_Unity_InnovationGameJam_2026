@@ -80,8 +80,7 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> ExitInterlude { get; set; }
         /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
         public Action StageExit { get; set; }
-        internal Vector2? DeathCarryTarget { get; set; }
-        internal Vector2 DeathCarryLane { get; set; }
+        internal PlayerDeathSequence.Exit? DeathExit { get; set; }
         /// <summary>입장 직후 입력을 막은 채 끼워 넣는 연출 (Stage 1 독백). 끝나면 입력을 풀고 OnEntered를 부른다.</summary>
         public Func<IEnumerator> EntryInterlude { get; set; }
         /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
@@ -426,18 +425,22 @@ namespace NightmareTeddy.Core
         {
             while (SceneFlow.IsBusy) yield return null;
             var sequence = gameObject.AddComponent<PlayerDeathSequence>();
-            Vector2? destination = DeathCarryTarget;
-            if (!destination.HasValue && exitDoor != null)
-                destination = (exitDoor.transform.Find("Door") ?? exitDoor.transform).position;
+            var deathExit = DeathExit;
+            if (!deathExit.HasValue && exitDoor != null && exitDoor.isActiveAndEnabled)
+            {
+                Vector2 center = (exitDoor.transform.Find("Door") ?? exitDoor.transform).position;
+                Vector2 outward = (center - (Vector2)transform.position).normalized;
+                deathExit = new PlayerDeathSequence.Exit(center, outward, 0.5f, exitDoor.OpenForDeath);
+            }
 
             Time.timeScale = deathSlowScale;
             combatEffects?.PlayerDeath();
             yield return sequence.Burst(player, wallMask, deathSlowTime);
             Time.timeScale = 1f;
 
-            if (destination.HasValue)
-                yield return sequence.Carry(GetComponentsInChildren<Enemy>(), destination.Value,
-                    DeathCarryLane, deathCollectSpeed, deathCarrySpeed);
+            if (deathExit.HasValue)
+                yield return sequence.Carry(GetComponentsInChildren<Enemy>(), deathExit.Value,
+                    deathCollectSpeed, deathCarrySpeed);
 
             deathRoutine = null;
             ControlsTutorial.SkipBasicSteps();

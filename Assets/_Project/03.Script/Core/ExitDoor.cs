@@ -58,6 +58,16 @@ namespace NightmareTeddy.Core
             StartCoroutine(OpenRoutine());
         }
 
+        internal IEnumerator OpenForDeath()
+        {
+            if (!IsOpen)
+            {
+                Open();
+                yield return new WaitForSecondsRealtime(openTime);
+            }
+            while (blocker != null && blocker.enabled) yield return null;
+        }
+
         private IEnumerator OpenRoutine()
         {
             Color from = doorSprite != null ? doorSprite.color : Color.white;

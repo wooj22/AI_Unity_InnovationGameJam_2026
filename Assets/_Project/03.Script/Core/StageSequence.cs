@@ -118,10 +118,26 @@ namespace NightmareTeddy.Core
             else if (index > 0 && parts[index - 1].ExitHint != null) hint = parts[index - 1].ExitHint.position;
             else return;
 
-            Vector2 gate = NearestOnWalls(part, hint, out int segment);
+            if (part.Background == null) return;
+            int segment = part.ExitSegment;
+            Vector2 gate = part.Gate != null ? part.GateCenter : NearestOnWalls(part, hint, out segment);
             Vector2 outward = OutwardNormal(part, segment);
-            part.Room.DeathCarryTarget = gate - outward * 0.85f;
-            part.Room.DeathCarryLane = Vector2.Perpendicular(outward);
+            Vector2[] world = WorldWalls(part);
+            float halfWidth = GateHalfWidth(world, segment);
+            float halfOpen = part.Gate != null ? part.Gate.OpeningHalfWidth : Mathf.Max(0.3f, halfWidth - gateFrame);
+            part.Room.DeathExit = new PlayerDeathSequence.Exit(gate, outward, halfOpen,
+                () => OpenDeathGate(part, gate, segment));
+        }
+
+        private IEnumerator OpenDeathGate(StagePart part, Vector2 center, int segment)
+        {
+            if (part.Gate == null) BuildGateAt(part, center, segment);
+            if (!part.Gate.IsOpen)
+            {
+                yield return part.Gate.Open(gateOpenTime);
+                effects?.GateGlow(center);
+            }
+            OpenGap(part, segment, center, part.Gate.OpeningHalfWidth);
         }
 
         private static StagePart Collect(GameObject root)
@@ -156,11 +172,20 @@ namespace NightmareTeddy.Core
         private void BuildGate(StagePart part)
         {
             if (part.ExitHint == null || part.Background == null) return;
-            part.GateCenter = NearestOnWalls(part, part.ExitHint.position, out part.ExitSegment);
+            Vector2 center = NearestOnWalls(part, part.ExitHint.position, out int segment);
+            BuildGateAt(part, center, segment);
+        }
 
+        private float GateHalfWidth(Vector2[] world, int segment) =>
+            Vector2.Distance(world[segment], world[segment + 1]) * gateWallFraction * 0.5f;
+
+        private void BuildGateAt(StagePart part, Vector2 center, int segment)
+        {
+            part.GateCenter = center;
+            part.ExitSegment = segment;
             Vector2[] world = WorldWalls(part);
-            Vector2 a = world[part.ExitSegment], b = world[part.ExitSegment + 1];
-            float halfWidth = Vector2.Distance(a, b) * gateWallFraction * 0.5f;
+            Vector2 a = world[segment], b = world[segment + 1];
+            float halfWidth = GateHalfWidth(world, segment);
 
             var gateObject = new GameObject("Castle Gate");
             gateObject.transform.SetParent(part.Root.transform, false);

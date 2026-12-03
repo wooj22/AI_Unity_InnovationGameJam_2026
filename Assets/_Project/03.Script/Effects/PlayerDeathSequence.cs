@@ -13,7 +13,24 @@ namespace NightmareTeddy.Effects
     {
         private const int MaxCarriers = 5;
         private const float BurstTime = 0.55f;
+        private const float DoorApproach = 0.85f;
+        private const float DoorDepth = 1.25f;
         private const string ResourcePath = "TeddyDeath/";
+
+        internal readonly struct Exit
+        {
+            public readonly Vector2 Center, Outward;
+            public readonly float HalfWidth;
+            public readonly Func<IEnumerator> Open;
+
+            public Exit(Vector2 center, Vector2 outward, float halfWidth, Func<IEnumerator> open)
+            {
+                Center = center;
+                Outward = outward;
+                HalfWidth = halfWidth;
+                Open = open;
+            }
+        }
 
         private static readonly (string Name, Vector2 Joint, Vector2 Scatter)[] Layout =
         {
@@ -36,9 +53,11 @@ namespace NightmareTeddy.Effects
         {
             public Enemy Enemy;
             public Part Part;
-            public Vector2 Start, Pickup, Destination;
-            public float CollectTime, CarryTime;
+            public Vector2 Start, Pickup, DoorFront, DoorInside;
+            public float CollectTime, CarryTime, EnterTime;
         }
+
+        private enum MovePhase { Collect, Approach, Enter }
 
         private readonly List<Part> parts = new List<Part>(Layout.Length);
         private Transform group;
@@ -101,7 +120,7 @@ namespace NightmareTeddy.Effects
             }
         }
 
-        internal IEnumerator Carry(Enemy[] enemies, Vector2 door, Vector2 lane, float collectSpeed, float carrySpeed)
+        internal IEnumerator Carry(Enemy[] enemies, Exit exit, float collectSpeed, float carrySpeed)
         {
             if (parts.Count != Layout.Length) yield break;
             Vector2 origin = playerRoot.position;
@@ -126,32 +145,40 @@ namespace NightmareTeddy.Effects
             }
             if (carriers.Count == 0) yield break;
 
+            Vector2 lane = Vector2.Perpendicular(exit.Outward);
+            float spacing = Mathf.Min(0.3f, Mathf.Max(0f, exit.HalfWidth - 0.22f) * 2f / Mathf.Max(1, carriers.Count - 1));
             for (int i = 0; i < carriers.Count; i++)
             {
                 var carrier = carriers[i];
-                carrier.Destination = door + lane * ((i - (carriers.Count - 1) * 0.5f) * 0.3f);
+                Vector2 doorway = exit.Center + lane * ((i - (carriers.Count - 1) * 0.5f) * spacing);
+                carrier.DoorFront = doorway - exit.Outward * DoorApproach;
+                carrier.DoorInside = doorway + exit.Outward * DoorDepth;
                 carrier.CollectTime = TravelTime(carrier.Start, carrier.Pickup, collectSpeed, 2f);
-                carrier.CarryTime = TravelTime(carrier.Pickup, carrier.Destination, carrySpeed, 3.2f);
+                carrier.CarryTime = TravelTime(carrier.Pickup, carrier.DoorFront, carrySpeed, 3.2f);
+                carrier.EnterTime = TravelTime(carrier.DoorFront, carrier.DoorInside, carrySpeed * 0.65f, 1.5f);
                 carriers[i] = carrier;
             }
 
-            yield return MoveCarriers(carriers, false);
+            yield return MoveCarriers(carriers, MovePhase.Collect);
             yield return new WaitForSeconds(0.16f);
 
             var cameraTarget = new GameObject("Teddy part carriers camera target").transform;
             cameraTarget.SetParent(group, false);
             cameraTarget.position = origin;
             StageCameraBounds.ForCamera(Camera.main, playerRoot)?.TrackDeathCarry(cameraTarget);
-            yield return MoveCarriers(carriers, true, cameraTarget);
+            yield return MoveCarriers(carriers, MovePhase.Approach, cameraTarget);
+            // The focus stays at its final approach position while the gate opens and the carriers enter.
+            yield return exit.Open();
+            yield return MoveCarriers(carriers, MovePhase.Enter);
             yield return new WaitForSeconds(0.25f);
         }
 
-        private static IEnumerator MoveCarriers(List<Carrier> carriers, bool carrying,
+        private static IEnumerator MoveCarriers(List<Carrier> carriers, MovePhase phase,
             Transform cameraTarget = null)
         {
             float duration = 0f;
             foreach (var carrier in carriers)
-                duration = Mathf.Max(duration, carrying ? carrier.CarryTime : carrier.CollectTime);
+                duration = Mathf.Max(duration, Leg(carrier, phase).Duration);
 
             for (float elapsed = 0f; ; elapsed += Time.deltaTime)
             {
@@ -159,13 +186,12 @@ namespace NightmareTeddy.Effects
                 foreach (var carrier in carriers)
                 {
                     var enemy = carrier.Enemy;
-                    Vector2 from = carrying ? carrier.Pickup : carrier.Start;
-                    Vector2 to = carrying ? carrier.Destination : carrier.Pickup;
-                    float progress = Mathf.Clamp01(elapsed / (carrying ? carrier.CarryTime : carrier.CollectTime));
+                    var (from, to, time) = Leg(carrier, phase);
+                    float progress = Mathf.Clamp01(elapsed / time);
                     Vector2 position = Vector2.Lerp(from, to, progress);
                     enemy.MoveDeathCarry(position);
                     center += position;
-                    if (!carrying) continue;
+                    if (phase == MovePhase.Collect) continue;
 
                     var renderer = carrier.Part.Renderer;
                     Vector2 facing = Direction8.ToVector(enemy.Facing);
@@ -175,15 +201,37 @@ namespace NightmareTeddy.Effects
                         Quaternion.Euler(0f, 0f, carrier.Part.Angle * 0.45f + bob * 90f));
                     renderer.sortingLayerID = enemy.Renderer.sortingLayerID;
                     renderer.sortingOrder = ActorDepth.OrderAt(position.y) + 1;
+                    if (phase == MovePhase.Enter)
+                    {
+                        // Start disappearing only after the carrier is past the threshold.
+                        float opacity = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 1f, progress));
+                        SetOpacity(enemy.Renderer, opacity);
+                        SetOpacity(renderer, opacity);
+                        if (progress >= 1f) enemy.Renderer.enabled = false;
+                    }
                 }
                 if (cameraTarget != null)
-                    cameraTarget.position = center / carriers.Count + Vector2.up * 0.45f;
+                    cameraTarget.position = center / carriers.Count + Vector2.up * 0.9f;
                 if (elapsed >= duration) break;
                 yield return null;
             }
 
             foreach (var carrier in carriers)
-                carrier.Enemy.MoveDeathCarry(carrying ? carrier.Destination : carrier.Pickup);
+                carrier.Enemy.MoveDeathCarry(Leg(carrier, phase).To);
+        }
+
+        private static (Vector2 From, Vector2 To, float Duration) Leg(Carrier carrier, MovePhase phase) => phase switch
+        {
+            MovePhase.Collect => (carrier.Start, carrier.Pickup, carrier.CollectTime),
+            MovePhase.Approach => (carrier.Pickup, carrier.DoorFront, carrier.CarryTime),
+            _ => (carrier.DoorFront, carrier.DoorInside, carrier.EnterTime)
+        };
+
+        private static void SetOpacity(SpriteRenderer renderer, float opacity)
+        {
+            var color = renderer.color;
+            color.a = opacity;
+            renderer.color = color;
         }
 
         private static float TravelTime(Vector2 from, Vector2 to, float speed, float limit) =>
