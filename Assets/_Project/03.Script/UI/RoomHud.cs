@@ -152,35 +152,57 @@ namespace NightmareTeddy.UI
         }
 
         /// <summary>
-        /// 보스 등장 연출(entranceTime)부터 대화가 끝날 때까지 입력을 막는다. 대화 중에는 말하는 쪽(보스·테디)으로
-        /// 카메라가 줄마다 옮겨 간다. BossController는 이 코루틴이 끝날 때까지 Intro 상태로 기다린다.
+        /// 보스 등장 연출(entranceTime)부터 대화가 끝날 때까지 입력을 막는다. 대화가 남아 있으면 등장 순간부터
+        /// 카메라를 보스에 고정해 첫 대사까지 플레이어로 돌아가지 않고, 대화 중에는 말하는 쪽(보스·테디)으로
+        /// 줄마다 옮겨 간다. 대화 동안 HUD는 숨긴다. BossController는 이 코루틴이 끝날 때까지 Intro 상태로 기다린다.
         /// </summary>
         internal IEnumerator PlayBossTalk(Transform boss, SpriteRenderer bossSprite, float entranceTime)
         {
             if (room.Player == null) yield break;
             var input = room.Player.GetComponent<PlayerInputReader>();
             input.SetEnabled(false);
-            yield return new WaitForSeconds(entranceTime);
-            if (IntroMonologue.BossTalkPending)
+            if (!IntroMonologue.BossTalkPending)
             {
-                var dialogue = gameObject.AddComponent<IntroMonologue>();
-                dialogue.Setup(MenuFont, portrait, scaler);
-                Transform player = room.Player.transform;
-                var focus = new GameObject("Boss talk camera focus").transform;
-                bool bossSpeaking = true;
-                Vector3 Target() => bossSpeaking ? boss.position + Vector3.up * bossTalkBossLift : player.position;
-                focus.position = Target();
-                var camera = CameraIntroFocus.Approach(focus, bossTalkZoom, introReturnTime);
-                var follow = StartCoroutine(FollowSpeaker(focus, Target));
-                yield return dialogue.PlayBossTalk(input, bossSprite != null ? bossSprite.sprite : null,
-                    b => bossSpeaking = b);
-                StopCoroutine(follow);
-                if (camera != null) camera.Release(introReturnTime);
-                yield return new WaitForSecondsRealtime(introReturnTime);
-                Destroy(focus.gameObject);
-                Destroy(dialogue);
+                yield return new WaitForSeconds(entranceTime);
+                if (!room.Player.IsDead) input.SetEnabled(true);
+                yield break;
             }
+
+            Transform player = room.Player.transform;
+            var focus = new GameObject("Boss talk camera focus").transform;
+            bool bossSpeaking = true;
+            Vector3 Target() => bossSpeaking ? boss.position + Vector3.up * bossTalkBossLift : player.position;
+            focus.position = Target();
+            // 이 확대가 BossController의 둘 사이 프레이밍을 덮어 등장부터 보스만 비춘다.
+            var camera = CameraIntroFocus.Approach(focus, bossTalkZoom, introReturnTime);
+            var follow = StartCoroutine(FollowSpeaker(focus, Target));
+            yield return new WaitForSeconds(entranceTime);
+
+            var aim = room.Player.GetComponent<AimGuide>();
+            if (aim != null) aim.enabled = false;
+            StartCoroutine(FadeHud(0f));
+            var dialogue = gameObject.AddComponent<IntroMonologue>();
+            dialogue.Setup(MenuFont, portrait, scaler);
+            yield return dialogue.PlayBossTalk(input, bossSprite != null ? bossSprite.sprite : null,
+                b => bossSpeaking = b);
+            StopCoroutine(follow);
+            if (camera != null) camera.Release(introReturnTime);
+            yield return FadeHud(1f);
+            if (aim != null) aim.enabled = true;
+            Destroy(focus.gameObject);
+            Destroy(dialogue);
             if (!room.Player.IsDead) input.SetEnabled(true);
+        }
+
+        private IEnumerator FadeHud(float to)
+        {
+            float from = hudGroup.alpha;
+            for (float t = 0f; t < introReturnTime; t += Time.unscaledDeltaTime)
+            {
+                hudGroup.alpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / introReturnTime));
+                yield return null;
+            }
+            hudGroup.alpha = to;
         }
 
         private IEnumerator FollowSpeaker(Transform focus, System.Func<Vector3> target)
