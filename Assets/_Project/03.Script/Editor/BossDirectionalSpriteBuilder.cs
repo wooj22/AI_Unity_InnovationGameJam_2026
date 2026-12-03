@@ -9,9 +9,9 @@ namespace NightmareTeddy.Editor
     public static partial class EnemySpriteAnimBaker
     {
         private const string BossPrefabPath = "Assets/_Project/02.Prefab/Boss/Boss.prefab";
-        private const int BossDensityScale = 2;
+        private const float BossDensityScale = 1.75f;
         private const int BossCell = 160;
-        private const int BossPivot = 20 * BossDensityScale;
+        private const int BossPivot = (int)(20 * BossDensityScale);
 
         private static EnemyDef Boss => new EnemyDef
         {
