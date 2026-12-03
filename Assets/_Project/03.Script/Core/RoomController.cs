@@ -418,7 +418,7 @@ namespace NightmareTeddy.Core
         {
             Vector2 position = player.transform.position;
             combatEffects?.PlayerHit(position, position - from);
-            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: true);
+            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: true, impactDirection: position - from);
         }
 
         private void OnPlayerHealthChanged(int current, int max)

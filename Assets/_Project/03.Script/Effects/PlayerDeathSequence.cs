@@ -65,19 +65,30 @@ namespace NightmareTeddy.Effects
         private Part? detachedArm;
         private Coroutine armFall;
 
-        internal void DropArm(PlayerHealth player, LayerMask walls, bool animate)
+        internal void DropArm(PlayerHealth player, LayerMask walls, bool animate, Vector2 impactDirection = default)
         {
             if (detachedArm.HasValue) return;
             var source = player.GetComponentInChildren<PlayerVisual>()?.Renderer;
             var facing = player.GetComponent<PlayerFacing>();
             Vector2 forward = Direction8.ToGroundVector(facing != null ? facing.Current : Dir8.SE);
-            Vector2 left = Direction8.ToScreen(Vector2.Perpendicular(forward));
+            Vector2 leftOnGround = Vector2.Perpendicular(forward);
+            Vector2 left = Direction8.ToScreen(leftOnGround);
             Vector2 foot = player.transform.position;
             Vector2 joint = left * 0.24f + Vector2.up * 0.92f;
-            detachedArm = CreatePart(LeftArmIndex, foot, joint, left * 1.04f, walls, source, transform);
+            Vector2 launch = animate
+                ? Direction8.ToScreen((leftOnGround + Direction8.ToGround(impactDirection).normalized * 0.48f).normalized * 3.8f)
+                : left * 1.04f;
+            detachedArm = CreatePart(LeftArmIndex, foot, joint, launch, walls, source, transform);
             if (!detachedArm.HasValue) return;
-            if (animate) armFall = StartCoroutine(Fall(detachedArm.Value));
-            else DrawPart(detachedArm.Value, 1f);
+            if (!animate)
+            {
+                DrawPart(detachedArm.Value, 1f);
+                return;
+            }
+
+            var effects = player.GetComponent<CombatEffects>();
+            effects?.PlayerArmBurst(foot + joint, launch.normalized);
+            armFall = StartCoroutine(Fall(detachedArm.Value, effects, launch.normalized));
         }
 
         internal void RemoveDetachedArm()
@@ -89,12 +100,32 @@ namespace NightmareTeddy.Effects
             detachedArm = null;
         }
 
-        private IEnumerator Fall(Part arm)
+        private IEnumerator Fall(Part arm, CombatEffects effects, Vector2 direction)
         {
-            const float duration = 0.4f;
-            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            const float flightTime = 0.48f;
+            const float bounceTime = 0.18f;
+            Vector2 rest = arm.Floor + Vector2.up * 0.12f;
+            Vector2 impact = Vector2.Lerp(rest, arm.Joint - Vector2.up * 0.92f, 0.09f);
+            float spin = direction.x >= 0f ? -1f : 1f;
+            float impactAngle = arm.Angle + 600f * spin;
+            arm.Renderer.sortingOrder = ActorDepth.OrderAt(arm.Floor.y);
+
+            for (float elapsed = 0f; elapsed < flightTime; elapsed += Time.deltaTime)
             {
-                DrawPart(arm, Mathf.Clamp01(elapsed / duration));
+                float t = elapsed / flightTime;
+                Vector2 position = Vector2.Lerp(arm.Joint, impact, t * (1.45f - 0.45f * t))
+                    + Vector2.up * (3.2f * t * (1f - t));
+                arm.Renderer.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, impactAngle * t));
+                yield return null;
+            }
+
+            effects?.PlayerArmLanding(impact - Vector2.up * 0.12f, direction);
+            for (float elapsed = 0f; elapsed < bounceTime; elapsed += Time.deltaTime)
+            {
+                float t = elapsed / bounceTime;
+                Vector2 position = Vector2.Lerp(impact, rest, t) + Vector2.up * (0.64f * t * (1f - t));
+                float angle = Mathf.Lerp(impactAngle, arm.Angle + 720f * spin, t);
+                arm.Renderer.transform.SetPositionAndRotation(position, Quaternion.Euler(0f, 0f, angle));
                 yield return null;
             }
             DrawPart(arm, 1f);

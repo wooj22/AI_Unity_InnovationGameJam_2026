@@ -732,6 +732,22 @@ namespace NightmareTeddy.Effects
             }
         }
 
+        internal void PlayerArmBurst(Vector2 shoulder, Vector2 direction)
+        {
+            Emit(splatter, shoulder, direction * 1.1f, new Vector2(0.9f, 0.72f),
+                Rotation(direction).eulerAngles.z, BloodDark, 0.19f, 0.16f, "Effects", expandTo: 1.6f);
+            Spray(shoulder, direction * 3.6f, 38, 0.17f, 0.38f, 1.4f);
+            Spray(shoulder, direction * 6.2f + Vector2.up * 1.1f, 18, 0.24f, 0.48f, 1.15f);
+            PlayCameraShake(direction, hitShakeDistance * 2.6f, hitShakeDuration * 1.7f, HitCameraShake.Priority.Kill);
+        }
+
+        internal void PlayerArmLanding(Vector2 point, Vector2 direction)
+        {
+            EmitBloodPool(point, new Vector2(0.72f, 0.35f), Rotation(direction).eulerAngles.z,
+                bloodTrailDuration + bloodTrailFade, bloodTrailFade);
+            Spray(point, direction * 1.35f, 8, 0.085f, 0.22f, 0.65f);
+        }
+
         /// <summary>피격 깜빡임 동안 일정 거리마다 발밑에 짧게 남는 혈흔.</summary>
         private void TickBloodTrail()
         {
