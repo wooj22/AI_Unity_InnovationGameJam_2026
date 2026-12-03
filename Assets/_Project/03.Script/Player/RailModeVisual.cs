@@ -35,18 +35,14 @@ namespace NightmareTeddy.Player
                 Sprite.Create(source.texture, rect, Vector2.one * 0.5f, source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
         }
 
-        private static readonly Color32 Outline = new Color32(30, 20, 29, 255);
-        private static readonly Color32 Rubber = new Color32(58, 44, 53, 255);
-        private static readonly Color32 Steel = new Color32(118, 96, 109, 255);
-        private static readonly Color32 Silver = new Color32(193, 159, 153, 255);
-        private static readonly Color32 Brass = new Color32(192, 126, 80, 255);
-        private static readonly Color32 Light = new Color32(114, 231, 207, 255);
+        private const int BeltFrames = 6;
 
         private readonly Dictionary<Sprite, BodyParts> parts = new Dictionary<Sprite, BodyParts>();
         private readonly SpriteRenderer source;
         private readonly GameObject root;
         private readonly SpriteRenderer torso, legs, housing, firstTrack, secondTrack;
-        private readonly Sprite[] tracks = new Sprite[4];
+        private readonly Sprite[,] tracks = new Sprite[8, BeltFrames];
+        private readonly Sprite[] housings = new Sprite[8];
         private float beltPhase;
 
         public RailModeVisual(SpriteRenderer source)
@@ -61,9 +57,7 @@ namespace NightmareTeddy.Player
             secondTrack = AddPart("Right track", 0);
             legs = AddPart("Folding legs", 1);
             housing = AddPart("Track housing", 2);
-            torso = AddPart("Torso", 3);
-            housing.sprite = DrawHousing();
-            for (int i = 0; i < tracks.Length; i++) tracks[i] = DrawTrack(i);
+            torso = AddPart("Torso", 4);
         }
 
         public void Show(Sprite idle, bool flip, Dir8 direction, float deployment, bool moving)
@@ -87,32 +81,31 @@ namespace NightmareTeddy.Player
             legs.transform.localScale = new Vector3(1f - 0.45f * fold, 1f - fold, 1f);
 
             housing.enabled = unfold > 0f;
-            housing.transform.localPosition = Vector2.up * Mathf.Lerp(body.Waist, 0.21f, unfold);
+            firstTrack.enabled = secondTrack.enabled = housing.enabled;
+            if (!housing.enabled) return;
+
+            int heading = (int)direction;
+            housing.sprite = housings[heading] ??= RailSpriteBaker.DrawHousing(direction);
+            housing.transform.localPosition = Vector2.up * Mathf.Lerp(body.Waist, 0.20f, unfold);
             housing.transform.localScale = new Vector3(Mathf.Lerp(0.28f, 1f, unfold), unfold, 1f);
 
             Vector2 forward = Direction8.ToGroundVector(direction);
             Vector2 side = Direction8.ToScreen(new Vector2(-forward.y, forward.x));
-            Vector2 projected = Direction8.ToScreen(forward);
-            float angle = Mathf.Atan2(projected.y, projected.x) * Mathf.Rad2Deg;
-            // Keep the illuminated side facing up when the direction turns left.
-            if (angle > 90f) angle -= 180f;
-            else if (angle < -90f) angle += 180f;
-            if (moving) beltPhase = Mathf.Repeat(beltPhase + Time.deltaTime * (forward.x < -0.01f ? -22f : 22f), tracks.Length);
-            Sprite belt = tracks[Mathf.FloorToInt(beltPhase)];
-            PlaceTrack(firstTrack, belt, side, angle, projected.magnitude, body.Waist, unfold);
-            PlaceTrack(secondTrack, belt, -side, angle, projected.magnitude, body.Waist, unfold);
+            if (moving) beltPhase = Mathf.Repeat(beltPhase + Time.deltaTime * 24f, BeltFrames);
+            int frame = Mathf.FloorToInt(beltPhase);
+            Sprite belt = tracks[heading, frame] ??= RailSpriteBaker.DrawTrack(direction, frame / (float)BeltFrames);
+            bool firstIsNear = side.y < -0.0001f;
+            PlaceTrack(firstTrack, belt, side, firstIsNear ? 3 : 0, body.Waist, unfold);
+            PlaceTrack(secondTrack, belt, -side, firstIsNear ? 0 : 3, body.Waist, unfold);
         }
 
-        private static void PlaceTrack(SpriteRenderer track, Sprite sprite, Vector2 side, float angle,
-            float length, float waist, float unfold)
+        private static void PlaceTrack(SpriteRenderer track, Sprite sprite, Vector2 side, int order, float waist, float unfold)
         {
             track.sprite = sprite;
-            track.enabled = unfold > 0f;
-            track.sortingOrder = side.y < 0f ? 1 : 0;
+            track.sortingOrder = order;
             track.transform.localPosition = side * Mathf.Lerp(0.06f, 0.30f, unfold)
-                + Vector2.up * Mathf.Lerp(waist, 0.07f, unfold);
-            track.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(side.x < 0f ? 68f : -68f, angle, unfold));
-            track.transform.localScale = new Vector3(Mathf.Lerp(0.18f, length, unfold), Mathf.Lerp(0.2f, 1f, unfold), 1f);
+                + Vector2.up * Mathf.Lerp(waist, 0.10f, unfold);
+            track.transform.localScale = new Vector3(Mathf.Lerp(0.18f, 1f, unfold), Mathf.Lerp(0.2f, 1f, unfold), 1f);
         }
 
         public void Hide()
@@ -131,44 +124,6 @@ namespace NightmareTeddy.Player
             return part;
         }
 
-        private static Sprite DrawTrack(int frame) => DrawPixels(27, 11, (x, y) =>
-        {
-            int end = Mathf.Min(x, 26 - x);
-            int edge = Mathf.Min(y, 10 - y);
-            if (end + edge < 3) return new Color32(0, 0, 0, 0);
-            if (edge == 0 || end == 0 || end + edge == 3) return Outline;
-            if (edge <= 2) return (x + frame) % 4 == 0 ? Silver : Rubber;
-            int axle = Mathf.Min(Mathf.Abs(x - 6), Mathf.Abs(x - 13), Mathf.Abs(x - 20));
-            if (axle <= 2) return axle == 0 && y == 5 ? Brass : Steel;
-            return Rubber;
-        });
-
-        private static Sprite DrawHousing() => DrawPixels(18, 8, (x, y) =>
-        {
-            int end = Mathf.Min(x, 17 - x);
-            if (end == 0 && (y == 0 || y == 7)) return new Color32(0, 0, 0, 0);
-            if (end == 0 || y == 0 || y == 7) return Outline;
-            if (y == 6) return Silver;
-            if (y is 3 or 4 && x is >= 6 and <= 11) return Light;
-            return end <= 3 ? Brass : Steel;
-        });
-
-        private static Sprite DrawPixels(int width, int height, Func<int, int, Color32> pixel)
-        {
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
-            {
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp,
-            };
-            var pixels = new Color32[width * height];
-            for (int y = 0; y < height; y++)
-                for (int x = 0; x < width; x++)
-                    pixels[y * width + x] = pixel(x, y);
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            return Sprite.Create(texture, new Rect(0f, 0f, width, height), Vector2.one * 0.5f, 32f, 0, SpriteMeshType.FullRect);
-        }
-
         public void Dispose()
         {
             foreach (var body in parts.Values)
@@ -177,14 +132,239 @@ namespace NightmareTeddy.Player
                 Object.Destroy(body.Legs);
             }
             foreach (var track in tracks) DestroyGeneratedSprite(track);
-            DestroyGeneratedSprite(housing.sprite);
+            foreach (var sprite in housings) DestroyGeneratedSprite(sprite);
             Object.Destroy(root);
         }
 
         private static void DestroyGeneratedSprite(Sprite sprite)
         {
+            if (sprite == null) return;
             Object.Destroy(sprite.texture);
             Object.Destroy(sprite);
+        }
+    }
+
+    /// <summary>Projects beveled track assemblies into point-filtered sprites at the game's camera angle.</summary>
+    internal sealed class RailSpriteBaker
+    {
+        // Profiles run from the rear lower bevel around the belt in its forward travel direction.
+        private static readonly Vector2[] BeltProfile =
+        {
+            new Vector2(-12.5f, -2f), new Vector2(-9f, -4.8f), new Vector2(9f, -4.8f), new Vector2(12.5f, -2f),
+            new Vector2(12.5f, 2f), new Vector2(9f, 4.8f), new Vector2(-9f, 4.8f), new Vector2(-12.5f, 2f),
+        };
+
+        private static readonly Vector2[] BeltSideProfile = Array.ConvertAll(BeltProfile, point => point * 0.84f);
+
+        private static readonly Vector2[] HousingProfile =
+        {
+            new Vector2(-6.5f, -1.7f), new Vector2(-4.5f, -3.2f), new Vector2(4.5f, -3.2f), new Vector2(6.5f, -1.7f),
+            new Vector2(6.5f, 1.2f), new Vector2(4.5f, 3.2f), new Vector2(-4.5f, 3.2f), new Vector2(-6.5f, 1.2f),
+        };
+
+        private static readonly Color32 Outline = new Color32(34, 25, 34, 255);
+        private static readonly Color32 Rubber = new Color32(70, 55, 65, 255);
+        private static readonly Color32 Tread = new Color32(133, 110, 114, 255);
+        private static readonly Color32 Steel = new Color32(151, 126, 130, 255);
+        private static readonly Color32 Brass = new Color32(219, 151, 96, 255);
+        private static readonly Color32 Light = new Color32(114, 231, 207, 255);
+        private static readonly Vector3 LightDirection = new Vector3(-0.65f, -0.55f, 1f).normalized;
+
+        private const int Size = 36;
+        private readonly Color32[] pixels = new Color32[Size * Size];
+        private readonly Vector2 forward, side, screenForward, screenSide;
+        private readonly Vector3 view;
+        private readonly float verticalScale;
+
+        private RailSpriteBaker(Dir8 direction)
+        {
+            forward = Direction8.ToGroundVector(direction);
+            side = new Vector2(-forward.y, forward.x);
+            screenForward = Direction8.ToScreen(forward);
+            screenSide = Direction8.ToScreen(side);
+            float groundScale = Mathf.Clamp01(Direction8.GroundYScale);
+            verticalScale = Mathf.Sqrt(1f - groundScale * groundScale);
+            view = new Vector3(-forward.y * verticalScale, -side.y * verticalScale, groundScale);
+        }
+
+        public static Sprite DrawTrack(Dir8 direction, float phase)
+        {
+            var canvas = new RailSpriteBaker(direction);
+            const float halfWidth = 4.1f;
+            const float treadWidth = 3f;
+            float perimeter = 0f;
+            for (int i = 0; i < BeltProfile.Length; i++)
+                perimeter += Vector2.Distance(BeltProfile[i], BeltProfile[(i + 1) % BeltProfile.Length]);
+
+            float pitch = perimeter / 14f;
+            float distance = 0f;
+            for (int i = 0; i < BeltProfile.Length; i++)
+            {
+                Vector2 a = BeltProfile[i];
+                int next = (i + 1) % BeltProfile.Length;
+                Vector2 b = BeltProfile[next];
+                Vector3 normal = EdgeNormal(a, b);
+                float length = Vector2.Distance(a, b);
+                canvas.BeltShoulder(a, b, BeltSideProfile[i], BeltSideProfile[next], normal, treadWidth, halfWidth);
+                if (canvas.FacesCamera(normal))
+                {
+                    canvas.Band(a, b, treadWidth, canvas.Shade(Rubber, normal));
+                    Color32 tread = canvas.Shade(Tread, normal);
+                    // Shared distance along the whole loop keeps each cleat continuous around the bevels.
+                    float first = (Mathf.Floor(distance / pitch - phase) + phase) * pitch;
+                    for (float start = first; start < distance + length; start += pitch)
+                    {
+                        float from = Mathf.Max(start, distance);
+                        float to = Mathf.Min(start + pitch * 0.43f, distance + length);
+                        if (from < to)
+                            canvas.Band(Vector2.Lerp(a, b, (from - distance) / length),
+                                Vector2.Lerp(a, b, (to - distance) / length), treadWidth, tread);
+                    }
+                }
+                distance += length;
+            }
+
+            if (Mathf.Abs(canvas.view.y) > 0.001f)
+            {
+                float sign = Mathf.Sign(canvas.view.y);
+                float edge = halfWidth * sign;
+                Vector3 normal = Vector3.up * sign;
+                canvas.SidePlate(BeltSideProfile, edge, canvas.Shade(Rubber, normal));
+                canvas.SidePlate(new[] { new Vector2(-10f, 0f), new Vector2(-8f, -3.4f), new Vector2(8f, -3.4f),
+                    new Vector2(10f, 0f), new Vector2(8f, 3.4f), new Vector2(-8f, 3.4f) }, edge,
+                    canvas.Shade(Steel, normal));
+                canvas.Hub(-7f, 2.4f, edge, canvas.Shade(Steel, normal));
+                canvas.Hub(0f, 2.0f, edge, canvas.Shade(Steel, normal));
+                canvas.Hub(7f, 2.7f, edge, canvas.Shade(Brass, normal));
+            }
+            return canvas.CreateSprite($"Rail track {direction}");
+        }
+
+        public static Sprite DrawHousing(Dir8 direction)
+        {
+            var canvas = new RailSpriteBaker(direction);
+            const float halfWidth = 9.7f;
+            for (int i = 0; i < HousingProfile.Length; i++)
+            {
+                Vector2 a = HousingProfile[i];
+                Vector2 b = HousingProfile[(i + 1) % HousingProfile.Length];
+                Vector3 normal = EdgeNormal(a, b);
+                if (!canvas.FacesCamera(normal)) continue;
+                canvas.Band(a, b, halfWidth, canvas.Shade(i is 4 or 6 ? Brass : Steel, normal));
+                if (i == 3)
+                    canvas.Band(Vector2.Lerp(a, b, 0.35f), Vector2.Lerp(a, b, 0.82f), 3.4f, Light);
+                if (i == 7)
+                    canvas.Band(Vector2.Lerp(a, b, 0.12f), Vector2.Lerp(a, b, 0.7f), 4.2f, canvas.Shade(Rubber, normal));
+            }
+            if (Mathf.Abs(canvas.view.y) > 0.001f)
+            {
+                float sign = Mathf.Sign(canvas.view.y);
+                canvas.SidePlate(HousingProfile, halfWidth * sign, canvas.Shade(Steel, Vector3.up * sign));
+            }
+            return canvas.CreateSprite($"Rail housing {direction}");
+        }
+
+        private static Vector3 EdgeNormal(Vector2 a, Vector2 b) => new Vector3(b.y - a.y, 0f, a.x - b.x).normalized;
+
+        private bool FacesCamera(Vector3 normal) => Vector3.Dot(normal, view) > 0.001f;
+
+        private Color32 Shade(Color32 color, Vector3 normal)
+        {
+            Vector2 groundNormal = forward * normal.x + side * normal.y;
+            float light = Vector3.Dot(new Vector3(groundNormal.x, groundNormal.y, normal.z), LightDirection);
+            float brightness = 0.73f + 0.35f * light;
+            return new Color32((byte)(color.r * brightness), (byte)(color.g * brightness), (byte)(color.b * brightness), 255);
+        }
+
+        private Vector2 Project(Vector2 profile, float width) => Vector2.one * (Size * 0.5f)
+            + screenForward * profile.x + screenSide * width + Vector2.up * (profile.y * verticalScale);
+
+        private void Band(Vector2 a, Vector2 b, float width, Color32 color) =>
+            Fill(color, Project(a, -width), Project(b, -width), Project(b, width), Project(a, width));
+
+        private void BeltShoulder(Vector2 a, Vector2 b, Vector2 innerA, Vector2 innerB,
+            Vector3 normal, float treadWidth, float halfWidth)
+        {
+            float bevelDrop = Vector2.Dot(a - innerA, new Vector2(normal.x, normal.z));
+            for (int sideSign = -1; sideSign <= 1; sideSign += 2)
+            {
+                Vector3 bevelNormal = (normal * (halfWidth - treadWidth) + Vector3.up * (bevelDrop * sideSign)).normalized;
+                if (!FacesCamera(bevelNormal)) continue;
+                Fill(Shade(Tread, bevelNormal), Project(a, treadWidth * sideSign), Project(b, treadWidth * sideSign),
+                    Project(innerB, halfWidth * sideSign), Project(innerA, halfWidth * sideSign));
+            }
+        }
+
+        private void SidePlate(Vector2[] profile, float width, Color32 color)
+        {
+            var points = new Vector2[profile.Length];
+            for (int i = 0; i < points.Length; i++) points[i] = Project(profile[i], width);
+            Fill(color, points);
+        }
+
+        private void Hub(float center, float radius, float width, Color32 cap)
+        {
+            var rim = new Vector2[8];
+            var inset = new Vector2[8];
+            for (int i = 0; i < rim.Length; i++)
+            {
+                float angle = Mathf.PI * i / 4f;
+                Vector2 radial = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                rim[i] = new Vector2(center, 0f) + radial * radius;
+                inset[i] = new Vector2(center - 0.15f, 0.25f) + radial * (radius * 0.51f);
+            }
+            SidePlate(rim, width, Outline);
+            SidePlate(inset, width, cap);
+        }
+
+        private void Fill(Color32 color, params Vector2[] points)
+        {
+            Vector2 min = points[0], max = points[0];
+            foreach (var point in points)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+            int endY = Mathf.Min(Size - 1, Mathf.FloorToInt(max.y));
+            int endX = Mathf.Min(Size - 1, Mathf.FloorToInt(max.x));
+            for (int y = Mathf.Max(0, Mathf.FloorToInt(min.y)); y <= endY; y++)
+            for (int x = Mathf.Max(0, Mathf.FloorToInt(min.x)); x <= endX; x++)
+            {
+                bool positive = false, negative = false;
+                for (int i = 0; i < points.Length; i++)
+                {
+                    Vector2 edge = points[(i + 1) % points.Length] - points[i];
+                    Vector2 offset = new Vector2(x + 0.5f, y + 0.5f) - points[i];
+                    float cross = edge.x * offset.y - edge.y * offset.x;
+                    positive |= cross > 0.001f;
+                    negative |= cross < -0.001f;
+                    if (positive && negative) break;
+                }
+                if (!(positive && negative)) pixels[y * Size + x] = color;
+            }
+        }
+
+        private Sprite CreateSprite(string name)
+        {
+            var outlined = (Color32[])pixels.Clone();
+            for (int y = 1; y < Size - 1; y++)
+            for (int x = 1; x < Size - 1; x++)
+            {
+                int i = y * Size + x;
+                if (pixels[i].a == 0 && (pixels[i - 1].a != 0 || pixels[i + 1].a != 0
+                    || pixels[i - Size].a != 0 || pixels[i + Size].a != 0)) outlined[i] = Outline;
+            }
+            var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
+            {
+                name = name,
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp,
+            };
+            texture.SetPixels32(outlined);
+            texture.Apply(false, true);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), Vector2.one * 0.5f, 32f, 0, SpriteMeshType.FullRect);
+            sprite.name = name;
+            return sprite;
         }
     }
 }
