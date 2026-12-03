@@ -135,7 +135,15 @@ namespace NightmareTeddy.UI
                     if (dir == MoveDirection.Up || dir == MoveDirection.Down)
                         NightmareTeddy.Core.GameAudio.Play(NightmareTeddy.Core.Sfx.UiMove);
                 });
-                row.gameObject.AddComponent<EventTrigger>().triggers.Add(move);
+                // 마우스를 올려 다른 칸으로 옮길 때도 같은 소리.
+                var hover = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
+                hover.callback.AddListener(_ =>
+                {
+                    if (button.interactable) NightmareTeddy.Core.GameAudio.Play(NightmareTeddy.Core.Sfx.UiMove);
+                });
+                var trigger = row.gameObject.AddComponent<EventTrigger>();
+                trigger.triggers.Add(move);
+                trigger.triggers.Add(hover);
                 buttons[i] = button;
             }
 

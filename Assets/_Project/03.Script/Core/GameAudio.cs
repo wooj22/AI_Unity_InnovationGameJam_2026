@@ -46,6 +46,8 @@ namespace NightmareTeddy.Core
 
         private void Awake()
         {
+            // 첫 씬의 sceneLoaded가 Boot의 대입보다 먼저 올 수 있어 여기서 바로 정한다 (타이틀곡 무음 원인).
+            instance = this;
             bank = Resources.Load<SoundBank>("SoundBank");
             sfxSources = new AudioSource[12];
             for (int i = 0; i < sfxSources.Length; i++)
@@ -71,10 +73,27 @@ namespace NightmareTeddy.Core
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            EnsureListener();
             // Castle의 곡은 RoomController가 Stage에 맞춰 정한다.
-            if (mode == LoadSceneMode.Single && scene.name == GameSession.TitleScene) PlayBgm(Bgm.Title);
+            // 에디터에서 플레이를 시작할 때 첫 씬은 Single이 아닌 모드로 들어와 타이틀곡이 안 나왔다.
+            // 이 게임은 씬을 겹쳐 불러오지 않으므로 모드는 보지 않는다.
+            if (scene.name == GameSession.TitleScene) PlayBgm(Bgm.Title);
             // 성 환경음: Castle에 있는 동안만 BGM 아래 작게 반복한다.
-            if (mode == LoadSceneMode.Single) { if (scene.name == GameSession.RoomScene(1)) StartLoop(Sfx.AmbCastle); else StopLoop(Sfx.AmbCastle); }
+            if (scene.name == GameSession.RoomScene(1)) StartLoop(Sfx.AmbCastle); else StopLoop(Sfx.AmbCastle);
+        }
+
+        /// <summary>
+        /// 씬에 AudioListener가 없으면(Title 씬) 소리가 아예 안 들리므로 이 오브젝트의 리스너를 켠다.
+        /// 씬 카메라에 리스너가 있으면(Castle) 끈다. 효과음·BGM은 2D라 리스너 위치와 상관없다.
+        /// </summary>
+        private void EnsureListener()
+        {
+            if (!TryGetComponent<AudioListener>(out var own)) own = gameObject.AddComponent<AudioListener>();
+            own.enabled = false;
+            bool sceneHasListener = false;
+            foreach (var listener in FindObjectsByType<AudioListener>())
+                if (listener != own && listener.isActiveAndEnabled) sceneHasListener = true;
+            own.enabled = !sceneHasListener;
         }
 
         /// <summary>효과음을 낸다. 클립이 없으면 false (호출 측이 기존 합성음을 쓸 수 있게).</summary>

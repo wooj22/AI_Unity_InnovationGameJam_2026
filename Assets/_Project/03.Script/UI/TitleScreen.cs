@@ -218,6 +218,8 @@ namespace NightmareTeddy.UI
             }
             GameSession.NewGame();
             foreach (Button button in buttons) button.interactable = false;
+            GameAudio.Play(Sfx.GameStart);
+            GameAudio.DuckBgm(); // 시작음이 들리게 타이틀곡을 줄인 채 Castle로 넘어간다.
             SceneFlow.Load(scene);
         }
 
