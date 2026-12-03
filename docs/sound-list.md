@@ -187,8 +187,8 @@ BGM 5, SFX 60, 앰비언스 1, 대사 6. 우선 1만 하면 BGM 3 + SFX 24.
 | sfx_doll_blink | 0.8 | ballerina doll pirouette vanishing, a quick airy swirl with a shimmering descending celesta glissando and a faint choir whisper, short teleport, ethereal and holy |
 | sfx_doll_die | 1.2 | porcelain ballerina doll shattering, sharp but low ceramic break with soft stuffing burst, followed by a single sad celesta note and a fading distant choir breath, sacred and tragic |
 
-### 2026-12-04 발레리나 인형 소리 (패턴 변경 후, 우정 C·C 선택)
+### 2026-12-04 발레리나 인형 소리 (패턴 변경 후, 죽음 C, 돌진은 바람 소리 S)
 
 - `sfx_doll_die` (DollDie): "Fragile porcelain cracking then bursting into small pieces, delicate ceramic shards raining down, with a detuned music box chime snapping off. Creepy and sad." 1.6초
-- `sfx_doll_blink` (DollBlink, 이제 금색 인형 **돌진음**): "Short sharp air swipe of a spinning ballerina doll charging, fabric flutter and a hard porcelain click at the start, whoosh." 0.6초. 뱅크 볼륨 0.55 유지
-- 후보와 이전 파일: `Logs/elevenlabs/doll2/{die,dash}/` (A·B·C, old.mp3)
+- `sfx_doll_blink` (DollBlink, 이제 금색 인형 **돌진음**): "A gentle real breeze brushing past the ear as a figure glides by, soft airy hwiik with a light fabric flutter, smooth and graceful, realistic field recording." 0.7초 (우정: 휘두르는 소리가 아닌 우아하고 현실적인 휘익). 뱅크 trimStart 0.05, 볼륨 0.9. "soft·gentle·quiet" 류 문구는 거의 무음이 나오기 쉬워 후보 여럿이 탈락했다 (dash6/Q·R·U)
+- 후보와 이전 파일: `Logs/elevenlabs/doll2/{die,dash,dash2~dash6}/` (dash6/S 적용, old.mp3는 교체 전)
