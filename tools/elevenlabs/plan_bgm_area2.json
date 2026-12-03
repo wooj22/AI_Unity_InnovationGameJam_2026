@@ -1,0 +1,48 @@
+{
+  "positive_global_styles": [
+    "dark aggressive nightmare battle music",
+    "fast tempo around 150 BPM",
+    "relentless driving live drums from the very first beat",
+    "pounding toms, tight snare and ratcheting jack-in-the-box crank percussion",
+    "staccato low string ostinato and spiky pizzicato",
+    "twisted detuned toy piano and harpsichord lead",
+    "low brass stabs",
+    "minor key, high tension, urgent",
+    "organic acoustic instruments",
+    "instrumental"
+  ],
+  "negative_global_styles": [
+    "music box intro", "solo intro", "slow intro", "ambient", "calm", "lullaby",
+    "cute", "cheerful", "circus-happy", "club", "EDM", "four-on-the-floor kick", "synthesizer", "electronic", "vocals", "fade in"
+  ],
+  "sections": [
+    {
+      "section_name": "Slam in",
+      "positive_local_styles": ["starts instantly at full intensity on the downbeat", "unison orchestral hit then pounding tom groove", "racing staccato cello and bass ostinato", "spring and crank ratchet accents", "no quiet intro"],
+      "negative_local_styles": ["fade in", "silence", "solo melody", "music box"],
+      "duration_ms": 8000,
+      "lines": []
+    },
+    {
+      "section_name": "Battle groove A",
+      "positive_local_styles": ["driving syncopated drum groove at full energy", "detuned toy piano and harpsichord play a jagged off-kilter minor melody", "pizzicato strings answering", "tense and urgent"],
+      "negative_local_styles": ["breakdown", "drums drop out"],
+      "duration_ms": 30000,
+      "lines": []
+    },
+    {
+      "section_name": "Battle groove B",
+      "positive_local_styles": ["intensity rises", "double-time hi-hat and snare rolls", "low brass stabs on off-beats", "string tremolo", "most dangerous part of the castle"],
+      "negative_local_styles": ["drums drop out", "calm"],
+      "duration_ms": 28000,
+      "lines": []
+    },
+    {
+      "section_name": "Turnaround",
+      "positive_local_styles": ["keeps the full beat", "snare and tom build", "rising string ostinato leading straight back into the opening hit", "ends ready to loop seamlessly to the start"],
+      "negative_local_styles": ["fade out", "ending", "silence", "ritardando"],
+      "duration_ms": 24000,
+      "lines": []
+    }
+  ]
+}
