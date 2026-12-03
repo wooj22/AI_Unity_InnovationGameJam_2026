@@ -43,6 +43,7 @@ namespace NightmareTeddy.Effects
 
         [Header("Boss hit blood")]
         [SerializeField, Min(1)] private int bossHitBlood = 14;
+        [SerializeField, Min(1)] private int bossExitBloodMultiplier = 3;
         [SerializeField, Min(0.01f)] private float bossHitBloodSize = 0.16f;
         [SerializeField, Min(0.05f)] private float bossHitBloodLifetime = 0.32f;
         [SerializeField, Min(0.05f)] private float bossBloodStainInterval = 0.35f;
@@ -685,22 +686,12 @@ namespace NightmareTeddy.Effects
             Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
         }
 
-        internal void BossHit(Vector2 wound, Vector2 foot, Vector2 direction, int actorSortOrder)
+        internal void BossHit(Vector2 wound, Vector2 foot, Vector2 direction, int actorSortOrder, Vector2? exitWound)
         {
             PlayCameraShake(direction, hitShakeDistance * 1.35f, hitShakeDuration, HitCameraShake.Priority.Hit);
-            Vector2 outward = direction.sqrMagnitude > 0.001f ? -direction.normalized : Vector2.right;
-            for (int i = 0; i < bossHitBlood; i++)
-            {
-                Vector2 velocity = outward * Random.Range(1.6f, 4.1f) + Random.insideUnitCircle * 2.1f;
-                Vector2 origin = wound + Random.insideUnitCircle * 0.10f;
-                float size = bossHitBloodSize * Random.Range(0.45f, 1.25f);
-                Vector2 shape = new Vector2(size * Random.Range(0.95f, 1.65f), size);
-                Color tint = Color32.Lerp(new Color32(83, 12, 21, 190), new Color32(169, 35, 42, 225), Random.value);
-                bool behind = outward.y > 0.12f || i % 4 == 0;
-                Emit(bloodDrop, origin, velocity, shape, Rotation(velocity).eulerAngles.z, tint,
-                    bossHitBloodLifetime * Random.Range(0.65f, 1.15f), bossHitBloodLifetime * 0.73f, "Actors")
-                    .sortingOrder = actorSortOrder + (behind ? -1 : 2);
-            }
+            Vector2 outward = direction.sqrMagnitude > 0.001f ? -direction : Vector2.right;
+            EmitBossBlood(wound, outward, actorSortOrder, throughShot: false);
+            if (exitWound is Vector2 exit) EmitBossBlood(exit, direction, actorSortOrder, throughShot: true);
 
             if (Time.time < nextBossBloodStain) return;
             nextBossBloodStain = Time.time + bossBloodStainInterval;
@@ -710,6 +701,28 @@ namespace NightmareTeddy.Effects
             EmitBloodPool(landing, new Vector2(0.50f, 0.28f), angle, stainDuration + stainFade, stainFade, delay: 0.20f);
             EmitBloodPool(landing + towardFoot * 0.27f, new Vector2(0.22f, 0.13f), angle,
                 stainDuration + stainFade, stainFade, delay: 0.27f);
+        }
+
+        private void EmitBossBlood(Vector2 wound, Vector2 direction, int actorSortOrder, bool throughShot)
+        {
+            int count = throughShot ? bossHitBlood * bossExitBloodMultiplier : bossHitBlood;
+            float sizeScale = throughShot ? 1.18f : 1f;
+            float lifetime = bossHitBloodLifetime * (throughShot ? 1.25f : 1f);
+            float spread = throughShot ? 2.8f : 2.1f;
+            float minSpeed = throughShot ? 3.8f : 1.6f;
+            float maxSpeed = throughShot ? 8.8f : 4.1f;
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 velocity = direction * Random.Range(minSpeed, maxSpeed) + Random.insideUnitCircle * spread;
+                Vector2 origin = wound + Random.insideUnitCircle * 0.10f;
+                float size = bossHitBloodSize * sizeScale * Random.Range(0.45f, 1.25f);
+                Vector2 shape = new Vector2(size * Random.Range(0.95f, 1.65f), size);
+                Color tint = Color32.Lerp(new Color32(83, 12, 21, 190), new Color32(169, 35, 42, 225), Random.value);
+                bool behind = direction.y > 0.12f || i % 4 == 0;
+                Emit(bloodDrop, origin, velocity, shape, Rotation(velocity).eulerAngles.z, tint,
+                    lifetime * Random.Range(0.65f, 1.15f), lifetime * 0.73f, "Actors")
+                    .sortingOrder = actorSortOrder + (behind ? -1 : 2);
+            }
         }
 
         public void BossDefeatImpact()

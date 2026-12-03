@@ -97,7 +97,6 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private float hitFlashTime = 0.08f;
         [SerializeField, Min(0f)] private float hitBloodInterval = 0.075f;
         [SerializeField] private float phaseFlashTime = 0.3f;
-        [SerializeField] private Color phase2Color = new Color(0.8f, 0.72f, 1f, 1f);
         [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
         [SerializeField, Min(0.05f)] private float phaseSeepInterval = 0.24f;
 
@@ -474,7 +473,7 @@ namespace NightmareTeddy.Enemies
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
             shadow.Hidden = true;
-            smoke = new BossPatternEffects.Smoke(transform, Enraged);
+            smoke = new BossPatternEffects.Smoke(transform);
             destinationMarked = false;
             SetState(State.Teleport);
             GameAudio.Play(Sfx.BossSmokeOut);
@@ -558,7 +557,7 @@ namespace NightmareTeddy.Enemies
         private void SetVisualAlpha(float fraction)
         {
             if (spriteRenderer == null) return;
-            Color color = Enraged ? phase2Color : baseColor;
+            Color color = baseColor;
             color.a *= fraction;
             spriteRenderer.color = color;
         }
@@ -590,7 +589,10 @@ namespace NightmareTeddy.Enemies
             {
                 nextHitBloodAt = Time.time + hitBloodInterval;
                 Vector2 wound = BossWound(info.ImpactPoint, dir);
-                effects.BossHit(wound, body.position, dir, ActorDepth.OrderAt(body.position.y));
+                Vector2? exitWound = info.Kind == AttackKind.Bullet && dir != Vector2.zero
+                    ? BossWound(null, -dir)
+                    : null;
+                effects.BossHit(wound, body.position, dir, ActorDepth.OrderAt(body.position.y), exitWound);
             }
 
             int nextPhase = Health <= MaxHealth * phase3Ratio ? 3 : Health <= MaxHealth * phase2Ratio ? 2 : 1;
@@ -746,9 +748,8 @@ namespace NightmareTeddy.Enemies
             if (flashLeft > 0f) flashLeft -= dt;
             if (Current != State.Teleport)
             {
-                Color phaseColor = Enraged ? phase2Color : baseColor;
                 float flashWeight = flashLeft > 0f ? flashLeft / flashDuration : 0f;
-                spriteRenderer.color = Color.Lerp(phaseColor, phaseColor * flashColor, flashWeight);
+                spriteRenderer.color = Color.Lerp(baseColor, baseColor * flashColor, flashWeight);
             }
 
             if (Current == State.Summon)

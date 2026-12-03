@@ -48,11 +48,10 @@ namespace NightmareTeddy.Effects
             private readonly Color bright;
             private bool grounded;
 
-            public Smoke(Transform owner, bool enraged = false, bool summoning = false)
+            public Smoke(Transform owner, bool summoning = false)
             {
                 dark = summoning ? new Color(0.065f, 0.035f, 0.085f) : new Color(0.12f, 0.08f, 0.18f);
-                bright = summoning ? new Color(0.26f, 0.16f, 0.31f)
-                    : enraged ? new Color(0.76f, 0.47f, 0.94f) : new Color(0.57f, 0.39f, 0.68f);
+                bright = summoning ? new Color(0.26f, 0.16f, 0.31f) : new Color(0.57f, 0.39f, 0.68f);
                 root = new GameObject(summoning ? "Summon smoke" : "Teleport smoke");
                 root.transform.SetParent(owner, false);
                 clouds = new SpriteRenderer[summoning ? 8 : 16];
