@@ -10,7 +10,7 @@ namespace NightmareTeddy.Player
         [Header("이동 (유닛/초)")]
         [SerializeField] private float walkSpeed = 3.5f;
         [SerializeField] private float runSpeed = 5.5f;
-        [Tooltip("재장전 중 이동 속도. 재장전 중에는 달리기·대시가 막힌다.")]
+        [Tooltip("재장전 중 걷기 속도. Shift를 누르면 달리기 속도를 사용한다.")]
         [SerializeField] private float reloadMoveSpeed = 2.5f;
 
         [Header("대시")]
@@ -83,7 +83,7 @@ namespace NightmareTeddy.Player
         public void Move(Vector2 direction, bool running) =>
             body.linearVelocity = direction * (running ? RunSpeed : walkSpeed * MovementScale);
 
-        /// <summary>재장전 중 이동 (Shift와 관계없이 reloadMoveSpeed).</summary>
+        /// <summary>재장전 중 걷기.</summary>
         public void MoveReloading(Vector2 direction) =>
             body.linearVelocity = direction * (reloadMoveSpeed * MovementScale);
 

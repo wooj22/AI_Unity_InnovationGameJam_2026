@@ -26,7 +26,7 @@ namespace NightmareTeddy.Player.States
         public void FixedTick(float dt)
         {
             var direction = Direction8.SnapInput(ctx.MoveInput);
-            if (ctx.IsReloading) ctx.Motor.MoveReloading(direction);
+            if (ctx.IsReloading && !ctx.IsRunning) ctx.Motor.MoveReloading(direction);
             else ctx.Motor.Move(direction, ctx.IsRunning);
         }
 

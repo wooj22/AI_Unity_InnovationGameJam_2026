@@ -23,9 +23,9 @@ namespace NightmareTeddy.Player
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
         public bool WantsToFire => !Rail.Engaged && Input.FireHeld && Gun.Magazine.CanFire;
-        /// <summary>재장전 중에는 달리기를 막고 재장전 이동 속도로 걷는다. 대시하면 재장전이 취소된다.</summary>
+        /// <summary>대시하면 진행 중인 재장전이 취소된다.</summary>
         public bool IsReloading => Gun.Magazine.IsReloading;
-        public bool IsRunning => Input.SprintHeld && !IsReloading;
+        public bool IsRunning => Input.SprintHeld;
         internal Vector2 MoveInput => Motor.IsRecoiling ? Vector2.zero : Input.Move;
         internal Vector2? RecoilAim => Motor.IsRecoiling ? recoilAim : null;
 
