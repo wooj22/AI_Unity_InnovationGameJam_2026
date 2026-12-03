@@ -66,14 +66,12 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.02f)] private float railTrackHalfWidth = 0.29f;
         [SerializeField, Min(0.05f)] private float railTrackDuration = 1.45f;
         [SerializeField, Min(0.1f)] private float bloodyTrackCarryDistance = 1.5f;
-        [Header("Gore extras (벽 혈흔, 오버킬, 화면 피)")]
+        [Header("Gore extras (벽 혈흔, 오버킬)")]
         [SerializeField, Min(0f), Tooltip("초과 피해 ≥ 최대 체력 × 이 값이면 오버킬")] private float overkillRatio = 0.3f;
         [SerializeField, Min(0f), Tooltip("이 거리(유닛) 안에서 샷건으로 처치하면 오버킬")] private float pointBlankDistance = 1.8f;
         [SerializeField, Min(1f)] private float overkillBloodMultiplier = 2.2f;
         [SerializeField, Min(0f)] private float wallSplatterReach = 2.4f;
         [SerializeField, Min(0.1f)] private float wallSplatterLifetime = 12f;
-        [SerializeField, Min(0f), Tooltip("이 거리 안 처치·레일 처치·오버킬이면 화면에 피가 묻는다")] private float screenSplatterDistance = 1.7f;
-
         [Header("Player footprints")]
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
         [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
@@ -992,10 +990,7 @@ namespace NightmareTeddy.Effects
                         Vector2.one * Random.Range(1.1f, 1.8f), Random.Range(0f, 360f), new Color32(120, 6, 12, 150),
                         0.95f * Random.Range(0.8f, 1.2f), 0.6f, "Effects", grow: 1.4f, delay: hold + i * 0.012f, finale: finale);
             }
-            WallSplatter(foot, direction, overkill ? 6 : heavy ? 4 : 2, hold, finale);
-            if (overkill || rail || playerDistance <= screenSplatterDistance)
-                ScreenBloodSplatter.Play(splatter, foot - (Vector2)transform.position, overkill || rail ? 5 : 3);
-            Vector2 side = new Vector2(-direction.y, direction.x);
+            WallSplatter(foot, direction, overkill ? 6 : heavy ? 4 : 2, hold, finale);            Vector2 side = new Vector2(-direction.y, direction.x);
             for (int i = 0; i < droplets; i++)
             {
                 float width = finale ? 4.5f : shotgun ? 3.8f : machineGun ? 0.9f : 2.3f;
