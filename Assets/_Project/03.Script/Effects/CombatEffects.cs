@@ -72,6 +72,11 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(1f)] private float overkillBloodMultiplier = 2.2f;
         [SerializeField, Min(0f)] private float wallSplatterReach = 2.4f;
         [SerializeField, Min(0.1f)] private float wallSplatterLifetime = 12f;
+        [Header("Blood splash (피 웅덩이를 밟으면 발밑에서 피가 튄다)")]
+        [SerializeField, Min(0.05f), Tooltip("바닥 이동 거리마다 한 번 검사")] private float bloodSplashSpacing = 0.4f;
+        [SerializeField, Min(0)] private int bloodSplashDrops = 7;
+        [SerializeField, Min(0.1f), Tooltip("이 속도(유닛/초)에서 기본 세기, 빠를수록 크게 튄다")] private float bloodSplashReferenceSpeed = 5.5f;
+
         [Header("Player footprints")]
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
         [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
@@ -117,6 +122,9 @@ namespace NightmareTeddy.Effects
         private bool tracingFootprints, rightFoot;
         private float distanceToFootprint;
         private Vector2 footprintBlood;
+        private Vector2 previousSplashPoint;
+        private float distanceToSplash;
+        private bool splashing;
         private double finaleUntil;
         private float barrelHeat, nextCasing;
         private float nextBossBloodStain;
@@ -623,7 +631,7 @@ namespace NightmareTeddy.Effects
                 0f, new Color32(170, 96, 255, 150), travelTime, travelTime, "Decal", expandTo: 1.6f);
         }
 
-        internal void TickFootprints(Vector2 position, bool walking)
+        internal void TickFootprints(Vector2 position, bool walking, bool sound)
         {
             Vector2 start = previousFootprintPoint;
             previousFootprintPoint = position;
@@ -643,7 +651,7 @@ namespace NightmareTeddy.Effects
             for (; distanceToFootprint <= distance; distanceToFootprint += footprintSpacing)
             {
                 rightFoot = !rightFoot;
-                GameAudio.Play(Sfx.Footstep);
+                if (sound) GameAudio.Play(Sfx.Footstep);
                 Vector2 step = start + Direction8.ToScreen(heading * distanceToFootprint);
                 Vector2 contact = step + (rightFoot ? -offset : offset);
                 int side = rightFoot ? 1 : 0;
@@ -656,6 +664,47 @@ namespace NightmareTeddy.Effects
                 footprint.sortingOrder = footprintBlood[side] > 0f ? 2 : 0;
             }
             distanceToFootprint -= distance;
+        }
+
+        /// <summary>걷기·달리기·사격 백대시·넉백·레일 주행 중 혈흔을 밟으면 발(궤도) 밑에서 피가 튄다.</summary>
+        internal void TickBloodSplash(Vector2 foot, bool moving, bool rail)
+        {
+            float halfWidth = rail ? railTrackHalfWidth : 0.16f; // 0.16: 발자국 좌우 간격과 같다
+            Vector2 delta = foot - previousSplashPoint;
+            previousSplashPoint = foot;
+            float distance = Direction8.ToGround(delta).magnitude;
+            if (!moving || !splashing || distance > 1.15f || distance < 0.0001f)
+            {
+                splashing = moving;
+                if (!moving) distanceToSplash = 0f;
+                return;
+            }
+            distanceToSplash += distance;
+            if (distanceToSplash < bloodSplashSpacing) return;
+            distanceToSplash = 0f;
+
+            Vector2 heading = delta.normalized;
+            Vector2 side = new Vector2(-heading.y, heading.x);
+            float power = Mathf.Clamp(distance / Time.fixedDeltaTime / bloodSplashReferenceSpeed, 0.5f, 1.8f);
+            for (int s = -1; s <= 1; s += 2)
+            {
+                Vector2 contact = foot + side * (s * halfWidth);
+                if (!StainAt(contact)) continue;
+                int drops = Mathf.RoundToInt(bloodSplashDrops * power);
+                for (int i = 0; i < drops; i++)
+                {
+                    Vector2 velocity = (heading * Random.Range(0.2f, 1.5f) + side * (s * Random.Range(0.3f, 1.4f))
+                                        + Random.insideUnitCircle * 0.45f) * power;
+                    float size = Random.Range(0.05f, 0.11f) * Mathf.Sqrt(power);
+                    Emit(pixel, contact, velocity, new Vector2(size, size * 0.7f), Rotation(velocity).eulerAngles.z,
+                        i % 3 == 0 ? BloodBright : BloodRed, Random.Range(0.45f, 0.7f), 0.25f, "Effects",
+                        floorY: contact.y + Random.Range(-0.06f, 0.06f), lift: Random.Range(1.1f, 2.3f) * power);
+                }
+                // 튄 자국: WetBlood가 아니라서 StainAt에 걸리지 않는다 (밟을 때마다 번지는 연쇄 방지).
+                Emit(splatter, contact + heading * (0.18f * power) + side * (s * 0.1f), Vector2.zero,
+                    new Vector2(0.42f, 0.24f) * power, Rotation(heading).eulerAngles.z, BloodRed,
+                    footprintLifetime * 3f, footprintLifetime * 1.5f, "Decal", expandTo: 1.25f).sortingOrder = 1;
+            }
         }
 
         internal void BossCrownFlash(Vector2 head) =>

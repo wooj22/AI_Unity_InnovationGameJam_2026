@@ -160,7 +160,12 @@ namespace NightmareTeddy.Player
             bool recoiling = Motor.ApplyRecoil(Time.fixedDeltaTime);
             bool walking = (current == States.Move || current == States.Fire)
                 && !recoiling && MoveInput.sqrMagnitude > 0.0001f;
-            effects?.TickFootprints(Motor.Position, walking);
+            // 발소리는 걷기·달리기(Move)만. 사격 중 이동은 자국만 남긴다.
+            effects?.TickFootprints(Motor.Position, walking, current == States.Move);
+            // 구르기는 제외: 걷기·달리기, 사격 백대시, 피격 넉백·발사 반동, 레일 주행만 피가 튄다.
+            bool splashing = walking || recoiling || current == States.Hurt || Rail.Engaged
+                || (current == States.Dash && States.Dash.AttackAim.HasValue);
+            effects?.TickBloodSplash(Motor.Position, splashing, Rail.Engaged);
             if (!recoiling) current?.FixedTick(Time.fixedDeltaTime);
         }
 
