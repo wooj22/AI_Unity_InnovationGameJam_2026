@@ -142,7 +142,14 @@ namespace NightmareTeddy.Player
             else framing.SetAim(Vector2.zero);
         }
 
-        private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
+        private void FixedUpdate()
+        {
+            var current = Machine.Current;
+            bool walking = (current == States.Move || current == States.Fire)
+                && Input.Move.sqrMagnitude > 0.0001f && Motor.RecoilVelocity.sqrMagnitude < 2.25f;
+            effects?.TickFootprints(Motor.Position, walking);
+            current?.FixedTick(Time.fixedDeltaTime);
+        }
 
         /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 진행 중인 재장전은 취소된다.</summary>
         public bool TryStartDash(Vector2? attackAim = null)

@@ -551,8 +551,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &108834083
@@ -1032,8 +1032,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &240161553
@@ -2476,8 +2476,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &866937607
@@ -3049,8 +3049,8 @@ MonoBehaviour:
   enemiesPerSpawn: 1
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!4 &1115135928
@@ -4420,8 +4420,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &1571125512
@@ -5921,8 +5921,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &1880167711
@@ -6300,8 +6300,8 @@ MonoBehaviour:
   enemiesPerSpawn: 3
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!1 &1965312557

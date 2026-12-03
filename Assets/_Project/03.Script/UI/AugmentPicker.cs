@@ -532,8 +532,8 @@ namespace NightmareTeddy.UI
                     $"기본 이동 속도 +{Percent(motor.MovementBonusPerPick)}%", new Color32(141, 224, 162, 255)),
                 AugmentKind.FasterDashRecovery => ("재빠른 구르기", "대시 쿨타임 감소",
                     $"쿨타임 -{Percent(1f - motor.DashCooldownScalePerPick)}%", new Color32(115, 227, 215, 255)),
-                AugmentKind.ExtraHealth => ("튼튼한 솜", "최대 체력 +1\n즉시 체력 1 회복",
-                    $"최대 체력 {room.Player.Max} → {room.Player.Max + 1}", new Color32(255, 153, 171, 255)),
+                AugmentKind.ExtraHealth => ("튼튼한 솜", "최대 체력 증가",
+                    "체력 즉시 완전 회복", new Color32(255, 153, 171, 255)),
                 _ => throw new ArgumentOutOfRangeException(nameof(data)),
             };
             icon = upgradeIcons[data.Kind];

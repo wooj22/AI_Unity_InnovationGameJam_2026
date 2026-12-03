@@ -10,6 +10,7 @@ namespace NightmareTeddy.Effects
             Shot,
             Hit,
             Kill,
+            Finisher,
             BossEvent
         }
 

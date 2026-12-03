@@ -40,6 +40,7 @@ namespace NightmareTeddy.Player
         public float MovementBonusPerPick => movementBonusPerPick;
         public float DashCooldownScalePerPick => dashCooldownScalePerPick;
         public float RunSpeed => runSpeed * MovementScale;
+        internal Vector2 Position => body.position;
         private float MovementScale => 1f + movementBonusPerPick * GameSession.MovementUpgrades;
 
         /// <summary>쿨타임 진행. PlayerController.Update가 deltaTime으로 부른다.</summary>

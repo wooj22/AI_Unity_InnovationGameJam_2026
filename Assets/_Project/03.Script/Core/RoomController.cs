@@ -41,16 +41,18 @@ namespace NightmareTeddy.Core
 
         [Header("타이밍 (문서 08 §6-4)")]
         [SerializeField] private float firstWaveDelay = 1f;
-        [Tooltip("첫 웨이브 전에 더 기다리는 시간 (모든 Stage 공통). 배너가 사라진 뒤 이만큼 더 지나서 몬스터가 나온다.")]
+        [Tooltip("배너가 사라진 뒤 첫 웨이브까지의 추가 대기 시간")]
         [SerializeField, Min(0f)] private float extraFirstWaveDelay = 3f;
+        [Tooltip("Stage 2부터 첫 웨이브의 추가 대기 시간에서 뺄 시간")]
+        [SerializeField, Min(0f)] private float laterStageFirstWaveAdvance = 2f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
         [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
         [SerializeField, Min(0.1f)] private float formationSpacing = 0.9f;
         [Tooltip("이 바닥 거리 안에 플레이어가 있으면 반대편 지점에 낸다")]
         [SerializeField] private float safeSpawnDistance = 3f;
-        [SerializeField] private float clearSlowScale = 0.3f;
-        [SerializeField] private float clearSlowTime = 0.4f;
+        [SerializeField, Range(0.01f, 1f)] private float clearSlowScale = 0.09f;
+        [SerializeField, Min(0f)] private float clearSlowTime = 0.85f;
         [Header("사망 연출 (문서 09 §7-4)")]
         [SerializeField, Range(0.01f, 1f)] private float deathSlowScale = 0.5f;
         [SerializeField, Min(0f)] private float deathSlowTime = 1f;
@@ -87,6 +89,10 @@ namespace NightmareTeddy.Core
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
+        private bool finalWaveSpawned;
+        private bool ownsClearSlow;
+        private float timeScaleBeforeClear;
+        private double finalKillUntil;
 
         private void Awake()
         {
@@ -107,6 +113,7 @@ namespace NightmareTeddy.Core
 
         private void OnDisable()
         {
+            RestoreClearTimeScale();
             player.Died -= OnPlayerDied;
             player.Damaged -= OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
@@ -151,20 +158,34 @@ namespace NightmareTeddy.Core
                 if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
 
-            yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraFirstWaveDelay);
+            float extraDelay = roomIndex > 1
+                ? Mathf.Max(0f, extraFirstWaveDelay - laterStageFirstWaveAdvance)
+                : extraFirstWaveDelay;
+            yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraDelay);
 
             for (int w = 0; w < waves.Length; w++)
             {
                 if (stopped) yield break;
                 WaveIndex = w;
                 OnWaveStarted?.Invoke(w);
-                foreach (var e in waves[w].entries)
+                var entries = waves[w].entries;
+                int finalGroup = w == waves.Length - 1 ? Array.FindLastIndex(entries,
+                    entry => (w != 0 || entry.mode != SpawnMode.Hidden) &&
+                        entry.data != null && entry.data.prefab != null && entry.point != null) : -1;
+                for (int i = 0; i < entries.Length; i++)
                 {
+                    var e = entries[i];
                     if (w == 0 && e.mode == SpawnMode.Hidden) continue; // 이미 배치함
                     if (stopped) yield break;
                     SpawnGroup(e);
+                    if (i == finalGroup)
+                    {
+                        finalWaveSpawned = true;
+                        break;
+                    }
                     if (spawnStagger > 0f) yield return new WaitForSeconds(spawnStagger);
                 }
+                if (w == waves.Length - 1) finalWaveSpawned = true;
                 while (alive.Count > 0 && !stopped) yield return null;
                 if (stopped) yield break;
                 if (w < waves.Length - 1) yield return new WaitForSeconds(nextWaveDelay);
@@ -287,32 +308,42 @@ namespace NightmareTeddy.Core
             combatEffects?.Hit(enemy.transform.position, direction, enemy.Health <= 0f);
         }
 
-        private Vector2? lastDefeatedPosition;
-
         private void OnEnemyDied(Enemy e)
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnEnemyDied;
-            combatEffects?.EnemyDeath(e);
-            if (alive.Remove(e))
-            {
-                lastDefeatedPosition = e.transform.position;
-                OnRemainingChanged?.Invoke(alive.Count);
-            }
+            if (!alive.Remove(e)) return;
+            bool finalKill = finalWaveSpawned && alive.Count == 0 && !stopped && !player.IsDead && clearSlowTime > 0f;
+            if (finalKill) BeginFinalKill(e);
+            combatEffects?.EnemyDeath(e, finalKill ? clearSlowTime : 0f);
+            OnRemainingChanged?.Invoke(alive.Count);
+        }
+
+        private void BeginFinalKill(Enemy enemy)
+        {
+            finalKillUntil = Time.unscaledTimeAsDouble + clearSlowTime;
+            timeScaleBeforeClear = Time.timeScale;
+            ownsClearSlow = true;
+            Time.timeScale = Mathf.Min(timeScaleBeforeClear, clearSlowScale);
+            input.SetEnabled(false);
+            Vector2 focus = enemy.transform.position;
+            if (enemy.GoreSprite != null) focus = enemy.GoreSprite.bounds.center;
+            StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(focus, clearSlowTime, 0.82f);
+        }
+
+        private void RestoreClearTimeScale()
+        {
+            if (!ownsClearSlow) return;
+            ownsClearSlow = false;
+            Time.timeScale = timeScaleBeforeClear;
         }
 
         private IEnumerator Clear()
         {
             Cleared = true;
-            if (lastDefeatedPosition is Vector2 foot)
-            {
-                combatEffects?.RoomClearWave(foot);
-                StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(foot, clearSlowTime, 0.4f);
-            }
-            Time.timeScale = clearSlowScale;
-            yield return new WaitForSecondsRealtime(clearSlowTime);
+            while (ownsClearSlow && Time.unscaledTimeAsDouble < finalKillUntil && !stopped) yield return null;
+            RestoreClearTimeScale();
             if (stopped) yield break;
-            Time.timeScale = 1f;
             OnRoomCleared?.Invoke();
             if (StageExit != null)
             {
@@ -322,7 +353,11 @@ namespace NightmareTeddy.Core
                 input.SetEnabled(false);
                 yield return Leave();
             }
-            else if (exitDoor != null) exitDoor.Open();
+            else
+            {
+                input.SetEnabled(true);
+                if (exitDoor != null) exitDoor.Open();
+            }
         }
 
         /// <summary>피격 연출: 적→플레이어 방향으로 피·솜 분출, 화면 비네트.</summary>
@@ -336,6 +371,7 @@ namespace NightmareTeddy.Core
         {
             if (stopped) return;
             stopped = true;
+            RestoreClearTimeScale();
             input.SetEnabled(false);
             deathRoutine = StartCoroutine(RestartAfterDeath());
         }
