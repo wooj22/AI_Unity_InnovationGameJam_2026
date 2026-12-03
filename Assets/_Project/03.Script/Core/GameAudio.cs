@@ -52,6 +52,8 @@ namespace NightmareTeddy.Core
             {
                 sfxSources[i] = gameObject.AddComponent<AudioSource>();
                 sfxSources[i].playOnAwake = false;
+                // 일시 정지 메뉴 UI음도 들리게 (게임 효과음은 timeScale 0이라 새로 나지 않는다).
+                sfxSources[i].ignoreListenerPause = true;
             }
             for (int i = 0; i < tracks.Length; i++)
             {

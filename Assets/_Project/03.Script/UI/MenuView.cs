@@ -127,6 +127,15 @@ namespace NightmareTeddy.UI
                     click();
                 });
                 Label(Place(row, "Label", Vector2.zero, ButtonSize), items[i].label, 22);
+                // 방향키로 위아래를 옮길 때만 (마우스 선택에는 안 남).
+                var move = new EventTrigger.Entry { eventID = EventTriggerType.Move };
+                move.callback.AddListener(data =>
+                {
+                    var dir = ((AxisEventData)data).moveDir;
+                    if (dir == MoveDirection.Up || dir == MoveDirection.Down)
+                        NightmareTeddy.Core.GameAudio.Play(NightmareTeddy.Core.Sfx.UiMove);
+                });
+                row.gameObject.AddComponent<EventTrigger>().triggers.Add(move);
                 buttons[i] = button;
             }
 

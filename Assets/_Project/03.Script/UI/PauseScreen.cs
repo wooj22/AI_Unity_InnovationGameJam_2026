@@ -58,6 +58,7 @@ namespace NightmareTeddy.UI
             previousAudioPause = AudioListener.pause;
             Time.timeScale = 0f;
             AudioListener.pause = true;
+            GameAudio.Play(Sfx.UiPause);
             input.SetEnabled(false);
             menu.Show(main, buttons[0]);
             menu.SetVisible(true);
@@ -73,6 +74,7 @@ namespace NightmareTeddy.UI
         {
             if (!paused || leaving || resuming) return;
             resuming = true;
+            GameAudio.Play(Sfx.UiPause);
             menu.SetVisible(false);
             StartCoroutine(ResumeNextFrame());
         }

@@ -239,6 +239,7 @@ namespace NightmareTeddy.UI
 
         private void ShowStep()
         {
+            GameAudio.Play(Sfx.TutorialPop);
             if (popup != null) Destroy(popup.gameObject);
             if (railOnly)
             {

@@ -369,7 +369,11 @@ namespace NightmareTeddy.UI
 
         private void OnEntered()
         {
-            if (banner != null) bannerStart = Time.unscaledTime;
+            if (banner != null)
+            {
+                bannerStart = Time.unscaledTime;
+                GameAudio.Play(Sfx.StageBanner);
+            }
             if (tutorial != null) StartCoroutine(BeginTutorialLater());
         }
 

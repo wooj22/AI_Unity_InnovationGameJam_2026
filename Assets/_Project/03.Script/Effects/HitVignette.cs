@@ -25,6 +25,7 @@ namespace NightmareTeddy.Effects
         private double started;
         private Vector2 hitCenter = Vector2.one * 0.5f;
         private bool lowHealth;
+        private long lastBeat = -1;
 
         /// <summary>메인 카메라에 피격 비네트를 건다. 진행 중인 것보다 약하면 무시한다.</summary>
         public static void Play(float intensity, float seconds, Vector2 awayFromHit = default)
@@ -93,6 +94,13 @@ namespace NightmareTeddy.Effects
             float heartbeat = lowHealth && Time.timeScale > 0f
                 ? 0.035f + 0.12f * Mathf.Pow(0.5f + 0.5f * Mathf.Cos(Time.unscaledTime * 2f * Mathf.PI / 0.6f), 3f)
                 : 0f;
+            if (heartbeat > 0f)
+            {
+                // 비네트 맥박(0.6초 주기)의 정점마다 심장 박동 한 번.
+                long beat = (long)(Time.unscaledTime / 0.6f);
+                if (beat != lastBeat) NightmareTeddy.Core.GameAudio.Play(NightmareTeddy.Core.Sfx.LowHealth);
+                lastBeat = beat;
+            }
             float value = Mathf.Max(hit, heartbeat);
             vignette.center.Override(Vector2.Lerp(Vector2.one * 0.5f, hitCenter, Mathf.Clamp01(hit * 3f)));
             vignette.intensity.value = value;

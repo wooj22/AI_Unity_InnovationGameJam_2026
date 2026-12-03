@@ -53,7 +53,7 @@
 | sfx_dash_shoot | 2 | 0.6 | 사격 중 대시 (보라 잔상) | Quick dark backward whoosh of shadow energy, low distorted retro synth swoosh with a gritty tail, ominous, short (적용) |
 | sfx_player_hurt | 1 | 0.5 | 플레이어 피격 | Heavy body hit, thick fabric tearing with a dull punch |
 | sfx_player_die | 1 | 1.5 | 플레이어 사망 | Body torn apart, fabric ripping and stuffing bursting, heavy final thud |
-| sfx_low_health | 3 | 1.0 L | 체력 1 화면 박동 | Slow heavy heartbeat, muffled, loopable |
+| sfx_low_health | 3 | 1.0 (0.045초부터 0.55초만 사용) | 체력 1 화면 박동 (`HitVignette` 맥박 0.6초 주기마다 한 번) (적용) | Single slow heavy muffled heartbeat, one deep low lub-dub thump then silence, dark and tense, no music, no reverb |
 
 ## SFX — 레일 모드
 
@@ -81,7 +81,7 @@
 | sfx_doll_spawn | 2 | 0.8 | 인형 등장 | Porcelain doll rising, ceramic grinding and cracking with an unsettling creak, dark (적용) |
 | sfx_doll_blink | 2 | 0.6 | 금색 인형 순간이동 | Short distorted teleport, glitchy retro synth warp |
 | sfx_doll_die | 1 | 0.8 | 인형 처치 | Porcelain shattering with wet stuffing splat |
-| sfx_last_kill | 2 | 1.5 | 마지막 적 슬로모션 파열 | Slow motion heavy impact, deep bass drop and gore burst |
+| sfx_last_kill | 2 | 1.5 | 마지막 적 슬로모션 파열 (`RoomController.BeginFinalKill`) (적용) | Slow motion heavy gore impact, a deep bass drop with a dull muffled boom and a wet flesh burst, time slowing down, dark and visceral, no music |
 
 ## SFX — 보스
 
@@ -105,19 +105,19 @@ UI는 레트로 신스 질감으로 짧고 단단하게. 반짝이·뿅 소리�
 
 | id | 우선 | 길이 | 쓰이는 곳 | ElevenLabs 프롬프트 |
 |---|---|---|---|---|
-| sfx_stage_banner | 2 | 1.5 | 지역 이름 배너 | Heavy retro synth stinger, ominous low chord hit |
-| sfx_wave_start | 2 | 1.0 | 웨이브 시작 | Short aggressive retro synth alarm hit, warning |
+| sfx_stage_banner | 2 | 1.5 | 지역 이름 배너 (`RoomHud.OnEntered`) (적용) | Dark retro 16-bit stinger, heavy ominous low minor chord hit on a gritty bitcrushed synth with a deep distorted bass boom and a short dark reverb tail, grim, not cheerful, not cute, no sparkle, no chime |
+| sfx_wave_start | 2 | 1.0 | 웨이브 시작 (`RoomController` 매 웨이브) (적용) | Short aggressive dark retro 16-bit warning hit, low distorted synth alarm blast with a heavy bass thump, menacing and tense, not cheerful, no beeping melody, no chime |
 | sfx_stage_clear | 1 | 2.0 | 방 클리어 (증강 카드가 뜨는 순간과 겹침. 우정 12-03: 첫 버전이 화사·귀여워 교체) | Dark retro 16-bit stinger after a battle, slow low descending minor chord on a gritty bitcrushed synth with a deep distorted bass drone and a heavy low boom, ominous and grim, not triumphant, not cheerful, not cute, no major chord, no sparkle, no chime, no bells |
 | sfx_gate_open | 1 | 2.0 | 대문 열림 (`StageSequence`) | Heavy wooden castle doors grinding open, deep creak and rumble |
-| sfx_gameover | 2 | 2.0 | 사망 후 검은 페이드 | Retro synth game over stinger, descending heavy minor chord |
+| sfx_game_over | 2 | 2.0 | 사망 후 검은 페이드 (파츠 운반이 끝나고 페이드 직전) (적용) | Dark retro 16-bit game over stinger, slow descending heavy minor chord on a gritty bitcrushed synth over a deep distorted bass drone fading into silence, grim and mournful, not cheerful, not cute, no chime |
 | sfx_card_appear | 1 | 1.0 | 증강 카드 솟아오름 (appearClip) | Dark retro 16-bit low ominous synth swell with a deep reverse whoosh, cards rising from shadow, gloomy, not cheerful, no sparkle, no chime |
 | sfx_card_flip | 1 | 0.5 | 카드 뒤집힘 (flipClip) | Short dark retro 8-bit card flip, low muted snap with a gritty bitcrushed thud, gloomy, not cheerful, no bell |
 | sfx_card_hover | 1 | 0.5 | 카드 강조 (hoverClip) | Very short low dark retro UI tick, muffled bitcrushed blip, subtle and ominous, not cheerful |
 | sfx_card_pick | 1 | 1.2 | 카드 선택 (pickClip) | Dark retro 16-bit power acquired stinger, heavy low minor chord hit with distorted bass and a deep gong-like impact, ominous and powerful, not cheerful, no sparkle, no chime (우정 12-03: 증강 SFX 발랄함 → 어두운 레트로로 교체) |
-| sfx_ui_move | 2 | 0.2 | 메뉴 이동 | Short low retro UI cursor tick |
+| sfx_ui_move | 2 | 0.5 | 메뉴 이동 (타이틀·일시 정지·설정, 방향키 위아래만) (적용) | Single very short low dark retro 8-bit menu cursor tick, one muted bitcrushed square-wave click followed by silence, subtle and gloomy, not cheerful, no melody, no reverb tail |
 | sfx_ui_click | 1 | 0.3 | 메뉴 결정 | Solid retro UI confirm, short punchy synth hit |
-| sfx_ui_pause | 3 | 0.4 | Esc 일시 정지 | Muffled low pause whoosh |
-| sfx_tutorial_pop | 3 | 0.3 | 튜토리얼 팝업 | Short low retro UI notification |
+| sfx_ui_pause | 3 | 0.5 | Esc 일시 정지 열기·닫기 (적용) | Short muffled low dark retro whoosh, a deep filtered synth sweep downward like sound being muffled underwater, gloomy, not cheerful, no chime |
+| sfx_tutorial_pop | 3 | 0.5 | 튜토리얼 팝업 (`ControlsTutorial.ShowStep`) (적용) | Short low dark retro 8-bit UI notification pop, a muted low synth pluck with a soft bitcrushed thud, gloomy, not cheerful, not cute, no bell |
 | sfx_dialogue_blip | 1 | 0.5 (0.05초부터 0.08초만 사용) | 독백 타이핑 한 글자 (대화창 공용: 독백·온다·구출 대사) | Single extremely short low retro 8-bit text typing blip, one tiny muted square-wave tick lasting about 30 milliseconds followed by silence, dark and soft, not cheerful, not cute, no melody, no reverb tail |
 | sfx_dialogue_next | 1 | 0.5 | 대사 넘김 [Space] | Short low dark retro 8-bit dialogue advance sound, a muted low two-step descending blip, soft and gloomy, not cheerful, not cute, no bell |
 

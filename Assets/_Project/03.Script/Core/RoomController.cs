@@ -191,6 +191,7 @@ namespace NightmareTeddy.Core
                 if (stopped) yield break;
                 WaveIndex = w;
                 OnWaveStarted?.Invoke(w);
+                GameAudio.Play(Sfx.WaveStart);
                 var entries = waves[w].entries;
                 int finalGroup = w == waves.Length - 1 ? Array.FindLastIndex(entries,
                     entry => (w != 0 || entry.mode != SpawnMode.Hidden) &&
@@ -364,6 +365,7 @@ namespace NightmareTeddy.Core
             ownsClearSlow = true;
             Time.timeScale = Mathf.Min(timeScaleBeforeClear, clearSlowScale);
             input.SetEnabled(false);
+            GameAudio.Play(Sfx.LastKill);
             Vector2 focus = enemy.transform.position;
             if (enemy.GoreSprite != null) focus = enemy.GoreSprite.bounds.center;
             StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(focus, clearSlowTime, 0.82f);
@@ -442,6 +444,8 @@ namespace NightmareTeddy.Core
                 yield return sequence.Carry(GetComponentsInChildren<Enemy>(), deathExit.Value,
                     deathCollectSpeed, deathCarrySpeed);
 
+            // 사망 파열음(PlayerDie)과 운반이 끝난 뒤, 검은 페이드 직전.
+            GameAudio.Play(Sfx.GameOver);
             deathRoutine = null;
             ControlsTutorial.SkipBasicSteps();
             IntroMonologue.SkipOpening();
