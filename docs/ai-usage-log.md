@@ -525,3 +525,7 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-04 | Codex (노션 개발 테스크 정리) | 우정 승인 후 조준점 명중·처치 표시 구현 및 검증 결과를 기존 개발 테스크에 기록하고 완료 처리했다. |
 | 2026-12-04 02:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
 | 2026-12-04 | Codex (다이얼로그 입력·Unity C# 컴파일·Notion) | 우정 요청으로 오프닝·첫 웨이브 직전·보스 대사에서 좌클릭을 Space와 같은 진행 입력으로 연결했다. 대화를 닫은 클릭은 버튼을 놓을 때까지 사격으로 이어지지 않게 했다. Unity C# 컴파일을 통과했고, 격리 Play Mode는 라이선스 초기화에서 멈춰 확인하지 못했다. |
+| 2026-12-04 02:58 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-04 02:58 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-04 02:59 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-04 03:08 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleBackdrop.cs` |

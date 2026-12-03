@@ -89,10 +89,16 @@ namespace NightmareTeddy.Core
         /// <summary>아이 구출(게임 클리어). 진행 기록을 비워, 타이틀에서 이어지는 값이 남지 않게 한다.</summary>
         public static void CompleteGame()
         {
+            PlayerPrefs.SetInt(EndingSeenKey, 1);
+            PlayerPrefs.Save();
             NewGame();
             Started = false;
         }
 
         public static string CurrentRoomScene => RoomScene(RoomIndex);
+
+        private const string EndingSeenKey = "NightmareTeddy.EndingSeen";
+        /// <summary>엔딩을 한 번이라도 봤는지 (실행을 넘어 저장). 타이틀의 테디가 악몽 색으로 바뀐다.</summary>
+        public static bool EndingSeen => PlayerPrefs.GetInt(EndingSeenKey, 0) != 0;
     }
 }
