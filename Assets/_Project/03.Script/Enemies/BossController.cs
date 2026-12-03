@@ -11,7 +11,7 @@ using UnityEngine;
 namespace NightmareTeddy.Enemies
 {
     /// <summary>
-    /// 보스: 악몽의 장난감 왕 (문서 07 §7). 몸통 데미지 + 일정 시간마다 부하 소환, 체력 50% 이하에서 간격·속도 강화.
+    /// 보스: 악몽의 장난감 왕. 몸통 데미지와 체력 페이즈별 부하 소환.
     /// Enemy를 쓰지 않는 독립 컴포넌트(IDamageable). 기관총 레이가 맞도록 루트는 Enemy 레이어 + 몸 원 충돌체.
     /// 몸통 데미지는 자식 Contact 트리거(EnemyContact 레이어)에서 받는다.
     /// 보스와 소환 부하는 RoomController 남은 적 수에 들어가지 않는다. 클리어는 여기서 처리한다.
@@ -26,14 +26,6 @@ namespace NightmareTeddy.Enemies
         {
             public EnemyData data;
             public int count = 1;
-            [Tooltip("깜짝 상자를 튀어나온 상태로 낸다")]
-            public bool popped;
-        }
-
-        [Serializable]
-        public class SummonRound
-        {
-            public SummonGroup[] groups;
         }
 
         [SerializeField] private EnemyData data;
@@ -42,20 +34,33 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private RoomController room;
         [SerializeField] private RoomHud hud;
         [SerializeField] private Transform[] summonPoints;
-        [SerializeField] private SummonRound[] rounds;
         [SerializeField, Min(0.1f)] private float railFootRadius = 0.8f;
 
         [Header("타이밍 (문서 07 §7-2·7-3)")]
         [SerializeField] private float introTime = 1.5f;
         [SerializeField] private float repathInterval = 0.25f;
-        [SerializeField] private float firstSummonDelay = 3f;
-        [SerializeField] private float summonInterval = 8f;
+        [SerializeField] private float firstSummonDelay = 2f;
         [SerializeField] private float summonCast = 1f;
         [SerializeField] private int maxMinions = 8;
 
-        [Header("구덩이 소환")]
-        [SerializeField, Min(0.1f)] private float emergenceTime = 0.9f;
+        [Header("부하 소환")]
+        [SerializeField, Min(0.1f)] private float summonWarningTime = 0.65f;
         [SerializeField, Min(0f)] private float summonPlayerClearance = 3f;
+
+        [Header("1페이즈")]
+        [SerializeField, Min(0.1f)] private float summonInterval = 4f;
+        [SerializeField] private SummonGroup[] phase1Groups;
+
+        [Header("2페이즈")]
+        [SerializeField, Range(0f, 1f)] private float phase2Ratio = 2f / 3f;
+        [SerializeField, Min(0.1f)] private float phase2Interval = 3f;
+        [SerializeField] private SummonGroup[] phase2Groups;
+        [SerializeField] private float phase2Speed = 1.5f;
+
+        [Header("3페이즈")]
+        [SerializeField, Range(0f, 1f)] private float phase3Ratio = 1f / 3f;
+        [SerializeField, Min(0.1f)] private float phase3Interval = 2.5f;
+        [SerializeField] private SummonGroup[] phase3Groups;
 
         [Header("연기 순간이동")]
         [SerializeField, Min(0.1f)] private float teleportInterval = 9f;
@@ -66,11 +71,6 @@ namespace NightmareTeddy.Enemies
         [Tooltip("복원 연출이 플레이어 화면에 들어오도록 우선 탐색할 바닥 거리")]
         [SerializeField, Min(0.1f)] private float teleportPreferredRange = 6.5f;
         [SerializeField, Min(0.1f)] private float teleportMinDistance = 5f;
-
-        [Header("후반 (§7-4)")]
-        [SerializeField, Range(0f, 1f)] private float phase2Ratio = 0.5f;
-        [SerializeField] private float phase2Speed = 1.5f;
-        [SerializeField] private float phase2Interval = 5f;
 
         [Header("처치 (§7-5)")]
         [SerializeField] private float deathSlowScale = 0.3f;
@@ -91,7 +91,7 @@ namespace NightmareTeddy.Enemies
         public State Current { get; private set; } = State.Waiting;
         public float Health { get; private set; }
         public float MaxHealth => data != null ? data.maxHealth : 1f;
-        public bool InPhase2 { get; private set; }
+        public int Phase { get; private set; } = 1;
         public int RoundIndex { get; private set; }
         public int MinionCount => minions.Count;
         public float SummonTimer => summonLeft;
@@ -99,7 +99,7 @@ namespace NightmareTeddy.Enemies
 
         public event Action<string> OnIntroStart;
         public event Action<float, float> OnHealthChanged;
-        public event Action OnPhase2;
+        public event Action OnPhaseChanged;
         public event Action OnDefeated;
 
         private readonly HashSet<Enemy> minions = new HashSet<Enemy>();
@@ -127,8 +127,9 @@ namespace NightmareTeddy.Enemies
         private Vector2 moveDir;
         private float animTime;
 
-        private float Speed => InPhase2 ? phase2Speed : data.moveSpeed;
-        private float Interval => InPhase2 ? phase2Interval : summonInterval;
+        private bool Enraged => Phase >= 2;
+        private float Speed => Enraged ? phase2Speed : data.moveSpeed;
+        private float Interval => Phase switch { 3 => phase3Interval, 2 => phase2Interval, _ => summonInterval };
         private bool ContactActive => Current == State.Chase || Current == State.Summon;
         internal CircleCollider2D RailFeet => railFeet;
         internal Vector2 RailFootCenter => body.position;
@@ -187,7 +188,7 @@ namespace NightmareTeddy.Enemies
             if (bar == null) return;
             OnIntroStart += bar.Show;
             OnHealthChanged += bar.SetHealth;
-            OnPhase2 += bar.FlashPhase;
+            OnPhaseChanged += bar.FlashPhase;
             OnDefeated += bar.Hide;
         }
 
@@ -217,7 +218,7 @@ namespace NightmareTeddy.Enemies
         private void LateUpdate()
         {
             if (spriteRenderer != null) spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
-            if (!InPhase2 || Current is State.Dying or State.Dead) return;
+            if (!Enraged || Current is State.Dying or State.Dead) return;
             float opening = Mathf.Clamp01((Time.time - phaseCrackOpenedAt) / 0.42f);
             float pulse = 0.22f + 0.70f * Mathf.Pow(0.5f + 0.5f * Mathf.Sin(Time.time * 12f), 2f);
             DrawCrack(opening * 0.36f, pulse);
@@ -337,28 +338,37 @@ namespace NightmareTeddy.Enemies
 
         private void SummonRoundNow()
         {
-            if (rounds == null || rounds.Length == 0 || room == null || arena == null) return;
-            var round = rounds[RoundIndex % rounds.Length];
-            RoundIndex++;
+            var groups = Phase switch { 3 => phase3Groups, 2 => phase2Groups, _ => phase1Groups };
+            if (groups == null || groups.Length == 0 || room == null || arena == null) return;
+            // Rotate priority when there are too few free slots for all groups.
+            int firstGroup = RoundIndex++ % groups.Length;
 
             Vector2 playerPos = player.transform.position;
-            summonPositions.Clear();
-            foreach (var g in round.groups)
+            ReserveSpawningMinions();
+            for (int groupIndex = 0; groupIndex < groups.Length && minions.Count < maxMinions; groupIndex++)
             {
-                if (g.data == null) continue;
-                float radius = g.data.bodyRadius;
+                var group = groups[(firstGroup + groupIndex) % groups.Length];
+                if (group?.data == null) continue;
+                float radius = group.data.bodyRadius;
                 Vector2 centerOffset = Vector2.up * (radius - 0.1f);
-                for (int i = 0; i < g.count && minions.Count < maxMinions; i++)
+                for (int i = 0; i < group.count && minions.Count < maxMinions; i++)
                 {
                     if (!arena.TryFind(playerPos, summonPlayerClearance, centerOffset, radius, default, 0f,
                             summonPositions, summonPoints, out Vector2 point)) break;
-                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime, InPhase2);
+                    var enemy = room.SpawnSummon(group.data, point, summonWarningTime);
                     if (enemy == null) continue;
                     summonPositions.Add(point);
                     minions.Add(enemy);
                     enemy.Died += OnMinionDied;
                 }
             }
+        }
+
+        private void ReserveSpawningMinions()
+        {
+            summonPositions.Clear();
+            foreach (var minion in minions)
+                if (minion != null && minion.IsSpawning) summonPositions.Add(minion.Body.position);
         }
 
         private void BeginTeleport()
@@ -369,7 +379,7 @@ namespace NightmareTeddy.Enemies
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
             shadow.Hidden = true;
-            smoke = new BossPatternEffects.Smoke(transform, InPhase2);
+            smoke = new BossPatternEffects.Smoke(transform, Enraged);
             destinationMarked = false;
             SetState(State.Teleport);
             UpdateTeleport(0f);
@@ -378,10 +388,11 @@ namespace NightmareTeddy.Enemies
         private bool FindTeleportDestination(out Vector2 destination)
         {
             Vector2 playerPosition = player.transform.position;
+            ReserveSpawningMinions();
             return arena.TryFind(playerPosition, teleportPlayerClearance, bodyCollider.offset, bodyCollider.radius,
-                       body.position, teleportMinDistance, null, summonPoints, out destination, teleportPreferredRange)
+                       body.position, teleportMinDistance, summonPositions, summonPoints, out destination, teleportPreferredRange)
                 || arena.TryFind(playerPosition, teleportPlayerClearance, bodyCollider.offset, bodyCollider.radius,
-                       body.position, teleportMinDistance, null, summonPoints, out destination);
+                       body.position, teleportMinDistance, summonPositions, summonPoints, out destination);
         }
 
         private void UpdateTeleport(float dt)
@@ -450,7 +461,7 @@ namespace NightmareTeddy.Enemies
         private void SetVisualAlpha(float fraction)
         {
             if (spriteRenderer == null) return;
-            Color color = InPhase2 ? phase2Color : baseColor;
+            Color color = Enraged ? phase2Color : baseColor;
             color.a *= fraction;
             spriteRenderer.color = color;
         }
@@ -480,17 +491,18 @@ namespace NightmareTeddy.Enemies
             }
             if (!railHit) effects?.Hit(transform.position, dir, false);
 
-            if (!InPhase2 && Health <= MaxHealth * phase2Ratio)
+            int nextPhase = Health <= MaxHealth * phase3Ratio ? 3 : Health <= MaxHealth * phase2Ratio ? 2 : 1;
+            if (nextPhase > Phase)
             {
-                InPhase2 = true;
+                Phase = nextPhase;
                 phaseCrackOpenedAt = Time.time;
                 seepAt = Time.time + 0.15f;
-                if (summonLeft > phase2Interval) summonLeft = phase2Interval;
+                summonLeft = Mathf.Min(summonLeft, Interval);
                 Flash(new Color(0.92f, 0.73f, 1f, 1f), phaseFlashTime);
                 effects?.BossPhaseImpact(body.position, phase2WaveRadius);
                 if (spriteRenderer != null)
                     effects?.BossCrownFlash(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y - 0.26f));
-                OnPhase2?.Invoke();
+                OnPhaseChanged?.Invoke();
             }
         }
 
@@ -515,9 +527,14 @@ namespace NightmareTeddy.Enemies
             PruneMinions();
             foreach (var m in new List<Enemy>(minions))
             {
+                if (m.IsSpawning)
+                {
+                    OnMinionDied(m);
+                    Destroy(m.gameObject);
+                    continue;
+                }
                 var drop = m.GetComponent<EnemyBatteryDrop>();
                 if (drop != null) drop.enabled = false;
-                m.SkipSpawn();
                 m.TakeDamage(new DamageInfo(99999, Vector2.zero, 0f, AttackKind.Bullet));
             }
 
@@ -596,7 +613,7 @@ namespace NightmareTeddy.Enemies
             if (flashLeft > 0f) flashLeft -= dt;
             if (Current != State.Teleport)
             {
-                Color phaseColor = InPhase2 ? phase2Color : baseColor;
+                Color phaseColor = Enraged ? phase2Color : baseColor;
                 spriteRenderer.color = flashLeft > 0f ? flashColor : phaseColor;
             }
 

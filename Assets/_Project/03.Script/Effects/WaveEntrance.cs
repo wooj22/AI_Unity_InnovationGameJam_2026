@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace NightmareTeddy.Effects
 {
-    /// <summary>일반 웨이브 몬스터의 그림자와 스프라이트만 움직인다. 바닥의 몸체 위치는 고정한다.</summary>
+    /// <summary>몬스터의 그림자와 스프라이트만 움직인다. 바닥의 몸체 위치는 고정한다.</summary>
     internal sealed class WaveEntrance
     {
         private const float BoxDropStart = 0.16f;
@@ -21,6 +21,7 @@ namespace NightmareTeddy.Effects
         private readonly DropShadow shadow;
         private readonly EnemyData.ImpactMaterial material;
         private readonly float delay;
+        private readonly float warningTime;
         private readonly CombatEffects effects;
         private readonly Camera camera;
         private readonly Vector3 basePosition;
@@ -31,17 +32,18 @@ namespace NightmareTeddy.Effects
         private float time;
         private float boxDropHeight;
 
-        public float Duration => delay + readyTime;
+        public float Duration => delay + warningTime + readyTime;
         public bool ShowClosedBox => material == EnemyData.ImpactMaterial.Spring && time < BoxOpen;
 
         public WaveEntrance(Transform foot, SpriteRenderer sprite, DropShadow shadow,
-            EnemyData.ImpactMaterial material, float delay, CombatEffects effects, Camera camera)
+            EnemyData.ImpactMaterial material, float delay, CombatEffects effects, Camera camera, float warningTime)
         {
             this.foot = foot;
             this.sprite = sprite;
             this.shadow = shadow;
             this.material = material;
             this.delay = delay;
+            this.warningTime = warningTime;
             this.effects = effects;
             this.camera = camera;
             var visual = sprite.transform;
@@ -56,7 +58,7 @@ namespace NightmareTeddy.Effects
                 _ => DollReady
             };
             // Instantiate와 같은 프레임에도 전투 스프라이트나 그림자가 한 번 먼저 보이지 않게 한다.
-            time = -delay;
+            time = -delay - warningTime;
             shadow.EntranceStrength = 0f;
             Pose(0f, 0f, 1f, 1f, Color.clear);
         }
@@ -64,7 +66,7 @@ namespace NightmareTeddy.Effects
         public void Step(float elapsed)
         {
             float previous = time;
-            time = elapsed - delay;
+            time = elapsed - delay - warningTime;
             switch (material)
             {
                 case EnemyData.ImpactMaterial.Spring:
@@ -84,6 +86,13 @@ namespace NightmareTeddy.Effects
 
         public void Draw()
         {
+            if (warningTime > 0f && time >= -warningTime)
+            {
+                // The warning grows at the final foot position, then blends into the entrance shadow.
+                shadow.SpawnWarning = time < 0f
+                    ? Mathf.Lerp(0.6f, 1f, Ease(-warningTime, 0f))
+                    : 1f - Ease(0f, 0.32f);
+            }
             if (time < 0f) return;
             switch (material)
             {
@@ -170,6 +179,7 @@ namespace NightmareTeddy.Effects
         public void Finish()
         {
             Pose(0f, 0f, 1f, 1f, baseColor);
+            shadow.SpawnWarning = 0f;
             shadow.EntranceStrength = 1f;
         }
     }

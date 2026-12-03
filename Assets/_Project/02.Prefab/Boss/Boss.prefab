@@ -117,38 +117,33 @@ MonoBehaviour:
   room: {fileID: 0}
   hud: {fileID: 0}
   summonPoints: []
-  rounds:
-  - groups:
-    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
-      count: 3
-      popped: 0
-  - groups:
-    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
-      count: 2
-      popped: 0
-    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
-      count: 1
-      popped: 0
-  - groups:
-    - data: {fileID: 11400000, guid: 722d9bd93f999af4ebee4e44b0fc2f73, type: 2}
-      count: 2
-      popped: 1
-  - groups:
-    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
-      count: 2
-      popped: 0
-    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
-      count: 1
-      popped: 0
   introTime: 1.5
   repathInterval: 0.25
-  firstSummonDelay: 3
-  summonInterval: 8
+  firstSummonDelay: 2
   summonCast: 1
   maxMinions: 8
-  phase2Ratio: 0.5
+  summonWarningTime: 0.65
+  summonInterval: 4
+  phase1Groups:
+  - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+    count: 2
+  phase2Ratio: 0.6666667
+  phase2Interval: 3
+  phase2Groups:
+  - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+    count: 1
+  - data: {fileID: 11400000, guid: 722d9bd93f999af4ebee4e44b0fc2f73, type: 2}
+    count: 1
   phase2Speed: 1.5
-  phase2Interval: 5
+  phase3Ratio: 0.33333334
+  phase3Interval: 2.5
+  phase3Groups:
+  - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+    count: 1
+  - data: {fileID: 11400000, guid: 722d9bd93f999af4ebee4e44b0fc2f73, type: 2}
+    count: 1
+  - data: {fileID: 11400000, guid: 1adeb842e92300e49b09e000d756977a, type: 2}
+    count: 1
   deathSlowScale: 0.3
   deathSlowTime: 1.5
   deathDuration: 2.6

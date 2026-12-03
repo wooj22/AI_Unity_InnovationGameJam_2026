@@ -42,8 +42,6 @@ namespace NightmareTeddy.Enemies
         private DropShadow shadow;
         private WaveEntrance waveEntrance;
         private float waveEntranceDuration;
-        private BossPatternEffects.Emergence emergence;
-        private float emergenceDuration;
         private float spawnLeft;
         private float stunLeft;
         private float releaseStunLeft;
@@ -160,7 +158,6 @@ namespace NightmareTeddy.Enemies
         {
             if (data == null) return;
             FinishWaveEntrance();
-            FinishEmergence();
             Health = data.maxHealth;
             LastHit = default;
             IsDead = false;
@@ -185,17 +182,16 @@ namespace NightmareTeddy.Enemies
         {
             spawnLeft = 0f;
             FinishWaveEntrance();
-            FinishEmergence();
         }
 
-        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera)
+        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera, float warningTime = 0f)
         {
             if (spriteRenderer == null || spriteRenderer.transform == transform ||
                 data.impactMaterial == EnemyData.ImpactMaterial.Generic) return false;
 
             if (Target != null) FaceMovement(Target.transform.position - transform.position);
             waveEntrance = new WaveEntrance(transform, spriteRenderer, shadow, data.impactMaterial,
-                delay, effects, camera);
+                delay, effects, camera, Mathf.Max(0f, warningTime));
             waveEntranceDuration = spawnLeft = waveEntrance.Duration;
             body.simulated = false;
             return true;
@@ -207,24 +203,6 @@ namespace NightmareTeddy.Enemies
             waveEntrance.Finish();
             waveEntrance = null;
             body.simulated = true;
-        }
-
-        internal void EmergeFromPit(float duration, bool enraged)
-        {
-            if (spriteRenderer == null) return;
-            emergenceDuration = spawnLeft = duration;
-            body.simulated = false;
-            shadow.Hidden = true;
-            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f, enraged);
-        }
-
-        private void FinishEmergence()
-        {
-            if (emergence == null) return;
-            emergence.Finish();
-            emergence = null;
-            body.simulated = true;
-            shadow.Hidden = false;
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
@@ -244,7 +222,6 @@ namespace NightmareTeddy.Enemies
                 waveEntrance.Step(waveEntranceDuration - spawnLeft);
                 if (!IsSpawning) FinishWaveEntrance();
             }
-            if (!IsSpawning) FinishEmergence();
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;
             if (IsCaptured) return; // 위치는 ChainsawWing이 SetCapturedPosition으로 정한다
@@ -312,13 +289,11 @@ namespace NightmareTeddy.Enemies
                     int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
                     if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
                     spriteRenderer.flipX = false;
-                    emergence?.Draw(1f - spawnLeft / emergenceDuration);
                     return;
                 }
             }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
-            emergence?.Draw(1f - spawnLeft / emergenceDuration);
         }
 
         /// <summary>
