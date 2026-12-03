@@ -8,7 +8,7 @@ using UnityEngine;
 namespace NightmareTeddy.Editor
 {
     /// <summary>
-    /// 08.Audio의 ElevenLabs mp3를 이름으로 찾아 04.Data/Resources/SoundBank.asset을 채운다.
+    /// 08.Audio의 클립을 이름으로 찾아 04.Data/Resources/SoundBank.asset을 채운다.
     /// 이미 있는 항목의 볼륨·간격·피치·도입부 길이는 유지하고 클립만 다시 연결한다.
     /// BGM은 압축 메모리 로드로 임포트한다 (구간 반복에서 위치를 옮기므로).
     /// </summary>
@@ -33,7 +33,8 @@ namespace NightmareTeddy.Editor
             bank.sfx = Enum.GetValues(typeof(Sfx)).Cast<Sfx>().Select(id =>
             {
                 var entry = bank.Find(id) ?? new SoundBank.SfxEntry { id = id };
-                entry.clip = Load(SfxDir + "sfx_" + Snake(id.ToString()) + ".mp3", false) ?? entry.clip;
+                string extension = id is Sfx.BazookaFire or Sfx.Explosion ? ".wav" : ".mp3";
+                entry.clip = Load(SfxDir + "sfx_" + Snake(id.ToString()) + extension, false) ?? entry.clip;
                 return entry;
             }).ToArray();
 

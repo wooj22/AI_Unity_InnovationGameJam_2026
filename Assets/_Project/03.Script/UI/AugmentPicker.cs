@@ -482,7 +482,7 @@ namespace NightmareTeddy.UI
                     var spec = arsenal.GetSlot(data.Slot);
                     tag = $"새 무기 · 슬롯 {data.Slot + 1}";
                     name = WeaponName(spec.Kind);
-                    line1 = WeaponBlurb(spec.Kind);
+                    line1 = WeaponBlurb(spec);
                     string pellets = spec.Pellets > 1 ? $"×{spec.Pellets}" : string.Empty;
                     line2 = $"피해 {arsenal.DamageAt(data.Slot)}{pellets} · 탄창 {arsenal.CapacityAt(data.Slot, arsenal.MagazineUpgrades)}";
                     accent = WeaponAccent;
@@ -550,11 +550,11 @@ namespace NightmareTeddy.UI
             _ => "바주카",
         };
 
-        private static string WeaponBlurb(WeaponKind kind) => kind switch
+        private static string WeaponBlurb(WeaponSpec spec) => spec.Kind switch
         {
             WeaponKind.AssaultRifle => "빠르게 쏘는\n단발 연사",
             WeaponKind.MachineGun => "3발씩 흩뿌리는\n탄막 난사",
-            WeaponKind.Shotgun => "8발 산탄\n근거리 강타",
+            WeaponKind.Shotgun => $"{spec.Pellets}발 산탄\n근거리 강타",
             _ => "폭발 범위 피해\n+ 넉백",
         };
 

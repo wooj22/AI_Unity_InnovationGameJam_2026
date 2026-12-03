@@ -300,14 +300,14 @@ namespace NightmareTeddy.Effects
                     EmitCasing(muzzlePoint, direction, false);
                     break;
                 case WeaponKind.Shotgun:
-                    size = new Vector2(1.42f, 1.65f);
+                    size = new Vector2(1.65f, 1.85f);
                     tint = new Color32(255, 180, 83, 255);
                     duration = 0.095f;
                     motion = HitCameraShake.Motion.Kick;
                     for (int branch = -1; branch <= 1; branch += 2)
                         Emit(muzzle, muzzlePoint, Vector2.zero, new Vector2(1.14f, 0.67f), angle + branch * 24f,
                             tint, 0.075f, 0.058f, "Effects");
-                    HeavyMuzzleSmoke(muzzlePoint, direction, 4, 1f);
+                    HeavyMuzzleSmoke(muzzlePoint, direction, 5, 1.15f);
                     EmitCasing(muzzlePoint, direction, true);
                     break;
                 case WeaponKind.Bazooka:
