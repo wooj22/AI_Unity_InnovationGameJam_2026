@@ -529,3 +529,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-04 02:58 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
 | 2026-12-04 02:59 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-04 03:08 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleBackdrop.cs` |
+| 2026-12-04 03:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |

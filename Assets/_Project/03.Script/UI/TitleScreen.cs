@@ -25,6 +25,9 @@ namespace NightmareTeddy.UI
 
         private MenuView menu;
         private Button[] buttons;
+        private Button startButton;
+        private Button settingsButton;
+        private InputAction resetKey;
         private TitleBackdrop backdrop;
         private Sprite backdropSprite;
         private Texture2D nightmareBackground;
@@ -97,18 +100,29 @@ namespace NightmareTeddy.UI
             BuildLogo();
 
             (RectTransform page, Selectable first) settings = default;
-            buttons = menu.ButtonsFrom(main, buttonsTopY, ("게임 시작", StartGame),
-                ("설정", () => ShowPage(settings.page, settings.first)), ("종료", Quit));
+            var items = new System.Collections.Generic.List<(string, System.Action)>
+            {
+                ("게임 시작", StartGame), ("설정", () => ShowPage(settings.page, settings.first)), ("종료", Quit),
+            };
+            // 악몽에 감염된 상태(엔딩을 봄)일 때만 게임 시작 위에 리셋 버튼을 둔다. 버튼 한 칸(55)만큼 위에서 시작.
+            bool infected = GameSession.EndingSeen;
+            if (infected) items.Insert(0, ("악몽 감염 리셋", ResetNightmare));
+            buttons = menu.ButtonsFrom(main, buttonsTopY + (infected ? 55f : 0f), items.ToArray());
             foreach (Button button in buttons)
                 ((RectTransform)button.transform).anchoredPosition += Vector2.right * buttonsOffsetX;
-            settings = menu.SettingsPage(() => ShowPage(main, buttons[1]));
+            startButton = buttons[infected ? 1 : 0];
+            settingsButton = buttons[infected ? 2 : 1];
+            settings = menu.SettingsPage(() => ShowPage(main, settingsButton));
             settingsPage = settings.page;
             settingsEntrance = settingsPage.gameObject.AddComponent<CanvasGroup>();
             buttonEffects = BuildButtonEffects();
             openedAt = Time.unscaledTime;
-            ShowPage(main, buttons[0]);
+            ShowPage(main, startButton);
             backKey = new InputAction("Back", InputActionType.Button, "<Keyboard>/escape");
             backKey.Enable();
+            resetKey = new InputAction("Reset nightmare", InputActionType.Button, "<Keyboard>/0");
+            resetKey.AddBinding("<Keyboard>/numpad0");
+            resetKey.Enable();
         }
 
         private void ShowPage(RectTransform page, Selectable first)
@@ -123,7 +137,12 @@ namespace NightmareTeddy.UI
             if (backKey.WasPressedThisFrame() && settingsPage.gameObject.activeSelf)
             {
                 GameAudio.Play(Sfx.UiClick);
-                ShowPage(main, buttons[1]);
+                ShowPage(main, settingsButton);
+            }
+            if (resetKey.WasPressedThisFrame() && GameSession.EndingSeen)
+            {
+                GameAudio.Play(Sfx.UiClick);
+                ResetNightmare();
             }
             Animate(Time.unscaledTime);
         }
@@ -373,6 +392,15 @@ namespace NightmareTeddy.UI
             SceneFlow.Load(scene);
         }
 
+        /// <summary>악몽 감염(엔딩 기록)을 지우고 타이틀을 다시 불러 원래 테디·로고로 되돌린다.</summary>
+        private void ResetNightmare()
+        {
+            if (SceneFlow.IsBusy) return;
+            GameSession.ResetEndingSeen();
+            foreach (Button button in buttons) button.interactable = false;
+            SceneFlow.Load(GameSession.TitleScene, SceneFlow.FadeColor.White);
+        }
+
         private static void Quit()
         {
 #if UNITY_EDITOR
@@ -385,6 +413,7 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             backKey?.Dispose();
+            resetKey?.Dispose();
             menu?.Dispose();
             Destroy(backdropSprite);
             Destroy(glowTexture);

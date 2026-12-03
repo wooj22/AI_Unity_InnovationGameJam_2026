@@ -100,5 +100,12 @@ namespace NightmareTeddy.Core
         private const string EndingSeenKey = "NightmareTeddy.EndingSeen";
         /// <summary>엔딩을 한 번이라도 봤는지 (실행을 넘어 저장). 타이틀의 테디가 악몽 색으로 바뀐다.</summary>
         public static bool EndingSeen => PlayerPrefs.GetInt(EndingSeenKey, 0) != 0;
+
+        /// <summary>타이틀의 악몽 감염 리셋: 엔딩 기록을 지운다.</summary>
+        public static void ResetEndingSeen()
+        {
+            PlayerPrefs.DeleteKey(EndingSeenKey);
+            PlayerPrefs.Save();
+        }
     }
 }
