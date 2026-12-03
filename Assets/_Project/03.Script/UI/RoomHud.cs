@@ -82,6 +82,10 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0.05f)] private float introReturnTime = 0.8f;
         [Tooltip("배너가 뜬 뒤 조작 튜토리얼을 시작하는 시점 (초). 첫 팝업은 여기서 ControlsTutorial.firstDelay 뒤")]
         [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
+        [Tooltip("Stage 1 조작 튜토리얼이 끝나고 '온다...' 대사가 뜨기까지 (실시간 초)")]
+        [SerializeField, Min(0f)] private float waveCueLead = 0.4f;
+        [Tooltip("'온다...' 대사를 Space로 닫은 뒤 첫 웨이브가 나오기까지 (초)")]
+        [SerializeField, Min(0f)] private float waveCueSpawnDelay = 1f;
 
         private RoomController room;
         private PlayerHealth health;
@@ -98,6 +102,7 @@ namespace NightmareTeddy.UI
         private Image dashFill;
         private Image dashIcon;
         private Text dashKey;
+        private Text reloadKey;
         private Image railFill;
         private Image railIcon;
         private Text railKey;
@@ -147,15 +152,32 @@ namespace NightmareTeddy.UI
             // → (Stage 1 조작 튜토리얼) → 배너가 사라지고 extraFirstWaveDelay 뒤 첫 웨이브
             if (room.IsBossRoom) return;
             room.EntryHold = bannerDuration;
-            if (room.RoomIndex == 1 && IntroMonologue.Pending)
+            if (room.RoomIndex != 1 || !(IntroMonologue.Pending || IntroMonologue.CuePending)) return;
+            var monologue = gameObject.AddComponent<IntroMonologue>();
+            monologue.Setup(MenuFont, portrait, scaler);
+            if (IntroMonologue.Pending)
             {
-                var monologue = gameObject.AddComponent<IntroMonologue>();
-                monologue.Setup(MenuFont, portrait, scaler);
                 hudGroup.alpha = 0f;
                 var target = room.Player != null ? room.Player : FindAnyObjectByType<PlayerHealth>();
                 introFocus = CameraIntroFocus.Hold(target != null ? target.transform : null, introZoomScale);
                 room.EntryInterlude = () => PlayIntro(monologue);
             }
+            // 조작 튜토리얼이 모두 끝나면 '온다...' 대사 → Space로 닫고 waveCueSpawnDelay 뒤 첫 웨이브.
+            if (IntroMonologue.CuePending) room.PreWaveInterlude = () => PlayWaveCue(monologue);
+        }
+
+        private IEnumerator PlayWaveCue(IntroMonologue monologue)
+        {
+            while (ControlsTutorial.Pending) yield return null;
+            // 마지막 팝업을 닫은 Space와 튜토리얼의 입력 복원(다음 프레임)이 지나간 뒤에 연다.
+            yield return new WaitForSecondsRealtime(waveCueLead);
+            yield return null;
+            var input = room.Player.GetComponent<PlayerInputReader>();
+            bool wasEnabled = input.Enabled;
+            input.SetEnabled(false);
+            yield return monologue.PlayWaveCue(input);
+            input.SetEnabled(wasEnabled);
+            yield return new WaitForSeconds(waveCueSpawnDelay);
         }
 
         private IEnumerator PlayIntro(IntroMonologue monologue)
@@ -279,6 +301,7 @@ namespace NightmareTeddy.UI
             {
                 reloadStatus.enabled = show;
                 reloadTrack.gameObject.SetActive(show);
+                reloadKey.color = show ? Trim : Light;
                 ammo.rectTransform.anchoredPosition = new Vector2(17f, show ? 5f : 0f);
             }
             if (!show) return;
@@ -464,10 +487,13 @@ namespace NightmareTeddy.UI
             var panel = Picture(host, "Magazine", BottomCenter, new Vector2(CenterGap + MagazineWidth * 0.5f, controlsBottom + 2f),
                 new Vector2(MagazineWidth, 28f), Dark).rectTransform;
             magazinePanel = panel;
-            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
-                new Vector2(30f, 18f), Trim).rectTransform;
+            // 대시·레일 다이얼처럼 아이콘 위, 키 이름 아래.
+            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 3f),
+                new Vector2(30f, 16f), Trim).rectTransform;
             ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
             ammoIcon.preserveAspect = true;
+            var reloadKeyRect = Place(panel, "Reload key", Center, new Vector2(-25f, -9.5f), new Vector2(30f, 8f));
+            reloadKey = Label(reloadKeyRect, "재장전 [R]", Light, 6, false);
 
             ammo = Label(panel, string.Empty, Light, 12, true);
             ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
@@ -510,17 +536,18 @@ namespace NightmareTeddy.UI
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
             dashPlate = BuildCooldownDial(host, "Dash cooldown", new Vector2(x, bottom), size, out dashFill);
-            dashIcon = Picture(dashPlate, "Dash icon", Center, new Vector2(0f, 3f), dashIconSprite.rect.size, Light, dashIconSprite);
-            var dashKeyRect = Place(dashPlate, "Dash key", Center, new Vector2(0f, -6f), new Vector2(26f, 8f));
-            dashKey = Label(dashKeyRect, "Space", Light, 7, false);
+            // 키 이름은 링 안쪽(반지름 12)에 들어가도록 작게: [Space] 5pt ≈ 19px.
+            dashIcon = Picture(dashPlate, "Dash icon", Center, new Vector2(0f, 4f), dashIconSprite.rect.size, Light, dashIconSprite);
+            var dashKeyRect = Place(dashPlate, "Dash key", Center, new Vector2(0f, -5f), new Vector2(20f, 6f));
+            dashKey = Label(dashKeyRect, "[Space]", Light, 5, false);
 
             railPlate = BuildCooldownDial(host, "Rail mode cooldown",
                 new Vector2(x + DashDialSize + CenterGap, bottom), size, out railFill);
             railIconSprite = CreateDashSprite(RailIconRows[0].Length, RailIconRows.Length,
                 (px, py) => RailIconRows[RailIconRows.Length - 1 - py][px] == '#');
-            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 3f), railIconSprite.rect.size, RailAccent, railIconSprite);
-            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -6f), new Vector2(20f, 8f));
-            railKey = Label(key, "Ctrl", RailAccent, 7, false);
+            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 4f), railIconSprite.rect.size, RailAccent, railIconSprite);
+            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -5f), new Vector2(20f, 6f));
+            railKey = Label(key, "[Ctrl]", RailAccent, 5, false);
             railPlate.gameObject.SetActive(false);
         }
 

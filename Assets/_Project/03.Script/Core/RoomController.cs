@@ -81,6 +81,8 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> EntryInterlude { get; set; }
         /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
         public float EntryHold { get; set; }
+        /// <summary>첫 웨이브 대기가 끝난 뒤, 첫 웨이브 직전에 끼워 넣는 연출 (Stage 1 '온다...'). 끝나면 바로 첫 웨이브가 나온다.</summary>
+        public Func<IEnumerator> PreWaveInterlude { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
@@ -164,6 +166,7 @@ namespace NightmareTeddy.Core
                 ? Mathf.Max(0f, extraFirstWaveDelay - laterStageFirstWaveAdvance)
                 : extraFirstWaveDelay;
             yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraDelay);
+            if (PreWaveInterlude != null && !stopped) yield return PreWaveInterlude();
 
             for (int w = 0; w < waves.Length; w++)
             {

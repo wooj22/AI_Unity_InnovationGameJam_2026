@@ -20,10 +20,19 @@ namespace NightmareTeddy.UI
         private static bool done;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay() => done = false;
+        private static void ResetOnPlay()
+        {
+            done = false;
+            cueDone = false;
+        }
+
+        private static bool cueDone;
 
         /// <summary>아직 독백을 보여 주지 않았는지.</summary>
         public static bool Pending => !done;
+
+        /// <summary>아직 첫 웨이브 직전 대사('온다...')를 보여 주지 않았는지.</summary>
+        public static bool CuePending => !cueDone;
 
         [SerializeField] private string speaker = "테디";
         [SerializeField, TextArea] private string[] lines =
@@ -34,6 +43,8 @@ namespace NightmareTeddy.UI
             "오늘 밤만큼은, 내가 주인님을 지킬 차례야.",
             "기다려. 악몽 끝까지 가서라도 꼭 데리고 나올게.",
         };
+        [Tooltip("Stage 1 조작 튜토리얼이 끝난 뒤, 첫 웨이브 직전에 나오는 대사")]
+        [SerializeField, TextArea] private string[] waveCueLines = { "온다..." };
         [Tooltip("글자 하나가 찍히는 간격 (초)")]
         [SerializeField, Min(0.005f)] private float charInterval = 0.045f;
         [Tooltip("쉼표·마침표·말줄임표 뒤에 더 쉬는 시간 (초)")]
@@ -94,6 +105,20 @@ namespace NightmareTeddy.UI
         public IEnumerator Play(PlayerInputReader input)
         {
             if (layer == null || done) yield break;
+            yield return PlayLines(input, lines);
+            done = true;
+        }
+
+        /// <summary>첫 웨이브 직전 대사('온다...')를 재생한다. 입력은 호출한 쪽이 막아 둔 상태여야 한다.</summary>
+        public IEnumerator PlayWaveCue(PlayerInputReader input)
+        {
+            if (layer == null || cueDone) yield break;
+            yield return PlayLines(input, waveCueLines);
+            cueDone = true;
+        }
+
+        private IEnumerator PlayLines(PlayerInputReader input, string[] lines)
+        {
             layer.gameObject.SetActive(true);
             yield return Fade(0f, 1f);
 
@@ -132,7 +157,6 @@ namespace NightmareTeddy.UI
                 }
             }
 
-            done = true;
             nextMark.gameObject.SetActive(false);
             yield return Fade(1f, 0f);
             layer.gameObject.SetActive(false);
