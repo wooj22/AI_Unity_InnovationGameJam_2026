@@ -556,8 +556,9 @@ namespace NightmareTeddy.Enemies
             OnDefeated?.Invoke();
 
             yield return new WaitForSecondsRealtime(clearDelay);
-            // 종료 화면은 기획 중 (CLAUDE.md). Ending 씬이 빌드에 없으면 SceneFlow가 경고만 한다.
-            SceneFlow.Load(GameSession.RoomScene(5), SceneFlow.FadeColor.White, endingFade);
+            // 게임 클리어 → 타이틀 (엔딩 컷씬은 추가 예정, GameSession.VictoryScene에서 바꾼다).
+            GameSession.CompleteGame();
+            SceneFlow.Load(GameSession.VictoryScene, SceneFlow.FadeColor.White, endingFade);
             deathRoutine = null;
         }
 

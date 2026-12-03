@@ -87,7 +87,7 @@ namespace NightmareTeddy.UI
 
         private void ReturnToTitle()
         {
-            const string title = "Title";
+            string title = GameSession.TitleScene;
             if (leaving || SceneFlow.IsBusy || !Application.CanStreamedLevelBeLoaded(title)) return;
             leaving = true;
             menu.SetVisible(false);
