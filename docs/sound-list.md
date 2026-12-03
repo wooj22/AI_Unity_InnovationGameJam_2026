@@ -72,14 +72,14 @@
 | sfx_enemy_hit | 1 | 0.3 | 총알 명중 (공용) | Bullet hitting flesh, wet heavy squelch impact, short |
 | sfx_gore_burst | 1 | 0.8 | 처치 파열 공용 | Gory splatter burst, wet flesh explosion, brutal |
 | sfx_soldier_spawn | 2 | 0.8 | 병정 등장 (기동음) | Rusty clockwork mechanism grinding to life, heavy ratchet clicks and a wooden footstep thud (적용) |
-| sfx_soldier_windup | 2 | 0.6 | 파랑 병정 태엽 감기 | Rapid rusty ratchet winding under tension, mechanical strain |
+| sfx_soldier_windup | 2 | 1.0 | 파랑 병정 태엽 감기 | Rusty clockwork key winding under heavy tension, fast grinding ratchet clicks, strained old metal spring, dark retro game sound effect, no music (적용) |
 | sfx_soldier_die | 1 | 0.8 | 병정 처치 | Wooden body smashed apart, wood splintering, gears scattering and wet splat |
 | sfx_box_land | 2 | 0.5 | 깜짝 상자 낙하 착지 | Heavy wooden crate slamming onto stone floor, deep thud with a spring rattle (적용) |
 | sfx_box_open | 1 | 0.6 | 상자 뚜껑 열림 (boxPopClip) | Wooden lid bursting open with a violent metal spring snap and creak |
-| sfx_box_dash | 2 | 0.5 | 상자 점프 돌진 | Heavy coiled spring launching, metallic twang and whoosh |
+| sfx_box_dash | 2 | 0.6 | 상자 점프 돌진 | Heavy coiled metal spring violently launching a wooden crate, short low thump and fast air whoosh, dark retro game sound effect, not cartoon (적용) |
 | sfx_box_die | 1 | 0.8 | 상자 처치 | Wooden crate breaking apart, springs tearing loose and wet splat |
 | sfx_doll_spawn | 2 | 0.8 | 인형 등장 | Porcelain doll rising, ceramic grinding and cracking with an unsettling creak, dark (적용) |
-| sfx_doll_blink | 2 | 0.6 | 금색 인형 순간이동 | Short distorted teleport, glitchy retro synth warp |
+| sfx_doll_blink | 2 | 0.6 | 금색 인형 순간이동 | Short eerie teleport, cracked porcelain chime reversed into a dark distorted retro synth warp, quick and unsettling, game sound effect (적용) |
 | sfx_doll_die | 1 | 0.8 | 인형 처치 | Porcelain shattering with wet stuffing splat |
 | sfx_last_kill | 2 | 1.5 | 마지막 적 슬로모션 파열 (`RoomController.BeginFinalKill`) (적용) | Slow motion heavy gore impact, a deep bass drop with a dull muffled boom and a wet flesh burst, time slowing down, dark and visceral, no music |
 
@@ -89,7 +89,7 @@
 |---|---|---|---|---|
 | sfx_boss_appear | 1 | 2.0 | 등장 연출 | Giant king appears, deep distorted roar with heavy rumble and retro synth stinger |
 | sfx_boss_summon | 1 | 1.2 | 소환 시전 (TODO D-11 자리) | Dark summoning spell, rising distorted synth whoosh with deep bass |
-| sfx_boss_shadow | 3 | 0.6 | 부하 바닥 그림자 예고 | Dark shadow forming on the ground, low whoosh |
+| sfx_boss_shadow | 3 | 0.8 | 부하 바닥 그림자 예고 | Dark shadow spreading on a stone floor, low ominous rumble swelling with a soft dark whoosh, retro game sound effect, subtle (적용) |
 | sfx_boss_smoke_out | 2 | 1.0 | 연기로 사라짐 | Thick smoke dispersing, heavy dark whoosh |
 | sfx_boss_smoke_in | 2 | 1.0 | 연기에서 다시 나타남 | Smoke swirling together and bursting outward, heavy reappear impact |
 | sfx_boss_phase | 1 | 1.5 | 2·3페이즈 전환 | Monstrous roar with energy shockwave and ground rumble |
@@ -125,7 +125,7 @@ UI는 레트로 신스 질감으로 짧고 단단하게. 반짝이·뿅 소리�
 
 | id | 우선 | 길이 | 쓰이는 곳 | ElevenLabs 프롬프트 |
 |---|---|---|---|---|
-| amb_castle | 3 | 20 L | Stage 배경 (BGM 아래 작게) | Dark castle interior ambience, distant wind and creaking wood, subtle, loopable |
+| sfx_amb_castle | 3 | 20 L | Stage 배경 (BGM 아래 작게) | Dark empty castle interior ambience, low distant wind through stone halls, faint creaking old wood far away, quiet and subtle, steady, no music, no voices (적용, loop) |
 
 ## 대사 (Text to Speech, 선택)
 

@@ -73,6 +73,8 @@ namespace NightmareTeddy.Core
         {
             // Castle의 곡은 RoomController가 Stage에 맞춰 정한다.
             if (mode == LoadSceneMode.Single && scene.name == GameSession.TitleScene) PlayBgm(Bgm.Title);
+            // 성 환경음: Castle에 있는 동안만 BGM 아래 작게 반복한다.
+            if (mode == LoadSceneMode.Single) { if (scene.name == GameSession.RoomScene(1)) StartLoop(Sfx.AmbCastle); else StopLoop(Sfx.AmbCastle); }
         }
 
         /// <summary>효과음을 낸다. 클립이 없으면 false (호출 측이 기존 합성음을 쓸 수 있게).</summary>
