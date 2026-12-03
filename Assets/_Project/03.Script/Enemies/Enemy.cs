@@ -67,6 +67,8 @@ namespace NightmareTeddy.Enemies
         private SpriteAnimationSet.Clip hiddenSprite;
         private SpriteAnimationSet.Clip playingClip;
         private float clipTime;
+        private bool carryingDeathPart;
+        private bool movingDeathPart;
 
         public EnemyData Data => data;
         internal SpriteRenderer GoreSprite => spriteRenderer;
@@ -162,6 +164,8 @@ namespace NightmareTeddy.Enemies
             LastHit = default;
             IsDead = false;
             IsCaptured = false;
+            if (carryingDeathPart) body.simulated = true;
+            carryingDeathPart = movingDeathPart = false;
             spawnLeft = spawnTime;
             stunLeft = releaseStunLeft = knockbackLeft = 0f;
             nudgeVelocity = Vector2.zero;
@@ -210,7 +214,7 @@ namespace NightmareTeddy.Enemies
         /// <summary>타이머·넉백 진행. 이동 AI의 Step보다 먼저 불려도, 나중에 불려도 결과가 같게 둔다.</summary>
         public void Step(float dt)
         {
-            if (IsDead) return;
+            if (IsDead || carryingDeathPart) return;
             if (Target != null && !TargetAlive)
             {
                 body.linearVelocity = Vector2.zero;
@@ -369,8 +373,8 @@ namespace NightmareTeddy.Enemies
             if (hiddenSprite != null &&
                 (waveEntrance?.ShowClosedBox == true || (ambush != null && ambush.Current == AmbushDasher.Phase.Hidden)))
                 return hiddenSprite;
-            bool moving = !IsDead && body != null
-                          && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
+            bool moving = carryingDeathPart ? movingDeathPart : !IsDead && body != null
+                && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
             return moving && walkSprite != null ? walkSprite : directionalSprite;
         }
 
@@ -379,6 +383,26 @@ namespace NightmareTeddy.Enemies
             Facing = directionalSprite != null
                 ? Direction8.FromWorld(direction, Facing)
                 : Direction8.ToFacing(direction, Facing);
+        }
+
+        internal void BeginDeathCarry()
+        {
+            SkipSpawn();
+            if (ambush != null) ambush.SetStartHidden(false);
+            if (TryGetComponent(out ChaseMover chase)) chase.enabled = false;
+            flashLeft = 0f;
+            if (spriteRenderer != null) spriteRenderer.color = data.tint;
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
+            carryingDeathPart = true;
+        }
+
+        internal void MoveDeathCarry(Vector2 position)
+        {
+            Vector2 direction = position - (Vector2)transform.position;
+            movingDeathPart = direction.sqrMagnitude > 0.000001f;
+            if (movingDeathPart) FaceMovement(direction);
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
         }
 
         // ---- IDamageable ----

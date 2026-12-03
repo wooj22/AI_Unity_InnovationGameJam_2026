@@ -5,6 +5,7 @@ using NightmareTeddy.Combat;
 using NightmareTeddy.Effects;
 using NightmareTeddy.Enemies;
 using NightmareTeddy.Player;
+using NightmareTeddy.UI;
 using UnityEngine;
 
 namespace NightmareTeddy.Core
@@ -58,6 +59,8 @@ namespace NightmareTeddy.Core
         [Header("사망 연출 (문서 09 §7-4)")]
         [SerializeField, Range(0.01f, 1f)] private float deathSlowScale = 0.5f;
         [SerializeField, Min(0f)] private float deathSlowTime = 1f;
+        [SerializeField, Min(0.1f)] private float deathCollectSpeed = 6f;
+        [SerializeField, Min(0.1f)] private float deathCarrySpeed = 4.5f;
 
         public string RoomName => roomName;
         public int RoomIndex => roomIndex;
@@ -77,6 +80,8 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> ExitInterlude { get; set; }
         /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
         public Action StageExit { get; set; }
+        internal Vector2? DeathCarryTarget { get; set; }
+        internal Vector2 DeathCarryLane { get; set; }
         /// <summary>입장 직후 입력을 막은 채 끼워 넣는 연출 (Stage 1 독백). 끝나면 입력을 풀고 OnEntered를 부른다.</summary>
         public Func<IEnumerator> EntryInterlude { get; set; }
         /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
@@ -413,20 +418,31 @@ namespace NightmareTeddy.Core
             stopped = true;
             RestoreClearTimeScale();
             input.SetEnabled(false);
+            gun.ClearProjectiles();
             deathRoutine = StartCoroutine(RestartAfterDeath());
         }
 
         private IEnumerator RestartAfterDeath()
         {
             while (SceneFlow.IsBusy) yield return null;
-            Time.timeScale = deathSlowScale;
-            combatEffects?.Death(player.transform.position, true);
-            combatEffects?.PlayerDeathVignette();
-            yield return new WaitForSecondsRealtime(deathSlowTime);
-            Time.timeScale = 1f;
-            deathRoutine = null;
+            var sequence = gameObject.AddComponent<PlayerDeathSequence>();
+            Vector2? destination = DeathCarryTarget;
+            if (!destination.HasValue && exitDoor != null)
+                destination = (exitDoor.transform.Find("Door") ?? exitDoor.transform).position;
 
-            GameSession.NewGame();
+            Time.timeScale = deathSlowScale;
+            combatEffects?.PlayerDeath();
+            yield return sequence.Burst(player, wallMask, deathSlowTime);
+            Time.timeScale = 1f;
+
+            if (destination.HasValue)
+                yield return sequence.Carry(GetComponentsInChildren<Enemy>(), destination.Value,
+                    DeathCarryLane, deathCollectSpeed, deathCarrySpeed);
+
+            deathRoutine = null;
+            ControlsTutorial.SkipBasicSteps();
+            IntroMonologue.SkipOpening();
+            GameSession.RestartAfterDeath();
             SceneFlow.Load(GameSession.CurrentRoomScene);
         }
 

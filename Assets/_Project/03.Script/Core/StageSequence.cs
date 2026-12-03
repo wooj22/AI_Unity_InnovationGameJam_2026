@@ -67,6 +67,7 @@ namespace NightmareTeddy.Core
         private PlayerInputReader input;
         private CombatEffects effects;
         private Material gateMaterial;
+        private int firstStage;
 
         private void Awake()
         {
@@ -83,13 +84,14 @@ namespace NightmareTeddy.Core
                 if (i < stages.Length - 1) BuildGate(parts[i]);
             }
 
-            int start = Mathf.Clamp(startStage, 1, parts.Length) - 1;
+            firstStage = GameSession.ConsumeDeathRestart() ? 0 : Mathf.Clamp(startStage, 1, parts.Length) - 1;
             for (int i = 0; i < parts.Length; i++)
             {
                 parts[i].Room.gameObject.SetActive(false);
-                parts[i].Root.SetActive(i == start);
+                parts[i].Root.SetActive(i == firstStage);
                 int index = i;
                 if (i < parts.Length - 1) parts[i].Room.StageExit = () => StartCoroutine(Advance(index));
+                ConfigureDeathExit(i);
             }
         }
 
@@ -101,11 +103,25 @@ namespace NightmareTeddy.Core
         /// <summary>플레이어 입력 등 다른 오브젝트의 Awake·OnEnable이 끝난 뒤 첫 Stage를 시작한다.</summary>
         private void Start()
         {
-            int start = Mathf.Clamp(startStage, 1, parts.Length) - 1;
+            int start = firstStage;
             if (start > 0) PlaceAtEntry(start);
             cameraBounds.SetBounds(parts[start].Bounds, 0f);
             parts[start].Room.gameObject.SetActive(true);
             gameObject.AddComponent<PauseScreen>().Setup(player, parts[start].Room.GetComponent<RoomHud>().MenuFont);
+        }
+
+        private void ConfigureDeathExit(int index)
+        {
+            var part = parts[index];
+            Vector2 hint;
+            if (part.ExitHint != null) hint = part.ExitHint.position;
+            else if (index > 0 && parts[index - 1].ExitHint != null) hint = parts[index - 1].ExitHint.position;
+            else return;
+
+            Vector2 gate = NearestOnWalls(part, hint, out int segment);
+            Vector2 outward = OutwardNormal(part, segment);
+            part.Room.DeathCarryTarget = gate - outward * 0.85f;
+            part.Room.DeathCarryLane = Vector2.Perpendicular(outward);
         }
 
         private static StagePart Collect(GameObject root)

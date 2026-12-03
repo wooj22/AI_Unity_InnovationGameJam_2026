@@ -122,6 +122,14 @@ namespace NightmareTeddy.Player
 
         private void OnDisable() => railVisual?.Hide();
 
+        internal void HideForDeathSequence()
+        {
+            enabled = false;
+            spriteRenderer.enabled = false;
+            controller.Gun.ShowWeapon(Vector2.zero, false, false);
+            if (TryGetComponent(out DropShadow shadow)) shadow.Hidden = true;
+        }
+
         private void OnDestroy() => railVisual?.Dispose();
 
         private int SelectFrame(IPlayerState state, bool rolling, int length)

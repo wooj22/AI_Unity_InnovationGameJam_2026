@@ -35,6 +35,8 @@ namespace NightmareTeddy.UI
         /// <summary>아직 첫 웨이브 직전 대사('온다...')를 보여 주지 않았는지.</summary>
         public static bool CuePending => !cueDone;
 
+        internal static void SkipOpening() => done = cueDone = true;
+
         [SerializeField] private string speaker = "테디";
         [SerializeField, TextArea] private string[] lines =
         {

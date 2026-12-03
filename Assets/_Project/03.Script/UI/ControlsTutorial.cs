@@ -10,7 +10,7 @@ namespace NightmareTeddy.UI
     /// Stage 1 조작 안내. 게임 시간을 잠깐 멈추고 팝업을 하나씩 짧게 보여 준 뒤 다시 이어 간다 (조작을 요구하지 않는다).
     /// 순서: ① WASD 이동 + Shift 달리기 ② Space 구르기/대시 ③ 좌클릭 사격 ④ R 재장전.
     /// 팝업마다 관련 HUD 요소(대시 다이얼, 탄창 패널)까지 선을 잇는다. HUD 요소가 없는 이동은 플레이어에게 잇는다.
-    /// 진행 단계는 씬을 넘어가도(사망 후 재시작 포함) 남고, 끝까지 보면 그 실행 동안 다시 나오지 않는다.
+    /// 진행 단계는 씬을 넘어가도 남으며, 사망 후 재시작할 때는 남은 기본 조작 단계를 건너뛴다.
     /// 레일 모드를 습득하면 다음 Stage에 들어간 뒤 [Ctrl] 레일 모드 안내 팝업 하나를 같은 방식으로 띄운다 (그 실행 동안 한 번).
     /// 팝업 상자는 HUD 위 층에 그리고, 위쪽 HUD(초상화·체력바·지역 이름)와 아래쪽 HUD(탄창·다이얼) 사이에만 놓는다.
     /// 팝업은 Space(건너뛰기, 입력은 다음 프레임에 돌려줌) 또는 그 팝업이 안내하는 키(이동·대시·사격·재장전·레일)로 닫는다.
@@ -38,6 +38,8 @@ namespace NightmareTeddy.UI
 
         /// <summary>아직 보여 주지 않은 단계가 있는지.</summary>
         public static bool Pending => nextStep < StepCount;
+
+        internal static void SkipBasicSteps() => nextStep = StepCount;
 
         /// <summary>레일 모드를 습득했고 아직 레일 모드 안내를 보여 주지 않았는지.</summary>
         public static bool RailPending => GameSession.RailModeUnlocked && !railShown;

@@ -747,7 +747,11 @@ namespace NightmareTeddy.Effects
         }
 
         /// <summary>플레이어 사망 때 피격보다 진하고 긴 비네트.</summary>
-        public void PlayerDeathVignette() => HitVignette.Play(deathVignetteIntensity, deathVignetteDuration);
+        public void PlayerDeath()
+        {
+            HitVignette.Play(deathVignetteIntensity, deathVignetteDuration);
+            PlayDeathSound(true);
+        }
 
         private Vector2 Cone(Vector2 direction)
         {
@@ -788,6 +792,11 @@ namespace NightmareTeddy.Effects
             Vector2 burstOrigin = foot + Vector2.up * 0.25f;
             Spray(burstOrigin, Vector2.zero, particles - heavyParticles, 0.14f, 0.47f, 1.45f);
             Spray(burstOrigin, Vector2.up * 0.65f, heavyParticles, 0.25f, 0.58f, 1.15f);
+            PlayDeathSound(player);
+        }
+
+        private void PlayDeathSound(bool player)
+        {
             if (GameAudio.Play(player ? Sfx.PlayerDie : Sfx.GoreBurst)) return;
             audioSource.pitch = player ? 0.75f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);

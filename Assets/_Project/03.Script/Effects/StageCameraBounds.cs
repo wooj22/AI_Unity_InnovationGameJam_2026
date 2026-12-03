@@ -25,6 +25,8 @@ namespace NightmareTeddy.Effects
         private int lastLeadFrame = -1;
         private Vector2 focusPoint;
         private float focusWeight, focusDuration, focusStart;
+        private Transform deathCarryTarget;
+        private float deathCarryStart;
 
         internal static StageCameraBounds ForCamera(Camera camera, Transform player)
         {
@@ -54,6 +56,12 @@ namespace NightmareTeddy.Effects
             focusDuration = duration;
             focusWeight = weight;
             focusStart = Time.unscaledTime;
+        }
+
+        internal void TrackDeathCarry(Transform target)
+        {
+            deathCarryTarget = target;
+            deathCarryStart = Time.unscaledTime;
         }
 
         public void SetBounds(Rect rect, float blend)
@@ -98,6 +106,11 @@ namespace NightmareTeddy.Effects
             Vector2 half = new Vector2(halfHeight * state.Lens.Aspect, halfHeight);
 
             Vector2 target = Confine(basePosition + lead * (1f - focusBlend), half);
+            if (deathCarryTarget != null)
+            {
+                float weight = Mathf.SmoothStep(0f, 1f, (Time.unscaledTime - deathCarryStart) / 0.45f);
+                target = Vector2.Lerp(target, Confine(deathCarryTarget.position, half), weight);
+            }
             appliedLead = lead.sqrMagnitude > 0f ? target - Confine(basePosition, half) : Vector2.zero;
 
             // 오프닝 독백 확대: 방 경계 대신 플레이어(약간 아래)를 화면 가운데에 둔다.

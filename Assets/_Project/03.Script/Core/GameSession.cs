@@ -29,16 +29,19 @@ namespace NightmareTeddy.Core
         public static bool RailModeUnlocked { get; set; }
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
+        private static bool deathRestart;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetOnPlay()
         {
             Started = false;
             RailModeUnlocked = false;
+            deathRestart = false;
         }
 
         public static void NewGame()
         {
+            deathRestart = false;
             Health = MaxHealth;
             MagazineRounds = null;
             WeaponSlot = 0;
@@ -55,6 +58,19 @@ namespace NightmareTeddy.Core
             RoomIndex = 1;
             PlayTime = 0f;
             Started = true;
+        }
+
+        internal static void RestartAfterDeath()
+        {
+            NewGame();
+            deathRestart = true;
+        }
+
+        internal static bool ConsumeDeathRestart()
+        {
+            bool restart = deathRestart;
+            deathRestart = false;
+            return restart;
         }
 
         /// <summary>타이틀을 거치지 않고 방 씬을 바로 재생했을 때(테스트): 새 게임 + 그 방 번호.</summary>
