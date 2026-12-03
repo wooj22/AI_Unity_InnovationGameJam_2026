@@ -38,7 +38,6 @@ Save-Strip @(Done $f $false) (Join-Path $uiDir 'ui_battery_cell.png')
 # boss hp bar frame 320x12 + fill 1x8 (stretched)
 $f = New-Frame 320 12; $g = $f.g
 Rect $g '#D4A640' 0 0 320 12; Rect $g '#1A1024' 2 2 316 8
-foreach ($x in 0, 314) { Rect $g '#E04848' ($x + 1) 3 4 6 }
 Save-Strip @(Done $f $false) (Join-Path $uiDir 'ui_bossbar_frame.png')
 $f = New-Frame 4 8; $g = $f.g; Rect $g '#B02030' 0 0 4 8; Rect $g '#E04848' 0 0 4 2
 Save-Strip @(Done $f $false) (Join-Path $uiDir 'ui_bossbar_fill.png')

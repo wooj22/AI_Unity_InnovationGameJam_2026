@@ -188,14 +188,15 @@ namespace NightmareTeddy.Enemies
             FinishWaveEntrance();
         }
 
-        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera, float warningTime = 0f)
+        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera, float warningTime = 0f,
+            bool fromShadow = false)
         {
             if (spriteRenderer == null || spriteRenderer.transform == transform ||
                 data.impactMaterial == EnemyData.ImpactMaterial.Generic) return false;
 
             if (Target != null) FaceMovement(Target.transform.position - transform.position);
             waveEntrance = new WaveEntrance(transform, spriteRenderer, shadow, data.impactMaterial,
-                delay, effects, camera, Mathf.Max(0f, warningTime));
+                delay, effects, camera, Mathf.Max(0f, warningTime), fromShadow);
             waveEntranceDuration = spawnLeft = waveEntrance.Duration;
             body.simulated = false;
             return true;

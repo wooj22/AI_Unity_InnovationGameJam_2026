@@ -43,14 +43,15 @@ namespace NightmareTeddy.Editor
             public float Fps;
             public bool Loop = true;
             public PoseFn Pose;
+            public string StaffTipsPath;
         }
 
         private sealed class EnemyDef
         {
             public int Stage;
             public string Model;
-            public string TexturePath;
             public string ModelFolder = ModelDir;
+            public string TexturePath;
             public string OutputPrefix;
             public string SpriteSetPath;
             public bool TrimFrames;
@@ -154,9 +155,12 @@ namespace NightmareTeddy.Editor
                 foreach (var clip in def.Clips)
                 {
                     var rects = def.TrimFrames ? new RectInt[clip.Frames, Columns.Length] : null;
-                    var sheet = RenderClip(rig, clip, rects, def.GradePixel);
+                    var staffTips = clip.StaffTipsPath != null ? new Vector2[clip.Frames * Columns.Length] : null;
+                    var sheet = RenderClip(rig, clip, rects, def.GradePixel, staffTips, def.SpritePixelsPerUnit);
                     string path = SheetPath(def, clip);
                     File.WriteAllBytes(path, sheet.EncodeToPNG());
+                    if (staffTips != null)
+                        File.WriteAllText(clip.StaffTipsPath, JsonUtility.ToJson(new BossStaffTips { tips = staffTips }));
                     Object.DestroyImmediate(sheet);
                     paths.Add(path);
                     frameRects.Add(rects);
@@ -171,7 +175,7 @@ namespace NightmareTeddy.Editor
         }
 
         private static Texture2D RenderClip(Rig rig, ClipDef clip, RectInt[,] frameRects = null,
-            Func<Color32, Color32> gradePixel = null)
+            Func<Color32, Color32> gradePixel = null, Vector2[] staffTips = null, float spritePixelsPerUnit = 1f)
         {
             var sheet = new Texture2D(Cell * Columns.Length, Cell * clip.Frames, TextureFormat.RGBA32, false);
             sheet.SetPixels32(new Color32[sheet.width * sheet.height]);
@@ -184,7 +188,10 @@ namespace NightmareTeddy.Editor
                 for (int c = 0; c < Columns.Length; c++)
                 {
                     float groundAngle = c * 45f; // E=0, NE=45, ... 반시계
-                    var px = rig.Render(90f - groundAngle, gradePixel);
+                    float yaw = 90f - groundAngle;
+                    var px = rig.Render(yaw, gradePixel);
+                    if (staffTips != null)
+                        staffTips[f * Columns.Length + (int)Columns[c]] = rig.StaffTipPixels(yaw) / spritePixelsPerUnit;
                     int columnX = c * Cell;
                     sheet.SetPixels32(columnX, rowY, Cell, Cell, px);
                     if (frameRects != null) frameRects[f, c] = TrimFrame(px, columnX, rowY);
@@ -329,7 +336,7 @@ namespace NightmareTeddy.Editor
 
         // ---------------------------------------------------------------- 리그 + 래스터라이저
 
-        private sealed class Rig : IDisposable
+        private sealed partial class Rig : IDisposable
         {
             private readonly GameObject root;
             private readonly SkinnedMeshRenderer smr;
@@ -374,6 +381,7 @@ namespace NightmareTeddy.Editor
             private int[] dupMap; // 복제 정점 → 원본 정점
             private int[] dupTris;
             private float groundY;
+            private readonly float modelHeight;
 
             public Rig(EnemyDef def)
             {
@@ -411,6 +419,13 @@ namespace NightmareTeddy.Editor
                 Reset();
                 Skin();
                 RestVerts = (Vector3[])verts.Clone();
+                float lower = float.PositiveInfinity, upper = float.NegativeInfinity;
+                foreach (var vertex in RestVerts)
+                {
+                    lower = Mathf.Min(lower, vertex.y);
+                    upper = Mathf.Max(upper, vertex.y);
+                }
+                modelHeight = upper - lower;
                 def.Setup?.Invoke(this);
 
                 // 쉬는 자세 S 방향 화면 높이로 ppu를 정한다
@@ -449,6 +464,7 @@ namespace NightmareTeddy.Editor
                 Lift = 0f;
                 ShadowRadius = 0f;
                 Ground = true;
+                staffVisible = false;
             }
 
             /// <summary>뼈를 월드(모델) 축 기준으로 돌린다. 부모를 먼저 돌려야 한다.</summary>
@@ -569,6 +585,9 @@ namespace NightmareTeddy.Editor
                     }
                     DrawTris(dupTris, dv, dn, du, null, size, colR, colG, colB, depth);
                 }
+
+                if (staffVisible)
+                    DrawStaff(view, lift, scale, ox, oy, size, colR, colG, colB, depth);
 
                 // 다운샘플: 커버리지 40% 이상이면 불투명, 색은 덮인 샘플 평균
                 var outPx = new Color32[Cell * Cell];

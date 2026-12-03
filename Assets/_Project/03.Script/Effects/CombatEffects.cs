@@ -41,6 +41,12 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.05f)] private float bloodTrailDuration = 1.5f;
         [SerializeField, Min(0.05f)] private float bloodTrailFade = 0.5f;
 
+        [Header("Boss hit blood")]
+        [SerializeField, Min(1)] private int bossHitBlood = 14;
+        [SerializeField, Min(0.01f)] private float bossHitBloodSize = 0.16f;
+        [SerializeField, Min(0.05f)] private float bossHitBloodLifetime = 0.32f;
+        [SerializeField, Min(0.05f)] private float bossBloodStainInterval = 0.35f;
+
         [Header("Heavy muzzle smoke")]
         [SerializeField, Min(0.05f)] private float heavyMuzzleSmokeLifetime = 0.55f;
         [SerializeField, Min(0f)] private float heavyMuzzleSmokeGrow = 2.2f;
@@ -94,6 +100,7 @@ namespace NightmareTeddy.Effects
         private Transform effectRoot;
         private SpriteRenderer weapon, reloadPaw, reloadMagazine;
         private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, ringSprite, trackSprite, magazineSprite, pawSprite, dustSprite;
+        private Sprite bloodDrop;
         private Sprite woodChip, springChip, clothChip, stuffing, button;
         private Sprite casingSprite, muzzleGlow, footprintSprite, recoilScuffSprite;
         private Material defaultParticleMaterial, rippleMaterial, goreMaterial;
@@ -105,6 +112,7 @@ namespace NightmareTeddy.Effects
         private Vector2 footprintBlood;
         private double finaleUntil;
         private float barrelHeat, nextCasing;
+        private float nextBossBloodStain;
         private Vector2 lastMuzzle, lastShotDirection;
         private float lastAutomaticShot = float.NegativeInfinity;
         private bool automaticSmokePending;
@@ -133,6 +141,7 @@ namespace NightmareTeddy.Effects
             audioSource.playOnAwake = false;
             pixel = MakeSprite(1, 1, (_, _) => Color.white, 1f, new Vector2(0.5f, 0.5f));
             splatter = MakeSprite(24, 16, StainPixel, 32f, new Vector2(0.5f, 0.5f));
+            bloodDrop = MakeSprite(14, 10, BloodDropPixel, 14f, new Vector2(0.5f, 0.5f));
             muzzle = MakeSprite(19, 15, FlashPixel, 32f, new Vector2(0.2f, 0.5f));
             bulletSprite = MakeSprite(8, 8, BulletPixel, 8f, new Vector2(0.5f, 0.5f));
             blastSprite = MakeSprite(32, 32, BlastPixel, 16f, new Vector2(0.5f, 0.5f));
@@ -676,6 +685,33 @@ namespace NightmareTeddy.Effects
             Spray(foot + Vector2.up * 0.34f, direction * 2.5f, 8, 0.09f, 0.23f);
         }
 
+        internal void BossHit(Vector2 wound, Vector2 foot, Vector2 direction, int actorSortOrder)
+        {
+            PlayCameraShake(direction, hitShakeDistance * 1.35f, hitShakeDuration, HitCameraShake.Priority.Hit);
+            Vector2 outward = direction.sqrMagnitude > 0.001f ? -direction.normalized : Vector2.right;
+            for (int i = 0; i < bossHitBlood; i++)
+            {
+                Vector2 velocity = outward * Random.Range(1.6f, 4.1f) + Random.insideUnitCircle * 2.1f;
+                Vector2 origin = wound + Random.insideUnitCircle * 0.10f;
+                float size = bossHitBloodSize * Random.Range(0.45f, 1.25f);
+                Vector2 shape = new Vector2(size * Random.Range(0.95f, 1.65f), size);
+                Color tint = Color32.Lerp(new Color32(83, 12, 21, 190), new Color32(169, 35, 42, 225), Random.value);
+                bool behind = outward.y > 0.12f || i % 4 == 0;
+                Emit(bloodDrop, origin, velocity, shape, Rotation(velocity).eulerAngles.z, tint,
+                    bossHitBloodLifetime * Random.Range(0.65f, 1.15f), bossHitBloodLifetime * 0.73f, "Actors")
+                    .sortingOrder = actorSortOrder + (behind ? -1 : 2);
+            }
+
+            if (Time.time < nextBossBloodStain) return;
+            nextBossBloodStain = Time.time + bossBloodStainInterval;
+            Vector2 towardFoot = Direction8.ToScreen(Direction8.ToGround(outward).normalized);
+            Vector2 landing = foot + towardFoot * Random.Range(0.4f, 0.75f);
+            float angle = Rotation(towardFoot).eulerAngles.z;
+            EmitBloodPool(landing, new Vector2(0.50f, 0.28f), angle, stainDuration + stainFade, stainFade, delay: 0.20f);
+            EmitBloodPool(landing + towardFoot * 0.27f, new Vector2(0.22f, 0.13f), angle,
+                stainDuration + stainFade, stainFade, delay: 0.27f);
+        }
+
         public void BossDefeatImpact()
         {
             PlayCameraShake(Vector2.up, killShakeDistance * 2.6f, killShakeDuration * 2f, HitCameraShake.Priority.BossEvent);
@@ -1070,6 +1106,7 @@ namespace NightmareTeddy.Effects
             finaleUntil = 0f;
             railBlood = Vector2.zero;
             barrelHeat = 0f;
+            nextBossBloodStain = 0f;
             automaticSmokePending = false;
         }
 
@@ -1178,6 +1215,18 @@ namespace NightmareTeddy.Effects
             if (radius > 0.95f && (radius > 1.34f || (x * 7 + y * 13) % 11 != 0)) return Color.clear;
             float shade = radius < 0.42f ? 0.56f + scatter : 0.82f + scatter * 0.5f;
             return new Color(shade, shade, shade, 0.95f);
+        }
+
+        private static Color BloodDropPixel(int x, int y)
+        {
+            float u = (x - 6.5f) / 6.5f;
+            float v = (y - 4.5f) / 4.5f;
+            float body = new Vector2((u - 0.20f) / 0.68f, v / 0.82f).sqrMagnitude;
+            float tail = new Vector2((u + 0.36f) / 0.59f, (v + u * 0.11f) / 0.44f).sqrMagnitude;
+            float edge = Mathf.Min(body, tail);
+            float alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.73f, 1.04f, edge));
+            float shade = Mathf.Clamp01(0.78f + v * 0.19f + u * 0.12f);
+            return new Color(shade, shade, shade, alpha);
         }
 
         private static Color FlashPixel(int x, int y)

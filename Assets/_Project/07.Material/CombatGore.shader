@@ -41,6 +41,7 @@ Shader "Nightmare Teddy/Combat Gore"
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 float2 local : TEXCOORD1;
+                float2 spritePosition : TEXCOORD2;
                 half4 color : COLOR;
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -54,6 +55,7 @@ Shader "Nightmare Teddy/Combat Gore"
                 output.positionCS = TransformObjectToHClip(UnityFlipSprite(input.positionOS, unity_SpriteProps.xy));
                 output.uv = input.uv;
                 output.local = (input.positionOS.xy - _SpriteRect.xy) * _SpriteRect.zw;
+                output.spritePosition = input.positionOS.xy;
                 output.color = input.color * unity_SpriteColor;
                 return output;
             }
@@ -61,6 +63,13 @@ Shader "Nightmare Teddy/Combat Gore"
             float Hash(float2 cell)
             {
                 return frac(sin(dot(cell, float2(17.31, 91.73))) * 43758.5453);
+            }
+
+            float BloodBlot(float2 p, float2 center, float2 radius, float edge)
+            {
+                float2 delta = p - center;
+                delta.x += delta.y * 0.43;
+                return 1.0 - smoothstep(0.58, 1.0, length(delta / radius) + edge);
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -105,6 +114,23 @@ Shader "Nightmare Teddy/Combat Gore"
                     half3 baseColor = lerp(half3(0.16, 0.009, 0.01), half3(0.55, 0.016, 0.018), wet * sampleColor.r);
                     half coverage = smoothstep(0.12, 0.31, sampleColor.a + noise * 0.11);
                     return half4(lerp(baseColor, half3(0.98, 0.13, 0.09), glint * 0.6), coverage * input.color.a);
+                }
+                if (mode > 4.5)
+                {
+                    // Sample in sprite units from the feet so trimmed animation frames keep the same marks.
+                    float2 texel = floor(input.spritePosition * 56.0);
+                    float2 surface = (texel + 0.5) / 56.0;
+                    float rough = (Hash(texel) - 0.5) * 0.24 + sin(surface.y * 73.0) * 0.07;
+                    float stain = BloodBlot(surface, float2(-0.22, 0.92), float2(0.20, 0.24), rough);
+                    stain = max(stain, BloodBlot(surface, float2(-0.28, 0.67), float2(0.055, 0.20), rough));
+                    stain = max(stain, BloodBlot(surface, float2(-0.03, 0.69), float2(0.043, 0.062), rough));
+                    float later = BloodBlot(surface, float2(0.20, 0.85), float2(0.25, 0.27), rough);
+                    later = max(later, BloodBlot(surface, float2(0.27, 0.57), float2(0.075, 0.24), rough));
+                    later = max(later, BloodBlot(surface, float2(0.02, 1.12), float2(0.10, 0.08), rough));
+                    stain = max(stain, later * smoothstep(0.5, 1.0, phase));
+                    half lighting = dot(sprite.rgb, half3(0.299, 0.587, 0.114));
+                    half3 blood = half3(0.25, 0.025, 0.044) * (0.55 + lighting * 0.75);
+                    return half4(blood, sprite.a * stain * lerp(0.66, 0.87, phase));
                 }
 
                 float run = p.y - 0.36;

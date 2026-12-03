@@ -343,7 +343,7 @@ namespace NightmareTeddy.Core
             var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
             enemy.Init(data);
             enemy.SetTarget(player);
-            enemy.PlayWaveEntrance(0f, combatEffects, Camera.main, warningTime);
+            enemy.PlayWaveEntrance(0f, combatEffects, Camera.main, warningTime, fromShadow: true);
             if (enemy.TryGetComponent<AmbushDasher>(out var dasher)) dasher.SetStartHidden(false);
             enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnSummonDied;

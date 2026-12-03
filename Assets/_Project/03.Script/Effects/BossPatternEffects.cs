@@ -43,21 +43,33 @@ namespace NightmareTeddy.Effects
         internal sealed class Smoke
         {
             private readonly GameObject root;
-            private readonly SpriteRenderer[] clouds = new SpriteRenderer[16];
+            private readonly SpriteRenderer[] clouds;
+            private readonly Color dark;
             private readonly Color bright;
+            private bool grounded;
 
-            public Smoke(Transform owner, bool enraged = false)
+            public Smoke(Transform owner, bool enraged = false, bool summoning = false)
             {
-                bright = enraged ? new Color(0.76f, 0.47f, 0.94f) : new Color(0.57f, 0.39f, 0.68f);
-                root = new GameObject("Teleport smoke");
+                dark = summoning ? new Color(0.065f, 0.035f, 0.085f) : new Color(0.12f, 0.08f, 0.18f);
+                bright = summoning ? new Color(0.26f, 0.16f, 0.31f)
+                    : enraged ? new Color(0.76f, 0.47f, 0.94f) : new Color(0.57f, 0.39f, 0.68f);
+                root = new GameObject(summoning ? "Summon smoke" : "Teleport smoke");
                 root.transform.SetParent(owner, false);
+                clouds = new SpriteRenderer[summoning ? 8 : 16];
                 for (int i = 0; i < clouds.Length; i++)
-                    clouds[i] = MakeRenderer(root.transform, "Smoke puff", Puff(), "Effects");
+                {
+                    var cloud = MakeRenderer(root.transform, "Smoke puff", Puff(), "Effects");
+                    cloud.sortingOrder = i;
+                    cloud.enabled = false;
+                    clouds[i] = cloud;
+                }
             }
 
-            public void Draw(Vector2 position, float spread, float size, float opacity, float swirl)
+            public void Draw(Vector2 position, float spread, float size, float opacity, float swirl, float flatten = 1f)
             {
                 root.transform.position = position;
+                root.transform.localScale = new Vector3(1f, flatten, 1f);
+                bool onFloor = flatten < 0.46f;
                 for (int i = 0; i < clouds.Length; i++)
                 {
                     float angle = i * 2.399963f + swirl;
@@ -66,11 +78,18 @@ namespace NightmareTeddy.Effects
                     cloud.transform.localPosition = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.74f) * radius;
                     cloud.transform.localRotation = Quaternion.Euler(0f, 0f, i * 37f + swirl * 25f);
                     cloud.transform.localScale = Vector3.one * (size * (0.72f + 0.13f * (i % 5)));
-                    cloud.sortingOrder = i;
-                    Color color = Color.Lerp(new Color(0.12f, 0.08f, 0.18f), bright, (i % 5) * 0.25f);
+                    if (onFloor != grounded)
+                    {
+                        cloud.sortingLayerName = onFloor ? "Decal" : "Effects";
+                        cloud.sortingOrder = onFloor ? 990 + i : i;
+                    }
+                    Color color = Color.Lerp(dark, bright, (i % 5) * 0.25f);
+                    if (onFloor) color = Color.Lerp(color, Color.black, 0.65f);
                     color.a = opacity * 0.82f;
                     cloud.color = color;
+                    cloud.enabled = opacity > 0f;
                 }
+                grounded = onFloor;
             }
 
             public void Finish()

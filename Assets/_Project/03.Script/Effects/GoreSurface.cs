@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace NightmareTeddy.Effects
 {
-    internal enum GoreVisual { None, Rupture, Fragment, WetBlood, BossCrack }
+    internal enum GoreVisual { None, Rupture, Fragment, WetBlood, BossCrack, BossBlood }
 
     internal static class GoreSurface
     {

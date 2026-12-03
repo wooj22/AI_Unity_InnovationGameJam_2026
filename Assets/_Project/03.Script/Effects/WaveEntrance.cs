@@ -22,6 +22,7 @@ namespace NightmareTeddy.Effects
         private readonly EnemyData.ImpactMaterial material;
         private readonly float delay;
         private readonly float warningTime;
+        private readonly bool fromShadow;
         private readonly CombatEffects effects;
         private readonly Camera camera;
         private readonly Vector3 basePosition;
@@ -36,7 +37,8 @@ namespace NightmareTeddy.Effects
         public bool ShowClosedBox => material == EnemyData.ImpactMaterial.Spring && time < BoxOpen;
 
         public WaveEntrance(Transform foot, SpriteRenderer sprite, DropShadow shadow,
-            EnemyData.ImpactMaterial material, float delay, CombatEffects effects, Camera camera, float warningTime)
+            EnemyData.ImpactMaterial material, float delay, CombatEffects effects, Camera camera, float warningTime,
+            bool fromShadow)
         {
             this.foot = foot;
             this.sprite = sprite;
@@ -44,6 +46,7 @@ namespace NightmareTeddy.Effects
             this.material = material;
             this.delay = delay;
             this.warningTime = warningTime;
+            this.fromShadow = fromShadow;
             this.effects = effects;
             this.camera = camera;
             var visual = sprite.transform;
@@ -60,6 +63,7 @@ namespace NightmareTeddy.Effects
             // Instantiate와 같은 프레임에도 전투 스프라이트나 그림자가 한 번 먼저 보이지 않게 한다.
             time = -delay - warningTime;
             shadow.EntranceStrength = 0f;
+            if (fromShadow && warningTime > 0f && delay <= 0f) shadow.SpawnWarning = 0.6f;
             Pose(0f, 0f, 1f, 1f, Color.clear);
         }
 
@@ -110,6 +114,14 @@ namespace NightmareTeddy.Effects
 
             if (time < BoxLand)
             {
+                if (fromShadow)
+                {
+                    float rise = Ease(BoxDropStart, BoxLand);
+                    Color color = Color.Lerp(new Color(0.28f, 0.19f, 0.30f, baseColor.a), baseColor, rise);
+                    color.a *= Ease(BoxDropStart, BoxDropStart + 0.12f);
+                    Pose(0f, -7f * (1f - rise), 1f, Mathf.Lerp(0.16f, 1f, rise), color);
+                    return;
+                }
                 if (boxDropHeight == 0f)
                 {
                     // 카메라 상단에서 진입하도록 첫 낙하 프레임에 높이를 정한다.

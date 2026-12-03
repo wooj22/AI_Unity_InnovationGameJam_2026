@@ -20,7 +20,8 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(0.05f)] private float trackSpacing = 0.21f;
 
         [Header("보스 발밑 충돌")]
-        [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.05f;
+        [SerializeField, Min(1)] private int bossImpactDamage = 8;
+        [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.75f;
         [SerializeField, Min(0f)] private float bossRecoilSpeed = 4.5f;
         private const float BossContactSkin = 0.015f;
 
@@ -186,10 +187,10 @@ namespace NightmareTeddy.Player
             const double fixedTimeTolerance = 0.0001;
             if (now + fixedTimeTolerance >= nextBossImpact)
             {
-                // Carry forward the fractional step on sustained contact (0.05s is not a multiple of 0.02s).
+                // Keep the impact interval on sustained contact when it falls between physics steps.
                 double due = nextBossImpact > now - dt - fixedTimeTolerance ? nextBossImpact : now;
                 nextBossImpact = due + bossImpactInterval;
-                railBoss.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail));
+                railBoss.TakeDamage(new DamageInfo(bossImpactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail));
                 effects?.RailBossImpact(bossCenter + away * bossRadius, away);
                 GameAudio.Play(Sfx.RailRam);
                 return away * bossRecoilSpeed;
