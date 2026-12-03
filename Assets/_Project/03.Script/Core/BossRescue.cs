@@ -11,6 +11,8 @@ namespace NightmareTeddy.Core
     public sealed class BossRescue : MonoBehaviour
     {
         [SerializeField] private Texture2D rescueArt;
+        [SerializeField] private Texture2D childEndingScenery;
+        [SerializeField] private SpriteAnimationSet childAnimations;
         [SerializeField] private AudioClip cageSound;
         [SerializeField] private AudioClip endingMusic;
         [SerializeField, Min(0.1f)] private float interactRadius = 1.45f;
@@ -19,9 +21,22 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0f)] private float wakeHold = 1.55f;
         [SerializeField, Min(0f)] private float monologueHold = 2f;
 
-        private Sprite openCage, childSprite, doorway, sleepingChild, wakingChild, nightmareStain, joinedHands;
+        private Sprite closedCage, openCage, doorway, bedroomArt, nightmareStain, joinedHands;
+        private SpriteRenderer child;
+        private RescueChildAnimation childAnimation;
         private AudioSource music;
         private bool started;
+
+        private void Awake()
+        {
+            CreateSprites();
+            var cageRenderer = GetComponent<SpriteRenderer>();
+            cageRenderer.sprite = closedCage;
+            child = MakeSprite("Child in the cage", null,
+                transform.position + Vector3.up * (12f / 32f), cageRenderer.sortingLayerName, cageRenderer.sortingOrder - 1);
+            child.transform.localScale = Vector3.one * 0.80f;
+            childAnimation = AnimateChild(child, "caged");
+        }
 
         internal IEnumerator Play(PlayerController player, RoomHud hud, float endingFade)
         {
@@ -53,15 +68,23 @@ namespace NightmareTeddy.Core
             focus.position = Vector3.Lerp(player.transform.position, cage + (Vector3)doorwayOffset, 0.5f);
             var camera = CameraIntroFocus.Approach(focus, 0.77f, cameraBlendTime);
 
-            CreateSprites();
             var cageRenderer = GetComponent<SpriteRenderer>();
             cageRenderer.sprite = openCage;
             if (!GameAudio.Play(Sfx.CageOpen) && cageSound != null) AudioSource.PlayClipAtPoint(cageSound, cage, 0.55f);
 
-            Vector3 childStart = cage + new Vector3(0.05f, -0.10f, 0f);
-            Vector3 childByTeddy = Vector3.Lerp(childStart, player.transform.position, 0.6f);
-            var child = MakeSprite("Freed child", childSprite, childStart, "Actors", ActorDepth.OrderAt(childStart.y));
-            yield return Walk(child, childByTeddy, 0.6f);
+            Vector3 childStart = child.transform.position;
+            // Stage the child at Teddy's side so the reach is visible from the cutscene camera.
+            float doorwaySide = Mathf.Sign(doorwayOffset.x);
+            Vector3 childByTeddy = player.transform.position + new Vector3(doorwaySide * 0.62f, 0.10f, 0f);
+            child.name = "Freed child";
+            child.sortingLayerName = "Actors";
+            child.sortingOrder = ActorDepth.OrderAt(childStart.y);
+            childAnimation.Face(childByTeddy - childStart);
+            childAnimation.Play("stand");
+            yield return new WaitForSecondsRealtime(childAnimations.Find("stand").Duration);
+            yield return WalkChild(childByTeddy, 0.6f);
+            childAnimation.Face(player.transform.position - childByTeddy);
+            childAnimation.Play("reach");
             yield return dialogue.PlayTimed("테디…?", 0.55f, "아이");
             yield return dialogue.PlayTimed("데리러 왔어.", 0.55f);
 
@@ -78,31 +101,37 @@ namespace NightmareTeddy.Core
             Vector3 childStop = Vector3.Lerp(teddyStop, doorFoot, 0.55f);
             var hands = MakeSprite("Teddy holds the child's hand", joinedHands, HandPosition(teddyStart, child.transform.position),
                 "Effects", 1);
-            StartCoroutine(Walk(child, childStop, 0.7f));
-            yield return WalkTeddy(player, teddyStop, child, hands, 0.7f);
+            yield return WalkTeddy(player, teddyStop, childStop, hands, 0.7f);
             var stain = MakeSprite("Nightmare at Teddy's feet", nightmareStain,
                 player.transform.position + Vector3.up * 0.15f, "Decal", 1010);
             stain.transform.localScale = new Vector3(1.1f, 0.58f, 1f);
             SetOpacity(stain, 0f);
             player.Facing.UpdateFrom(Direction8.ToGround(doorFoot - player.transform.position));
             yield return Fade(stain, 0f, 1f, 0.4f);
+            childAnimation.Face(player.transform.position - childStop);
+            childAnimation.Play("reach");
             yield return dialogue.PlayTimed("눈 떠. 괜찮아.", 0.45f);
             yield return Fade(hands, 1f, 0f, 0.18f);
-            yield return Walk(child, doorFoot, 0.6f);
+            yield return WalkChild(doorFoot, 0.6f);
             yield return Fade(child, 1f, 0f, 0.32f);
-            child.enabled = false;
+            child.gameObject.SetActive(false);
             StartEndingMusic();
 
-            var bedroom = MakeSprite("Child wakes beyond the doorway", sleepingChild, doorCenter, "Effects", 2);
+            var bedroom = MakeSprite("Bedroom beyond the doorway", bedroomArt, doorCenter, "Effects", 2);
+            var wakingChild = MakeSprite("Child wakes beyond the doorway", null,
+                doorCenter + new Vector3(-0.08f, -0.27f, 0f), "Effects", 3);
+            wakingChild.transform.localScale = Vector3.one * 0.62f;
+            var wakeAnimation = AnimateChild(wakingChild, "wake", paused: true);
+            wakeAnimation.Face(Direction8.ToVector(Dir8.SE));
             SetOpacity(bedroom, 0f);
-            yield return Fade(bedroom, 0f, 1f, 0.4f);
+            yield return Fade(bedroom, 0f, 1f, 0.4f, wakingChild);
             yield return new WaitForSecondsRealtime(0.35f);
-            bedroom.sprite = wakingChild;
+            wakeAnimation.Play("wake");
             GameAudio.Play(Sfx.ChildWake);
             GameSession.CompleteGame();
             yield return new WaitForSecondsRealtime(wakeHold);
             portal.enabled = false;
-            yield return Fade(bedroom, 1f, 0f, 0.6f);
+            yield return Fade(bedroom, 1f, 0f, 0.6f, wakingChild);
             yield return Fade(stain, 1f, 0.32f, 0.32f);
 
             camera?.Release(cameraBlendTime);
@@ -120,20 +149,18 @@ namespace NightmareTeddy.Core
 
         private void CreateSprites()
         {
-            // 아틀라스의 칸을 32 PPU로 쓰고, 발이 움직이는 아이는 하단을 축으로 둔다.
             Vector2 center = Vector2.one * 0.5f;
+            closedCage = Art("Closed cage", new Rect(0, 0, 48, 64), new Vector2(0.5f, 0f), childEndingScenery);
             openCage = Art("Open cage", new Rect(0, 64, 48, 64), new Vector2(0.5f, 0f));
-            childSprite = Art("Freed child", new Rect(48, 96, 16, 32), new Vector2(0.5f, 0.1f));
             doorway = Art("Golden doorway", new Rect(64, 64, 64, 64), center);
-            sleepingChild = Art("Sleeping child", new Rect(128, 0, 64, 64), center);
-            wakingChild = Art("Child waking up", new Rect(0, 0, 64, 64), center);
+            bedroomArt = Art("Bedroom interior", new Rect(64, 0, 64, 64), center, childEndingScenery);
             nightmareStain = Art("Nightmare stain", new Rect(64, 32, 32, 32), center);
             joinedHands = Art("Joined hands", new Rect(97, 53, 12, 8), center);
         }
 
-        private Sprite Art(string spriteName, Rect rect, Vector2 pivot)
+        private Sprite Art(string spriteName, Rect rect, Vector2 pivot, Texture2D texture = null)
         {
-            var sprite = Sprite.Create(rescueArt, rect, pivot, 32f, 0, SpriteMeshType.FullRect);
+            var sprite = Sprite.Create(texture != null ? texture : rescueArt, rect, pivot, 32f, 0, SpriteMeshType.FullRect);
             sprite.name = spriteName;
             return sprite;
         }
@@ -149,39 +176,66 @@ namespace NightmareTeddy.Core
             return renderer;
         }
 
-        private static IEnumerator Walk(SpriteRenderer actor, Vector3 target, float duration)
+        private RescueChildAnimation AnimateChild(SpriteRenderer actor, string clipName, bool paused = false)
         {
-            Vector3 from = actor.transform.position;
-            actor.flipX = target.x < from.x;
+            var animation = actor.gameObject.AddComponent<RescueChildAnimation>();
+            animation.Initialize(childAnimations);
+            animation.Play(clipName, paused);
+            return animation;
+        }
+
+        private IEnumerator WalkChild(Vector3 target, float duration)
+        {
+            Vector3 from = BeginChildWalk(target);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
-                float progress = elapsed / duration;
-                Vector3 ground = Vector3.Lerp(from, target, Mathf.SmoothStep(0f, 1f, progress));
-                actor.transform.position = ground + Vector3.up * (Mathf.Abs(Mathf.Sin(progress * 3f * Mathf.PI)) / 24f);
-                actor.sortingOrder = ActorDepth.OrderAt(ground.y);
+                MoveChild(from, target, elapsed / duration);
                 yield return null;
             }
-            actor.transform.position = target;
-            actor.sortingOrder = ActorDepth.OrderAt(target.y);
+            EndChildWalk(target);
+        }
+
+        private Vector3 BeginChildWalk(Vector3 target)
+        {
+            Vector3 from = child.transform.position;
+            childAnimation.Face(target - from);
+            childAnimation.Play("walk");
+            return from;
+        }
+
+        private void MoveChild(Vector3 from, Vector3 target, float progress)
+        {
+            Vector3 ground = Vector3.Lerp(from, target, Mathf.SmoothStep(0f, 1f, progress));
+            child.transform.position = ground;
+            child.sortingOrder = ActorDepth.OrderAt(ground.y);
+        }
+
+        private void EndChildWalk(Vector3 target)
+        {
+            MoveChild(target, target, 1f);
+            childAnimation.Play("idle");
         }
 
         private static Vector3 HandPosition(Vector3 teddy, Vector3 child) =>
             Vector3.Lerp(teddy, child, 0.5f) + Vector3.up * 0.35f;
 
-        private static IEnumerator WalkTeddy(PlayerController player, Vector3 target, SpriteRenderer child,
+        private IEnumerator WalkTeddy(PlayerController player, Vector3 target, Vector3 childTarget,
             SpriteRenderer hands, float duration)
         {
+            Vector3 childFrom = BeginChildWalk(childTarget);
             PlayerInputReader input = player.Input;
             input.Scripted = true;
             input.SetEnabled(true);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
+                MoveChild(childFrom, childTarget, elapsed / duration);
                 Vector2 offset = target - player.transform.position;
                 input.ScriptMove = offset.sqrMagnitude > 0.07f ? Direction8.ToGround(offset) : Vector2.zero;
                 hands.transform.position = HandPosition(player.transform.position, child.transform.position);
                 hands.flipX = child.transform.position.x < player.transform.position.x;
                 yield return null;
             }
+            EndChildWalk(childTarget);
             input.ScriptMove = Vector2.zero;
             input.Scripted = false;
             input.SetEnabled(false);
@@ -189,14 +243,18 @@ namespace NightmareTeddy.Core
             hands.transform.position = HandPosition(player.transform.position, child.transform.position);
         }
 
-        private static IEnumerator Fade(SpriteRenderer renderer, float from, float to, float duration)
+        private static IEnumerator Fade(SpriteRenderer renderer, float from, float to, float duration,
+            SpriteRenderer companion = null)
         {
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
-                SetOpacity(renderer, Mathf.Lerp(from, to, elapsed / duration));
+                float opacity = Mathf.Lerp(from, to, elapsed / duration);
+                SetOpacity(renderer, opacity);
+                if (companion != null) SetOpacity(companion, opacity);
                 yield return null;
             }
             SetOpacity(renderer, to);
+            if (companion != null) SetOpacity(companion, to);
         }
 
         private static void SetOpacity(SpriteRenderer renderer, float opacity) =>
@@ -219,7 +277,7 @@ namespace NightmareTeddy.Core
 
         private void OnDestroy()
         {
-            foreach (var sprite in new[] { openCage, childSprite, doorway, sleepingChild, wakingChild, nightmareStain, joinedHands })
+            foreach (var sprite in new[] { closedCage, openCage, doorway, bedroomArt, nightmareStain, joinedHands })
                 if (sprite != null) Destroy(sprite);
         }
     }

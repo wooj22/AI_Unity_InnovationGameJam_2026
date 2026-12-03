@@ -1,0 +1,2212 @@
+fileFormatVersion: 2
+guid: a1d4829045e25a749a6aa4d2e9402bf3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1112951439123355835
+    second: child_wake_0
+  - first:
+      213: -2894939773803284519
+    second: child_wake_1
+  - first:
+      213: 6216277490963881713
+    second: child_wake_2
+  - first:
+      213: -4272144323331606004
+    second: child_wake_3
+  - first:
+      213: -4848587337077513084
+    second: child_wake_4
+  - first:
+      213: -1926364865881372130
+    second: child_wake_5
+  - first:
+      213: 2593106612941360680
+    second: child_wake_6
+  - first:
+      213: 345222406956092610
+    second: child_wake_7
+  - first:
+      213: -6938206161278265175
+    second: child_wake_8
+  - first:
+      213: 8618555398552870493
+    second: child_wake_9
+  - first:
+      213: -1794176467054592627
+    second: child_wake_10
+  - first:
+      213: -4977723423150977000
+    second: child_wake_11
+  - first:
+      213: 744647317726016897
+    second: child_wake_12
+  - first:
+      213: -9154254852435383312
+    second: child_wake_13
+  - first:
+      213: -2105927524793156489
+    second: child_wake_14
+  - first:
+      213: 816056444251549429
+    second: child_wake_15
+  - first:
+      213: -7756175854740056485
+    second: child_wake_16
+  - first:
+      213: -6771481982556943918
+    second: child_wake_17
+  - first:
+      213: 8232164715535469705
+    second: child_wake_18
+  - first:
+      213: -902681356978389598
+    second: child_wake_19
+  - first:
+      213: 3027402234130409170
+    second: child_wake_20
+  - first:
+      213: -4846963065025797771
+    second: child_wake_21
+  - first:
+      213: -4937845858704451546
+    second: child_wake_22
+  - first:
+      213: 6860622552598226665
+    second: child_wake_23
+  - first:
+      213: -8693287990998347244
+    second: child_wake_24
+  - first:
+      213: 9150322542547943126
+    second: child_wake_25
+  - first:
+      213: 5310416695001088778
+    second: child_wake_26
+  - first:
+      213: 3891402093209549457
+    second: child_wake_27
+  - first:
+      213: -3048858431362486206
+    second: child_wake_28
+  - first:
+      213: -3326845425874337406
+    second: child_wake_29
+  - first:
+      213: -692183847150419055
+    second: child_wake_30
+  - first:
+      213: 4258767497230861422
+    second: child_wake_31
+  - first:
+      213: -4373778820493656637
+    second: child_wake_32
+  - first:
+      213: -7744168328778949022
+    second: child_wake_33
+  - first:
+      213: -1168088807978419928
+    second: child_wake_34
+  - first:
+      213: 8314030427589293750
+    second: child_wake_35
+  - first:
+      213: -8737081136721902478
+    second: child_wake_36
+  - first:
+      213: 7699059877665009407
+    second: child_wake_37
+  - first:
+      213: -6238615571731620775
+    second: child_wake_38
+  - first:
+      213: -5258183930088557346
+    second: child_wake_39
+  - first:
+      213: -7321785240004016680
+    second: child_wake_40
+  - first:
+      213: 3992914550117961160
+    second: child_wake_41
+  - first:
+      213: 6323713030756435143
+    second: child_wake_42
+  - first:
+      213: -3183876018262254762
+    second: child_wake_43
+  - first:
+      213: 1034334314805890875
+    second: child_wake_44
+  - first:
+      213: -5243846035432151875
+    second: child_wake_45
+  - first:
+      213: -9702556495506958
+    second: child_wake_46
+  - first:
+      213: -3306997354420448741
+    second: child_wake_47
+  - first:
+      213: 4858606494494886205
+    second: child_wake_48
+  - first:
+      213: 9025479694122615391
+    second: child_wake_49
+  - first:
+      213: -5693225517975915417
+    second: child_wake_50
+  - first:
+      213: -2252753498394643007
+    second: child_wake_51
+  - first:
+      213: -7330529568545735854
+    second: child_wake_52
+  - first:
+      213: -4167801066676669591
+    second: child_wake_53
+  - first:
+      213: 2153788921949934782
+    second: child_wake_54
+  - first:
+      213: -5729220521845340389
+    second: child_wake_55
+  - first:
+      213: 2375754683607882962
+    second: child_wake_56
+  - first:
+      213: -7397557883576713353
+    second: child_wake_57
+  - first:
+      213: -7194010200513167494
+    second: child_wake_58
+  - first:
+      213: 8803271717543370124
+    second: child_wake_59
+  - first:
+      213: 5696355691883766010
+    second: child_wake_60
+  - first:
+      213: 7978169091020452820
+    second: child_wake_61
+  - first:
+      213: -2753947774184700548
+    second: child_wake_62
+  - first:
+      213: -8694141848900112447
+    second: child_wake_63
+  - first:
+      213: 3054596021128876294
+    second: child_wake_64
+  - first:
+      213: 4872708505633754046
+    second: child_wake_65
+  - first:
+      213: 2014850007265300301
+    second: child_wake_66
+  - first:
+      213: 4441547028572663116
+    second: child_wake_67
+  - first:
+      213: -6844025015076761269
+    second: child_wake_68
+  - first:
+      213: -7034979202931758317
+    second: child_wake_69
+  - first:
+      213: 4813610891319459028
+    second: child_wake_70
+  - first:
+      213: 613486936436196809
+    second: child_wake_71
+  - first:
+      213: 6101253301312105532
+    second: child_wake_72
+  - first:
+      213: -390577317600580164
+    second: child_wake_73
+  - first:
+      213: -4964528525497233783
+    second: child_wake_74
+  - first:
+      213: 8975300601796917512
+    second: child_wake_75
+  - first:
+      213: 7421247558667055305
+    second: child_wake_76
+  - first:
+      213: -7634258314392724173
+    second: child_wake_77
+  - first:
+      213: -2424601368497699540
+    second: child_wake_78
+  - first:
+      213: -2981568709626468544
+    second: child_wake_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: child_wake_E_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 739
+        width: 52
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.032258064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0059e53efeaef3469657eb34840abcf
+      internalID: 2111523293
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_0
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 737
+        width: 43
+        height: 26
+      alignment: 9
+      pivot: {x: 0.55813956, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ae6fd29de807241854db99830f1bdf
+      internalID: -487819201
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_0
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 735
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d14447ab963fcd74d9f0b109914cfcf8
+      internalID: 1042302704
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_0
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 736
+        width: 44
+        height: 27
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.14814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23616ab66efc8f242951721f52eb228a
+      internalID: 2029861171
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_0
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 739
+        width: 52
+        height: 27
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42a336d499bab794ab2b80e525682938
+      internalID: 1158711397
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_0
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 734
+        width: 43
+        height: 39
+      alignment: 9
+      pivot: {x: 0.44186047, y: 0.15384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28132c8cb78d5634ea7e0fd910e24ae2
+      internalID: 1829897958
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_0
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 731
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6466f9f6a2e94ce429cd8d914f39afdf
+      internalID: 1558764282
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_0
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 733
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.1627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7491ec903e7159541b6e4cea3bb362ba
+      internalID: 1939042854
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 659
+        width: 52
+        height: 31
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.032258064}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c48ac9c9fa26d4c996de73a7962cf8
+      internalID: 1794586660
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 657
+        width: 43
+        height: 26
+      alignment: 9
+      pivot: {x: 0.55813956, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bad87d3c1a0db5468b965054a36aeff
+      internalID: 1846472615
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 655
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c47eddbe516abaf4c99f514a800b5e14
+      internalID: -556708963
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 656
+        width: 44
+        height: 27
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.14814815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dcc412f8396492408ddc67af810df56
+      internalID: -1400445976
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_1
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 659
+        width: 52
+        height: 27
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 123b30e711280254f83a9605284db276
+      internalID: -333910619
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_1
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 654
+        width: 43
+        height: 39
+      alignment: 9
+      pivot: {x: 0.44186047, y: 0.15384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8e58f2af731aa94da8168457021583e
+      internalID: -1202022363
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_1
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 651
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f9227ecdde505d45904bfae9ea7ae8f
+      internalID: -1248585832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_1
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 653
+        width: 44
+        height: 43
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.1627907}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54cf7449585553b42a406e98a341a247
+      internalID: 2108155940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_2
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 579
+        width: 52
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07877a5874f576a41aa27f6465cf4dfe
+      internalID: -199476492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 578
+        width: 42
+        height: 25
+      alignment: 9
+      pivot: {x: 0.54761904, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91cd3574d124b2743aa28cbb0025857a
+      internalID: 651322143
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 575
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0.16666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f3a957ab70ec3e4a9f1785208ccbe59
+      internalID: 885776952
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_2
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 577
+        width: 43
+        height: 26
+      alignment: 9
+      pivot: {x: 0.4651163, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be4bdb5479d59c45a223520e4b4191f
+      internalID: -317024614
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_2
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 578
+        width: 52
+        height: 28
+      alignment: 9
+      pivot: {x: 0.44230768, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac4885dfe8d91994f919715638e276be
+      internalID: 2097359332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_2
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 574
+        width: 43
+        height: 40
+      alignment: 9
+      pivot: {x: 0.44186047, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 799735427325c35449f3eb3369abdd7c
+      internalID: 2127406350
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 571
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.52, y: 0.19565217}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22866ab5ab87732459a47ac612f63584
+      internalID: 1899635248
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_2
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 573
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.1590909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 241dcb33c45d2ba4186629ffd5cb12ca
+      internalID: 1053759694
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_3
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 499
+        width: 52
+        height: 34
+      alignment: 9
+      pivot: {x: 0.5576923, y: 0.029411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef3107c928bc59f4c9e609f12f8af7b6
+      internalID: 1782558234
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_3
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 500
+        width: 42
+        height: 25
+      alignment: 9
+      pivot: {x: 0.54761904, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef0deeb9f31dc564196439b40da0b590
+      internalID: -2128261164
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_3
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 499
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a273a9b4d8803479d04805262c3de0
+      internalID: -544851141
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_3
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 500
+        width: 43
+        height: 23
+      alignment: 9
+      pivot: {x: 0.4651163, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77ae4342a9914cb459f1f41c6d295b86
+      internalID: -480874754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_3
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 498
+        width: 51
+        height: 31
+      alignment: 9
+      pivot: {x: 0.4509804, y: 0.06451613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f3ead613caed24aba6230763add7c6
+      internalID: 1099813004
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_3
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 494
+        width: 42
+        height: 42
+      alignment: 9
+      pivot: {x: 0.45238096, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c2b140a2954564883fd7aa14f6b8e4
+      internalID: 227517280
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 491
+        width: 26
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b078961eb3fb3843902053438549c4a
+      internalID: -268737889
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_3
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 493
+        width: 43
+        height: 46
+      alignment: 9
+      pivot: {x: 0.53488374, y: 0.1521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6033ed2f4117baf44b1a9d06cf8161ab
+      internalID: -1917077742
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_4
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 419
+        width: 49
+        height: 38
+      alignment: 9
+      pivot: {x: 0.53061223, y: 0.02631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a053808d349b950448a5b67d4f4943e8
+      internalID: -121033407
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 420
+        width: 41
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5365854, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6caea5ba8fc89498f02626f22269e6
+      internalID: 1608359815
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_4
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 420
+        width: 26
+        height: 25
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c27543672810754490b8fed0d58417f
+      internalID: 1524044893
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_4
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 420
+        width: 42
+        height: 27
+      alignment: 9
+      pivot: {x: 0.47619048, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea405149469bfad46a59d1df76a49b56
+      internalID: -942725669
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_4
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 418
+        width: 50
+        height: 35
+      alignment: 9
+      pivot: {x: 0.46, y: 0.057142857}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d6b269d4f8ec5c44ae951fb51c9a371
+      internalID: 273434704
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_4
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 414
+        width: 41
+        height: 45
+      alignment: 9
+      pivot: {x: 0.46341464, y: 0.13333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d8fab3d6b6ec94e9ee83feaa3998a7
+      internalID: 322216615
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_4
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 411
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc56cd96fd0f8284faadcae302e39f5d
+      internalID: 36229639
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_4
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 413
+        width: 42
+        height: 48
+      alignment: 9
+      pivot: {x: 0.52380955, y: 0.14583333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39e032b5e6bd5ca4e8a9b52f63596976
+      internalID: -195205383
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_5
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 339
+        width: 46
+        height: 42
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023809524}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f2894d9a290bde418705229fa64296f
+      internalID: -1418671755
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_5
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 340
+        width: 39
+        height: 35
+      alignment: 9
+      pivot: {x: 0.51282054, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4114fe79e679f84b80af436187a31a3
+      internalID: -1120155149
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_5
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 340
+        width: 26
+        height: 30
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20491b3777ade784d81baa1a9f5189db
+      internalID: 1145542221
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_5
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 340
+        width: 40
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44fd37af92e7a1b44aaf0b392312fba0
+      internalID: -1614421429
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_5
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 338
+        width: 46
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0.051282052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7adced3ea80312d46bd83c90cbb83a25
+      internalID: -1223772877
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_5
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 334
+        width: 39
+        height: 47
+      alignment: 9
+      pivot: {x: 0.4871795, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90fde69489aaa334d97c10ad8ff1be94
+      internalID: 1214758524
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_5
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 331
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.17307693}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d6ad79c92ab6eb45962391151c2acd2
+      internalID: 1019473439
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 333
+        width: 40
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ea252838af1e8149b53c202dc72b7c0
+      internalID: -401468271
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_6
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 259
+        width: 42
+        height: 44
+      alignment: 9
+      pivot: {x: 0.45238096, y: 0.022727273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2763186026c2e145b620d2310169be7
+      internalID: 1026486148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_6
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 260
+        width: 36
+        height: 39
+      alignment: 9
+      pivot: {x: 0.4722222, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 373ac7675d7fc8841b41849140d4cf44
+      internalID: -1325269845
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_6
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 260
+        width: 26
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 592d4ea05513a0d43b257ba3d7010338
+      internalID: -566770714
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 260
+        width: 37
+        height: 37
+      alignment: 9
+      pivot: {x: 0.5405405, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c7272d492c0d3d47acc5ef432409568
+      internalID: 1110055681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_6
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 257
+        width: 42
+        height: 43
+      alignment: 9
+      pivot: {x: 0.54761904, y: 0.069767445}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10dc2ce0c12454e489012981e33f7cd0
+      internalID: 437547071
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_6
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 254
+        width: 36
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5277778, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 269ba6d794ef0a1439beb5bd641b59c7
+      internalID: -659502222
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_6
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 251
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1764706}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e5496b1f663bea45a26ca5db423110a
+      internalID: -1257737312
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_6
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 253
+        width: 37
+        height: 51
+      alignment: 9
+      pivot: {x: 0.45945945, y: 0.13725491}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ca8cdf9cb95e684fb2e4a4f75bd0143
+      internalID: 1867659750
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_7
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 179
+        width: 38
+        height: 45
+      alignment: 9
+      pivot: {x: 0.39473686, y: 0.022222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a0b5fe7779c81347b8195bc86cfda02
+      internalID: 1602821513
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_7
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 180
+        width: 34
+        height: 42
+      alignment: 9
+      pivot: {x: 0.44117647, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f25d92a74c4c44cb3df4c2b3074c0b
+      internalID: 1227869217
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_7
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 180
+        width: 26
+        height: 39
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28036257f89660847977f269bb918924
+      internalID: -1560920587
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_7
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 179
+        width: 35
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.024390243}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4996f55ece113b469fa14f498e3c64e
+      internalID: -402631978
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_7
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 177
+        width: 38
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6052632, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c71cb6afe1531314ba6ef380f2504161
+      internalID: -1128972254
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 174
+        width: 34
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5588235, y: 0.12765957}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681338bc6ed210148957f8cd4b610117
+      internalID: -552946716
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_7
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 172
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1632653}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0223b3cf86d88ea42abd97f7160d374a
+      internalID: 127232355
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_7
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 173
+        width: 35
+        height: 50
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.14}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64c4e55815dc49d46ba1468108fee2ee
+      internalID: 686879521
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_8
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 98
+        width: 36
+        height: 46
+      alignment: 9
+      pivot: {x: 0.3611111, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d5723f33d0cdd744bcdd829a0bf6697
+      internalID: -1730003978
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_8
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 100
+        width: 33
+        height: 43
+      alignment: 9
+      pivot: {x: 0.42424244, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a2e88d25e2be1e429f42ce16b49aca2
+      internalID: -667343127
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_8
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 100
+        width: 26
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be6490d2c2c54024fa6ca90c671d83c0
+      internalID: -990496802
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_8
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 98
+        width: 33
+        height: 43
+      alignment: 9
+      pivot: {x: 0.6060606, y: 0.046511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731c803edce19fa4bb76c5359175e423
+      internalID: 404854376
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_8
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 97
+        width: 36
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6787d4f41b10362419d56eda50771372
+      internalID: 350080239
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_8
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 94
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: 0.57575756, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 252eba70f0db51f4fae8abc416f9d826
+      internalID: -1474619113
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_8
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 91
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3936bf65726b854ea953b0a302c99d1
+      internalID: -1959658461
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_8
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 93
+        width: 32
+        height: 49
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35bf03fa56d537442ba8d4b219ce036c
+      internalID: -1962755415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_E_9
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 18
+        width: 36
+        height: 46
+      alignment: 9
+      pivot: {x: 0.3611111, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b50d6fd7ddf116544a46110fe81eb892
+      internalID: 367893736
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NE_9
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 20
+        width: 33
+        height: 43
+      alignment: 9
+      pivot: {x: 0.42424244, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494b44bdc9673e845be98e0df0a0c52e
+      internalID: -141778266
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_N_9
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 20
+        width: 26
+        height: 41
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4502a8eb6db7084fb7d6a75f6c949b5
+      internalID: -1600892544
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_NW_9
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 18
+        width: 33
+        height: 43
+      alignment: 9
+      pivot: {x: 0.6060606, y: 0.046511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9d80d4c785ebd14c9d2048cbd07a171
+      internalID: 252711820
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_W_9
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 17
+        width: 36
+        height: 44
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0.06818182}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2d137ad4415c1840a7dfedfeea254af
+      internalID: -28556072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SW_9
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 14
+        width: 33
+        height: 46
+      alignment: 9
+      pivot: {x: 0.57575756, y: 0.13043478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e40094f90411af45810a03754a806a1
+      internalID: 1421564242
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_S_9
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 11
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73212423af4d18945bace9bca801b1b2
+      internalID: 272143778
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_wake_SE_9
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 13
+        width: 32
+        height: 49
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06144729ef5c80f4f9b9e4523eca26e3
+      internalID: 1996834598
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c1b2b872503581243b90ddd33e68464f
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      child_wake_E_0: 2111523293
+      child_wake_E_1: 1794586660
+      child_wake_E_2: -199476492
+      child_wake_E_3: 1782558234
+      child_wake_E_4: -121033407
+      child_wake_E_5: -1418671755
+      child_wake_E_6: 1026486148
+      child_wake_E_7: 1602821513
+      child_wake_E_8: -1730003978
+      child_wake_E_9: 367893736
+      child_wake_NE_0: -487819201
+      child_wake_NE_1: 1846472615
+      child_wake_NE_2: 651322143
+      child_wake_NE_3: -2128261164
+      child_wake_NE_4: 1608359815
+      child_wake_NE_5: -1120155149
+      child_wake_NE_6: -1325269845
+      child_wake_NE_7: 1227869217
+      child_wake_NE_8: -667343127
+      child_wake_NE_9: -141778266
+      child_wake_NW_0: 2029861171
+      child_wake_NW_1: -1400445976
+      child_wake_NW_2: -317024614
+      child_wake_NW_3: -480874754
+      child_wake_NW_4: -942725669
+      child_wake_NW_5: -1614421429
+      child_wake_NW_6: 1110055681
+      child_wake_NW_7: -402631978
+      child_wake_NW_8: 404854376
+      child_wake_NW_9: 252711820
+      child_wake_N_0: 1042302704
+      child_wake_N_1: -556708963
+      child_wake_N_2: 885776952
+      child_wake_N_3: -544851141
+      child_wake_N_4: 1524044893
+      child_wake_N_5: 1145542221
+      child_wake_N_6: -566770714
+      child_wake_N_7: -1560920587
+      child_wake_N_8: -990496802
+      child_wake_N_9: -1600892544
+      child_wake_SE_0: 1939042854
+      child_wake_SE_1: 2108155940
+      child_wake_SE_2: 1053759694
+      child_wake_SE_3: -1917077742
+      child_wake_SE_4: -195205383
+      child_wake_SE_5: -401468271
+      child_wake_SE_6: 1867659750
+      child_wake_SE_7: 686879521
+      child_wake_SE_8: -1962755415
+      child_wake_SE_9: 1996834598
+      child_wake_SW_0: 1829897958
+      child_wake_SW_1: -1202022363
+      child_wake_SW_2: 2127406350
+      child_wake_SW_3: 227517280
+      child_wake_SW_4: 322216615
+      child_wake_SW_5: 1214758524
+      child_wake_SW_6: -659502222
+      child_wake_SW_7: -552946716
+      child_wake_SW_8: -1474619113
+      child_wake_SW_9: 1421564242
+      child_wake_S_0: 1558764282
+      child_wake_S_1: -1248585832
+      child_wake_S_2: 1899635248
+      child_wake_S_3: -268737889
+      child_wake_S_4: 36229639
+      child_wake_S_5: 1019473439
+      child_wake_S_6: -1257737312
+      child_wake_S_7: 127232355
+      child_wake_S_8: -1959658461
+      child_wake_S_9: 272143778
+      child_wake_W_0: 1158711397
+      child_wake_W_1: -333910619
+      child_wake_W_2: 2097359332
+      child_wake_W_3: 1099813004
+      child_wake_W_4: 273434704
+      child_wake_W_5: -1223772877
+      child_wake_W_6: 437547071
+      child_wake_W_7: -1128972254
+      child_wake_W_8: 350080239
+      child_wake_W_9: -28556072
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

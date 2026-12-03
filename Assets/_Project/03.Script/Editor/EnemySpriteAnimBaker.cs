@@ -50,6 +50,7 @@ namespace NightmareTeddy.Editor
             public int Stage;
             public string Model;
             public string TexturePath;
+            public string ModelFolder = ModelDir;
             public string OutputPrefix;
             public string SpriteSetPath;
             public bool TrimFrames;
@@ -376,7 +377,7 @@ namespace NightmareTeddy.Editor
 
             public Rig(EnemyDef def)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{ModelDir}/{def.Model}.fbx");
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{def.ModelFolder}/{def.Model}.fbx");
                 root = Object.Instantiate(prefab);
                 root.hideFlags = HideFlags.HideAndDontSave;
                 root.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);

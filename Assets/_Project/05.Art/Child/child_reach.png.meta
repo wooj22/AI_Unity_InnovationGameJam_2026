@@ -1,0 +1,1588 @@
+fileFormatVersion: 2
+guid: 87a97d2357c8112458d83bbc07bebda0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -917187209027350275
+    second: child_reach_0
+  - first:
+      213: 1066535991140824502
+    second: child_reach_1
+  - first:
+      213: 922035785526446095
+    second: child_reach_2
+  - first:
+      213: 286545711085959436
+    second: child_reach_3
+  - first:
+      213: -2477779632578490467
+    second: child_reach_4
+  - first:
+      213: -7181705560210696560
+    second: child_reach_5
+  - first:
+      213: -3009785993944658027
+    second: child_reach_6
+  - first:
+      213: -144238659365432613
+    second: child_reach_7
+  - first:
+      213: -6773162811771133226
+    second: child_reach_8
+  - first:
+      213: -1042869741334875647
+    second: child_reach_9
+  - first:
+      213: 167107016247689887
+    second: child_reach_10
+  - first:
+      213: -7688241289410428489
+    second: child_reach_11
+  - first:
+      213: -8011046289448836315
+    second: child_reach_12
+  - first:
+      213: 5763325371981764558
+    second: child_reach_13
+  - first:
+      213: 8479040370659179122
+    second: child_reach_14
+  - first:
+      213: 4190361308206524718
+    second: child_reach_15
+  - first:
+      213: 5095939225754264748
+    second: child_reach_16
+  - first:
+      213: 4083424571186541435
+    second: child_reach_17
+  - first:
+      213: -9069119105453471809
+    second: child_reach_18
+  - first:
+      213: 2686260088441332251
+    second: child_reach_19
+  - first:
+      213: 7387428759012896422
+    second: child_reach_20
+  - first:
+      213: -7166753893783624595
+    second: child_reach_21
+  - first:
+      213: 4235886449024207643
+    second: child_reach_22
+  - first:
+      213: -6036118130857209277
+    second: child_reach_23
+  - first:
+      213: -8352772174785490515
+    second: child_reach_24
+  - first:
+      213: -5081012622626835885
+    second: child_reach_25
+  - first:
+      213: 3748813629936154100
+    second: child_reach_26
+  - first:
+      213: 1463223654642429133
+    second: child_reach_27
+  - first:
+      213: 3403769847883545777
+    second: child_reach_28
+  - first:
+      213: 6507971436884621601
+    second: child_reach_29
+  - first:
+      213: 5955316593238858726
+    second: child_reach_30
+  - first:
+      213: 6949748104609582395
+    second: child_reach_31
+  - first:
+      213: 8463263039514465196
+    second: child_reach_32
+  - first:
+      213: -2022845198987498730
+    second: child_reach_33
+  - first:
+      213: -2266364204409365300
+    second: child_reach_34
+  - first:
+      213: -5217415339500593080
+    second: child_reach_35
+  - first:
+      213: -1126642625112474052
+    second: child_reach_36
+  - first:
+      213: -2444148692856050136
+    second: child_reach_37
+  - first:
+      213: 3258543087977908600
+    second: child_reach_38
+  - first:
+      213: -5856772259957028313
+    second: child_reach_39
+  - first:
+      213: -9120696421392365057
+    second: child_reach_40
+  - first:
+      213: -7094585994067796195
+    second: child_reach_41
+  - first:
+      213: -5020308437830376314
+    second: child_reach_42
+  - first:
+      213: 1960139005046857106
+    second: child_reach_43
+  - first:
+      213: -4504534837069704116
+    second: child_reach_44
+  - first:
+      213: 2965924367226159456
+    second: child_reach_45
+  - first:
+      213: -1107880077345400627
+    second: child_reach_46
+  - first:
+      213: -1867192457300454597
+    second: child_reach_47
+  - first:
+      213: 8172911584239298090
+    second: child_reach_48
+  - first:
+      213: 3743354037429787370
+    second: child_reach_49
+  - first:
+      213: 4143667640694913928
+    second: child_reach_50
+  - first:
+      213: 1380282049078713179
+    second: child_reach_51
+  - first:
+      213: -1754679435205078699
+    second: child_reach_52
+  - first:
+      213: -3622815802403113284
+    second: child_reach_53
+  - first:
+      213: 2898907218714135181
+    second: child_reach_54
+  - first:
+      213: 904628865164697163
+    second: child_reach_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: child_reach_E_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 498
+        width: 23
+        height: 54
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c4d20ea0618d224788dc4b8eeebc836
+      internalID: -1877270224
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_0
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 498
+        width: 24
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3a894897c3dcb448a97fe55c5b962e0
+      internalID: -2058412928
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_0
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 499
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c5415672ef48041b84ac868c2512d2
+      internalID: -309098560
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_0
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 498
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f91fe035b995dba43b77b4f44464b7ef
+      internalID: 1727127259
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_0
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 497
+        width: 23
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.056603774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba872bb2c4ec8c24db0028f8dd773c13
+      internalID: 1176506927
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_0
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 497
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8c9f308584bcdb4190b90d0880b69a4
+      internalID: -468480001
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_0
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 498
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c44f32fe614e745af71629b9993f8c
+      internalID: -985915718
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_0
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 497
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3889704868fb704384026a91b5fa9b2
+      internalID: 1243661504
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 418
+        width: 23
+        height: 54
+      alignment: 9
+      pivot: {x: 0.4347826, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1576b70a737a9c44ea2aa4a618d8cc00
+      internalID: 350578461
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 418
+        width: 25
+        height: 55
+      alignment: 9
+      pivot: {x: 0.52, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e710d76061666924ea935e157340ec00
+      internalID: 87645361
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 419
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd88990d05607a148919b3e2489eb953
+      internalID: 140452973
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_1
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 418
+        width: 25
+        height: 53
+      alignment: 9
+      pivot: {x: 0.56, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f130fca51e8fef74dba4cb1007eca16f
+      internalID: -733249157
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_1
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 417
+        width: 23
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.056603774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1063429e6d80f7846b4009b7529b6ecc
+      internalID: -1893397712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_1
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 417
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a6414f1e43ea9f4a893d6baeb747a06
+      internalID: -1240359731
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_1
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 418
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f394847fc20b50b4284d9fd6e84b1d6d
+      internalID: -960413997
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_1
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 417
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d176f85f0613d43458592cce3c738947
+      internalID: 109303811
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_2
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 338
+        width: 23
+        height: 53
+      alignment: 9
+      pivot: {x: 0.39130434, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 151820c09e0892947ad186d41888930b
+      internalID: 1563486054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 338
+        width: 26
+        height: 56
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.035714287}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96ad5b7abc33065499ff51dfd6c961bb
+      internalID: -667504002
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 339
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73aae9ae8cd1604dbef6fe42af567ae
+      internalID: -1940409505
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 338
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5769231, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 400abf285fc1f854d98525cd5e8856c1
+      internalID: 1262275445
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_2
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 337
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.625, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f84891301a08f5f4a98f49aa27ae3c25
+      internalID: -2046961006
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_2
+      rect:
+        serializedVersion: 2
+        x: 427
+        y: 337
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.52, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9295e184bcb3884e9ad24b49167cc93
+      internalID: 780361655
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 338
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.039215688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d4e9018f3fed8f48b0b15975d042a0e
+      internalID: 667202179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_2
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 337
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.42307693, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6091567b20a07f746b813a22df85240a
+      internalID: 437565855
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_3
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 258
+        width: 24
+        height: 53
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f78936a46f53df4e9c3668191b42cf5
+      internalID: 331424523
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_3
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 258
+        width: 27
+        height: 55
+      alignment: 9
+      pivot: {x: 0.4074074, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65225456f94db11488d6e5b8c549a858
+      internalID: -1539135267
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_3
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 259
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcefca2a43618934ca4c8fbd5a2bb43f
+      internalID: -265712558
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 258
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c160dcb3c39bee941883c460da8655ac
+      internalID: -78873488
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_3
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 257
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe1cc1ea7cc85af44beb67d1e0330404
+      internalID: 1197057838
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_3
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 257
+        width: 27
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5925926, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b32c39423ed4e8a4299bc6b9e96b16f5
+      internalID: -1636891144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 258
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.039215688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c8157061465b604c9fbe277724b9370
+      internalID: 1688445323
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_3
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 257
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52a1f3c135dcc71498fa614ec8b168dc
+      internalID: 594998059
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_4
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 178
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.29166666, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fcfe79fcf56b6f4bbf64ac7219a81c2
+      internalID: -1180396363
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_4
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 178
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.39285713, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e5e900ddac2c3e44a38de1d1cf34843
+      internalID: 1402124117
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_4
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 179
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3fed3522f5698f449dc65e8afff4e28
+      internalID: -132894082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_4
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 178
+        width: 27
+        height: 53
+      alignment: 9
+      pivot: {x: 0.6296296, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ff4c3658e75b76448e6460c9fb77ca8
+      internalID: 1003882305
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_4
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 177
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.6923077, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1dd37f1e963b5d4e876d44ad7066384
+      internalID: -1250157050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_4
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 177
+        width: 28
+        height: 51
+      alignment: 9
+      pivot: {x: 0.60714287, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc09d7f4a36d194099b2257fa36107d
+      internalID: -574113978
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_4
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 178
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939db587c3103af4ebc763caaa8433d0
+      internalID: -173659307
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_4
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 177
+        width: 27
+        height: 51
+      alignment: 9
+      pivot: {x: 0.37037036, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beae17582aaf5c6458d6fe888c85a8eb
+      internalID: 1129847732
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_5
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 98
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.28, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8861290cbc0ec2a4b890561c4a2b5986
+      internalID: 1934740984
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_5
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 98
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf4b21d1083e77f4c961d1e928d0e0d0
+      internalID: 1838736066
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_5
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 99
+        width: 25
+        height: 53
+      alignment: 9
+      pivot: {x: 0.48, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6223e1ab710c4a439da2dde58fd1745
+      internalID: -416764370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_5
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 98
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.65384614, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74645a6a741aaba489c4e3a7e117ab22
+      internalID: -1224560966
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_5
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 97
+        width: 25
+        height: 51
+      alignment: 9
+      pivot: {x: 0.72, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0253f4f143e3efd4fb7118219198381d
+      internalID: 1468047462
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_5
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 97
+        width: 28
+        height: 51
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac55f90f3ec844d409c310d0fa110dbf
+      internalID: 1955499062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_5
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 98
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fb7c13cafa2fe840b4d14902e6229b7
+      internalID: 1094503842
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_5
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 97
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.34615386, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a9fef06443f4534cb04c32f0091ad12
+      internalID: 77359701
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_E_6
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 18
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.28, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c5b7c0f1b4e5bf42811eb642e9ffb7e
+      internalID: 192230082
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NE_6
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 18
+        width: 28
+        height: 55
+      alignment: 9
+      pivot: {x: 0.35714287, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53da200df016b6e418006db7d2f0cff1
+      internalID: 124249046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_N_6
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 19
+        width: 25
+        height: 53
+      alignment: 9
+      pivot: {x: 0.48, y: 0.018867925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86e8d636a89946a4e918a21fe7c7fec1
+      internalID: 11095050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_NW_6
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 18
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.65384614, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 684500af2e4e5e740a0339e5735e5ceb
+      internalID: 1747845595
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_W_6
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 17
+        width: 25
+        height: 51
+      alignment: 9
+      pivot: {x: 0.72, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2730ca9b06aaca46ae611611c4a44cb
+      internalID: 814582871
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SW_6
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 17
+        width: 28
+        height: 51
+      alignment: 9
+      pivot: {x: 0.64285713, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44fea541c6f5370458c24821e6960518
+      internalID: 309804151
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_S_6
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 18
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 535110f588326d74eba82b2109b5601d
+      internalID: -1331197297
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_reach_SE_6
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 17
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.34615386, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8dc01dbfe024346a387a0a92a130cf
+      internalID: -1262835428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: c2bbfc6382306b04781f64c4e292f537
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      child_reach_E_0: -1877270224
+      child_reach_E_1: 350578461
+      child_reach_E_2: 1563486054
+      child_reach_E_3: 331424523
+      child_reach_E_4: -1180396363
+      child_reach_E_5: 1934740984
+      child_reach_E_6: 192230082
+      child_reach_NE_0: -2058412928
+      child_reach_NE_1: 87645361
+      child_reach_NE_2: -667504002
+      child_reach_NE_3: -1539135267
+      child_reach_NE_4: 1402124117
+      child_reach_NE_5: 1838736066
+      child_reach_NE_6: 124249046
+      child_reach_NW_0: 1727127259
+      child_reach_NW_1: -733249157
+      child_reach_NW_2: 1262275445
+      child_reach_NW_3: -78873488
+      child_reach_NW_4: 1003882305
+      child_reach_NW_5: -1224560966
+      child_reach_NW_6: 1747845595
+      child_reach_N_0: -309098560
+      child_reach_N_1: 140452973
+      child_reach_N_2: -1940409505
+      child_reach_N_3: -265712558
+      child_reach_N_4: -132894082
+      child_reach_N_5: -416764370
+      child_reach_N_6: 11095050
+      child_reach_SE_0: 1243661504
+      child_reach_SE_1: 109303811
+      child_reach_SE_2: 437565855
+      child_reach_SE_3: 594998059
+      child_reach_SE_4: 1129847732
+      child_reach_SE_5: 77359701
+      child_reach_SE_6: -1262835428
+      child_reach_SW_0: -468480001
+      child_reach_SW_1: -1240359731
+      child_reach_SW_2: 780361655
+      child_reach_SW_3: -1636891144
+      child_reach_SW_4: -574113978
+      child_reach_SW_5: 1955499062
+      child_reach_SW_6: 309804151
+      child_reach_S_0: -985915718
+      child_reach_S_1: -960413997
+      child_reach_S_2: 667202179
+      child_reach_S_3: 1688445323
+      child_reach_S_4: -173659307
+      child_reach_S_5: 1094503842
+      child_reach_S_6: -1331197297
+      child_reach_W_0: 1176506927
+      child_reach_W_1: -1893397712
+      child_reach_W_2: -2046961006
+      child_reach_W_3: 1197057838
+      child_reach_W_4: -1250157050
+      child_reach_W_5: 1468047462
+      child_reach_W_6: 814582871
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

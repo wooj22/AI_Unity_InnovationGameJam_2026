@@ -1,0 +1,1380 @@
+fileFormatVersion: 2
+guid: 9a50396c9a09c1146bec802ceef28604
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3623800693208844826
+    second: child_stand_0
+  - first:
+      213: -8999260287135737005
+    second: child_stand_1
+  - first:
+      213: 644509062567903147
+    second: child_stand_2
+  - first:
+      213: 5963553093529439870
+    second: child_stand_3
+  - first:
+      213: 516472587969381398
+    second: child_stand_4
+  - first:
+      213: -7250484456781822797
+    second: child_stand_5
+  - first:
+      213: -8102853226397987491
+    second: child_stand_6
+  - first:
+      213: -161965840633524016
+    second: child_stand_7
+  - first:
+      213: 8244433274020349121
+    second: child_stand_8
+  - first:
+      213: 5750160984597695763
+    second: child_stand_9
+  - first:
+      213: 744785056230041338
+    second: child_stand_10
+  - first:
+      213: -2351179292714937877
+    second: child_stand_11
+  - first:
+      213: 5657122116074658891
+    second: child_stand_12
+  - first:
+      213: 4507762523119558792
+    second: child_stand_13
+  - first:
+      213: 1156094952306454962
+    second: child_stand_14
+  - first:
+      213: 8869160556277495150
+    second: child_stand_15
+  - first:
+      213: -4533880524658337804
+    second: child_stand_16
+  - first:
+      213: -4295842200669872451
+    second: child_stand_17
+  - first:
+      213: -9087585146583307413
+    second: child_stand_18
+  - first:
+      213: -3905971436460041451
+    second: child_stand_19
+  - first:
+      213: 2074197734187597667
+    second: child_stand_20
+  - first:
+      213: 425847004756083093
+    second: child_stand_21
+  - first:
+      213: 3172154000266964066
+    second: child_stand_22
+  - first:
+      213: -5002211393230888590
+    second: child_stand_23
+  - first:
+      213: -908830219316888217
+    second: child_stand_24
+  - first:
+      213: -880086004476667331
+    second: child_stand_25
+  - first:
+      213: -8965322592331736885
+    second: child_stand_26
+  - first:
+      213: -4812915886863014668
+    second: child_stand_27
+  - first:
+      213: 1177316133736292276
+    second: child_stand_28
+  - first:
+      213: -7323754832355099789
+    second: child_stand_29
+  - first:
+      213: -6234961860446038819
+    second: child_stand_30
+  - first:
+      213: -4359945062962033676
+    second: child_stand_31
+  - first:
+      213: 2770441903447317272
+    second: child_stand_32
+  - first:
+      213: -8915542823338964740
+    second: child_stand_33
+  - first:
+      213: 6658685648894446426
+    second: child_stand_34
+  - first:
+      213: -5049951842311898873
+    second: child_stand_35
+  - first:
+      213: 936908645087189176
+    second: child_stand_36
+  - first:
+      213: -1163538481002403989
+    second: child_stand_37
+  - first:
+      213: 7946123963342401763
+    second: child_stand_38
+  - first:
+      213: 1334694044429452936
+    second: child_stand_39
+  - first:
+      213: -4671562649231120290
+    second: child_stand_40
+  - first:
+      213: -3825578119582253816
+    second: child_stand_41
+  - first:
+      213: 4354829270726059356
+    second: child_stand_42
+  - first:
+      213: 5943410326991057619
+    second: child_stand_43
+  - first:
+      213: 2109151967594574334
+    second: child_stand_44
+  - first:
+      213: -7606227921867780394
+    second: child_stand_45
+  - first:
+      213: 3572365958734998313
+    second: child_stand_46
+  - first:
+      213: 8485659960824016475
+    second: child_stand_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: child_stand_E_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 419
+        width: 25
+        height: 45
+      alignment: 9
+      pivot: {x: 0.16, y: 0.022222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354026193ba24bf439b7dd879fad6490
+      internalID: -202680574
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 420
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1e9ad1908fbd8f4992261aa3e362b09
+      internalID: 1861758196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_0
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 420
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d8397271576f44fb5c9c55f77d9ff1
+      internalID: -961095081
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_0
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 420
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7673d165b3bb64846ae68eaa96f23a94
+      internalID: -748073849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_0
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 418
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f334ed51741b585498d0eb08f0461c41
+      internalID: 1295957382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_0
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 416
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9d63ee013b93da418d78040be00f498
+      internalID: -139155392
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_0
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 416
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53760d38af06676419d793f9a71172d2
+      internalID: -1832212804
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_0
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 417
+        width: 27
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25925925, y: 0.06666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca0b505971725b478e8cf99dd2e6fa0
+      internalID: 1768204683
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_E_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 339
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.1923077, y: 0.02173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0c1106ceb983784b8a83ce87ff79cae
+      internalID: -1186011732
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_1
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 340
+        width: 28
+        height: 50
+      alignment: 9
+      pivot: {x: 0.32142857, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf7d75d7acc8cb34892117e52ed23055
+      internalID: 1268964919
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 340
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbad3b3018fbfef4c9066fc9e636c900
+      internalID: 337476336
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 340
+        width: 28
+        height: 48
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 283964ac9f6b63143b4d376a4c5e18a0
+      internalID: 2086785632
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 338
+        width: 26
+        height: 47
+      alignment: 9
+      pivot: {x: 0.8076923, y: 0.04255319}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37801f5f1254cb342845bf503289ef02
+      internalID: -1130667665
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_1
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 336
+        width: 27
+        height: 48
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5eaf31fbc7a7304e851860aea08fe62
+      internalID: 1307626586
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_1
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 336
+        width: 26
+        height: 48
+      alignment: 9
+      pivot: {x: 0.5, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77b873f9d8c978549b3fe3583a5ee7b7
+      internalID: 1756199848
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_1
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 337
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.2857143, y: 0.06382979}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a0be36df3e4ad847a2fd75af2cce104
+      internalID: 1412322899
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_E_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 258
+        width: 25
+        height: 50
+      alignment: 9
+      pivot: {x: 0.24, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73369bbde056c194bbe7a8843d549e03
+      internalID: -791268447
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_2
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 260
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c5c21ec1cf0c81458770bb86f3383d3
+      internalID: -614878362
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 260
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaa2effd55cb14049b52aa5164932a47
+      internalID: -312017844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_2
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 260
+        width: 27
+        height: 50
+      alignment: 9
+      pivot: {x: 0.6666667, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b679301ce0727499fddaf163f97679
+      internalID: 2038221886
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_2
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 258
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.7307692, y: 0.040816326}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2637b988b25d75b4a9aa8496ef938ddd
+      internalID: -217735259
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_2
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 256
+        width: 26
+        height: 50
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b929577722a48594daa55cbfcf32344a
+      internalID: 531144984
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 256
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.5, y: 0.078431375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3d32c7b501f104088df41bb4e3d476
+      internalID: -1657325005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_2
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 257
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.33333334, y: 0.06122449}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf22ed8e3467d64e9a25552f5d9e667
+      internalID: -1755896613
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_E_3
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 178
+        width: 25
+        height: 53
+      alignment: 9
+      pivot: {x: 0.36, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca9ae0497ac6226428a2d7ce59cca0e4
+      internalID: 350944940
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_3
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 180
+        width: 25
+        height: 53
+      alignment: 9
+      pivot: {x: 0.44, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d0165236a27e774e93310d0beafa811
+      internalID: -428045556
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 180
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 574b7c585539b214f8759b81891d2caa
+      internalID: 470200967
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_3
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 179
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.01923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247e7a67044494043a6e6ad7707ae527
+      internalID: -1599635526
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_3
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 178
+        width: 25
+        height: 51
+      alignment: 9
+      pivot: {x: 0.64, y: 0.039215688}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c335ba68dbb6f246a47d35e8cc2c6c7
+      internalID: 1569196459
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_3
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 177
+        width: 25
+        height: 51
+      alignment: 9
+      pivot: {x: 0.56, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8d72566bf1ba3b4bbcfe86f76d8cdd1
+      internalID: -211381708
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 177
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7b851e78743d7479bef7365b48f529
+      internalID: -471270481
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_3
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 177
+        width: 26
+        height: 51
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.05882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef61fe1fb941e9a40929d2fca581919a
+      internalID: -1239831697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_E_4
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 98
+        width: 23
+        height: 54
+      alignment: 9
+      pivot: {x: 0.4347826, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d20d9162f400ccd4ba3c770863f0be10
+      internalID: 1216523415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_4
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 99
+        width: 24
+        height: 54
+      alignment: 9
+      pivot: {x: 0.5, y: 0.018518519}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03286b009359ca5499b5d535c53550af
+      internalID: 1118218464
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_4
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 100
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.48, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e00f8ea64792094a9e2c2d87affc3b4
+      internalID: -1541799030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_4
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 99
+        width: 25
+        height: 52
+      alignment: 9
+      pivot: {x: 0.56, y: 0.01923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 635d3a59b4a9db14c93cb9c48b53819f
+      internalID: -1065445711
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_4
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 98
+        width: 23
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5652174, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5c5f3e6fbfcb214d9cd08535537a0d6
+      internalID: -1133615177
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_4
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 97
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626a3f92be174e24d9b53943e340658f
+      internalID: 458130
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_4
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 97
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5, y: 0.056603774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4b9cd0ea4ab7444db4f4b24fd554f31
+      internalID: 913284023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_4
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 97
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 154995515539a9848bcbfbccaefb5a81
+      internalID: 1025176762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_E_5
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 18
+        width: 23
+        height: 54
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.037037037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ecbc95fda5dff04e8e076ea184e0ef2
+      internalID: 400852971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NE_5
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 18
+        width: 24
+        height: 55
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.036363635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b487642a2ffbb479b3e5ba1078fe05
+      internalID: 442285114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_N_5
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 19
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.01923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 418168216e7469045ba80e5cf458ad8b
+      internalID: 2059669580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_NW_5
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 18
+        width: 26
+        height: 53
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.03773585}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b36e8119f36bb42a96317d295389c2
+      internalID: -478406918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_W_5
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 17
+        width: 23
+        height: 53
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.056603774}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d95f07322d3d841884e27d49103624
+      internalID: -1765927754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SW_5
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 17
+        width: 24
+        height: 52
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59aba71eb5dc5d4438e2977335cbe66d
+      internalID: 2030035102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_S_5
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 18
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03846154}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43a3a5bfb006e8e42bfe808fba5ef0cd
+      internalID: -1128736842
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_stand_SE_5
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 17
+        width: 26
+        height: 52
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.057692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f12d500649d1c4893f947b7111ee5d
+      internalID: 1208380546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 8bd589e296f411b449206564f2cea250
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      child_stand_E_0: -202680574
+      child_stand_E_1: -1186011732
+      child_stand_E_2: -791268447
+      child_stand_E_3: 350944940
+      child_stand_E_4: 1216523415
+      child_stand_E_5: 400852971
+      child_stand_NE_0: 1861758196
+      child_stand_NE_1: 1268964919
+      child_stand_NE_2: -614878362
+      child_stand_NE_3: -428045556
+      child_stand_NE_4: 1118218464
+      child_stand_NE_5: 442285114
+      child_stand_NW_0: -748073849
+      child_stand_NW_1: 2086785632
+      child_stand_NW_2: 2038221886
+      child_stand_NW_3: -1599635526
+      child_stand_NW_4: -1065445711
+      child_stand_NW_5: -478406918
+      child_stand_N_0: -961095081
+      child_stand_N_1: 337476336
+      child_stand_N_2: -312017844
+      child_stand_N_3: 470200967
+      child_stand_N_4: -1541799030
+      child_stand_N_5: 2059669580
+      child_stand_SE_0: 1768204683
+      child_stand_SE_1: 1412322899
+      child_stand_SE_2: -1755896613
+      child_stand_SE_3: -1239831697
+      child_stand_SE_4: 1025176762
+      child_stand_SE_5: 1208380546
+      child_stand_SW_0: -139155392
+      child_stand_SW_1: 1307626586
+      child_stand_SW_2: 531144984
+      child_stand_SW_3: -211381708
+      child_stand_SW_4: 458130
+      child_stand_SW_5: 2030035102
+      child_stand_S_0: -1832212804
+      child_stand_S_1: 1756199848
+      child_stand_S_2: -1657325005
+      child_stand_S_3: -471270481
+      child_stand_S_4: 913284023
+      child_stand_S_5: -1128736842
+      child_stand_W_0: 1295957382
+      child_stand_W_1: -1130667665
+      child_stand_W_2: -217735259
+      child_stand_W_3: 1569196459
+      child_stand_W_4: -1133615177
+      child_stand_W_5: -1765927754
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

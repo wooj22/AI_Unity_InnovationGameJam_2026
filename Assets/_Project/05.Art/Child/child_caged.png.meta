@@ -1,0 +1,1380 @@
+fileFormatVersion: 2
+guid: 333c1a09ae70ee34099c9f979f2c7f9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4803888030407470006
+    second: child_caged_0
+  - first:
+      213: -8541887564282934297
+    second: child_caged_1
+  - first:
+      213: -8507245771765369552
+    second: child_caged_2
+  - first:
+      213: -5141129755056261931
+    second: child_caged_3
+  - first:
+      213: 1437814447510649751
+    second: child_caged_4
+  - first:
+      213: 4430954777325861916
+    second: child_caged_5
+  - first:
+      213: 1241834793672268931
+    second: child_caged_6
+  - first:
+      213: -4416550794294678463
+    second: child_caged_7
+  - first:
+      213: -2386126164730438570
+    second: child_caged_8
+  - first:
+      213: -4009850272734513256
+    second: child_caged_9
+  - first:
+      213: 8813938889703806400
+    second: child_caged_10
+  - first:
+      213: 5859995576836760615
+    second: child_caged_11
+  - first:
+      213: -7965768019635453081
+    second: child_caged_12
+  - first:
+      213: -6243370383718983918
+    second: child_caged_13
+  - first:
+      213: 7011868573006467869
+    second: child_caged_14
+  - first:
+      213: -5142528263487508837
+    second: child_caged_15
+  - first:
+      213: -2505784021830335288
+    second: child_caged_16
+  - first:
+      213: -3454853725930425513
+    second: child_caged_17
+  - first:
+      213: -7416706722680860951
+    second: child_caged_18
+  - first:
+      213: -8419272115422493197
+    second: child_caged_19
+  - first:
+      213: -2008106693203147613
+    second: child_caged_20
+  - first:
+      213: -8102838515168716930
+    second: child_caged_21
+  - first:
+      213: 7388247561777776861
+    second: child_caged_22
+  - first:
+      213: 6068408679923624824
+    second: child_caged_23
+  - first:
+      213: 798383599576283591
+    second: child_caged_24
+  - first:
+      213: -1203271322728577686
+    second: child_caged_25
+  - first:
+      213: -7398974614427170893
+    second: child_caged_26
+  - first:
+      213: 1154411655580192382
+    second: child_caged_27
+  - first:
+      213: 3761130837461078258
+    second: child_caged_28
+  - first:
+      213: 7536605014579272670
+    second: child_caged_29
+  - first:
+      213: -3340138196146672762
+    second: child_caged_30
+  - first:
+      213: -2570342790547638651
+    second: child_caged_31
+  - first:
+      213: -5015102207235732964
+    second: child_caged_32
+  - first:
+      213: -7428374798425005780
+    second: child_caged_33
+  - first:
+      213: 9062769406659668185
+    second: child_caged_34
+  - first:
+      213: 1982453612923292608
+    second: child_caged_35
+  - first:
+      213: -5065361459872807497
+    second: child_caged_36
+  - first:
+      213: -7067416718058428225
+    second: child_caged_37
+  - first:
+      213: -1333845214916057519
+    second: child_caged_38
+  - first:
+      213: 8904954515552913618
+    second: child_caged_39
+  - first:
+      213: 5446185524747053527
+    second: child_caged_40
+  - first:
+      213: 655899026960700574
+    second: child_caged_41
+  - first:
+      213: 8257232871630210424
+    second: child_caged_42
+  - first:
+      213: -5216896906457916857
+    second: child_caged_43
+  - first:
+      213: -4929776885092759306
+    second: child_caged_44
+  - first:
+      213: -7602020249741324037
+    second: child_caged_45
+  - first:
+      213: -6711975056846545709
+    second: child_caged_46
+  - first:
+      213: -1180675781688833262
+    second: child_caged_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: child_caged_E_0
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 419
+        width: 25
+        height: 45
+      alignment: 9
+      pivot: {x: 0.16, y: 0.022222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9edd7c39499e2a04c8a2f3148790785d
+      internalID: -1275481547
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_0
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 420
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d1360ec60978c64abc8384eeaeed6e8
+      internalID: 1733676802
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_0
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 420
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e3adc9a4c43f454cbfc0c77c1e7b6d7
+      internalID: 47324860
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_0
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 420
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0f189f6dc55b04e8e35674d19f3547
+      internalID: 724373738
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_0
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 418
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edcdb35ddc590624a9eae85f89f02d7b
+      internalID: -358941431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_0
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 416
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c17ee76b1f02e644b0112e2cf5d3fec
+      internalID: -1917744808
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_0
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 416
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb746a9e1ef47cd45a539e911cd483b8
+      internalID: 1294470269
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_0
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 417
+        width: 27
+        height: 45
+      alignment: 9
+      pivot: {x: 0.25925925, y: 0.06666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 433d0a79f00ec3841918a0ed00c0c4f7
+      internalID: -78566490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_E_1
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 339
+        width: 25
+        height: 45
+      alignment: 9
+      pivot: {x: 0.16, y: 0.022222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057e9cb051fd2ee4699bd8dcd2d24aa1
+      internalID: 1953049030
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 340
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a9c7d7aa3b1ad46a503c2eb990e003
+      internalID: 709578973
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_1
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 340
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7cc243ed68dc644bf8de4bd13aa37d
+      internalID: 1831111575
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 340
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ffc8fa14716aa040989ef567ebf6566
+      internalID: -1196174323
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 338
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5a600065cb359e4eac44eaaf98e532b
+      internalID: 2006244591
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_1
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 336
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5db4e58dccc5e40a18f6f51c3cf546
+      internalID: -881945086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_1
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 336
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e1dc1d34bab444085d9b088f9e48dd
+      internalID: -684185951
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_1
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 337
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.25925925, y: 0.06521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cca177e76090714ba7106335c187337
+      internalID: -1263032316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_E_2
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 259
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.16, y: 0.02173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d5c0d44c27fc24bb63340492262147
+      internalID: -373794091
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_2
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 260
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddbfc192bfa15a749bcff7afe999d900
+      internalID: 2115250329
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 260
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d534d7ec239c3bf4e8673c8e3b40e739
+      internalID: 381489598
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_2
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 260
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e0da497cc4d464d9c26060915b0182
+      internalID: -1118655826
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_2
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 258
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5531f977449d4b3479a535fdccad4aad
+      internalID: -802658046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_2
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 256
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f90e80bbfbbee649bd6ad829562c185
+      internalID: -2003072389
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_2
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 256
+        width: 26
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d279b742ac24e6a43b000bb1e16493e7
+      internalID: -1116925158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_2
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 257
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.06521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0114c360086c7d4ca89ce703d0532ff
+      internalID: 766318265
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_E_3
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 179
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.1923077, y: 0.02173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88c0a140036982d4e91a7d73ac80909b
+      internalID: 1611575780
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_3
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 180
+        width: 28
+        height: 50
+      alignment: 9
+      pivot: {x: 0.32142857, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b54fd63f400445448aa059ad54a736c
+      internalID: 785780781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_3
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 180
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a347a312e6b702e458d3c715b9baf985
+      internalID: 1780373326
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_3
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 180
+        width: 27
+        height: 48
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd47332f59e1554e916cf82f610910c
+      internalID: -1837307518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_3
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 178
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.8076923, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf0307a9d3ecfcc49bbf6b779d584181
+      internalID: 1539883501
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_3
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 176
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.6785714, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1122d53f05a0ae74ea89d78394317d1d
+      internalID: -747325422
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 176
+        width: 26
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed3401417da1158458ecb917e191823c
+      internalID: 227234406
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_3
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 177
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.06521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f86a318aa3380d4cb590f85407b1000
+      internalID: 908839314
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_E_4
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 99
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.16, y: 0.02173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a480aac7c41d24294795a29298d3cc
+      internalID: 1644177962
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_4
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 100
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f5239634246a854cbaf2fd461822546
+      internalID: -670321356
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_4
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 100
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3c62cf9911c70d4d8e621dbe1035743
+      internalID: -726296871
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_4
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 100
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27d02bd5dd3332e4391f32f508a53f66
+      internalID: -754524072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_4
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 98
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d28c84ad6a742b40b76031c3e06c1b5
+      internalID: 1798463384
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_4
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 96
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a96a1bd748a67714e9943977025fd43f
+      internalID: -239182112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_4
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 96
+        width: 26
+        height: 47
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0829f091ef2dc744dbca69c7518a3515
+      internalID: -1194420086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_4
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 97
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0.06521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beda78b8264905240a85d0c656e751da
+      internalID: -27203824
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_E_5
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 19
+        width: 25
+        height: 45
+      alignment: 9
+      pivot: {x: 0.16, y: 0.022222223}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 876907cb69180fa4bab826efbc468673
+      internalID: 1001894322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NE_5
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 20
+        width: 27
+        height: 49
+      alignment: 9
+      pivot: {x: 0.2962963, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35339d776015ca4c89099baca60f215
+      internalID: -1731406549
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_N_5
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 20
+        width: 26
+        height: 49
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a6cef8f7fd4be4f8d942e760e7931c
+      internalID: 1797198054
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_NW_5
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 20
+        width: 28
+        height: 47
+      alignment: 9
+      pivot: {x: 0.71428573, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b20a4b4cc00d164b80a0708bdb3e6be
+      internalID: -195161706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_W_5
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 18
+        width: 25
+        height: 46
+      alignment: 9
+      pivot: {x: 0.84, y: 0.04347826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0dc29a4e5e125a4c8887d1a0a928037
+      internalID: -1487884672
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SW_5
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 16
+        width: 27
+        height: 47
+      alignment: 9
+      pivot: {x: 0.7037037, y: 0.08510638}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 339ed373ef0ec9247ba27448212dfef3
+      internalID: -215696536
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_S_5
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 16
+        width: 26
+        height: 46
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08695652}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46092a26a10ef0c4aa420137887cd211
+      internalID: -1918964508
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: child_caged_SE_5
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 17
+        width: 27
+        height: 46
+      alignment: 9
+      pivot: {x: 0.25925925, y: 0.06521739}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fadc1f775b06b204db732842a1a9ecb0
+      internalID: 604678045
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 7b4e265b69d7fbb4abc4e79d3a6b9547
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      child_caged_E_0: -1275481547
+      child_caged_E_1: 1953049030
+      child_caged_E_2: -373794091
+      child_caged_E_3: 1611575780
+      child_caged_E_4: 1644177962
+      child_caged_E_5: 1001894322
+      child_caged_NE_0: 1733676802
+      child_caged_NE_1: 709578973
+      child_caged_NE_2: 2115250329
+      child_caged_NE_3: 785780781
+      child_caged_NE_4: -670321356
+      child_caged_NE_5: -1731406549
+      child_caged_NW_0: 724373738
+      child_caged_NW_1: -1196174323
+      child_caged_NW_2: -1118655826
+      child_caged_NW_3: -1837307518
+      child_caged_NW_4: -754524072
+      child_caged_NW_5: -195161706
+      child_caged_N_0: 47324860
+      child_caged_N_1: 1831111575
+      child_caged_N_2: 381489598
+      child_caged_N_3: 1780373326
+      child_caged_N_4: -726296871
+      child_caged_N_5: 1797198054
+      child_caged_SE_0: -78566490
+      child_caged_SE_1: -1263032316
+      child_caged_SE_2: 766318265
+      child_caged_SE_3: 908839314
+      child_caged_SE_4: -27203824
+      child_caged_SE_5: 604678045
+      child_caged_SW_0: -1917744808
+      child_caged_SW_1: -881945086
+      child_caged_SW_2: -2003072389
+      child_caged_SW_3: -747325422
+      child_caged_SW_4: -239182112
+      child_caged_SW_5: -215696536
+      child_caged_S_0: 1294470269
+      child_caged_S_1: -684185951
+      child_caged_S_2: -1116925158
+      child_caged_S_3: 227234406
+      child_caged_S_4: -1194420086
+      child_caged_S_5: -1918964508
+      child_caged_W_0: -358941431
+      child_caged_W_1: 2006244591
+      child_caged_W_2: -802658046
+      child_caged_W_3: 1539883501
+      child_caged_W_4: 1798463384
+      child_caged_W_5: -1487884672
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:
