@@ -66,6 +66,7 @@ namespace NightmareTeddy.Core
         private StagePart[] parts;
         private PlayerInputReader input;
         private CombatEffects effects;
+        private Material gateMaterial;
 
         private void Awake()
         {
@@ -73,6 +74,8 @@ namespace NightmareTeddy.Core
             input = player.GetComponent<PlayerInputReader>();
             effects = player.GetComponent<CombatEffects>();
 
+            // 대문 메시에는 SpriteRenderer가 공급하는 셰이더 데이터가 없다.
+            gateMaterial = new Material(Resources.Load<Shader>("CastleGate"));
             parts = new StagePart[stages.Length];
             for (int i = 0; i < stages.Length; i++)
             {
@@ -88,6 +91,11 @@ namespace NightmareTeddy.Core
                 int index = i;
                 if (i < parts.Length - 1) parts[i].Room.StageExit = () => StartCoroutine(Advance(index));
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (gateMaterial != null) Destroy(gateMaterial);
         }
 
         /// <summary>플레이어 입력 등 다른 오브젝트의 Awake·OnEnable이 끝난 뒤 첫 Stage를 시작한다.</summary>
@@ -143,7 +151,7 @@ namespace NightmareTeddy.Core
             gateObject.transform.position = Vector3.zero;
             part.Gate = gateObject.AddComponent<CastleGate>();
             part.Gate.Build(part.GateCenter, b - a, OutwardNormal(part, part.ExitSegment), halfWidth, gateHeight, gateFrame,
-                part.Background.sharedMaterial, part.Background.sortingLayerID, gateSortingOrder);
+                gateMaterial, part.Background.sortingLayerID, gateSortingOrder);
             part.Overlay = WallOverlay.Create(part.Background, world, part.Gate, gateSortingOrder + 3);
 
             // 예전 문(그림·막는 충돌체·통과 트리거·화살표)은 쓰지 않는다. 카드는 웨이브를 모두 깨면 바로 뜬다.
@@ -265,8 +273,12 @@ namespace NightmareTeddy.Core
 
             var focus = new GameObject("Camera Focus").transform;
             focus.position = playerTarget.position;
+            // 보간은 MoveFocus가 맡는다. 추적 감쇠가 겹치면 문이 열릴 때까지 카메라가 대문에 도착하지 못한다.
+            var follow = vcam.GetComponent<CinemachineFollow>();
+            Vector3 damping = follow != null ? follow.TrackerSettings.PositionDamping : Vector3.zero;
+            if (follow != null) follow.TrackerSettings.PositionDamping = Vector3.zero;
             vcam.Follow = focus;
-            Vector3 gatePoint = (Vector3)(gate.Center + Vector2.up * (gate.Height * 0.4f));
+            Vector3 gatePoint = (Vector3)(gate.Center + Vector2.up * (gate.Height * 0.5f));
 
             yield return MoveFocus(focus, () => playerTarget.position, () => gatePoint, cameraToGateTime);
             yield return gate.Open(gateOpenTime);
@@ -274,6 +286,7 @@ namespace NightmareTeddy.Core
             yield return MoveFocus(focus, () => gatePoint, () => playerTarget.position, cameraBackTime);
 
             vcam.Follow = playerTarget;
+            if (follow != null) follow.TrackerSettings.PositionDamping = damping;
             Destroy(focus.gameObject);
         }
 

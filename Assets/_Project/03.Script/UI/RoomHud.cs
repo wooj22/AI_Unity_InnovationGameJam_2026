@@ -86,6 +86,9 @@ namespace NightmareTeddy.UI
         private RectTransform dashPlate;
         private Text ammo;
         private Text reloadStatus;
+        private RectTransform reloadTrack;
+        private Image reloadRemainingFill;
+        private int displayedReloadTenths;
         private Text cheatLabel;
         private Image ammoIcon;
         private RectTransform reloadPopup;
@@ -198,7 +201,27 @@ namespace NightmareTeddy.UI
                 Color color = rail.Engaged || rail.CanStart ? RailAccent : Trim;
                 railFill.color = railIcon.color = railKey.color = color;
             }
+            UpdateReloadStatus();
             UpdateReloadPopup(Time.unscaledTime);
+        }
+
+        private void UpdateReloadStatus()
+        {
+            var magazine = arsenal.Magazine;
+            bool show = magazine.IsReloading && !health.IsDead;
+            if (reloadStatus.enabled != show)
+            {
+                reloadStatus.enabled = show;
+                reloadTrack.gameObject.SetActive(show);
+                ammo.rectTransform.anchoredPosition = new Vector2(17f, show ? 5f : 0f);
+            }
+            if (!show) return;
+
+            reloadRemainingFill.fillAmount = 1f - magazine.ReloadProgress;
+            int tenths = Mathf.CeilToInt(magazine.ReloadRemaining * 10f);
+            if (tenths == displayedReloadTenths) return;
+            displayedReloadTenths = tenths;
+            reloadStatus.text = $"장전 중 {tenths / 10}.{tenths % 10}s";
         }
 
         /// <summary>
@@ -251,11 +274,8 @@ namespace NightmareTeddy.UI
         private void UpdateAmmo()
         {
             var magazine = arsenal.Magazine;
-            bool reloading = magazine.IsReloading;
             ammoIcon.sprite = arsenal.WeaponSprite;
             ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
-            ammo.rectTransform.anchoredPosition = new Vector2(17f, reloading ? 5f : 0f);
-            reloadStatus.enabled = reloading;
             cheatLabel.enabled = CheatMode.Enabled;
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)
@@ -364,10 +384,15 @@ namespace NightmareTeddy.UI
 
             ammo = Label(panel, string.Empty, Light, 12, true);
             ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
-            reloadStatus = Label(panel, "장전 중", Trim, 9, true);
+            ammo.rectTransform.anchoredPosition = new Vector2(17f, 0f);
+            reloadStatus = Label(panel, string.Empty, Light, 8, true);
             reloadStatus.rectTransform.sizeDelta = new Vector2(48f, 10f);
-            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -7f);
+            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -5f);
             reloadStatus.enabled = false;
+            var trackSize = new Vector2(44f, 2f);
+            reloadTrack = Picture(panel, "Reload track", Center, new Vector2(17f, -11f), trackSize, LockedText).rectTransform;
+            reloadRemainingFill = Fill(Picture(reloadTrack, "Reload time remaining", Center, Vector2.zero, trackSize, Light));
+            reloadTrack.gameObject.SetActive(false);
         }
 
         /// <summary>대시 쿨타임 다이얼: 탄창 패널 바로 오른쪽.</summary>

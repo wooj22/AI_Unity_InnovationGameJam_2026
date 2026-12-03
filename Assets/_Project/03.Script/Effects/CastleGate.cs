@@ -23,7 +23,8 @@ namespace NightmareTeddy.Effects
 
         private Mesh[] leaves;
         private Mesh frame, opening;
-        private Color32 tint = Color.white;
+        private readonly Texture2D[] textures = new Texture2D[4];
+        private int textureCount;
         private float alpha = 1f;
         private float openAmount;
 
@@ -35,7 +36,7 @@ namespace NightmareTeddy.Effects
         public Vector2 Along => along;
         public bool IsOpen => openAmount >= 1f;
 
-        /// <summary>문 바닥 가운데(벽 선 위), 벽 방향, 바깥 방향, 크기로 문을 만든다. material은 배경과 같은 스프라이트 셰이더.</summary>
+        /// <summary>문 바닥 가운데(벽 선 위), 벽 방향, 바깥 방향, 크기로 문을 만들고 각 메시의 재질을 지정한다.</summary>
         public void Build(Vector2 bottomCenter, Vector2 wallDirection, Vector2 outwardDirection, float gateHalfWidth,
             float gateHeight, float frameWidth, Material material, int sortingLayerId, int sortingOrder)
         {
@@ -146,8 +147,7 @@ namespace NightmareTeddy.Effects
         private void ApplyMesh(Mesh mesh, Vector3[] vertices, Vector2[] uvs, int[] tris)
         {
             var colors = new Color32[vertices.Length];
-            var c = tint;
-            c.a = (byte)Mathf.RoundToInt(255f * Mathf.Clamp01(alpha));
+            var c = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(255f * Mathf.Clamp01(alpha)));
             for (int i = 0; i < colors.Length; i++) colors[i] = c;
             mesh.Clear();
             mesh.vertices = vertices;
@@ -159,6 +159,7 @@ namespace NightmareTeddy.Effects
 
         private Mesh NewPart(string partName, Texture2D texture, Material material, int sortingLayerId, int sortingOrder)
         {
+            textures[textureCount++] = texture;
             var go = new GameObject(partName);
             go.transform.SetParent(transform, false);
             var mesh = new Mesh { name = partName };
@@ -185,7 +186,7 @@ namespace NightmareTeddy.Effects
                 for (int x = 0; x < w; x++)
                     data[y * w + x] = pixel(x, y, w, h);
             texture.SetPixels32(data);
-            texture.Apply();
+            texture.Apply(false, true);
             return texture;
         }
 
@@ -239,8 +240,11 @@ namespace NightmareTeddy.Effects
 
         private void OnDestroy()
         {
-            foreach (var filter in GetComponentsInChildren<MeshFilter>())
-                if (filter.sharedMesh != null) Destroy(filter.sharedMesh);
+            Destroy(opening);
+            Destroy(frame);
+            if (leaves != null)
+                foreach (var leaf in leaves) Destroy(leaf);
+            for (int i = 0; i < textureCount; i++) Destroy(textures[i]);
         }
     }
 }

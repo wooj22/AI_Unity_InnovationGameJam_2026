@@ -21,6 +21,7 @@ namespace NightmareTeddy.Combat
         public int Capacity => capacity + bonusCapacity;
         public float ReloadDuration => reloadDuration * (reloadScale > 0f ? reloadScale : 1f);
         public int Rounds { get; private set; }
+        public float ReloadRemaining => reloadRemaining;
         public bool IsReloading => reloadRemaining > 0f;
         public bool CanFire => Rounds > 0 && !IsReloading;
         /// <summary>장전 진행도 0~1 (장전 중이 아니면 0). 재장전 애니메이션용.</summary>
