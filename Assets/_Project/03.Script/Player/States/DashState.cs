@@ -16,6 +16,7 @@ namespace NightmareTeddy.Player.States
 
         public void Enter()
         {
+            if (!AttackAim.HasValue || !GameAudio.Play(Sfx.DashShoot)) GameAudio.Play(Sfx.DashRoll);
             if (AttackAim is Vector2 aim)
             {
                 direction = -Direction8.ToScreen(aim).normalized;

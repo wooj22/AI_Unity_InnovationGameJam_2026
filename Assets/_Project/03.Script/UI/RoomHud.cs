@@ -17,7 +17,7 @@ namespace NightmareTeddy.UI
         // 하단 중앙 배치: [무기 슬롯 1~4] | 중앙 | [현재 무기·탄창] [대시 쿨타임]
         private const float CenterGap = 4f;
         private const float MagazineWidth = 88f;
-        private static readonly Vector2 SlotSize = new Vector2(30, 15);
+        private static readonly Vector2 SlotSize = new Vector2(40, 15);
 
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
@@ -60,13 +60,21 @@ namespace NightmareTeddy.UI
         [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
         [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
         [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
-        [Header("지역 이름 배너 (화면 중앙)")]
-        [Tooltip("떠 있는 전체 시간 (초). 첫 웨이브는 배너가 사라진 뒤 나온다.")]
+        [Header("지역 이름 배너 (중앙 → 상단 고정)")]
+        [Tooltip("중앙에 크게 떠 있다가 상단으로 옮겨 가기까지의 전체 시간 (초). 첫 웨이브는 이 시간 뒤에 나온다.")]
         [SerializeField, Min(0.5f)] private float bannerDuration = 2.8f;
         [Tooltip("픽셀 배율 (정수 권장)")]
         [SerializeField, Min(1f)] private float bannerScale = 2f;
         [Tooltip("화면 중앙에서의 위치 (UI 픽셀). 위로 올려 플레이어를 가리지 않게 한다.")]
         [SerializeField] private Vector2 bannerOffset = new Vector2(0f, 28f);
+        [Tooltip("중앙에서 상단으로 옮겨 가는 시간 (초). bannerDuration의 마지막 구간이다.")]
+        [SerializeField, Min(0.05f)] private float bannerDockTime = 0.5f;
+        [Tooltip("상단에 남아 있을 때의 픽셀 배율")]
+        [SerializeField, Min(0.25f)] private float bannerDockScale = 1f;
+        [Tooltip("상단에 남아 있을 때 화면 위 가장자리와의 간격 (UI 픽셀)")]
+        [SerializeField, Min(0f)] private float bannerDockMargin = 4f;
+        [Tooltip("상단에 남아 있을 때의 불투명도")]
+        [SerializeField, Range(0.1f, 1f)] private float bannerDockAlpha = 0.85f;
         [Header("오프닝 독백 (Stage 1)")]
         [Tooltip("독백 동안 카메라 크기 배율. 0.5 = 플레이어에게 2배 확대")]
         [SerializeField, Range(0.2f, 1f)] private float introZoomScale = 0.5f;
@@ -74,6 +82,10 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0.05f)] private float introReturnTime = 0.8f;
         [Tooltip("배너가 뜬 뒤 조작 튜토리얼을 시작하는 시점 (초). 첫 팝업은 여기서 ControlsTutorial.firstDelay 뒤")]
         [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
+        [Tooltip("Stage 1 조작 튜토리얼이 끝나고 '온다...' 대사가 뜨기까지 (실시간 초)")]
+        [SerializeField, Min(0f)] private float waveCueLead = 0.4f;
+        [Tooltip("'온다...' 대사를 Space로 닫은 뒤 첫 웨이브가 나오기까지 (초)")]
+        [SerializeField, Min(0f)] private float waveCueSpawnDelay = 1f;
 
         private RoomController room;
         private PlayerHealth health;
@@ -89,6 +101,8 @@ namespace NightmareTeddy.UI
         private Image healthFill;
         private Image dashFill;
         private Image dashIcon;
+        private Text dashKey;
+        private Text reloadKey;
         private Image railFill;
         private Image railIcon;
         private Text railKey;
@@ -116,7 +130,7 @@ namespace NightmareTeddy.UI
         private float playerTop = 1f;
         private int lastHealth;
         private float damageFlashUntil;
-        private float bannerUntil;
+        private float bannerStart = -1f;
         private float controlsBottom;
         private ControlsTutorial tutorial;
         private CanvasGroup hudGroup;
@@ -124,6 +138,14 @@ namespace NightmareTeddy.UI
 
         public BossHealthBar BossBar { get; private set; }
         internal Font MenuFont => hudFont != null ? hudFont : fallbackFont;
+
+        internal IntroMonologue BeginRescueDialogue()
+        {
+            var dialogue = gameObject.AddComponent<IntroMonologue>();
+            dialogue.Setup(MenuFont, portrait, scaler);
+            enabled = false;
+            return dialogue;
+        }
 
         private void Awake()
         {
@@ -138,15 +160,32 @@ namespace NightmareTeddy.UI
             // → (Stage 1 조작 튜토리얼) → 배너가 사라지고 extraFirstWaveDelay 뒤 첫 웨이브
             if (room.IsBossRoom) return;
             room.EntryHold = bannerDuration;
-            if (room.RoomIndex == 1 && IntroMonologue.Pending)
+            if (room.RoomIndex != 1 || !(IntroMonologue.Pending || IntroMonologue.CuePending)) return;
+            var monologue = gameObject.AddComponent<IntroMonologue>();
+            monologue.Setup(MenuFont, portrait, scaler);
+            if (IntroMonologue.Pending)
             {
-                var monologue = gameObject.AddComponent<IntroMonologue>();
-                monologue.Setup(MenuFont, portrait, scaler);
                 hudGroup.alpha = 0f;
                 var target = room.Player != null ? room.Player : FindAnyObjectByType<PlayerHealth>();
                 introFocus = CameraIntroFocus.Hold(target != null ? target.transform : null, introZoomScale);
                 room.EntryInterlude = () => PlayIntro(monologue);
             }
+            // 조작 튜토리얼이 모두 끝나면 '온다...' 대사 → Space로 닫고 waveCueSpawnDelay 뒤 첫 웨이브.
+            if (IntroMonologue.CuePending) room.PreWaveInterlude = () => PlayWaveCue(monologue);
+        }
+
+        private IEnumerator PlayWaveCue(IntroMonologue monologue)
+        {
+            while (ControlsTutorial.Pending) yield return null;
+            // 마지막 팝업을 닫은 Space와 튜토리얼의 입력 복원(다음 프레임)이 지나간 뒤에 연다.
+            yield return new WaitForSecondsRealtime(waveCueLead);
+            yield return null;
+            var input = room.Player.GetComponent<PlayerInputReader>();
+            bool wasEnabled = input.Enabled;
+            input.SetEnabled(false);
+            yield return monologue.PlayWaveCue(input);
+            input.SetEnabled(wasEnabled);
+            yield return new WaitForSeconds(waveCueSpawnDelay);
         }
 
         private IEnumerator PlayIntro(IntroMonologue monologue)
@@ -183,6 +222,13 @@ namespace NightmareTeddy.UI
                 tutorial = gameObject.AddComponent<ControlsTutorial>();
                 tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
                     dashPlate, magazinePanel);
+            }
+            // 레일 모드를 습득한 뒤 들어온 다음 Stage: [Ctrl] 레일 모드 안내 팝업 하나를 레일 다이얼에 잇는다.
+            else if (ControlsTutorial.RailPending)
+            {
+                tutorial = gameObject.AddComponent<ControlsTutorial>();
+                tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
+                    dashPlate, magazinePanel, railPlate, true);
             }
         }
 
@@ -241,7 +287,7 @@ namespace NightmareTeddy.UI
             float progress = player.Machine.Current == player.States.Dash ? 0f : player.Motor.DashCooldownProgress;
             dashFill.fillAmount = progress;
             dashFill.color = progress >= 1f ? Light : Trim;
-            dashIcon.color = progress >= 1f ? Light : Trim;
+            dashIcon.color = dashKey.color = progress >= 1f ? Light : Trim;
             var rail = player.Rail;
             bool showRail = rail.Available || rail.Engaged;
             railPlate.gameObject.SetActive(showRail);
@@ -263,6 +309,7 @@ namespace NightmareTeddy.UI
             {
                 reloadStatus.enabled = show;
                 reloadTrack.gameObject.SetActive(show);
+                reloadKey.color = show ? Trim : Light;
                 ammo.rectTransform.anchoredPosition = new Vector2(17f, show ? 5f : 0f);
             }
             if (!show) return;
@@ -282,7 +329,11 @@ namespace NightmareTeddy.UI
         {
             var magazine = arsenal.Magazine;
             bool blocked = player.Input.FireHeld && magazine.IsReloading && !health.IsDead;
-            if (blocked && !fireBlocked) reloadPopupStart = time;
+            if (blocked && !fireBlocked)
+            {
+                reloadPopupStart = time;
+                GameAudio.Play(Sfx.DryFire);
+            }
             fireBlocked = blocked;
 
             float t = (time - reloadPopupStart) / reloadPopupDuration;
@@ -318,7 +369,11 @@ namespace NightmareTeddy.UI
 
         private void OnEntered()
         {
-            if (banner != null) bannerUntil = Time.unscaledTime + bannerDuration;
+            if (banner != null)
+            {
+                bannerStart = Time.unscaledTime;
+                GameAudio.Play(Sfx.StageBanner);
+            }
             if (tutorial != null) StartCoroutine(BeginTutorialLater());
         }
 
@@ -348,13 +403,24 @@ namespace NightmareTeddy.UI
         {
             if (banner != null)
             {
-                // 중앙에서 살짝 크게 튀어나왔다가 자리 잡고, 끝에서 조금 커지며 사라진다.
-                float left = bannerUntil - time;
-                float shown = bannerDuration - left;
-                banner.alpha = Mathf.Clamp01(Mathf.Min(shown / 0.3f, left / 0.5f));
+                // 중앙에서 살짝 크게 튀어나왔다가 자리 잡고, 마지막 구간에 화면 중앙 상단으로 작아지며 옮겨 가 남는다.
+                if (bannerStart < 0f)
+                {
+                    banner.alpha = 0f;
+                    return;
+                }
+                float shown = time - bannerStart;
+                float dockTime = Mathf.Min(bannerDockTime, bannerDuration);
+                float dock = Mathf.Clamp01((shown - (bannerDuration - dockTime)) / dockTime);
+                dock = dock * dock * (3f - 2f * dock);
                 float pop = 1f - Mathf.Clamp01(shown / 0.3f);
-                float fade = 1f - Mathf.Clamp01(left / 0.5f);
-                banner.transform.localScale = Vector3.one * (bannerScale * (1f + 0.25f * pop * pop + 0.1f * fade));
+                float centerScale = bannerScale * (1f + 0.25f * pop * pop);
+                float scale = Mathf.Lerp(centerScale, bannerDockScale, dock);
+                var rect = (RectTransform)banner.transform;
+                float top = ((RectTransform)rect.parent).rect.height * 0.5f - bannerDockMargin - rect.sizeDelta.y * 0.5f * bannerDockScale;
+                rect.anchoredPosition = Vector2.Lerp(bannerOffset, new Vector2(0f, top), dock);
+                rect.localScale = Vector3.one * scale;
+                banner.alpha = Mathf.Lerp(Mathf.Clamp01(shown / 0.3f), bannerDockAlpha, dock);
             }
         }
 
@@ -437,10 +503,13 @@ namespace NightmareTeddy.UI
             var panel = Picture(host, "Magazine", BottomCenter, new Vector2(CenterGap + MagazineWidth * 0.5f, controlsBottom + 2f),
                 new Vector2(MagazineWidth, 28f), Dark).rectTransform;
             magazinePanel = panel;
-            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
-                new Vector2(30f, 18f), Trim).rectTransform;
+            // 대시·레일 다이얼처럼 아이콘 위, 키 이름 아래.
+            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 3f),
+                new Vector2(30f, 16f), Trim).rectTransform;
             ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
             ammoIcon.preserveAspect = true;
+            var reloadKeyRect = Place(panel, "Reload key", Center, new Vector2(-25f, -9.5f), new Vector2(30f, 8f));
+            reloadKey = Label(reloadKeyRect, "재장전 [R]", Light, 6, false);
 
             ammo = Label(panel, string.Empty, Light, 12, true);
             ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
@@ -483,15 +552,18 @@ namespace NightmareTeddy.UI
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
             dashPlate = BuildCooldownDial(host, "Dash cooldown", new Vector2(x, bottom), size, out dashFill);
-            dashIcon = Picture(dashPlate, "Dash icon", Center, Vector2.zero, dashIconSprite.rect.size, Light, dashIconSprite);
+            // 키 이름은 링 안쪽(반지름 12)에 들어가도록 작게: [Space] 5pt ≈ 19px.
+            dashIcon = Picture(dashPlate, "Dash icon", Center, new Vector2(0f, 4f), dashIconSprite.rect.size, Light, dashIconSprite);
+            var dashKeyRect = Place(dashPlate, "Dash key", Center, new Vector2(0f, -5f), new Vector2(20f, 6f));
+            dashKey = Label(dashKeyRect, "[Space]", Light, 5, false);
 
             railPlate = BuildCooldownDial(host, "Rail mode cooldown",
                 new Vector2(x + DashDialSize + CenterGap, bottom), size, out railFill);
             railIconSprite = CreateDashSprite(RailIconRows[0].Length, RailIconRows.Length,
                 (px, py) => RailIconRows[RailIconRows.Length - 1 - py][px] == '#');
-            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 3f), railIconSprite.rect.size, RailAccent, railIconSprite);
-            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -6f), new Vector2(20f, 8f));
-            railKey = Label(key, "Ctrl", RailAccent, 7, false);
+            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 4f), railIconSprite.rect.size, RailAccent, railIconSprite);
+            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -5f), new Vector2(20f, 6f));
+            railKey = Label(key, "[Ctrl]", RailAccent, 5, false);
             railPlate.gameObject.SetActive(false);
         }
 

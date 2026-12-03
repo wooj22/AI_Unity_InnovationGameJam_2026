@@ -12,8 +12,8 @@ namespace NightmareTeddy.Player.States
 
         public void Enter()
         {
-            ctx.Facing.UpdateFrom(ctx.Input.Move);
-            Aim = ctx.SampleAttackAim();
+            ctx.Facing.UpdateFrom(ctx.MoveInput);
+            Aim = ctx.RecoilAim ?? ctx.SampleAttackAim();
             ctx.Gun.TryFire(Aim);
         }
 
@@ -21,8 +21,8 @@ namespace NightmareTeddy.Player.States
         {
             if (ctx.WantsToFire)
             {
-                ctx.Facing.UpdateFrom(ctx.Input.Move);
-                Aim = ctx.SampleAttackAim();
+                ctx.Facing.UpdateFrom(ctx.MoveInput);
+                Aim = ctx.RecoilAim ?? ctx.SampleAttackAim();
                 if (!ctx.TryStartDash(Aim)) ctx.Gun.TryFire(Aim);
                 return;
             }
@@ -31,7 +31,7 @@ namespace NightmareTeddy.Player.States
         }
 
         public void FixedTick(float dt) =>
-            ctx.Motor.MoveScaled(Direction8.SnapInput(ctx.Input.Move), ctx.Gun.MoveMultiplier);
+            ctx.Motor.MoveScaled(Direction8.SnapInput(ctx.MoveInput), ctx.Gun.MoveMultiplier);
 
         public void Exit() { }
     }

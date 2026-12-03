@@ -15,25 +15,47 @@ namespace NightmareTeddy.Player
         private InputAction move, sprint, dash, fire, reload, aimPosition, weaponScroll, cheat, rail;
         private readonly InputAction[] weaponSlots = new InputAction[4];
         private InputControl<Vector2> lastAimControl;
+        private bool rescuePressed;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
         public bool Enabled { get; private set; } = true;
+        public bool MovementOnly { get; private set; }
+        internal Vector2? StageEntryMove { get; set; }
+        private bool WeaponHandlingEnabled => Enabled && !MovementOnly;
+        private bool CombatEnabled => WeaponHandlingEnabled && !StageEntryMove.HasValue;
 
-        public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
-        public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
-        public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
+        public Vector2 Move => !Enabled ? Vector2.zero : StageEntryMove ?? (Scripted ? ScriptMove : move.ReadValue<Vector2>());
+        public bool SprintHeld => CombatEnabled && (Scripted ? ScriptSprint : sprint.IsPressed());
+        public bool DashPressed => CombatEnabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
         /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
         public bool SkipPressed => !Scripted && dash.WasPressedThisFrame();
-        public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
-        public bool ReloadPressed => Enabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
-        public bool RailPressed => Enabled && (Scripted ? scriptRailPressed : rail.WasPressedThisFrame());
+        /// <summary>
+        /// 튜토리얼 팝업이 안내하는 키를 이번 프레임에 눌렀는가. 입력이 막혀 있어도 읽는다.
+        /// 0 이동(WASD)·달리기(Shift), 1 대시(Space), 2 사격(좌클릭), 3 재장전(R), 그 밖은 레일 모드(Ctrl)·이동.
+        /// </summary>
+        public bool TutorialKeyPressed(int step)
+        {
+            if (Scripted) return false;
+            switch (step)
+            {
+                case 0: return move.WasPerformedThisFrame() || sprint.WasPressedThisFrame();
+                case 1: return dash.WasPressedThisFrame();
+                case 2: return fire.WasPressedThisFrame();
+                case 3: return reload.WasPressedThisFrame();
+                default: return rail.WasPressedThisFrame() || move.WasPerformedThisFrame();
+            }
+        }
+
+        public bool FireHeld => CombatEnabled && (Scripted ? ScriptFire : fire.IsPressed());
+        public bool ReloadPressed => WeaponHandlingEnabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
+        public bool RailPressed => CombatEnabled && (Scripted ? scriptRailPressed : rail.WasPressedThisFrame());
 
         /// <summary>이번 프레임에 누른 무기 슬롯 키(1~4)의 인덱스(0~3). 없으면 -1.</summary>
         public int WeaponSlotPressed
         {
             get
             {
-                if (!Enabled) return -1;
+                if (!WeaponHandlingEnabled) return -1;
                 if (Scripted) return scriptWeaponSlot;
                 for (int i = 0; i < weaponSlots.Length; i++)
                     if (weaponSlots[i].WasPressedThisFrame()) return i;
@@ -46,20 +68,20 @@ namespace NightmareTeddy.Player
         {
             get
             {
-                if (!Enabled || Scripted) return 0;
+                if (!WeaponHandlingEnabled || Scripted) return 0;
                 float value = weaponScroll.ReadValue<float>();
                 return value > 0.01f ? -1 : value < -0.01f ? 1 : 0;
             }
         }
 
         /// <summary>P: 치트 모드 켜기/끄기 (테스트용).</summary>
-        public bool CheatPressed => Enabled && !Scripted && cheat.WasPressedThisFrame();
+        public bool CheatPressed => CombatEnabled && !Scripted && cheat.WasPressedThisFrame();
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
         {
             screenPosition = Vector2.zero;
-            if (!Enabled) return false;
+            if (!CombatEnabled) return false;
             if (Scripted)
             {
                 if (!ScriptAimPosition.HasValue) return false;
@@ -81,7 +103,21 @@ namespace NightmareTeddy.Player
         {
             Enabled = enabled;
             if (enabled) return;
+            rescuePressed = false;
             EndFrame();
+        }
+
+        internal void BeginRescueMovement()
+        {
+            MovementOnly = true;
+            SetEnabled(true);
+        }
+
+        internal bool ConsumeRescuePress()
+        {
+            bool pressed = rescuePressed;
+            rescuePressed = false;
+            return pressed;
         }
 
         // ---- 스크립트 입력 (테스트용) ----
@@ -130,10 +166,16 @@ namespace NightmareTeddy.Player
             rail = map.FindAction("RailMode", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
+            dash.performed += OnRescuePress;
         }
 
         private void OnAimPosition(InputAction.CallbackContext context) =>
             lastAimControl = context.control as InputControl<Vector2>;
+
+        private void OnRescuePress(InputAction.CallbackContext context)
+        {
+            if (Enabled && MovementOnly && !Scripted) rescuePressed = true;
+        }
 
         private void OnEnable() => map.Enable();
 
@@ -142,6 +184,7 @@ namespace NightmareTeddy.Player
         private void OnDestroy()
         {
             aimPosition.performed -= OnAimPosition;
+            dash.performed -= OnRescuePress;
             Destroy(actions);
         }
     }

@@ -29,6 +29,8 @@ namespace NightmareTeddy.Combat
         [Tooltip("앞발이 새 탄창을 들고 출발하는 거리 (탄창 구멍 아래쪽)")]
         [SerializeField, Min(0f)] private float pawReach = 0.38f;
         [SerializeField] private WeaponSpec[] slots = WeaponSpec.DefaultLoadout();
+        [Tooltip("샷건 발사 후 펌프 효과음까지의 지연(초)")]
+        [SerializeField, Min(0f)] private float shotgunPumpDelay = 0.32f;
         [Header("증강 카드 (스테이지 클리어 보상)")]
         [Tooltip("탄창 늘리기 1회당 모든 무기 기본 탄창에 더하는 비율 (최소 +1발)")]
         [SerializeField, Range(0.05f, 2f)] private float magazineBonusPerPick = 0.3f;
@@ -106,8 +108,10 @@ namespace NightmareTeddy.Combat
         private void OnDisable()
         {
             CheatMode.Changed -= OnCheatChanged;
-            bullets?.Clear();
+            ClearProjectiles();
         }
+
+        internal void ClearProjectiles() => bullets?.Clear();
 
         /// <summary>치트를 끄면 소지하지 않은 무기를 들고 있던 경우 AR로 돌아간다.</summary>
         private void OnCheatChanged()
@@ -141,6 +145,7 @@ namespace NightmareTeddy.Combat
             if (index < 0 || index >= slots.Length || index == CurrentIndex || !CanUse(index)) return;
             Magazine.CancelReload();
             CurrentIndex = index;
+            GameAudio.Play(Sfx.WeaponSwitch);
             WeaponChanged?.Invoke();
         }
 
@@ -254,6 +259,13 @@ namespace NightmareTeddy.Combat
             recoilDirection = direction;
             Fired?.Invoke(spec, direction);
             if (spec.Magazine.Rounds == 0) TryStartReload();
+            else if (spec.Kind == WeaponKind.Shotgun) StartCoroutine(PumpAfterShot(spec));
+        }
+
+        private System.Collections.IEnumerator PumpAfterShot(WeaponSpec spec)
+        {
+            yield return new WaitForSeconds(shotgunPumpDelay);
+            if (Current == spec && !spec.Magazine.IsReloading && spec.Magazine.Rounds > 0) GameAudio.Play(Sfx.ShotgunPump);
         }
 
         public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor)
@@ -264,7 +276,7 @@ namespace NightmareTeddy.Combat
             Vector2 point = AimOrigin - recoilDirection * kick;
             bool reloading = Magazine.IsReloading;
             if (!reloading) magazineEjected = magazineSeated = false;
-            if (!reloading && recoil > 0f && Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka)
+            if (recoil > 0f && Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka)
             {
                 float lift = Current.Kind == WeaponKind.Bazooka ? 12f : 8f;
                 direction = Quaternion.Euler(0f, 0f, (flip ? -1f : 1f) * lift * recoil) * direction;
@@ -296,6 +308,7 @@ namespace NightmareTeddy.Combat
                 if (p >= 0.65f && !magazineSeated)
                 {
                     magazineSeated = true;
+                    GameAudio.Play(Sfx.ReloadInsert);
                     if (visible) effects.MagazineSeated(well);
                 }
                 // 앞발: 40~62% 아래에서 탄창 구멍으로, 62~74% 쳐 넣기, 74~86% 다시 내려감.

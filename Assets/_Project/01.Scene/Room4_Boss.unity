@@ -180,6 +180,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1115135927}
     - target: {fileID: 8549768653879105063, guid: e7f117e1f4070e14d9542478670a7521, type: 3}
+      propertyPath: rescue
+      value:
+      objectReference: {fileID: 7400000006}
+    - target: {fileID: 8549768653879105063, guid: e7f117e1f4070e14d9542478670a7521, type: 3}
       propertyPath: summonPoints.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -253,8 +257,8 @@ MonoBehaviour:
   enemiesPerSpawn: 1
   formationSpacing: 0.9
   safeSpawnDistance: 3
-  clearSlowScale: 0.3
-  clearSlowTime: 0.4
+  clearSlowScale: 0.09
+  clearSlowTime: 0.85
   deathSlowScale: 0.5
   deathSlowTime: 1
 --- !u!4 &1115135928
@@ -982,6 +986,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7400000004}
   - component: {fileID: 7400000005}
+  - component: {fileID: 7400000006}
   m_Layer: 0
   m_Name: Child in Cage
   m_TagString: Untagged
@@ -1064,6 +1069,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &7400000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7400000003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40d2415fea25464aa808c7ae174ff580, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  rescueArt: {fileID: 2800000, guid: b056edce891747419371e80975122b10, type: 3}
+  cageSound: {fileID: 8300000, guid: 3c9003b20b94e1f4d98fc5d85b79ec64, type: 3}
+  endingMusic: {fileID: 8300000, guid: 5887f5636a77d5040931ff83b6d956d4, type: 3}
+  interactRadius: 1.45
+  doorwayOffset: {x: 1.6, y: -0.65}
+  cameraBlendTime: 0.65
+  wakeHold: 1.55
+  monologueHold: 2
 --- !u!81 &825448330937148269
 AudioListener:
   m_ObjectHideFlags: 0

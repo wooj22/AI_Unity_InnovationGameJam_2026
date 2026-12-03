@@ -1,4 +1,5 @@
 using System.Collections;
+using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,10 +21,21 @@ namespace NightmareTeddy.UI
         private static bool done;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay() => done = false;
+        private static void ResetOnPlay()
+        {
+            done = false;
+            cueDone = false;
+        }
+
+        private static bool cueDone;
 
         /// <summary>아직 독백을 보여 주지 않았는지.</summary>
         public static bool Pending => !done;
+
+        /// <summary>아직 첫 웨이브 직전 대사('온다...')를 보여 주지 않았는지.</summary>
+        public static bool CuePending => !cueDone;
+
+        internal static void SkipOpening() => done = cueDone = true;
 
         [SerializeField] private string speaker = "테디";
         [SerializeField, TextArea] private string[] lines =
@@ -34,6 +46,8 @@ namespace NightmareTeddy.UI
             "오늘 밤만큼은, 내가 주인님을 지킬 차례야.",
             "기다려. 악몽 끝까지 가서라도 꼭 데리고 나올게.",
         };
+        [Tooltip("Stage 1 조작 튜토리얼이 끝난 뒤, 첫 웨이브 직전에 나오는 대사")]
+        [SerializeField, TextArea] private string[] waveCueLines = { "온다..." };
         [Tooltip("글자 하나가 찍히는 간격 (초)")]
         [SerializeField, Min(0.005f)] private float charInterval = 0.045f;
         [Tooltip("쉼표·마침표·말줄임표 뒤에 더 쉬는 시간 (초)")]
@@ -54,7 +68,9 @@ namespace NightmareTeddy.UI
         private Image dim;
         private RectTransform box;
         private Text body;
+        private Text nameLabel;
         private RectTransform nextMark;
+        private RectTransform rescuePrompt;
 
         /// <summary>
         /// 대화창은 HUD 캔버스와 따로 둔 자기 캔버스에 그린다 (HUD를 숨겨도 대화창은 보이게).
@@ -94,6 +110,52 @@ namespace NightmareTeddy.UI
         public IEnumerator Play(PlayerInputReader input)
         {
             if (layer == null || done) yield break;
+            yield return PlayLines(input, lines);
+            done = true;
+        }
+
+        /// <summary>첫 웨이브 직전 대사('온다...')를 재생한다. 입력은 호출한 쪽이 막아 둔 상태여야 한다.</summary>
+        public IEnumerator PlayWaveCue(PlayerInputReader input)
+        {
+            if (layer == null || cueDone) yield break;
+            yield return PlayLines(input, waveCueLines);
+            cueDone = true;
+        }
+
+        internal IEnumerator PlayTimed(string line, float hold, string speakerName = null)
+        {
+            nameLabel.text = speakerName ?? speaker;
+            body.text = string.Empty;
+            nextMark.gameObject.SetActive(false);
+            layer.gameObject.SetActive(true);
+            yield return Fade(0f, 1f);
+            yield return TypeLine(line, null);
+            yield return new WaitForSecondsRealtime(hold);
+            yield return Fade(1f, 0f);
+            layer.gameObject.SetActive(false);
+        }
+
+        internal void ShowRescuePrompt(Camera camera, Vector3 worldPosition, bool visible)
+        {
+            if (visible && rescuePrompt == null)
+            {
+                rescuePrompt = Place(ownCanvas.transform, "Rescue interaction", Vector2.one * 0.5f,
+                    Vector2.zero, new Vector2(108f, 23f));
+                Block(rescuePrompt, "Border", rescuePrompt.sizeDelta, Trim);
+                Block(rescuePrompt, "Panel", rescuePrompt.sizeDelta - Vector2.one * 2f, Dark);
+                Label(rescuePrompt, "[Space] 새장 열기", Light, 11).alignment = TextAnchor.MiddleCenter;
+            }
+            if (rescuePrompt == null) return;
+            rescuePrompt.gameObject.SetActive(visible && camera != null);
+            if (!rescuePrompt.gameObject.activeSelf) return;
+            var canvasRect = (RectTransform)ownCanvas.transform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect,
+                camera.WorldToScreenPoint(worldPosition), null, out Vector2 point);
+            rescuePrompt.anchoredPosition = point;
+        }
+
+        private IEnumerator PlayLines(PlayerInputReader input, string[] lines)
+        {
             layer.gameObject.SetActive(true);
             yield return Fade(0f, 1f);
 
@@ -103,23 +165,7 @@ namespace NightmareTeddy.UI
                 nextMark.gameObject.SetActive(false);
                 yield return null; // 이전 줄을 넘긴 Space가 이번 줄을 건너뛰지 않게
 
-                // 타이핑: Space를 누르면 남은 글자를 바로 다 보여 준다.
-                float wait = 0f;
-                for (int i = 1; i <= line.Length; i++)
-                {
-                    body.text = line.Substring(0, i);
-                    char c = line[i - 1];
-                    wait += charInterval + (c == ',' || c == '.' || c == '…' || c == '?' || c == '!' ? punctuationPause : 0f);
-                    bool skipped = false;
-                    while (wait > 0f)
-                    {
-                        yield return null;
-                        if (Paused) continue;
-                        if (input.SkipPressed) { skipped = true; break; }
-                        wait -= Time.unscaledDeltaTime;
-                    }
-                    if (skipped) { body.text = line; yield return null; break; }
-                }
+                yield return TypeLine(line, input);
 
                 // 다 나온 줄: 깜빡이는 표시를 띄우고 Space를 기다린다.
                 nextMark.gameObject.SetActive(true);
@@ -130,13 +176,38 @@ namespace NightmareTeddy.UI
                     nextMark.anchoredPosition = new Vector2(-8f, 5f + (blink < 0.4f ? 0f : -1f));
                     yield return null;
                 }
+                GameAudio.Play(Sfx.DialogueNext);
             }
 
-            done = true;
             nextMark.gameObject.SetActive(false);
             yield return Fade(1f, 0f);
             layer.gameObject.SetActive(false);
             yield return null; // 마지막 Space가 입력이 풀린 프레임에 대시로 나가지 않게
+        }
+
+        private IEnumerator TypeLine(string line, PlayerInputReader input)
+        {
+            float wait = 0f;
+            for (int i = 1; i <= line.Length; i++)
+            {
+                body.text = line.Substring(0, i);
+                char c = line[i - 1];
+                // 글자마다 타이핑음 (공백·문장 부호는 소리 없이 쉰다).
+                if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c) && c != '…') GameAudio.Play(Sfx.DialogueBlip);
+                wait += charInterval + (c == ',' || c == '.' || c == '…' || c == '?' || c == '!' ? punctuationPause : 0f);
+                while (wait > 0f)
+                {
+                    yield return null;
+                    if (Paused) continue;
+                    if (input != null && input.SkipPressed)
+                    {
+                        body.text = line;
+                        yield return null;
+                        yield break;
+                    }
+                    wait -= Time.unscaledDeltaTime;
+                }
+            }
         }
 
         /// <summary>일시 정지(Esc) 중에는 독백을 넘기지 않는다.</summary>
@@ -201,8 +272,8 @@ namespace NightmareTeddy.UI
             }
 
             var nameRect = Place(box, "Speaker", new Vector2(0f, 1f), new Vector2(56f, -5f), new Vector2(60f, 11f));
-            var name = Label(nameRect, speaker, Trim, 10);
-            name.alignment = TextAnchor.UpperLeft;
+            nameLabel = Label(nameRect, speaker, Trim, 10);
+            nameLabel.alignment = TextAnchor.UpperLeft;
 
             var bodyRect = Place(box, "Body", new Vector2(0f, 1f), new Vector2(56f, -18f), new Vector2(size.x - 70f, 34f));
             body = Label(bodyRect, string.Empty, Light, 11);

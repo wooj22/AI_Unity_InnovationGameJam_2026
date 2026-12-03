@@ -138,7 +138,7 @@ namespace NightmareTeddy.UI
             if (aim != null) aim.enabled = false; // 조준점 대신 마우스 커서
             Build(Augments.Roll(arsenal));
             SetInput(true);
-            Play(appearClip, 0.8f);
+            if (!GameAudio.Play(Sfx.CardAppear)) Play(appearClip, 0.8f);
 
             float introEnd = firstCardDelay + cardStagger * (cards.Length - 1) + cardRiseTime + cardFlipTime;
             int chosen = -1;
@@ -160,7 +160,7 @@ namespace NightmareTeddy.UI
             SetInput(false);
             var picked = cards[chosen];
             Augments.Apply(arsenal, room.Player, picked.Data);
-            Play(pickClip, 1f);
+            if (!GameAudio.Play(Sfx.CardPick)) Play(pickClip, 1f);
             title.text = $"{picked.Title} 획득!";
             title.color = picked.Accent;
             subtitle.text = string.Empty;
@@ -221,7 +221,7 @@ namespace NightmareTeddy.UI
             if (front && !card.Flipped)
             {
                 card.Flipped = true;
-                Play(flipClip, 0.9f);
+                if (!GameAudio.Play(Sfx.CardFlip)) Play(flipClip, 0.9f);
             }
             card.Front.SetActive(front);
             card.Back.SetActive(!front);
@@ -291,7 +291,7 @@ namespace NightmareTeddy.UI
         {
             if (index == highlight) return;
             highlight = index;
-            if (index >= 0) Play(hoverClip, 0.6f);
+            if (index >= 0 && !GameAudio.Play(Sfx.CardHover)) Play(hoverClip, 0.6f);
         }
 
         private void BurstSparkles(Card card)

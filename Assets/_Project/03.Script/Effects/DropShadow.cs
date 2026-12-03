@@ -28,6 +28,8 @@ namespace NightmareTeddy.Effects
         private SpriteRenderer shadow;
         private float hiddenFor;
         public bool Hidden { get; set; }
+        internal float EntranceStrength { get; set; } = 1f;
+        internal float SpawnWarning { get; set; }
 
         public static DropShadow Ensure(GameObject owner, SpriteRenderer source)
         {
@@ -50,13 +52,19 @@ namespace NightmareTeddy.Effects
 
         private void LateUpdate()
         {
-            var width = body != null && body.enabled ? body.bounds.size.x * widthScale : fallbackWidth;
+            float bodyWidth = body != null && body.enabled ? body.bounds.size.x : 0f;
+            // 몸체 시뮬레이션이 꺼진 등장 중에도 착지점의 그림자는 본래 콜라이더 폭에 맞춘다.
+            if (bodyWidth <= 0f && body is CircleCollider2D circle && circle.enabled)
+                bodyWidth = circle.radius * 2f * Mathf.Abs(transform.lossyScale.x);
+            float width = (bodyWidth > 0f ? bodyWidth * widthScale : fallbackWidth) *
+                Mathf.Lerp(Mathf.Lerp(0.45f, 1f, EntranceStrength), 1.65f, SpawnWarning);
             shadow.transform.localPosition = offset;
             shadow.transform.localScale = new Vector3(width, width * heightRatio, 1f);
+            shadow.color = new Color(0f, 0f, 0f, Mathf.Lerp(alpha * EntranceStrength, 0.9f, SpawnWarning));
 
             var sourceVisible = source == null || (source.enabled && source.gameObject.activeInHierarchy);
             hiddenFor = sourceVisible ? 0f : hiddenFor + Time.deltaTime;
-            shadow.enabled = !Hidden && hiddenFor <= hideAfterHidden;
+            shadow.enabled = !Hidden && (EntranceStrength > 0f || SpawnWarning > 0f) && hiddenFor <= hideAfterHidden;
         }
 
         /// <summary>가장자리가 부드럽게 빠지는 지름 1유닛 원. 픽셀 아트에 맞춰 Point 필터.</summary>

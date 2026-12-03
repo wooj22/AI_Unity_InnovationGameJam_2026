@@ -67,6 +67,7 @@ namespace NightmareTeddy.Core
         private PlayerInputReader input;
         private CombatEffects effects;
         private Material gateMaterial;
+        private int firstStage;
 
         private void Awake()
         {
@@ -83,13 +84,14 @@ namespace NightmareTeddy.Core
                 if (i < stages.Length - 1) BuildGate(parts[i]);
             }
 
-            int start = Mathf.Clamp(startStage, 1, parts.Length) - 1;
+            firstStage = GameSession.ConsumeDeathRestart() ? 0 : Mathf.Clamp(startStage, 1, parts.Length) - 1;
             for (int i = 0; i < parts.Length; i++)
             {
                 parts[i].Room.gameObject.SetActive(false);
-                parts[i].Root.SetActive(i == start);
+                parts[i].Root.SetActive(i == firstStage);
                 int index = i;
                 if (i < parts.Length - 1) parts[i].Room.StageExit = () => StartCoroutine(Advance(index));
+                ConfigureDeathExit(i);
             }
         }
 
@@ -101,11 +103,41 @@ namespace NightmareTeddy.Core
         /// <summary>플레이어 입력 등 다른 오브젝트의 Awake·OnEnable이 끝난 뒤 첫 Stage를 시작한다.</summary>
         private void Start()
         {
-            int start = Mathf.Clamp(startStage, 1, parts.Length) - 1;
+            int start = firstStage;
             if (start > 0) PlaceAtEntry(start);
             cameraBounds.SetBounds(parts[start].Bounds, 0f);
             parts[start].Room.gameObject.SetActive(true);
             gameObject.AddComponent<PauseScreen>().Setup(player, parts[start].Room.GetComponent<RoomHud>().MenuFont);
+        }
+
+        private void ConfigureDeathExit(int index)
+        {
+            var part = parts[index];
+            Vector2 hint;
+            if (part.ExitHint != null) hint = part.ExitHint.position;
+            else if (index > 0 && parts[index - 1].ExitHint != null) hint = parts[index - 1].ExitHint.position;
+            else return;
+
+            if (part.Background == null) return;
+            int segment = part.ExitSegment;
+            Vector2 gate = part.Gate != null ? part.GateCenter : NearestOnWalls(part, hint, out segment);
+            Vector2 outward = OutwardNormal(part, segment);
+            Vector2[] world = WorldWalls(part);
+            float halfWidth = GateHalfWidth(world, segment);
+            float halfOpen = part.Gate != null ? part.Gate.OpeningHalfWidth : Mathf.Max(0.3f, halfWidth - gateFrame);
+            part.Room.DeathExit = new PlayerDeathSequence.Exit(gate, outward, halfOpen,
+                () => OpenDeathGate(part, gate, segment));
+        }
+
+        private IEnumerator OpenDeathGate(StagePart part, Vector2 center, int segment)
+        {
+            if (part.Gate == null) BuildGateAt(part, center, segment);
+            if (!part.Gate.IsOpen)
+            {
+                yield return part.Gate.Open(gateOpenTime);
+                effects?.GateGlow(center);
+            }
+            OpenGap(part, segment, center, part.Gate.OpeningHalfWidth);
         }
 
         private static StagePart Collect(GameObject root)
@@ -140,11 +172,20 @@ namespace NightmareTeddy.Core
         private void BuildGate(StagePart part)
         {
             if (part.ExitHint == null || part.Background == null) return;
-            part.GateCenter = NearestOnWalls(part, part.ExitHint.position, out part.ExitSegment);
+            Vector2 center = NearestOnWalls(part, part.ExitHint.position, out int segment);
+            BuildGateAt(part, center, segment);
+        }
 
+        private float GateHalfWidth(Vector2[] world, int segment) =>
+            Vector2.Distance(world[segment], world[segment + 1]) * gateWallFraction * 0.5f;
+
+        private void BuildGateAt(StagePart part, Vector2 center, int segment)
+        {
+            part.GateCenter = center;
+            part.ExitSegment = segment;
             Vector2[] world = WorldWalls(part);
-            Vector2 a = world[part.ExitSegment], b = world[part.ExitSegment + 1];
-            float halfWidth = Vector2.Distance(a, b) * gateWallFraction * 0.5f;
+            Vector2 a = world[segment], b = world[segment + 1];
+            float halfWidth = GateHalfWidth(world, segment);
 
             var gateObject = new GameObject("Castle Gate");
             gateObject.transform.SetParent(part.Root.transform, false);
@@ -217,8 +258,7 @@ namespace NightmareTeddy.Core
                 yield return null;
             }
 
-            input.Scripted = true;
-            input.ScriptMove = InwardInput;
+            input.StageEntryMove = InwardInput;
 
             to.Root.SetActive(true);
             NearestOnWalls(to, gap, out int entrySegment);
@@ -242,12 +282,10 @@ namespace NightmareTeddy.Core
                 yield return null;
             }
 
-            input.ScriptMove = Vector2.zero;
-            input.Scripted = false;
-            input.SetEnabled(false);
+            input.StageEntryMove = null;
             to.Walls.points = to.WallPoints;
             Destroy(from.Root);
-            to.Room.gameObject.SetActive(true); // HUD·이름 배너·웨이브 시작
+            to.Room.EnterWithCurrentPlayer(); // HUD·이름 배너·웨이브 시작
         }
 
         /// <summary>플레이어가 벽 선 너머(벽 뒤)로 나가면 벽을 캐릭터 위로 올려 반투명하게 한다.</summary>

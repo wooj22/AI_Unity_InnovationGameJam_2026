@@ -10,9 +10,14 @@ namespace NightmareTeddy.UI
     /// Stage 1 조작 안내. 게임 시간을 잠깐 멈추고 팝업을 하나씩 짧게 보여 준 뒤 다시 이어 간다 (조작을 요구하지 않는다).
     /// 순서: ① WASD 이동 + Shift 달리기 ② Space 구르기/대시 ③ 좌클릭 사격 ④ R 재장전.
     /// 팝업마다 관련 HUD 요소(대시 다이얼, 탄창 패널)까지 선을 잇는다. HUD 요소가 없는 이동은 플레이어에게 잇는다.
-    /// 진행 단계는 씬을 넘어가도(사망 후 재시작 포함) 남고, 끝까지 보면 그 실행 동안 다시 나오지 않는다.
+    /// 진행 단계는 씬을 넘어가도 남으며, 사망 후 재시작할 때는 남은 기본 조작 단계를 건너뛴다.
+    /// 레일 모드를 습득하면 다음 Stage에 들어간 뒤 [Ctrl] 레일 모드 안내 팝업 하나를 같은 방식으로 띄운다 (그 실행 동안 한 번).
+    /// 팝업 상자는 HUD 위 층에 그리고, 위쪽 HUD(초상화·체력바·지역 이름)와 아래쪽 HUD(탄창·다이얼) 사이에만 놓는다.
+    /// 팝업은 Space(건너뛰기, 입력은 다음 프레임에 돌려줌) 또는 그 팝업이 안내하는 키(이동·대시·사격·재장전·레일)로 닫는다.
+    /// 안내 키로 닫으면 같은 프레임에 입력을 돌려줘 그 동작이 바로 실행된다 (그래서 PlayerController보다 먼저 돈다).
     /// RoomHud가 붙이고 Setup·Begin을 부른다. 모든 연출은 실시간(unscaled)으로 돈다.
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     public sealed class ControlsTutorial : MonoBehaviour
     {
         private static readonly Color Dark = new Color32(25, 18, 25, 235);
@@ -23,10 +28,21 @@ namespace NightmareTeddy.UI
         private static int nextStep;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay() => nextStep = 0;
+        private static void ResetOnPlay()
+        {
+            nextStep = 0;
+            railShown = false;
+        }
+
+        private static bool railShown;
 
         /// <summary>아직 보여 주지 않은 단계가 있는지.</summary>
         public static bool Pending => nextStep < StepCount;
+
+        internal static void SkipBasicSteps() => nextStep = StepCount;
+
+        /// <summary>레일 모드를 습득했고 아직 레일 모드 안내를 보여 주지 않았는지.</summary>
+        public static bool RailPending => GameSession.RailModeUnlocked && !railShown;
 
         [Tooltip("팝업 하나가 떠 있는 전체 시간 (이 동안 게임 시간이 멈춘다)")]
         [SerializeField, Min(0.5f)] private float showDuration = 2f;
@@ -40,6 +56,11 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0.01f)] private float popDuration = 0.28f;
         [Tooltip("사라지는 시간 (showDuration 안에 포함)")]
         [SerializeField, Min(0.01f)] private float fadeDuration = 0.25f;
+        [Header("HUD 피하기")]
+        [Tooltip("화면 위쪽에서 팝업이 들어가지 않는 높이 (UI 픽셀). 초상화·체력바·상단 지역 이름 배너 아래로 내린다.")]
+        [SerializeField, Min(0f)] private float topHudReserve = 42f;
+        [Tooltip("하단 HUD(탄창 패널·다이얼) 위쪽과 팝업 사이 최소 간격 (UI 픽셀)")]
+        [SerializeField, Min(0f)] private float bottomHudClearance = 6f;
 
         private enum Phase { Waiting, Show, Done }
 
@@ -53,6 +74,11 @@ namespace NightmareTeddy.UI
         private float playerHeadHeight = 1.2f;
 
         private CanvasGroup group;
+        private RectTransform popupLayer;
+        private CanvasGroup popupGroup;
+        private bool railOnly;
+        private RectTransform railTarget;
+        private bool MyPending => railOnly ? RailPending : Pending;
         private RectTransform popup;
         private RectTransform lineOut;
         private RectTransform lineMain;
@@ -70,8 +96,10 @@ namespace NightmareTeddy.UI
         private bool shownHere;
 
         public void Setup(Font hudFont, RectTransform canvasRoot, CanvasScaler canvasScaler, PlayerController owner,
-            RectTransform dash, RectTransform ammo)
+            RectTransform dash, RectTransform ammo, RectTransform rail = null, bool railOnlyStep = false)
         {
+            railTarget = rail;
+            railOnly = railOnlyStep;
             font = hudFont;
             scaler = canvasScaler;
             player = owner;
@@ -91,19 +119,34 @@ namespace NightmareTeddy.UI
             group = layer.gameObject.AddComponent<CanvasGroup>();
             group.blocksRaycasts = false;
             group.interactable = false;
+            // 팝업 상자는 HUD 위에 그린다 (선만 HUD 아래로 지나간다).
+            popupLayer = Place(canvasRoot, "Controls tutorial popup", Vector2.zero, Vector2.zero, Vector2.zero);
+            popupLayer.anchorMin = Vector2.zero;
+            popupLayer.anchorMax = Vector2.one;
+            popupLayer.sizeDelta = Vector2.zero;
+            popupLayer.SetAsLastSibling();
+            popupGroup = popupLayer.gameObject.AddComponent<CanvasGroup>();
+            popupGroup.blocksRaycasts = false;
+            popupGroup.interactable = false;
 
             lineOut = Line("Line out");
             lineMain = Line("Line");
             pulse = Block(layer, "Target pulse", new Vector2(3, 3), Light);
             pulseImage = pulse.GetComponent<Image>();
             dot = Block(layer, "Target dot", new Vector2(3, 3), Light);
-            layer.gameObject.SetActive(false);
+            SetVisible(false);
+        }
+
+        private void SetVisible(bool visible)
+        {
+            layer.gameObject.SetActive(visible);
+            popupLayer.gameObject.SetActive(visible);
         }
 
         /// <summary>입력이 풀려 있으면 firstDelay 뒤 첫 팝업을 띄운다. 이후 팝업 사이는 stepGap.</summary>
         public void Begin()
         {
-            if (layer == null || !Pending) return;
+            if (layer == null || !MyPending) return;
             SetPhase(Phase.Waiting);
         }
 
@@ -133,14 +176,17 @@ namespace NightmareTeddy.UI
                     else if (elapsed >= (shownHere ? stepGap : firstDelay)) ShowStep();
                     break;
                 case Phase.Show:
-                    bool skipped = player.Input.SkipPressed;
-                    if (skipped || elapsed >= showDuration)
+                    // 안내한 키를 누르면 입력을 바로 돌려줘 그 동작(이동·대시·사격·재장전·레일)이 이번 프레임에 실행된다.
+                    bool acted = player.Input.TutorialKeyPressed(railOnly ? -1 : nextStep);
+                    bool skipped = !acted && player.Input.SkipPressed;
+                    if (acted || skipped || elapsed >= showDuration)
                     {
-                        layer.gameObject.SetActive(false);
+                        SetVisible(false);
                         if (skipped) ResumeTimeOnly();
                         else Resume();
-                        nextStep++;
-                        SetPhase(Pending ? Phase.Waiting : Phase.Done);
+                        if (railOnly) railShown = true;
+                        else nextStep++;
+                        SetPhase(MyPending ? Phase.Waiting : Phase.Done);
                     }
                     break;
             }
@@ -193,8 +239,14 @@ namespace NightmareTeddy.UI
 
         private void ShowStep()
         {
+            GameAudio.Play(Sfx.TutorialPop);
             if (popup != null) Destroy(popup.gameObject);
-            switch (nextStep)
+            if (railOnly)
+            {
+                BuildContent(new object[] { Key("Ctrl"), "레일 모드 전환", null, Key("W"), Key("A"), Key("S"), Key("D"), "주행 · 몸통 박치기" });
+                popupOffset = new Vector2(-40f, 72f);
+            }
+            else switch (nextStep)
             {
                 case 0:
                     BuildContent(new object[] { Key("W"), Key("A"), Key("S"), Key("D"), "이동", null, Key("Shift"), "달리기" });
@@ -214,7 +266,7 @@ namespace NightmareTeddy.UI
                     break;
             }
             shownHere = true;
-            layer.gameObject.SetActive(true);
+            SetVisible(true);
             Pause();
             SetPhase(Phase.Show);
             Animate(0f);
@@ -233,7 +285,7 @@ namespace NightmareTeddy.UI
         private void BuildContent(IReadOnlyList<object> parts)
         {
             const float pad = 6f, keyGap = 2f, labelGap = 4f, spacer = 10f, height = 22f;
-            popup = Place(layer, "Popup", Vector2.zero, Vector2.zero, Vector2.zero);
+            popup = Place(popupLayer, "Popup", Vector2.zero, Vector2.zero, Vector2.zero);
             popup.pivot = new Vector2(0.5f, 0.5f);
             var border = Block(popup, "Border", Vector2.zero, Trim);
             border.anchorMin = Vector2.zero;
@@ -281,7 +333,8 @@ namespace NightmareTeddy.UI
 
             var headerRect = Place(popup, "Header", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(60f, 10f));
             headerRect.pivot = new Vector2(0f, 0f);
-            var header = Label(headerRect, $"조작 {nextStep + 1}/{StepCount} · Space 건너뛰기", Trim, 9);
+            string title = railOnly ? "새 능력 · 레일 모드" : $"조작 {nextStep + 1}/{StepCount}";
+            var header = Label(headerRect, $"{title} · 키를 눌러 해 보기 / Space 건너뛰기", Trim, 9);
             header.alignment = TextAnchor.LowerLeft;
         }
 
@@ -290,6 +343,7 @@ namespace NightmareTeddy.UI
         private Vector2 TargetPoint()
         {
             float scale = scaler.scaleFactor;
+            if (railOnly) return TopOf(railTarget, scale);
             switch (nextStep)
             {
                 case 0:
@@ -315,7 +369,12 @@ namespace NightmareTeddy.UI
             const float margin = 8f;
             Vector2 center = target + popupOffset;
             center.x = Mathf.Clamp(center.x, half.x + margin, canvasSize.x - half.x - margin);
-            center.y = Mathf.Clamp(center.y, half.y + margin + 10f, canvasSize.y - half.y - margin - 12f);
+            // 위쪽 HUD(초상화·체력바·지역 이름) 아래, 아래쪽 HUD(탄창·다이얼) 위 사이에만 놓는다.
+            float bottomHud = Mathf.Max(TopOf(dashTarget, scaler.scaleFactor).y, TopOf(ammoTarget, scaler.scaleFactor).y);
+            if (railTarget != null) bottomHud = Mathf.Max(bottomHud, TopOf(railTarget, scaler.scaleFactor).y);
+            float minY = Mathf.Max(margin + 10f, bottomHud + bottomHudClearance) + half.y;
+            float maxY = canvasSize.y - topHudReserve - half.y;
+            center.y = minY <= maxY ? Mathf.Clamp(center.y, minY, maxY) : (minY + maxY) * 0.5f;
             center = new Vector2(Mathf.Round(center.x), Mathf.Round(center.y));
 
             // 팝업 가장자리에서 짧게 뻗은 뒤 대상까지 곧게: 대상이 위아래로 더 멀면 아랫변/윗변, 아니면 옆변에서 나간다.
@@ -354,7 +413,7 @@ namespace NightmareTeddy.UI
             popup.anchoredPosition = center;
             popup.localScale = Vector3.one * (EaseOutBack(popT) * (1f + 0.12f * fadeT));
             popup.gameObject.SetActive(popT > 0f);
-            group.alpha = 1f - fadeT;
+            group.alpha = popupGroup.alpha = 1f - fadeT;
         }
 
         private static void SetLine(RectTransform line, Vector2 from, Vector2 to, float length)

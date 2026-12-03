@@ -40,8 +40,8 @@ namespace NightmareTeddy.Enemies
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
         private DropShadow shadow;
-        private BossPatternEffects.Emergence emergence;
-        private float emergenceDuration;
+        private WaveEntrance waveEntrance;
+        private float waveEntranceDuration;
         private float spawnLeft;
         private float stunLeft;
         private float releaseStunLeft;
@@ -67,6 +67,8 @@ namespace NightmareTeddy.Enemies
         private SpriteAnimationSet.Clip hiddenSprite;
         private SpriteAnimationSet.Clip playingClip;
         private float clipTime;
+        private bool carryingDeathPart;
+        private bool movingDeathPart;
 
         public EnemyData Data => data;
         internal SpriteRenderer GoreSprite => spriteRenderer;
@@ -157,11 +159,13 @@ namespace NightmareTeddy.Enemies
         private void ResetRuntime()
         {
             if (data == null) return;
-            FinishEmergence();
+            FinishWaveEntrance();
             Health = data.maxHealth;
             LastHit = default;
             IsDead = false;
             IsCaptured = false;
+            if (carryingDeathPart) body.simulated = true;
+            carryingDeathPart = movingDeathPart = false;
             spawnLeft = spawnTime;
             stunLeft = releaseStunLeft = knockbackLeft = 0f;
             nudgeVelocity = Vector2.zero;
@@ -177,29 +181,32 @@ namespace NightmareTeddy.Enemies
         /// <summary>테스트·스포너용: 대상 지정.</summary>
         public void SetTarget(PlayerHealth target) => Target = target;
 
-        /// <summary>등장 연출을 건너뛴다 (테스트, 미리 배치된 숨은 상자).</summary>
+        /// <summary>등장 연출을 건너뛴다 (테스트용).</summary>
         public void SkipSpawn()
         {
             spawnLeft = 0f;
-            FinishEmergence();
+            FinishWaveEntrance();
         }
 
-        internal void EmergeFromPit(float duration, bool enraged)
+        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera, float warningTime = 0f)
         {
-            if (spriteRenderer == null) return;
-            emergenceDuration = spawnLeft = duration;
+            if (spriteRenderer == null || spriteRenderer.transform == transform ||
+                data.impactMaterial == EnemyData.ImpactMaterial.Generic) return false;
+
+            if (Target != null) FaceMovement(Target.transform.position - transform.position);
+            waveEntrance = new WaveEntrance(transform, spriteRenderer, shadow, data.impactMaterial,
+                delay, effects, camera, Mathf.Max(0f, warningTime));
+            waveEntranceDuration = spawnLeft = waveEntrance.Duration;
             body.simulated = false;
-            shadow.Hidden = true;
-            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f, enraged);
+            return true;
         }
 
-        private void FinishEmergence()
+        private void FinishWaveEntrance()
         {
-            if (emergence == null) return;
-            emergence.Finish();
-            emergence = null;
+            if (waveEntrance == null) return;
+            waveEntrance.Finish();
+            waveEntrance = null;
             body.simulated = true;
-            shadow.Hidden = false;
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
@@ -207,14 +214,18 @@ namespace NightmareTeddy.Enemies
         /// <summary>타이머·넉백 진행. 이동 AI의 Step보다 먼저 불려도, 나중에 불려도 결과가 같게 둔다.</summary>
         public void Step(float dt)
         {
-            if (IsDead) return;
+            if (IsDead || carryingDeathPart) return;
             if (Target != null && !TargetAlive)
             {
                 body.linearVelocity = Vector2.zero;
                 return;
             }
             if (spawnLeft > 0f) spawnLeft -= dt;
-            if (!IsSpawning) FinishEmergence();
+            if (waveEntrance != null)
+            {
+                waveEntrance.Step(waveEntranceDuration - spawnLeft);
+                if (!IsSpawning) FinishWaveEntrance();
+            }
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;
             if (IsCaptured) return; // 위치는 ChainsawWing이 SetCapturedPosition으로 정한다
@@ -257,6 +268,7 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             UpdateSprite();
+            waveEntrance?.Draw();
             UpdateHitFlash();
         }
 
@@ -268,7 +280,7 @@ namespace NightmareTeddy.Enemies
                 if (clip != playingClip)
                 {
                     // 떼가 같은 박자로 움직이지 않게 idle은 무작위 지점에서 시작한다
-                    clipTime = clip == directionalSprite ? UnityEngine.Random.value * 10f : 0f;
+                    clipTime = clip == directionalSprite && waveEntrance == null ? UnityEngine.Random.value * 10f : 0f;
                     playingClip = clip;
                 }
                 else if (!IsDead && !IsSpawning)
@@ -281,13 +293,11 @@ namespace NightmareTeddy.Enemies
                     int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
                     if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
                     spriteRenderer.flipX = false;
-                    emergence?.Draw(1f - spawnLeft / emergenceDuration);
                     return;
                 }
             }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
-            emergence?.Draw(1f - spawnLeft / emergenceDuration);
         }
 
         /// <summary>
@@ -360,9 +370,11 @@ namespace NightmareTeddy.Enemies
         /// <summary>숨은 상자 → hidden, 움직이는 중 → walk, 그 외 → idle.</summary>
         private SpriteAnimationSet.Clip SelectClip()
         {
-            if (hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden) return hiddenSprite;
-            bool moving = !IsDead && body != null
-                          && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
+            if (hiddenSprite != null &&
+                (waveEntrance?.ShowClosedBox == true || (ambush != null && ambush.Current == AmbushDasher.Phase.Hidden)))
+                return hiddenSprite;
+            bool moving = carryingDeathPart ? movingDeathPart : !IsDead && body != null
+                && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
             return moving && walkSprite != null ? walkSprite : directionalSprite;
         }
 
@@ -373,6 +385,26 @@ namespace NightmareTeddy.Enemies
                 : Direction8.ToFacing(direction, Facing);
         }
 
+        internal void BeginDeathCarry()
+        {
+            SkipSpawn();
+            if (ambush != null) ambush.SetStartHidden(false);
+            if (TryGetComponent(out ChaseMover chase)) chase.enabled = false;
+            flashLeft = 0f;
+            if (spriteRenderer != null) spriteRenderer.color = data.tint;
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
+            carryingDeathPart = true;
+        }
+
+        internal void MoveDeathCarry(Vector2 position)
+        {
+            Vector2 direction = position - (Vector2)transform.position;
+            movingDeathPart = direction.sqrMagnitude > 0.000001f;
+            if (movingDeathPart) FaceMovement(direction);
+            transform.position = new Vector3(position.x, position.y, transform.position.z);
+        }
+
         // ---- IDamageable ----
         public void TakeDamage(DamageInfo info)
         {
@@ -381,6 +413,7 @@ namespace NightmareTeddy.Enemies
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
+            GameAudio.Play(Sfx.EnemyHit);
             flashLeft = hitFlashTime;
             hitSide = -Direction8.ToScreen(info.KnockbackDirection).normalized;
             if (hitSide == Vector2.zero) hitSide = Vector2.up;

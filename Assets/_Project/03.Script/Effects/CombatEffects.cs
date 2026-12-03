@@ -14,6 +14,7 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float stainFade = 1f;
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
         [SerializeField, Min(1)] private int deathBurstMultiplier = 3;
+        [SerializeField] private AudioClip boxPopClip;
 
         [Header("Camera shake")]
         [SerializeField, Min(0f)] private float shotShakeDistance = 0.035f;
@@ -60,13 +61,13 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float bloodyTrackCarryDistance = 1.5f;
         [Header("Player footprints")]
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
-        [SerializeField, Min(0.05f)] private float footprintLifetime = 1.4f;
+        [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
         [SerializeField] private Color footprintColor = new Color32(154, 131, 130, 152);
-        [SerializeField] private Color bloodyFootprintColor = new Color32(207, 48, 76, 228);
+        [SerializeField] private Color bloodyFootprintColor = new Color32(207, 30, 29, 228);
 
-        private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
-        private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
-        private static readonly Color32 BloodBright = new Color32(255, 61, 67, 255);
+        private static readonly Color32 BloodDark = new Color32(89, 7, 8, 255);
+        private static readonly Color32 BloodRed = new Color32(185, 12, 13, 255);
+        private static readonly Color32 BloodBright = new Color32(245, 37, 33, 255);
         private static readonly Color32 Flash = new Color32(255, 206, 93, 255);
 
         private struct Particle
@@ -116,6 +117,7 @@ namespace NightmareTeddy.Effects
         private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
         private AudioClip fireClip, reloadStartClip, reloadCompleteClip, deathClip, blastClip;
+        private AudioClip soldierStepClip, boxLandClip, dollLandClip;
         private HitCameraShake cameraShake;
 
         /// <summary>무기별 총 그림 (HUD 탄창 아이콘).</summary>
@@ -185,12 +187,48 @@ namespace NightmareTeddy.Effects
             reloadCompleteClip = MakeReloadSound("Reload complete", 83, 0.10f, 940f, 65f, 0.76f);
             deathClip = MakeSound("Death impact", 0.2f, 42, 58f, 20f);
             blastClip = MakeSound("Explosion", 0.45f, 17, 46f, 9f);
+            soldierStepClip = MakeReloadSound("Clockwork step", 39, 0.1f, 510f, 52f, 0.55f);
+            boxLandClip = MakeSound("Box landing", 0.13f, 37, 82f, 36f);
+            dollLandClip = MakeReloadSound("Porcelain step", 31, 0.09f, 1120f, 64f, 0.83f);
         }
 
         public void PlayReload(bool completed)
         {
+            if (GameAudio.Play(completed ? Sfx.ReloadComplete : Sfx.ReloadStart)) return;
             audioSource.pitch = 1f;
             audioSource.PlayOneShot(completed ? reloadCompleteClip : reloadStartClip, soundVolume);
+        }
+
+        internal void EnemyEntranceImpact(Vector2 foot, EnemyData.ImpactMaterial material)
+        {
+            var clip = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => soldierStepClip,
+                EnemyData.ImpactMaterial.Spring => boxLandClip,
+                _ => dollLandClip
+            };
+            var sfx = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => Sfx.SoldierSpawn,
+                EnemyData.ImpactMaterial.Spring => Sfx.BoxLand,
+                _ => Sfx.DollSpawn
+            };
+            if (!GameAudio.Play(sfx)) audioSource.PlayOneShot(clip, soundVolume * 0.34f);
+            if (material == EnemyData.ImpactMaterial.Cloth) return;
+
+            float spread = material == EnemyData.ImpactMaterial.Spring ? 1.15f : 0.6f;
+            for (int side = -1; side <= 1; side++)
+            {
+                Vector2 velocity = new Vector2(side * spread, 0.3f + (1 - Mathf.Abs(side)) * 0.25f);
+                Emit(dustSprite, foot + Vector2.right * (side * 0.12f), velocity, Vector2.one * 0.72f,
+                    0f, groundDustColor, 0.26f, 0.2f, "Effects", expandTo: 1.45f);
+            }
+        }
+
+        internal void PlayBoxOpening()
+        {
+            if (GameAudio.Play(Sfx.BoxOpen)) return;
+            if (boxPopClip != null) audioSource.PlayOneShot(boxPopClip, soundVolume * 0.38f);
         }
 
         /// <summary>flip은 조준 방향 기준으로 정한다 (재장전으로 총이 돌아가도 뒤집히지 않게).</summary>
@@ -228,6 +266,7 @@ namespace NightmareTeddy.Effects
         public void EjectMagazine(Vector2 point, Vector2 gunDown, Vector2 velocity)
         {
             float angle = Rotation(gunDown).eulerAngles.z + 90f + Random.Range(-25f, 25f);
+            GameAudio.Play(Sfx.Casing);
             Emit(magazineSprite, point, velocity, Vector2.one, angle, Color.white, 0.85f, 0.25f, "Effects",
                 floorY: transform.position.y - 0.07f, lift: 0.35f, spin: 360f);
         }
@@ -303,6 +342,14 @@ namespace NightmareTeddy.Effects
             Emit(muzzle, muzzlePoint, Vector2.zero, size * 0.55f, angle, Color.white, duration * 0.65f, duration * 0.5f, "Effects");
             tint.a = 150;
             Emit(muzzleGlow, muzzlePoint, Vector2.zero, size * 1.25f, 0f, tint, duration, duration, "Effects");
+            var shotSound = spec.Kind switch
+            {
+                WeaponKind.MachineGun => Sfx.MgFire,
+                WeaponKind.Shotgun => Sfx.ShotgunFire,
+                WeaponKind.Bazooka => Sfx.BazookaFire,
+                _ => Sfx.ArFire
+            };
+            if (GameAudio.Play(shotSound)) return;
             audioSource.pitch = Random.Range(0.92f, 1.06f) / Mathf.Lerp(1f, kick, 0.25f);
             audioSource.PlayOneShot(fireClip, soundVolume);
         }
@@ -319,6 +366,7 @@ namespace NightmareTeddy.Effects
         {
             if (!shell && Time.time < nextCasing) return;
             nextCasing = Time.time + 0.1f;
+            GameAudio.Play(Sfx.Casing);
             Vector2 side = new Vector2(-direction.y, direction.x) * (direction.x < 0f ? -1f : 1f);
             Vector2 velocity = side * 1.55f - direction * 0.85f;
             Emit(casingSprite, point - direction * 0.24f, velocity, Vector2.one * (shell ? 1.55f : 1f),
@@ -358,6 +406,7 @@ namespace NightmareTeddy.Effects
 
         internal void WallImpact(Vector2 point, Vector2 normal, bool heated = false)
         {
+            GameAudio.Play(Sfx.BulletWall);
             float angle = Rotation(normal).eulerAngles.z;
             Emit(dustSprite, point, Vector2.zero, new Vector2(0.44f, 0.72f), angle,
                 new Color32(52, 40, 55, 205), 1.2f, 0.45f, "Effects");
@@ -445,6 +494,7 @@ namespace NightmareTeddy.Effects
             }
             Emit(splatter, foot, Vector2.zero, new Vector2(radius * 1.1f, radius * 0.7f), Random.Range(-18f, 18f),
                 new Color32(38, 30, 34, 255), stainDuration + stainFade, stainFade, "Decal");
+            if (GameAudio.Play(Sfx.Explosion)) return;
             audioSource.pitch = Random.Range(0.85f, 0.95f);
             audioSource.PlayOneShot(blastClip, soundVolume);
         }
@@ -473,13 +523,13 @@ namespace NightmareTeddy.Effects
                 railBlood[index] = StainAt(contact) ? 1f
                     : Mathf.MoveTowards(railBlood[index], 0f, spacing / bloodyTrackCarryDistance);
                 Color clean = new Color32(116, 88, 93, 215);
-                Color bloody = new Color32(205, 36, 62, 247);
+                Color bloody = new Color32(205, 25, 24, 247);
                 float treadWidth = Mathf.Lerp(0.22f, 0.30f, railBlood[index]);
                 var track = Emit(trackSprite, contact, Vector2.zero, new Vector2(spacing * 1.03f, treadWidth),
                     angle, Color.Lerp(clean, bloody, railBlood[index]), railTrackDuration, railTrackDuration * 0.55f, "Decal");
                 // Keep the transferred tread readable over the pool it drove through.
                 track.sortingOrder = railBlood[index] > 0f ? 2 : 1;
-                Color dust = Color.Lerp(groundDustColor, new Color32(154, 65, 84, 68), railBlood[index]);
+                Color dust = Color.Lerp(groundDustColor, new Color32(154, 49, 45, 68), railBlood[index]);
                 Emit(dustSprite, contact + normal * (side * 0.06f),
                     normal * side * 0.8f - direction * 0.45f + Vector2.up * 0.25f,
                     new Vector2(0.7f, 0.58f), angle, dust, 0.35f, 0.27f, "Effects", expandTo: 1.8f);
@@ -577,6 +627,7 @@ namespace NightmareTeddy.Effects
             for (; distanceToFootprint <= distance; distanceToFootprint += footprintSpacing)
             {
                 rightFoot = !rightFoot;
+                GameAudio.Play(Sfx.Footstep);
                 Vector2 step = start + Direction8.ToScreen(heading * distanceToFootprint);
                 Vector2 contact = step + (rightFoot ? -offset : offset);
                 int side = rightFoot ? 1 : 0;
@@ -706,7 +757,11 @@ namespace NightmareTeddy.Effects
         }
 
         /// <summary>플레이어 사망 때 피격보다 진하고 긴 비네트.</summary>
-        public void PlayerDeathVignette() => HitVignette.Play(deathVignetteIntensity, deathVignetteDuration);
+        public void PlayerDeath()
+        {
+            HitVignette.Play(deathVignetteIntensity, deathVignetteDuration);
+            PlayDeathSound(true);
+        }
 
         private Vector2 Cone(Vector2 direction)
         {
@@ -747,6 +802,12 @@ namespace NightmareTeddy.Effects
             Vector2 burstOrigin = foot + Vector2.up * 0.25f;
             Spray(burstOrigin, Vector2.zero, particles - heavyParticles, 0.14f, 0.47f, 1.45f);
             Spray(burstOrigin, Vector2.up * 0.65f, heavyParticles, 0.25f, 0.58f, 1.15f);
+            PlayDeathSound(player);
+        }
+
+        private void PlayDeathSound(bool player)
+        {
+            if (GameAudio.Play(player ? Sfx.PlayerDie : Sfx.GoreBurst)) return;
             audioSource.pitch = player ? 0.75f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }
@@ -787,7 +848,7 @@ namespace NightmareTeddy.Effects
                 finaleUntil = Time.unscaledTimeAsDouble + finaleDuration;
                 PlayCameraShake(direction, killShakeDistance * 1.35f, killShakeDuration * 1.8f, HitCameraShake.Priority.Finisher);
                 Emit(muzzleGlow, wound, Vector2.zero, new Vector2(1.35f, 0.82f), 0f,
-                    new Color32(255, 128, 137, 210), 0.13f, 0.13f, "Effects", expandTo: 1.35f, delay: hold, finale: true);
+                    new Color32(255, 67, 52, 210), 0.13f, 0.13f, "Effects", expandTo: 1.35f, delay: hold, finale: true);
             }
 
             if (goreMaterial != null)
@@ -836,6 +897,14 @@ namespace NightmareTeddy.Effects
                 }
             }
             ThrowDebris(material, wound, foot, direction, heavy, hold, finale);
+            var deathSound = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => Sfx.SoldierDie,
+                EnemyData.ImpactMaterial.Spring => Sfx.BoxDie,
+                EnemyData.ImpactMaterial.Cloth => Sfx.DollDie,
+                _ => Sfx.GoreBurst
+            };
+            if (GameAudio.Play(deathSound)) return;
             audioSource.pitch = heavy ? 0.88f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }
@@ -863,7 +932,7 @@ namespace NightmareTeddy.Effects
                         break;
                     default:
                         sprite = i % 5 == 0 ? button : i % 3 == 0 ? clothChip : stuffing;
-                        color = i % 3 == 0 ? new Color32(211, 150, 142, 255) : new Color32(181, 53, 76, 255);
+                        color = i % 3 == 0 ? new Color32(211, 150, 142, 255) : new Color32(181, 38, 37, 255);
                         break;
                 }
                 Vector2 flight = direction * Random.Range(0.4f, heavy ? 4.5f : 2.7f) + Random.insideUnitCircle * 1.35f;
@@ -1330,6 +1399,9 @@ namespace NightmareTeddy.Effects
             Destroy(reloadStartClip);
             Destroy(reloadCompleteClip);
             Destroy(deathClip);
+            Destroy(soldierStepClip);
+            Destroy(boxLandClip);
+            Destroy(dollLandClip);
         }
 
         private static void Release(Sprite sprite)

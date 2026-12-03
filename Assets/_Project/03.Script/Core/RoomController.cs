@@ -5,6 +5,7 @@ using NightmareTeddy.Combat;
 using NightmareTeddy.Effects;
 using NightmareTeddy.Enemies;
 using NightmareTeddy.Player;
+using NightmareTeddy.UI;
 using UnityEngine;
 
 namespace NightmareTeddy.Core
@@ -47,6 +48,8 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0f)] private float laterStageFirstWaveAdvance = 2f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
+        [Tooltip("같은 지점에서 나오는 몬스터의 등장 연출 간격")]
+        [SerializeField, Min(0f)] private float entranceStagger = 0.1f;
         [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
         [SerializeField, Min(0.1f)] private float formationSpacing = 0.9f;
         [Tooltip("이 바닥 거리 안에 플레이어가 있으면 반대편 지점에 낸다")]
@@ -56,6 +59,8 @@ namespace NightmareTeddy.Core
         [Header("사망 연출 (문서 09 §7-4)")]
         [SerializeField, Range(0.01f, 1f)] private float deathSlowScale = 0.5f;
         [SerializeField, Min(0f)] private float deathSlowTime = 1f;
+        [SerializeField, Min(0.1f)] private float deathCollectSpeed = 6f;
+        [SerializeField, Min(0.1f)] private float deathCarrySpeed = 4.5f;
 
         public string RoomName => roomName;
         public int RoomIndex => roomIndex;
@@ -75,10 +80,13 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> ExitInterlude { get; set; }
         /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
         public Action StageExit { get; set; }
+        internal PlayerDeathSequence.Exit? DeathExit { get; set; }
         /// <summary>입장 직후 입력을 막은 채 끼워 넣는 연출 (Stage 1 독백). 끝나면 입력을 풀고 OnEntered를 부른다.</summary>
         public Func<IEnumerator> EntryInterlude { get; set; }
         /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
         public float EntryHold { get; set; }
+        /// <summary>첫 웨이브 대기가 끝난 뒤, 첫 웨이브 직전에 끼워 넣는 연출 (Stage 1 '온다...'). 끝나면 바로 첫 웨이브가 나온다.</summary>
+        public Func<IEnumerator> PreWaveInterlude { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
@@ -89,6 +97,7 @@ namespace NightmareTeddy.Core
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
+        private bool continuesWithPlayer;
         private bool finalWaveSpawned;
         private bool ownsClearSlow;
         private float timeScaleBeforeClear;
@@ -129,10 +138,19 @@ namespace NightmareTeddy.Core
         {
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
-            player.Set(GameSession.Health);
-            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
-                GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
+            if (!continuesWithPlayer)
+            {
+                player.Set(GameSession.Health);
+                gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
+                    GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
+            }
             StartCoroutine(Run());
+        }
+
+        internal void EnterWithCurrentPlayer()
+        {
+            continuesWithPlayer = true;
+            gameObject.SetActive(true);
         }
 
         private void Update()
@@ -143,17 +161,21 @@ namespace NightmareTeddy.Core
 
         private IEnumerator Run()
         {
-            input.SetEnabled(false);
+            if (!continuesWithPlayer) input.SetEnabled(false);
+            // Stage 1 입장(독백·조작 연출 전)은 오르골 도입부만. 다른 Stage는 앞 Stage 곡이 작게 이어지고 있다.
+            if (roomIndex == 1) GameAudio.PlayBgmIntro(Bgm.Area1);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
             if (stopped) yield break;
             if (EntryInterlude != null) yield return EntryInterlude();
             if (stopped) yield break;
             input.SetEnabled(true);
+            // 지역 배너가 뜨는 순간 그 Stage 곡의 비트 구간(본편)이 원래 볼륨으로 들어간다.
+            GameAudio.EnterStage(roomIndex);
             OnEntered?.Invoke();
             // The boss encounter starts independently of the ordinary waves.
             if (IsBossRoom) yield break;
 
-            // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
+            // 웨이브 1의 선발 상자는 배너 이후의 웨이브 대기 없이 입장과 함께 나온다.
             foreach (var e in waves[0].entries)
                 if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
@@ -162,12 +184,14 @@ namespace NightmareTeddy.Core
                 ? Mathf.Max(0f, extraFirstWaveDelay - laterStageFirstWaveAdvance)
                 : extraFirstWaveDelay;
             yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraDelay);
+            if (PreWaveInterlude != null && !stopped) yield return PreWaveInterlude();
 
             for (int w = 0; w < waves.Length; w++)
             {
                 if (stopped) yield break;
                 WaveIndex = w;
                 OnWaveStarted?.Invoke(w);
+                GameAudio.Play(Sfx.WaveStart);
                 var entries = waves[w].entries;
                 int finalGroup = w == waves.Length - 1 ? Array.FindLastIndex(entries,
                     entry => (w != 0 || entry.mode != SpawnMode.Hidden) &&
@@ -201,11 +225,11 @@ namespace NightmareTeddy.Core
             Vector2 center = transform.position;
             Vector2 pos = SafeAnchor(entry.point.position, entry.data.bodyRadius);
 
-            Spawn(entry, pos);
+            Spawn(entry, pos, 0);
             Vector2 inward = (center - pos).normalized;
             if (inward == Vector2.zero) inward = Vector2.up;
             for (int i = 1; i < enemiesPerSpawn; i++)
-                Spawn(entry, FindFormationPosition(pos, inward, entry.data.bodyRadius, i));
+                Spawn(entry, FindFormationPosition(pos, inward, entry.data.bodyRadius, i), i);
         }
 
         private Vector2 FindFormationPosition(Vector2 anchor, Vector2 inward, float radius, int index)
@@ -254,22 +278,38 @@ namespace NightmareTeddy.Core
         private bool IsSafeFromPlayer(Vector2 position) =>
             Direction8.ToGround(position - (Vector2)player.transform.position).sqrMagnitude >= safeSpawnDistance * safeSpawnDistance;
 
-        private bool IsOpen(Vector2 foot, float radius) =>
-            Physics2D.OverlapCircle(foot + Vector2.up * (radius - 0.1f), radius + 0.04f, spawnBlockers) == null;
+        private bool IsOpen(Vector2 foot, float radius)
+        {
+            Vector2 center = foot + Vector2.up * (radius - 0.1f);
+            if (Physics2D.OverlapCircle(center, radius + 0.04f, spawnBlockers) != null) return false;
+
+            // 등장 중에는 충돌체가 꺼져 있으므로 편대의 자리를 따로 확인한다.
+            foreach (var enemy in alive)
+            {
+                if (!enemy.IsSpawning || enemy.Body.simulated) continue;
+                float otherRadius = enemy.Data.bodyRadius;
+                Vector2 otherCenter = enemy.Body.position + Vector2.up * (otherRadius - 0.1f);
+                float separation = radius + otherRadius + 0.04f;
+                if ((center - otherCenter).sqrMagnitude < separation * separation) return false;
+            }
+            return true;
+        }
 
         /// <summary>방 중심에서 그 지점까지 벽을 지나지 않으면 방 안이다.</summary>
         private bool IsInsideRoom(Vector2 position) =>
             Physics2D.Linecast(transform.position, position, wallMask).collider == null;
 
-        private void Spawn(SpawnEntry entry, Vector2 pos)
+        private void Spawn(SpawnEntry entry, Vector2 pos, int formationIndex)
         {
-            var enemy = Instantiate(entry.data.prefab, pos, Quaternion.identity);
+            var enemy = Instantiate(entry.data.prefab, pos, Quaternion.identity, transform);
             enemy.Init(entry.data);
             enemy.SetTarget(player);
 
+            bool animated = roomIndex >= 1 && roomIndex <= 6 &&
+                enemy.PlayWaveEntrance(formationIndex * entranceStagger, combatEffects, Camera.main);
             var dasher = enemy.GetComponent<AmbushDasher>();
-            if (dasher != null) dasher.SetStartHidden(entry.mode != SpawnMode.Popped);
-            if (entry.mode == SpawnMode.Hidden) enemy.SkipSpawn();
+            if (dasher != null) dasher.SetStartHidden(!animated && entry.mode != SpawnMode.Popped);
+            if (!animated && entry.mode == SpawnMode.Hidden) enemy.SkipSpawn();
 
             alive.Add(enemy);
             enemy.Damaged += OnEnemyDamaged;
@@ -281,15 +321,14 @@ namespace NightmareTeddy.Core
         /// 보스 소환 부하 (문서 07 §7-1·7-3). 피격·사망 연출은 일반 몬스터와 같고, 남은 적 수에는 넣지 않는다.
         /// 플레이어가 죽었으면 내지 않는다.
         /// </summary>
-        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime, bool enraged = false)
+        public Enemy SpawnSummon(EnemyData data, Vector2 position, float warningTime)
         {
-            if (stopped || data == null || data.prefab == null) return null;
+            if (stopped || player == null || player.IsDead || data == null || data.prefab == null) return null;
             var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
             enemy.Init(data);
             enemy.SetTarget(player);
-            var dasher = enemy.GetComponent<AmbushDasher>();
-            if (dasher != null) dasher.SetStartHidden(!popped);
-            enemy.EmergeFromPit(emergenceTime, enraged);
+            enemy.PlayWaveEntrance(0f, combatEffects, Camera.main, warningTime);
+            if (enemy.TryGetComponent<AmbushDasher>(out var dasher)) dasher.SetStartHidden(false);
             enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnSummonDied;
             return enemy;
@@ -326,6 +365,7 @@ namespace NightmareTeddy.Core
             ownsClearSlow = true;
             Time.timeScale = Mathf.Min(timeScaleBeforeClear, clearSlowScale);
             input.SetEnabled(false);
+            GameAudio.Play(Sfx.LastKill);
             Vector2 focus = enemy.transform.position;
             if (enemy.GoreSprite != null) focus = enemy.GoreSprite.bounds.center;
             StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(focus, clearSlowTime, 0.82f);
@@ -344,6 +384,12 @@ namespace NightmareTeddy.Core
             while (ownsClearSlow && Time.unscaledTimeAsDouble < finalKillUntil && !stopped) yield return null;
             RestoreClearTimeScale();
             if (stopped) yield break;
+            if (!IsBossRoom)
+            {
+                GameAudio.Play(Sfx.StageClear);
+                // 증강 선택 ~ 다음 Stage 배너까지 같은 곡을 작게 유지한다.
+                GameAudio.DuckBgm();
+            }
             OnRoomCleared?.Invoke();
             if (StageExit != null)
             {
@@ -373,20 +419,37 @@ namespace NightmareTeddy.Core
             stopped = true;
             RestoreClearTimeScale();
             input.SetEnabled(false);
+            gun.ClearProjectiles();
             deathRoutine = StartCoroutine(RestartAfterDeath());
         }
 
         private IEnumerator RestartAfterDeath()
         {
             while (SceneFlow.IsBusy) yield return null;
-            Time.timeScale = deathSlowScale;
-            combatEffects?.Death(player.transform.position, true);
-            combatEffects?.PlayerDeathVignette();
-            yield return new WaitForSecondsRealtime(deathSlowTime);
-            Time.timeScale = 1f;
-            deathRoutine = null;
+            var sequence = gameObject.AddComponent<PlayerDeathSequence>();
+            var deathExit = DeathExit;
+            if (!deathExit.HasValue && exitDoor != null && exitDoor.isActiveAndEnabled)
+            {
+                Vector2 center = (exitDoor.transform.Find("Door") ?? exitDoor.transform).position;
+                Vector2 outward = (center - (Vector2)transform.position).normalized;
+                deathExit = new PlayerDeathSequence.Exit(center, outward, 0.5f, exitDoor.OpenForDeath);
+            }
 
-            GameSession.NewGame();
+            Time.timeScale = deathSlowScale;
+            combatEffects?.PlayerDeath();
+            yield return sequence.Burst(player, wallMask, deathSlowTime);
+            Time.timeScale = 1f;
+
+            if (deathExit.HasValue)
+                yield return sequence.Carry(GetComponentsInChildren<Enemy>(), deathExit.Value,
+                    deathCollectSpeed, deathCarrySpeed);
+
+            // 사망 파열음(PlayerDie)과 운반이 끝난 뒤, 검은 페이드 직전.
+            GameAudio.Play(Sfx.GameOver);
+            deathRoutine = null;
+            ControlsTutorial.SkipBasicSteps();
+            IntroMonologue.SkipOpening();
+            GameSession.RestartAfterDeath();
             SceneFlow.Load(GameSession.CurrentRoomScene);
         }
 
@@ -398,10 +461,16 @@ namespace NightmareTeddy.Core
             StartCoroutine(Leave());
         }
 
-        /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
+        /// <summary>증강 카드 선택 뒤 다음 Stage로 넘어간다. 새 씬을 로드할 때만 플레이어 상태를 저장한다.</summary>
         private IEnumerator Leave()
         {
             if (!IsBossRoom && ExitInterlude != null) yield return ExitInterlude();
+            if (StageExit != null)
+            {
+                StageExit();
+                yield break;
+            }
+
             GameSession.Health = player.Current;
             GameSession.MagazineRounds = gun.SaveRounds();
             GameSession.WeaponSlot = gun.CurrentIndex;
@@ -409,8 +478,7 @@ namespace NightmareTeddy.Core
             GameSession.MagazineUpgrades = gun.MagazineUpgrades;
             GameSession.ReloadUpgrades = gun.ReloadUpgrades;
             GameSession.RoomIndex = roomIndex + 1;
-            if (StageExit != null) StageExit();
-            else SceneFlow.Load(GameSession.CurrentRoomScene);
+            SceneFlow.Load(GameSession.CurrentRoomScene);
         }
     }
 }

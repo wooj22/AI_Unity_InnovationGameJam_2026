@@ -61,6 +61,7 @@ namespace NightmareTeddy.Effects
 
         public IEnumerator Open(float duration)
         {
+            GameAudio.Play(Sfx.GateOpen);
             for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
             {
                 float p = t / duration;

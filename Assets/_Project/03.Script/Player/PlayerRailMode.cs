@@ -62,11 +62,17 @@ namespace NightmareTeddy.Player
             bossFeetFilter.SetLayerMask(LayerMask.GetMask("BossRailFeet"));
         }
 
-        public void TickCooldown(float dt) => cooldownLeft = Mathf.Max(0f, cooldownLeft - dt);
+        public void TickCooldown(float dt)
+        {
+            if (cooldownLeft <= 0f) return;
+            cooldownLeft = Mathf.Max(0f, cooldownLeft - dt);
+            if (cooldownLeft <= 0f) GameAudio.Play(Sfx.RailReady);
+        }
 
         public void Begin()
         {
             Engaged = true;
+            GameAudio.Play(Sfx.RailDeploy);
             driveLeft = driveDuration;
             struck.Clear();
             motor.MoveRaw(Vector2.zero);
@@ -84,6 +90,7 @@ namespace NightmareTeddy.Player
             previousCenter = FootCenter();
             distanceToTrack = trackSpacing * 0.5f;
             Driving = true;
+            GameAudio.StartLoop(Sfx.RailLoop);
             effects?.RailShift(previousCenter, true);
             railBoss = FindAnyObjectByType<BossController>();
             if (railBoss != null) railBoss.SetRailBlocking(true);
@@ -105,6 +112,8 @@ namespace NightmareTeddy.Player
                 HitAlongTravel(Vector2.zero);
                 effects?.RailShift(previousCenter, false);
             }
+            GameAudio.StopLoop(Sfx.RailLoop);
+            if (Engaged) GameAudio.Play(Sfx.RailRetract);
             Driving = false;
             ReleaseBossBlocker();
             motor.MoveRaw(Vector2.zero);
@@ -114,6 +123,7 @@ namespace NightmareTeddy.Player
         {
             if (!Engaged) return;
             Driving = Engaged = false;
+            GameAudio.StopLoop(Sfx.RailLoop);
             ReleaseBossBlocker();
             Deployment = 0f;
             cooldownLeft = cooldown;
@@ -123,7 +133,11 @@ namespace NightmareTeddy.Player
 
         private Vector2 FootCenter() => body.position + (Vector2)transform.TransformVector(feet.offset);
 
-        private void OnDisable() => ReleaseBossBlocker();
+        private void OnDisable()
+        {
+            ReleaseBossBlocker();
+            GameAudio.StopLoop(Sfx.RailLoop);
+        }
 
         private void ReleaseBossBlocker()
         {
@@ -177,6 +191,7 @@ namespace NightmareTeddy.Player
                 nextBossImpact = due + bossImpactInterval;
                 railBoss.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail));
                 effects?.RailBossImpact(bossCenter + away * bossRadius, away);
+                GameAudio.Play(Sfx.RailRam);
                 return away * bossRecoilSpeed;
             }
 
@@ -219,6 +234,7 @@ namespace NightmareTeddy.Player
                 ? Direction8.ToGround(direction).normalized
                 : HitQuery.GroundDirection(center, hit.bounds.center, Vector2.right);
             effects?.RailEnemyImpact(enemy != null ? (Vector2)enemy.transform.position : center, Direction8.ToScreen(away).normalized);
+            GameAudio.Play(Sfx.RailRam);
             target.TakeDamage(new DamageInfo(contactDamage, away, knockbackDistance, AttackKind.Rail));
         }
     }

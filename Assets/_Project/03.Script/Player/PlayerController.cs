@@ -23,12 +23,15 @@ namespace NightmareTeddy.Player
         public PlayerStates States { get; private set; }
         public PlayerStateMachine Machine { get; private set; }
         public bool WantsToFire => !Rail.Engaged && Input.FireHeld && Gun.Magazine.CanFire;
-        /// <summary>재장전 중에는 달리기를 막고 재장전 이동 속도로 걷는다. 대시하면 재장전이 취소된다.</summary>
+        /// <summary>대시하면 진행 중인 재장전이 취소된다.</summary>
         public bool IsReloading => Gun.Magazine.IsReloading;
-        public bool IsRunning => Input.SprintHeld && !IsReloading;
+        public bool IsRunning => Input.SprintHeld;
+        internal Vector2 MoveInput => Motor.IsRecoiling ? Vector2.zero : Input.Move;
+        internal Vector2? RecoilAim => Motor.IsRecoiling ? recoilAim : null;
 
         private CombatEffects effects;
         private StageCameraBounds framing;
+        private Vector2 recoilAim;
 
         private void Awake()
         {
@@ -63,7 +66,13 @@ namespace NightmareTeddy.Player
         /// <summary>샷건·바주카 등 반동이 있는 무기는 쏜 반대 방향으로 플레이어를 밀고 카메라를 잠깐 줌아웃한다.</summary>
         private void OnFired(WeaponSpec spec, Vector2 screenDirection)
         {
-            if (spec.PlayerRecoil > 0f) Motor.AddRecoil(-screenDirection * spec.PlayerRecoil);
+            if (spec.PlayerRecoil > 0f && (Machine.Current == States.Idle
+                || Machine.Current == States.Move || Machine.Current == States.Fire))
+            {
+                recoilAim = Direction8.ToGround(screenDirection).normalized;
+                Facing.UpdateFrom(recoilAim);
+                Motor.StartRecoil(-screenDirection * spec.PlayerRecoil);
+            }
             CameraZoomPunch.Play(spec.ZoomPunch, spec.ZoomPunchDuration);
         }
 
@@ -86,10 +95,16 @@ namespace NightmareTeddy.Player
         private void OnDamaged(Vector2 from)
         {
             LastHitFrom = from;
+            GameAudio.Play(Sfx.PlayerHurt);
+            Motor.StopImmediately();
             Machine.ChangeState(States.Hurt);
         }
 
-        private void OnDied() => Machine.ChangeState(States.Dead);
+        private void OnDied()
+        {
+            Motor.StopImmediately();
+            Machine.ChangeState(States.Dead);
+        }
 
         /// <summary>한 프레임 진행: 무적·대시·연사 쿨타임 → 현재 상태. (테스트에서도 이걸 부른다)</summary>
         public void Tick(float dt)
@@ -98,11 +113,12 @@ namespace NightmareTeddy.Player
             Motor.Tick(dt);
             Rail.TickCooldown(dt);
             if (Input.CheatPressed) CheatMode.Toggle();
-            bool enteringRail = dt > 0f && Input.RailPressed && Rail.CanStart
+            // 튜토리얼 팝업이 Ctrl로 닫힌 프레임은 deltaTime이 0일 수 있어 dt 대신 timeScale로 일시 정지를 거른다.
+            bool enteringRail = Time.timeScale > 0f && Input.RailPressed && Rail.CanStart && !Motor.IsRecoiling
                 && (Machine.Current == States.Idle || Machine.Current == States.Move || Machine.Current == States.Fire);
             if (enteringRail) Machine.ChangeState(States.Rail);
 
-            bool canReload = Input.Enabled && !Health.IsDead && !Rail.Engaged;
+            bool canReload = Input.Enabled && !Input.MovementOnly && !Health.IsDead && !Rail.Engaged;
             if (!canReload) Gun.Magazine.CancelReload();
             Gun.Tick(dt);
             int slot = Input.WeaponSlotPressed;
@@ -140,19 +156,18 @@ namespace NightmareTeddy.Player
         private void FixedUpdate()
         {
             var current = Machine.Current;
-            Vector2 recoil = Motor.RecoilVelocity;
-            bool canSlide = current == States.Idle || current == States.Move || current == States.Fire;
-            effects?.TickRecoilScuffs(Motor.Position, canSlide ? recoil : Vector2.zero);
+            effects?.TickRecoilScuffs(Motor.Position, Motor.RecoilVelocity);
+            bool recoiling = Motor.ApplyRecoil(Time.fixedDeltaTime);
             bool walking = (current == States.Move || current == States.Fire)
-                && Input.Move.sqrMagnitude > 0.0001f && recoil.sqrMagnitude < 2.25f;
+                && !recoiling && MoveInput.sqrMagnitude > 0.0001f;
             effects?.TickFootprints(Motor.Position, walking);
-            current?.FixedTick(Time.fixedDeltaTime);
+            if (!recoiling) current?.FixedTick(Time.fixedDeltaTime);
         }
 
         /// <summary>Idle/Move 공통: 대시 입력이 있고 쿨타임이 끝났으면 대시로 전환한다. 진행 중인 재장전은 취소된다.</summary>
         public bool TryStartDash(Vector2? attackAim = null)
         {
-            if (Rail.Engaged || !Input.DashPressed || !Motor.CanDash) return false;
+            if (Rail.Engaged || Motor.IsRecoiling || !Input.DashPressed || !Motor.CanDash) return false;
             Gun.Magazine.CancelReload();
             States.Dash.SetAttackAim(attackAim);
             Machine.ChangeState(States.Dash);
@@ -172,8 +187,16 @@ namespace NightmareTeddy.Player
         public void ResumeMovement()
         {
             if (TryStartFire()) return;
-            if (Input.Move.sqrMagnitude > 0.0001f) Machine.ChangeState(States.Move);
+            if (MoveInput.sqrMagnitude > 0.0001f) Machine.ChangeState(States.Move);
             else Machine.ChangeState(States.Idle);
+        }
+
+        internal void StopForRescue()
+        {
+            Machine.ChangeState(States.Idle);
+            Motor.StopImmediately();
+            Gun.Magazine.CancelReload();
+            Gun.ClearProjectiles();
         }
 
         /// <summary>총의 중심에서 커서를 향하는 바닥 좌표 단위 벡터.</summary>

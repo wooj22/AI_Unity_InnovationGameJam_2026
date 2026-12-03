@@ -29,7 +29,10 @@ namespace NightmareTeddy.Effects
 
         public void Emit(Vector3 position, Material material)
         {
-            if (pieces != null || sprites == null || sprites.Length == 0) return;
+            if (pieces != null) return;
+            if (sprites == null || sprites.Length == 0)
+                sprites = Resources.LoadAll<Sprite>("TeddyDeath/fx_debris_cotton");
+            if (sprites.Length == 0) return;
             var group = new GameObject("Death Cotton Burst");
             group.transform.SetParent(transform, false);
             pieces = new Piece[count];

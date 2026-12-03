@@ -29,16 +29,19 @@ namespace NightmareTeddy.Core
         public static bool RailModeUnlocked { get; set; }
         public static int RoomIndex { get; set; } = 1;
         public static float PlayTime { get; set; }
+        private static bool deathRestart;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetOnPlay()
         {
             Started = false;
             RailModeUnlocked = false;
+            deathRestart = false;
         }
 
         public static void NewGame()
         {
+            deathRestart = false;
             Health = MaxHealth;
             MagazineRounds = null;
             WeaponSlot = 0;
@@ -57,6 +60,19 @@ namespace NightmareTeddy.Core
             Started = true;
         }
 
+        internal static void RestartAfterDeath()
+        {
+            NewGame();
+            deathRestart = true;
+        }
+
+        internal static bool ConsumeDeathRestart()
+        {
+            bool restart = deathRestart;
+            deathRestart = false;
+            return restart;
+        }
+
         /// <summary>타이틀을 거치지 않고 방 씬을 바로 재생했을 때(테스트): 새 게임 + 그 방 번호.</summary>
         public static void EnsureStarted(int roomIndex)
         {
@@ -70,13 +86,7 @@ namespace NightmareTeddy.Core
 
         public const string TitleScene = "Title";
 
-        /// <summary>
-        /// 보스를 처치한 뒤 갈 씬. 지금은 타이틀로 돌아가 게임 루프를 닫는다.
-        /// 엔딩 컷씬을 추가하면 여기만 그 씬 이름으로 바꾸고, 컷씬이 끝날 때 TitleScene을 부른다.
-        /// </summary>
-        public static string VictoryScene => TitleScene;
-
-        /// <summary>보스 처치(게임 클리어). 진행 기록을 비워, 타이틀에서 이어지는 값이 남지 않게 한다.</summary>
+        /// <summary>아이 구출(게임 클리어). 진행 기록을 비워, 타이틀에서 이어지는 값이 남지 않게 한다.</summary>
         public static void CompleteGame()
         {
             NewGame();

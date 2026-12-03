@@ -19,10 +19,7 @@ namespace NightmareTeddy.Effects
         private Transform target;
         private float zoomScale = 0.5f;
         private float weight;
-        private float releaseFrom;
-        private float releaseStart;
-        private float releaseTime;
-        private bool releasing;
+        private float blendFrom, blendTo, blendStart, blendTime;
 
         /// <summary>메인 카메라를 바로(첫 프레임부터) target에 확대한다. zoomScale 0.5 = 2배 확대.</summary>
         public static CameraIntroFocus Hold(Transform target, float zoomScale)
@@ -33,7 +30,7 @@ namespace NightmareTeddy.Effects
             focus.target = target;
             focus.zoomScale = Mathf.Clamp(zoomScale, 0.1f, 1f);
             focus.weight = 1f;
-            focus.releasing = false;
+            focus.blendTime = 0f;
             focus.enabled = true;
             active = focus;
             return focus;
@@ -42,10 +39,24 @@ namespace NightmareTeddy.Effects
         /// <summary>duration 동안 기존 뷰로 돌아온다 (실시간).</summary>
         public void Release(float duration)
         {
-            releasing = true;
-            releaseFrom = weight;
-            releaseStart = Time.unscaledTime;
-            releaseTime = Mathf.Max(0.01f, duration);
+            BlendTo(0f, duration);
+        }
+
+        internal static CameraIntroFocus Approach(Transform target, float zoomScale, float duration)
+        {
+            var focus = Hold(target, zoomScale);
+            if (focus == null) return null;
+            focus.weight = 0f;
+            focus.BlendTo(1f, duration);
+            return focus;
+        }
+
+        private void BlendTo(float value, float duration)
+        {
+            blendFrom = weight;
+            blendTo = value;
+            blendStart = Time.unscaledTime;
+            blendTime = Mathf.Max(0.01f, duration);
         }
 
         private void Awake() => cam = GetComponent<Camera>();
@@ -54,14 +65,13 @@ namespace NightmareTeddy.Effects
 
         private void Update()
         {
-            if (!releasing) return;
-            float t = Mathf.Clamp01((Time.unscaledTime - releaseStart) / releaseTime);
-            weight = releaseFrom * (1f - Mathf.SmoothStep(0f, 1f, t));
+            if (blendTime <= 0f) return;
+            float t = Mathf.Clamp01((Time.unscaledTime - blendStart) / blendTime);
+            weight = Mathf.Lerp(blendFrom, blendTo, Mathf.SmoothStep(0f, 1f, t));
             if (t >= 1f)
             {
-                weight = 0f;
-                releasing = false;
-                enabled = false;
+                blendTime = 0f;
+                if (weight <= 0f) enabled = false;
             }
         }
 

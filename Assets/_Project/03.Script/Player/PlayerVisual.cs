@@ -27,8 +27,10 @@ namespace NightmareTeddy.Player
         private DashAfterimage afterimage;
         private Sprite restingSprite;
         private SpriteAnimationSet.Clip currentClip;
+        private SpriteAnimationSet.Clip runClip;
         private string currentClipName;
         private float clipStart;
+        private float clipFrame;
         private bool hasFirePose;
         private bool hasMovingFirePose;
         private bool hasRollPose;
@@ -48,6 +50,7 @@ namespace NightmareTeddy.Player
             DropShadow.Ensure(gameObject, spriteRenderer);
             restingSprite = spriteRenderer.sprite;
             facing.EightDirectional = animations != null && animations.EightDirectional;
+            runClip = animations?.Find("run");
             hasFirePose = animations != null && animations.Find("fire") != null;
             hasMovingFirePose = animations != null && animations.Find("fire_walk") != null;
             hasRollPose = animations != null && animations.Find("roll") != null;
@@ -57,19 +60,20 @@ namespace NightmareTeddy.Player
         {
             actorGroup.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             var state = controller?.Machine?.Current;
-            Vector2? attackAim = state switch
+            var recoilAim = controller.RecoilAim;
+            Vector2? attackAim = recoilAim ?? (state switch
             {
                 FireState fire => fire.Aim,
                 DashState dash => dash.AttackAim,
                 _ => null
-            };
+            });
             var visualFacing = facing.Current;
             if (attackAim.HasValue)
                 visualFacing = facing.EightDirectional
                     ? Direction8.FromInput(attackAim.Value, visualFacing)
                     : Direction8.ClosestDiagonal(attackAim.Value, visualFacing);
             // Finish the visual recovery after movement ends, unless another action takes over.
-            bool rolling = hasRollPose && (state is DashState { AttackAim: null }
+            bool rolling = !recoilAim.HasValue && hasRollPose && (state is DashState { AttackAim: null }
                 || ((state is IdleState or MoveState) && currentClipName == "roll"
                     && Time.time - clipStart < currentClip.Duration));
             if (rolling && currentClipName != "roll") rollFacing = visualFacing;
@@ -79,9 +83,11 @@ namespace NightmareTeddy.Player
             var spriteDirection = facing.EightDirectional ? visualFacing : Direction8.ToSpriteDir(visualFacing, out flipX);
             // 재장전 중에는 두 팔로 총을 받쳐 든 사격 자세를 써서 총·앞발 장전 동작이 팔과 이어져 보이게 한다.
             bool reloadPose = controller.IsReloading && state is IdleState or MoveState;
+            bool runningReload = reloadPose && state is MoveState && controller.IsRunning && !recoilAim.HasValue;
             var clipName = rolling ? "roll" : state switch
             {
-                _ when state is FireState || reloadPose => controller.Input.Move.sqrMagnitude > 0.0001f
+                _ when runningReload => hasMovingFirePose ? "fire_walk" : "run",
+                _ when recoilAim.HasValue || state is FireState || reloadPose => controller.MoveInput.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.IsRunning ? "run" : "walk",
@@ -95,6 +101,13 @@ namespace NightmareTeddy.Player
                 currentClipName = clipName;
                 currentClip = animations != null ? animations.Find(clipName) : null;
                 clipStart = Time.time;
+                clipFrame = 0f;
+            }
+            else if (currentClip != null)
+            {
+                // Shift를 눌렀다 떼어도 같은 총 든 클립의 보폭이 처음부터 다시 시작되지 않는다.
+                float fps = runningReload && runClip != null ? runClip.fps : currentClip.fps;
+                clipFrame += Time.deltaTime * fps;
             }
 
             var frames = currentClip?.Frames(spriteDirection);
@@ -115,17 +128,27 @@ namespace NightmareTeddy.Player
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
-                    spriteRenderer.enabled && !rolling && !rail.Engaged && state is not DeadState,
+                    spriteRenderer.enabled && !rolling && !rail.Engaged && !controller.Input.MovementOnly && state is not DeadState,
                     visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
         }
 
         private void OnDisable() => railVisual?.Hide();
+
+        internal void HideForDeathSequence()
+        {
+            enabled = false;
+            spriteRenderer.enabled = false;
+            controller.Gun.ShowWeapon(Vector2.zero, false, false);
+            if (TryGetComponent(out DropShadow shadow)) shadow.Hidden = true;
+        }
 
         private void OnDestroy() => railVisual?.Dispose();
 
         private int SelectFrame(IPlayerState state, bool rolling, int length)
         {
             var elapsed = Time.time - clipStart;
+            if (hasFirePose && controller.Motor.IsRecoiling)
+                return FrameIn(controller.Motor.RecoilProgress, 1f, 0, length);
             if (rolling) return FrameIn(elapsed, currentClip.Duration, 0, length);
             switch (state)
             {
@@ -136,7 +159,7 @@ namespace NightmareTeddy.Player
                 case RailModeState:
                     return 0;
                 default:
-                    int frame = Mathf.FloorToInt(elapsed * currentClip.fps);
+                    int frame = Mathf.FloorToInt(clipFrame);
                     return currentClip.loop ? frame % length : Mathf.Min(frame, length - 1);
             }
         }

@@ -46,7 +46,8 @@ namespace NightmareTeddy.UI
             if (pauseKey == null || !pauseKey.WasPressedThisFrame() || leaving || resuming) return;
             if (showingSettings) BackFromSettings();
             else if (paused) Resume();
-            else if (!SceneFlow.IsBusy && !player.IsDead && input.Enabled && !input.Scripted && Time.timeScale > 0f)
+            else if (!SceneFlow.IsBusy && !player.IsDead && input.Enabled && !input.Scripted
+                && !input.StageEntryMove.HasValue && Time.timeScale > 0f)
                 Open();
         }
 
@@ -57,6 +58,7 @@ namespace NightmareTeddy.UI
             previousAudioPause = AudioListener.pause;
             Time.timeScale = 0f;
             AudioListener.pause = true;
+            GameAudio.Play(Sfx.UiPause);
             input.SetEnabled(false);
             menu.Show(main, buttons[0]);
             menu.SetVisible(true);
@@ -72,6 +74,7 @@ namespace NightmareTeddy.UI
         {
             if (!paused || leaving || resuming) return;
             resuming = true;
+            GameAudio.Play(Sfx.UiPause);
             menu.SetVisible(false);
             StartCoroutine(ResumeNextFrame());
         }

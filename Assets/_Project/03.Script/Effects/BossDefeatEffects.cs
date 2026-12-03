@@ -1,3 +1,4 @@
+using NightmareTeddy.Core;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ namespace NightmareTeddy.Effects
         private readonly SpriteRenderer[] rings = new SpriteRenderer[2];
         private readonly SpriteRenderer[] shards = new SpriteRenderer[ShardCount];
         private readonly BossPatternEffects.Smoke smoke;
+        private bool crownLanded;
         private readonly Vector3 actorPosition, actorScale;
         private readonly Quaternion actorRotation;
         private readonly Vector2 foot, head;
@@ -118,6 +120,12 @@ namespace NightmareTeddy.Effects
             Place(crown, crownPoint + Vector2.up * height,
                 new Vector2(0.88f, 0.46f), Color.white, progress >= BurstAt ? 1f : 0f);
             crown.transform.localRotation = Quaternion.Euler(0f, 0f, -fallSign * toss * 385f);
+            if (toss >= 0.76f && !crownLanded)
+            {
+                // 왕관이 바닥에 처음 닿는 순간.
+                crownLanded = true;
+                GameAudio.Play(Sfx.CrownDrop);
+            }
             if (toss >= 0.76f)
                 Place(glow, rest + Vector2.up * 0.12f, Vector2.one * 0.72f, PaleGold, 0.5f * (1f - hop));
         }
