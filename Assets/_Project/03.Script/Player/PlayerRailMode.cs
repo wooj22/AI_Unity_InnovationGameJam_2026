@@ -217,7 +217,9 @@ namespace NightmareTeddy.Player
                     Vector2 anchor = targetCenter + normal * (radius + ContactSkin * 0.5f);
                     drive.Result = Vector2.ClampMagnitude((anchor - drive.Center) / drive.DeltaTime, drive.Speed);
                 }
-                Strike(target, boss, targetCenter, targetCenter + normal * targetRadius, normal, drive.DeltaTime);
+                // The boss is shoved along the drive heading; regular enemies keep the contact normal.
+                Vector2 push = boss ? drive.Velocity / drive.Speed : -normal;
+                Strike(target, boss, targetCenter, targetCenter + normal * targetRadius, normal, push, drive.DeltaTime);
                 return;
             }
 
@@ -234,7 +236,7 @@ namespace NightmareTeddy.Player
             drive.Result = drive.Velocity * drive.Earliest;
         }
 
-        private void Strike(IDamageable target, bool boss, Vector2 targetCenter, Vector2 point, Vector2 away, float dt)
+        private void Strike(IDamageable target, bool boss, Vector2 targetCenter, Vector2 point, Vector2 away, Vector2 push, float dt)
         {
             double now = Time.fixedTimeAsDouble;
             const double tolerance = 0.0001;
@@ -248,7 +250,7 @@ namespace NightmareTeddy.Player
             if (showImpact) timing.EffectsAt = now + (boss ? bossImpactEffectsInterval : ImpactEffectsInterval);
             hitTimings[target] = timing;
 
-            target.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail,
+            target.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(push).normalized, 0f, AttackKind.Rail,
                 impactPoint: point, suppressImpactEffects: !showImpact));
             if (!showImpact) return;
             if (!boss && first) effects?.RailEnemyImpact(targetCenter, -away);

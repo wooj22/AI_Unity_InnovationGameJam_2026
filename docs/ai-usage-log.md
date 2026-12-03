@@ -472,3 +472,6 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 | Codex (레일 스프라이트 보정·다단히트 조정·Unity 검증·Notion) | 우정 요청으로 궤도·하우징의 외곽선을 제거하고 경계 픽셀을 부드럽게 보정했다. 기본 SMG 기준으로 일반 적과 보스의 레일 피해를 0.03초마다 2로 조정했다. 격리 Unity에서 8방향과 주행 8프레임, Castle에서 보스 231회 피해·초당 66.67과 일반 적 접촉·이탈·재접촉을 확인했다. |
 | 2026-12-03 | Codex (세션 종료 확인·Git 통합·Notion) | 우정 요청으로 레일 작업 세션이 끝날 때까지 기다렸다. 레일 커밋과 남아 있던 샷건 사운드·보스 체력 변경을 확인하고, Dev_Main 및 main에 반영할 woo 이력을 정리했다. |
 | 2026-12-03 | Codex (레일 타격 조정·Unity 검증·Notion) | 우정 요청으로 보스의 레일 접촉 피해를 0.02초마다 2로 올리고 불꽃과 낮은 볼륨의 금속 타격음을 0.08초마다 반복하도록 조정했다. 격리 Castle Play Mode에서 보스 342회 타격·초당 피해 100과 입력 해제 시 중단, 일반 적의 기존 0.03초 간격을 확인했다. |
+| 2026-12-03 19:55 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerRailMode.cs` |
+| 2026-12-03 19:55 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerRailMode.cs` |
+| 2026-12-03 19:55 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerRailMode.cs` |

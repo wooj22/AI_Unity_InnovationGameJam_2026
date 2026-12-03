@@ -97,6 +97,14 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private float hitFlashTime = 0.08f;
         [SerializeField, Min(0f)] private float hitBloodInterval = 0.075f;
         [SerializeField] private float phaseFlashTime = 0.3f;
+
+        [Header("레일 밀림")]
+        [SerializeField, Min(0f)] private float railPushSpeed = 1.4f;
+        [Tooltip("마지막 레일 타격 뒤 밀림·피격 자세를 유지하는 시간")]
+        [SerializeField, Min(0.02f)] private float railPushHold = 0.12f;
+        [Tooltip("피격 자세로 멈춰 보일 dead 클립 위치(0~1)")]
+        [SerializeField, Range(0f, 1f)] private float railHitPose = 0.15f;
+        [SerializeField, Min(0.02f)] private float railBloodInterval = 0.06f;
         [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
         [SerializeField, Min(0.05f)] private float phaseSeepInterval = 0.24f;
 
@@ -147,6 +155,8 @@ namespace NightmareTeddy.Enemies
         private float flashDuration;
         private Vector2 moveDir;
         private float animTime;
+        private Vector2 railPush;
+        private float railPushLeft;
 
         private bool Enraged => Phase >= 2;
         private float Speed => Enraged ? phase2Speed : data.moveSpeed;
@@ -350,6 +360,10 @@ namespace NightmareTeddy.Enemies
                     body.linearVelocity = Vector2.zero;
                     break;
             }
+
+            if (railPushLeft <= 0f) return;
+            railPushLeft -= dt;
+            if (ContactActive) body.linearVelocity = railPush;
         }
 
         private void SetState(State next)
@@ -585,11 +599,17 @@ namespace NightmareTeddy.Enemies
                 deathRoutine = StartCoroutine(Die(dir));
                 return;
             }
-            if (!railHit && effects != null && Time.time >= nextHitBloodAt)
+            if (railHit)
             {
-                nextHitBloodAt = Time.time + hitBloodInterval;
+                railPush = dir * railPushSpeed;
+                railPushLeft = railPushHold;
+            }
+            if (effects != null && Time.time >= nextHitBloodAt)
+            {
+                nextHitBloodAt = Time.time + (railHit ? railBloodInterval : hitBloodInterval);
                 Vector2 wound = BossWound(info.ImpactPoint, dir);
-                Vector2? exitWound = info.Kind == AttackKind.Bullet && dir != Vector2.zero
+                // Rail grinding sprays out the far side too, along the push.
+                Vector2? exitWound = (info.Kind == AttackKind.Bullet || railHit) && dir != Vector2.zero
                     ? BossWound(null, -dir)
                     : null;
                 effects.BossHit(wound, body.position, dir, ActorDepth.OrderAt(body.position.y), exitWound);
@@ -752,6 +772,7 @@ namespace NightmareTeddy.Enemies
                 spriteRenderer.color = Color.Lerp(baseColor, baseColor * flashColor, flashWeight);
             }
 
+            if (railPushLeft > 0f && ContactActive && ApplySpriteFrame("dead", railHitPose, normalized: true)) return;
             if (Current == State.Summon)
             {
                 ApplySpriteFrame("summon", SummonProgress, normalized: true);
