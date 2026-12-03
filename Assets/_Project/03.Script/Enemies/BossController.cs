@@ -144,6 +144,7 @@ namespace NightmareTeddy.Enemies
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
         private bool introFramed, destinationMarked;
+        private bool talking;
         private SpriteRenderer crackOverlay;
         private MaterialPropertyBlock crackProperties;
         private float nextHitBloodAt;
@@ -246,6 +247,16 @@ namespace NightmareTeddy.Enemies
             if (player != null) FaceMovement((Vector2)player.transform.position - body.position);
             OnIntroStart?.Invoke(bossName);
             OnHealthChanged?.Invoke(Health, MaxHealth);
+            if (hud != null && IntroMonologue.BossTalkPending) StartCoroutine(Talk());
+        }
+
+        /// <summary>등장 연출이 끝나면 테디와 대화를 주고받고, 대화가 끝나야 추격(보스전)을 시작한다.</summary>
+        private IEnumerator Talk()
+        {
+            talking = true;
+            yield return new WaitForSeconds(introTime);
+            yield return hud.PlayBossTalk(transform, spriteRenderer != null ? spriteRenderer.sprite : null);
+            talking = false;
         }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
@@ -304,7 +315,7 @@ namespace NightmareTeddy.Enemies
                         framing.Focus(frameCenter, Mathf.Max(0.15f, introTime - stateTime), 1f);
                         CameraZoomPunch.Play(0.09f, Mathf.Max(0.15f, introTime - stateTime));
                     }
-                    if (stateTime >= introTime)
+                    if (stateTime >= introTime && !talking)
                     {
                         summonLeft = firstSummonDelay;
                         teleportLeft = teleportInterval;

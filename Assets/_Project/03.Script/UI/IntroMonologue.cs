@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using NightmareTeddy.Core;
 using NightmareTeddy.Player;
@@ -25,6 +26,7 @@ namespace NightmareTeddy.UI
         {
             done = false;
             cueDone = false;
+            bossTalkDone = false;
         }
 
         private static bool cueDone;
@@ -37,7 +39,31 @@ namespace NightmareTeddy.UI
 
         internal static void SkipOpening() => done = cueDone = true;
 
+        private static bool bossTalkDone;
+
+        /// <summary>아직 보스방 입장 대화를 보여 주지 않았는지 (그 실행 동안 한 번만).</summary>
+        public static bool BossTalkPending => !bossTalkDone;
+
+        [Serializable]
+        public struct TalkLine
+        {
+            [Tooltip("켜면 보스(악몽의 장난감 왕)가 말한다. 끄면 테디")]
+            public bool boss;
+            [TextArea] public string text;
+        }
+
         [SerializeField] private string speaker = "테디";
+        [Header("보스방 입장 대화")]
+        [SerializeField] private string bossSpeaker = "악몽의 장난감 왕";
+        [SerializeField] private TalkLine[] bossTalk =
+        {
+            new TalkLine { boss = true, text = "……누가 내 악몽에 솜뭉치를 들여보냈지?" },
+            new TalkLine { text = "주인님을 돌려줘." },
+            new TalkLine { boss = true, text = "돌려 달라고? 그 아이는 이제 영원히 내 장난감이란다." },
+            new TalkLine { text = "아니. 그 아이는 내 주인님이야." },
+            new TalkLine { boss = true, text = "하찮은 곰인형 따위가! 솜 한 올 남김없이 찢어 주마!" },
+            new TalkLine { text = "……해 봐." },
+        };
         [SerializeField, TextArea] private string[] lines =
         {
             "……주인님의 울음소리가 들렸어.",
@@ -69,6 +95,7 @@ namespace NightmareTeddy.UI
         private RectTransform box;
         private Text body;
         private Text nameLabel;
+        private Image face;
         private RectTransform nextMark;
         private RectTransform rescuePrompt;
 
@@ -122,6 +149,20 @@ namespace NightmareTeddy.UI
             cueDone = true;
         }
 
+        /// <summary>보스방 입장 대화. 줄마다 화자 이름과 초상화(보스는 bossPortrait)를 바꾼다. 입력은 호출한 쪽이 막아 둔다.</summary>
+        public IEnumerator PlayBossTalk(PlayerInputReader input, Sprite bossPortrait)
+        {
+            if (layer == null || bossTalkDone) yield break;
+            yield return PlayLines(input, Array.ConvertAll(bossTalk, l => l.text), i =>
+            {
+                bool boss = bossTalk[i].boss;
+                nameLabel.text = boss ? bossSpeaker : speaker;
+                face.sprite = boss && bossPortrait != null ? bossPortrait : portrait;
+                face.enabled = face.sprite != null;
+            });
+            bossTalkDone = true;
+        }
+
         internal IEnumerator PlayTimed(string line, float hold, string speakerName = null)
         {
             nameLabel.text = speakerName ?? speaker;
@@ -154,14 +195,17 @@ namespace NightmareTeddy.UI
             rescuePrompt.anchoredPosition = point;
         }
 
-        private IEnumerator PlayLines(PlayerInputReader input, string[] lines)
+        private IEnumerator PlayLines(PlayerInputReader input, string[] lines, Action<int> beforeLine = null)
         {
             body.text = string.Empty;
+            if (lines.Length > 0) beforeLine?.Invoke(0);
             layer.gameObject.SetActive(true);
             yield return Fade(0f, 1f);
 
-            foreach (string line in lines)
+            for (int index = 0; index < lines.Length; index++)
             {
+                string line = lines[index];
+                beforeLine?.Invoke(index);
                 body.text = string.Empty;
                 nextMark.gameObject.SetActive(false);
                 yield return null; // 이전 줄을 넘긴 Space가 이번 줄을 건너뛰지 않게
@@ -265,12 +309,10 @@ namespace NightmareTeddy.UI
             Block(frame, "Portrait back", new Vector2(44f, 44f), Trim).rectTransform.anchoredPosition = Vector2.zero;
             var back = Block(frame, "Portrait inner", new Vector2(42f, 42f), new Color32(52, 36, 44, 255));
             back.rectTransform.anchoredPosition = Vector2.zero;
-            if (portrait != null)
-            {
-                var face = Block(frame, "Portrait", new Vector2(40f, 40f), Color.white);
-                face.sprite = portrait;
-                face.preserveAspect = true;
-            }
+            face = Block(frame, "Portrait", new Vector2(40f, 40f), Color.white);
+            face.sprite = portrait;
+            face.preserveAspect = true;
+            face.enabled = portrait != null;
 
             var nameRect = Place(box, "Speaker", new Vector2(0f, 1f), new Vector2(56f, -5f), new Vector2(60f, 11f));
             nameLabel = Label(nameRect, speaker, Trim, 10);

@@ -80,6 +80,8 @@ namespace NightmareTeddy.UI
         [SerializeField, Range(0.2f, 1f)] private float introZoomScale = 0.5f;
         [Tooltip("독백이 끝난 뒤 기존 뷰로 돌아오며 HUD가 나타나는 시간 (초)")]
         [SerializeField, Min(0.05f)] private float introReturnTime = 0.8f;
+        [Tooltip("보스방 입장 대화 동안 카메라 크기 배율 (테디와 보스 사이를 비춘다)")]
+        [SerializeField, Range(0.2f, 1f)] private float bossTalkZoom = 0.8f;
         [Tooltip("배너가 뜬 뒤 조작 튜토리얼을 시작하는 시점 (초). 첫 팝업은 여기서 ControlsTutorial.firstDelay 뒤")]
         [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
         [Tooltip("Stage 1 조작 튜토리얼이 끝나고 '온다...' 대사가 뜨기까지 (실시간 초)")]
@@ -143,6 +145,29 @@ namespace NightmareTeddy.UI
             dialogue.Setup(MenuFont, portrait, scaler);
             enabled = false;
             return dialogue;
+        }
+
+        /// <summary>
+        /// 보스 등장 연출 뒤 테디와 보스의 대화. 입력을 막고 카메라를 둘 사이로 당긴 채 대화창을 돌린다.
+        /// BossController가 끝날 때까지 Intro 상태로 기다린다.
+        /// </summary>
+        internal IEnumerator PlayBossTalk(Transform boss, Sprite bossPortrait)
+        {
+            if (!IntroMonologue.BossTalkPending || room.Player == null) yield break;
+            var input = room.Player.GetComponent<PlayerInputReader>();
+            bool wasEnabled = input.Enabled;
+            input.SetEnabled(false);
+            var dialogue = gameObject.AddComponent<IntroMonologue>();
+            dialogue.Setup(MenuFont, portrait, scaler);
+            var focus = new GameObject("Boss talk camera focus").transform;
+            focus.position = Vector3.Lerp(room.Player.transform.position, boss.position, 0.5f) + Vector3.up * 0.4f;
+            var camera = CameraIntroFocus.Approach(focus, bossTalkZoom, introReturnTime);
+            yield return dialogue.PlayBossTalk(input, bossPortrait);
+            if (camera != null) camera.Release(introReturnTime);
+            yield return new WaitForSecondsRealtime(introReturnTime);
+            Destroy(focus.gameObject);
+            Destroy(dialogue);
+            input.SetEnabled(wasEnabled);
         }
 
         private void Awake()
