@@ -11,6 +11,8 @@ namespace NightmareTeddy.Core
         EnemyHit, GoreBurst, SoldierDie, BoxOpen, BoxDie, DollDie,
         BossAppear, BossSummon, BossPhase, BossDie,
         StageClear, GateOpen, CardPick, UiClick,
+        // 새 id는 끝에만 붙인다 (SoundBank 에셋이 정수로 저장한다).
+        CardAppear, CardFlip, CardHover,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>

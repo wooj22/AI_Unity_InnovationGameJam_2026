@@ -104,13 +104,13 @@ UI는 레트로 신스 질감으로 짧고 단단하게. 반짝이·뿅 소리�
 |---|---|---|---|---|
 | sfx_stage_banner | 2 | 1.5 | 지역 이름 배너 | Heavy retro synth stinger, ominous low chord hit |
 | sfx_wave_start | 2 | 1.0 | 웨이브 시작 | Short aggressive retro synth alarm hit, warning |
-| sfx_stage_clear | 1 | 2.0 | 방 클리어 | Short retro synth victory stinger, powerful minor-to-major chord |
+| sfx_stage_clear | 1 | 2.0 | 방 클리어 (증강 카드가 뜨는 순간과 겹침. 우정 12-03: 첫 버전이 화사·귀여워 교체) | Dark retro 16-bit stinger after a battle, slow low descending minor chord on a gritty bitcrushed synth with a deep distorted bass drone and a heavy low boom, ominous and grim, not triumphant, not cheerful, not cute, no major chord, no sparkle, no chime, no bells |
 | sfx_gate_open | 1 | 2.0 | 대문 열림 (`StageSequence`) | Heavy wooden castle doors grinding open, deep creak and rumble |
 | sfx_gameover | 2 | 2.0 | 사망 후 검은 페이드 | Retro synth game over stinger, descending heavy minor chord |
-| sfx_card_appear | 2 | 0.8 | 증강 카드 솟아오름 (appearClip) | Cards sliding up, retro synth rising whoosh |
-| sfx_card_flip | 2 | 0.3 | 카드 뒤집힘 (flipClip) | Single heavy card flip, crisp snap |
-| sfx_card_hover | 3 | 0.2 | 카드 강조 (hoverClip) | Short low retro UI tick |
-| sfx_card_pick | 1 | 1.0 | 카드 선택 (pickClip) | Power-up acquired, punchy retro synth chord hit with weight |
+| sfx_card_appear | 1 | 1.0 | 증강 카드 솟아오름 (appearClip) | Dark retro 16-bit low ominous synth swell with a deep reverse whoosh, cards rising from shadow, gloomy, not cheerful, no sparkle, no chime |
+| sfx_card_flip | 1 | 0.5 | 카드 뒤집힘 (flipClip) | Short dark retro 8-bit card flip, low muted snap with a gritty bitcrushed thud, gloomy, not cheerful, no bell |
+| sfx_card_hover | 1 | 0.5 | 카드 강조 (hoverClip) | Very short low dark retro UI tick, muffled bitcrushed blip, subtle and ominous, not cheerful |
+| sfx_card_pick | 1 | 1.2 | 카드 선택 (pickClip) | Dark retro 16-bit power acquired stinger, heavy low minor chord hit with distorted bass and a deep gong-like impact, ominous and powerful, not cheerful, no sparkle, no chime (우정 12-03: 증강 SFX 발랄함 → 어두운 레트로로 교체) |
 | sfx_ui_move | 2 | 0.2 | 메뉴 이동 | Short low retro UI cursor tick |
 | sfx_ui_click | 1 | 0.3 | 메뉴 결정 | Solid retro UI confirm, short punchy synth hit |
 | sfx_ui_pause | 3 | 0.4 | Esc 일시 정지 | Muffled low pause whoosh |

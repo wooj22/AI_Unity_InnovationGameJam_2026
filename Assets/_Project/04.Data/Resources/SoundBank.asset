@@ -138,6 +138,21 @@ MonoBehaviour:
     volume: 1
     minInterval: 0.03
     pitch: {x: 0.95, y: 1.05}
+  - id: 24
+    clip: {fileID: 8300000, guid: 7e3c897bb49597447a77f36e401328e5, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+  - id: 25
+    clip: {fileID: 8300000, guid: e6d1843798e02e5459499b614db8b532, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+  - id: 26
+    clip: {fileID: 8300000, guid: 87ff104db353e5047854cd9ff2e6496c, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
   bgm:
   - id: 1
     clip: {fileID: 8300000, guid: 52b99486f1633474c951d6cd7510db7c, type: 3}
