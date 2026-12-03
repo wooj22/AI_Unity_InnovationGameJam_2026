@@ -160,7 +160,7 @@ namespace NightmareTeddy.UI
             SetInput(false);
             var picked = cards[chosen];
             Augments.Apply(arsenal, room.Player, picked.Data);
-            Play(pickClip, 1f);
+            if (!GameAudio.Play(Sfx.CardPick)) Play(pickClip, 1f);
             title.text = $"{picked.Title} 획득!";
             title.color = picked.Accent;
             subtitle.text = string.Empty;

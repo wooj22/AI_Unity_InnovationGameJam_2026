@@ -148,11 +148,15 @@ namespace NightmareTeddy.Core
         private IEnumerator Run()
         {
             input.SetEnabled(false);
+            // Stage 1 입장(독백·조작 연출 전)은 오르골 도입부만. 다른 Stage는 앞 Stage 곡이 작게 이어지고 있다.
+            if (roomIndex == 1) GameAudio.PlayBgmIntro(Bgm.Area1);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
             if (stopped) yield break;
             if (EntryInterlude != null) yield return EntryInterlude();
             if (stopped) yield break;
             input.SetEnabled(true);
+            // 지역 배너가 뜨는 순간 그 Stage 곡의 비트 구간(본편)이 원래 볼륨으로 들어간다.
+            GameAudio.EnterStage(roomIndex);
             OnEntered?.Invoke();
             // The boss encounter starts independently of the ordinary waves.
             if (IsBossRoom) yield break;
@@ -364,6 +368,12 @@ namespace NightmareTeddy.Core
             while (ownsClearSlow && Time.unscaledTimeAsDouble < finalKillUntil && !stopped) yield return null;
             RestoreClearTimeScale();
             if (stopped) yield break;
+            if (!IsBossRoom)
+            {
+                GameAudio.Play(Sfx.StageClear);
+                // 증강 선택 ~ 다음 Stage 배너까지 같은 곡을 작게 유지한다.
+                GameAudio.DuckBgm();
+            }
             OnRoomCleared?.Invoke();
             if (StageExit != null)
             {

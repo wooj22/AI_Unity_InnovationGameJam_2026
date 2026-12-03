@@ -208,6 +208,8 @@ namespace NightmareTeddy.Enemies
             if (walls != null) arena = new BossArena(walls);
             BindHud();
             SetState(State.Intro);
+            GameAudio.Play(Sfx.BossAppear);
+            GameAudio.PlayBgm(Bgm.Boss);
             if (player != null) FaceMovement((Vector2)player.transform.position - body.position);
             OnIntroStart?.Invoke(bossName);
             OnHealthChanged?.Invoke(Health, MaxHealth);
@@ -327,7 +329,7 @@ namespace NightmareTeddy.Enemies
             stateTime = 0f;
             animTime = 0f;
             railFeet.enabled = railBlocking && ContactActive;
-            // TODO D-11: Summon 진입 시 sfx_boss_summon
+            if (next == State.Summon) GameAudio.Play(Sfx.BossSummon);
         }
 
         internal void SetRailBlocking(bool value)
@@ -495,6 +497,7 @@ namespace NightmareTeddy.Enemies
             if (nextPhase > Phase)
             {
                 Phase = nextPhase;
+                GameAudio.Play(Sfx.BossPhase);
                 phaseCrackOpenedAt = Time.time;
                 seepAt = Time.time + 0.15f;
                 summonLeft = Mathf.Min(summonLeft, Interval);
@@ -559,7 +562,9 @@ namespace NightmareTeddy.Enemies
                     if (crackOverlay != null) crackOverlay.enabled = false;
                     effects?.BossGoreBurst(body.position, hitDirection);
                     effects?.BossDefeatImpact();
-                    if (deathSound != null) gameObject.AddComponent<AudioSource>().PlayOneShot(deathSound);
+                    GameAudio.StopBgm();
+                    if (!GameAudio.Play(Sfx.BossDie) && deathSound != null)
+                        gameObject.AddComponent<AudioSource>().PlayOneShot(deathSound);
                 }
                 if (progress >= 1f) break;
                 yield return null;

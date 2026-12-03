@@ -194,6 +194,7 @@ namespace NightmareTeddy.Effects
 
         public void PlayReload(bool completed)
         {
+            if (GameAudio.Play(completed ? Sfx.ReloadComplete : Sfx.ReloadStart)) return;
             audioSource.pitch = 1f;
             audioSource.PlayOneShot(completed ? reloadCompleteClip : reloadStartClip, soundVolume);
         }
@@ -220,6 +221,7 @@ namespace NightmareTeddy.Effects
 
         internal void PlayBoxOpening()
         {
+            if (GameAudio.Play(Sfx.BoxOpen)) return;
             if (boxPopClip != null) audioSource.PlayOneShot(boxPopClip, soundVolume * 0.38f);
         }
 
@@ -333,6 +335,14 @@ namespace NightmareTeddy.Effects
             Emit(muzzle, muzzlePoint, Vector2.zero, size * 0.55f, angle, Color.white, duration * 0.65f, duration * 0.5f, "Effects");
             tint.a = 150;
             Emit(muzzleGlow, muzzlePoint, Vector2.zero, size * 1.25f, 0f, tint, duration, duration, "Effects");
+            var shotSound = spec.Kind switch
+            {
+                WeaponKind.MachineGun => Sfx.MgFire,
+                WeaponKind.Shotgun => Sfx.ShotgunFire,
+                WeaponKind.Bazooka => Sfx.BazookaFire,
+                _ => Sfx.ArFire
+            };
+            if (GameAudio.Play(shotSound)) return;
             audioSource.pitch = Random.Range(0.92f, 1.06f) / Mathf.Lerp(1f, kick, 0.25f);
             audioSource.PlayOneShot(fireClip, soundVolume);
         }
@@ -475,6 +485,7 @@ namespace NightmareTeddy.Effects
             }
             Emit(splatter, foot, Vector2.zero, new Vector2(radius * 1.1f, radius * 0.7f), Random.Range(-18f, 18f),
                 new Color32(38, 30, 34, 255), stainDuration + stainFade, stainFade, "Decal");
+            if (GameAudio.Play(Sfx.Explosion)) return;
             audioSource.pitch = Random.Range(0.85f, 0.95f);
             audioSource.PlayOneShot(blastClip, soundVolume);
         }
@@ -777,6 +788,7 @@ namespace NightmareTeddy.Effects
             Vector2 burstOrigin = foot + Vector2.up * 0.25f;
             Spray(burstOrigin, Vector2.zero, particles - heavyParticles, 0.14f, 0.47f, 1.45f);
             Spray(burstOrigin, Vector2.up * 0.65f, heavyParticles, 0.25f, 0.58f, 1.15f);
+            if (GameAudio.Play(player ? Sfx.PlayerDie : Sfx.GoreBurst)) return;
             audioSource.pitch = player ? 0.75f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }
@@ -866,6 +878,14 @@ namespace NightmareTeddy.Effects
                 }
             }
             ThrowDebris(material, wound, foot, direction, heavy, hold, finale);
+            var deathSound = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => Sfx.SoldierDie,
+                EnemyData.ImpactMaterial.Spring => Sfx.BoxDie,
+                EnemyData.ImpactMaterial.Cloth => Sfx.DollDie,
+                _ => Sfx.GoreBurst
+            };
+            if (GameAudio.Play(deathSound)) return;
             audioSource.pitch = heavy ? 0.88f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
         }

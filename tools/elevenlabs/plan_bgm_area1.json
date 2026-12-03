@@ -1,0 +1,30 @@
+{
+  "positive_global_styles": [
+    "dark tense nightmare battle music",
+    "haunting music box melody as the main theme",
+    "organic acoustic instruments",
+    "minor key",
+    "clockwork ticking and wooden toy-soldier percussion",
+    "restrained, suspenseful, not loud",
+    "instrumental"
+  ],
+  "negative_global_styles": [
+    "cute", "cheerful", "club", "EDM", "four-on-the-floor kick", "synthesizer", "electronic", "vocals", "horror jump scare"
+  ],
+  "sections": [
+    {
+      "section_name": "Music box intro",
+      "positive_local_styles": ["solo music box playing the main melody", "slow and lonely", "faint room reverb", "no drums", "no percussion", "no bass"],
+      "negative_local_styles": ["drums", "beat", "percussion", "bass"],
+      "duration_ms": 24000,
+      "lines": []
+    },
+    {
+      "section_name": "Battle loop",
+      "positive_local_styles": ["same music box melody continues", "live drums enter with a steady driving mid-tempo groove", "marching snare and punchy toms", "low cello and plucked strings", "felt piano", "tense rhythmic pulse for a gun-shooting hack-and-slash action game", "ends ready to loop back to the start of this section"],
+      "negative_local_styles": ["fade out", "ending", "silence"],
+      "duration_ms": 66000,
+      "lines": []
+    }
+  ]
+}

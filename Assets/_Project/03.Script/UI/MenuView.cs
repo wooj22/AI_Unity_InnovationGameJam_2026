@@ -121,7 +121,11 @@ namespace NightmareTeddy.UI
                     fadeDuration = 0.1f
                 };
                 Action click = items[i].click;
-                button.onClick.AddListener(() => click());
+                button.onClick.AddListener(() =>
+                {
+                    NightmareTeddy.Core.GameAudio.Play(NightmareTeddy.Core.Sfx.UiClick);
+                    click();
+                });
                 Label(Place(row, "Label", Vector2.zero, ButtonSize), items[i].label, 22);
                 buttons[i] = button;
             }

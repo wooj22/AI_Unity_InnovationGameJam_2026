@@ -389,6 +389,7 @@ namespace NightmareTeddy.Enemies
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
+            GameAudio.Play(Sfx.EnemyHit);
             flashLeft = hitFlashTime;
             hitSide = -Direction8.ToScreen(info.KnockbackDirection).normalized;
             if (hitSide == Vector2.zero) hitSide = Vector2.up;

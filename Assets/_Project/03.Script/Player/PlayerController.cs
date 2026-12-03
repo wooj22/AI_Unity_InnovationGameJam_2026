@@ -86,6 +86,7 @@ namespace NightmareTeddy.Player
         private void OnDamaged(Vector2 from)
         {
             LastHitFrom = from;
+            GameAudio.Play(Sfx.PlayerHurt);
             Machine.ChangeState(States.Hurt);
         }
 
