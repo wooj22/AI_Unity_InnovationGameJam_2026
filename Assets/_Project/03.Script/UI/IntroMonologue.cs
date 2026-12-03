@@ -156,6 +156,7 @@ namespace NightmareTeddy.UI
 
         private IEnumerator PlayLines(PlayerInputReader input, string[] lines)
         {
+            body.text = string.Empty;
             layer.gameObject.SetActive(true);
             yield return Fade(0f, 1f);
 
