@@ -150,12 +150,13 @@ namespace NightmareTeddy.UI
         }
 
         /// <summary>보스방 입장 대화. 줄마다 화자 이름과 초상화(보스는 bossPortrait)를 바꾼다. 입력은 호출한 쪽이 막아 둔다.</summary>
-        public IEnumerator PlayBossTalk(PlayerInputReader input, Sprite bossPortrait)
+        public IEnumerator PlayBossTalk(PlayerInputReader input, Sprite bossPortrait, Action<bool> onSpeaker)
         {
             if (layer == null || bossTalkDone) yield break;
             yield return PlayLines(input, Array.ConvertAll(bossTalk, l => l.text), i =>
             {
                 bool boss = bossTalk[i].boss;
+                onSpeaker?.Invoke(boss);
                 nameLabel.text = boss ? bossSpeaker : speaker;
                 face.sprite = boss && bossPortrait != null ? bossPortrait : portrait;
                 face.enabled = face.sprite != null;

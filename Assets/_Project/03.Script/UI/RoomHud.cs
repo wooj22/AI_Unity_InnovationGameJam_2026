@@ -80,8 +80,12 @@ namespace NightmareTeddy.UI
         [SerializeField, Range(0.2f, 1f)] private float introZoomScale = 0.5f;
         [Tooltip("독백이 끝난 뒤 기존 뷰로 돌아오며 HUD가 나타나는 시간 (초)")]
         [SerializeField, Min(0.05f)] private float introReturnTime = 0.8f;
-        [Tooltip("보스방 입장 대화 동안 카메라 크기 배율 (테디와 보스 사이를 비춘다)")]
-        [SerializeField, Range(0.2f, 1f)] private float bossTalkZoom = 0.8f;
+        [Tooltip("보스방 입장 대화 동안 카메라 크기 배율 (말하는 쪽을 비춘다)")]
+        [SerializeField, Range(0.2f, 1f)] private float bossTalkZoom = 0.7f;
+        [Tooltip("보스가 말할 때 카메라를 보스 발에서 위로 올리는 높이 (유닛). 큰 보스의 머리가 화면 위로 잘리지 않게")]
+        [SerializeField] private float bossTalkBossLift = 0.8f;
+        [Tooltip("화자가 바뀔 때 카메라가 옮겨 가는 시간 (초, SmoothDamp)")]
+        [SerializeField, Min(0.01f)] private float bossTalkPanTime = 0.25f;
         [Tooltip("배너가 뜬 뒤 조작 튜토리얼을 시작하는 시점 (초). 첫 팝업은 여기서 ControlsTutorial.firstDelay 뒤")]
         [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
         [Tooltip("Stage 1 조작 튜토리얼이 끝나고 '온다...' 대사가 뜨기까지 (실시간 초)")]
@@ -148,26 +152,46 @@ namespace NightmareTeddy.UI
         }
 
         /// <summary>
-        /// 보스 등장 연출 뒤 테디와 보스의 대화. 입력을 막고 카메라를 둘 사이로 당긴 채 대화창을 돌린다.
-        /// BossController가 끝날 때까지 Intro 상태로 기다린다.
+        /// 보스 등장 연출(entranceTime)부터 대화가 끝날 때까지 입력을 막는다. 대화 중에는 말하는 쪽(보스·테디)으로
+        /// 카메라가 줄마다 옮겨 간다. BossController는 이 코루틴이 끝날 때까지 Intro 상태로 기다린다.
         /// </summary>
-        internal IEnumerator PlayBossTalk(Transform boss, Sprite bossPortrait)
+        internal IEnumerator PlayBossTalk(Transform boss, SpriteRenderer bossSprite, float entranceTime)
         {
-            if (!IntroMonologue.BossTalkPending || room.Player == null) yield break;
+            if (room.Player == null) yield break;
             var input = room.Player.GetComponent<PlayerInputReader>();
-            bool wasEnabled = input.Enabled;
             input.SetEnabled(false);
-            var dialogue = gameObject.AddComponent<IntroMonologue>();
-            dialogue.Setup(MenuFont, portrait, scaler);
-            var focus = new GameObject("Boss talk camera focus").transform;
-            focus.position = Vector3.Lerp(room.Player.transform.position, boss.position, 0.5f) + Vector3.up * 0.4f;
-            var camera = CameraIntroFocus.Approach(focus, bossTalkZoom, introReturnTime);
-            yield return dialogue.PlayBossTalk(input, bossPortrait);
-            if (camera != null) camera.Release(introReturnTime);
-            yield return new WaitForSecondsRealtime(introReturnTime);
-            Destroy(focus.gameObject);
-            Destroy(dialogue);
-            input.SetEnabled(wasEnabled);
+            yield return new WaitForSeconds(entranceTime);
+            if (IntroMonologue.BossTalkPending)
+            {
+                var dialogue = gameObject.AddComponent<IntroMonologue>();
+                dialogue.Setup(MenuFont, portrait, scaler);
+                Transform player = room.Player.transform;
+                var focus = new GameObject("Boss talk camera focus").transform;
+                bool bossSpeaking = true;
+                Vector3 Target() => bossSpeaking ? boss.position + Vector3.up * bossTalkBossLift : player.position;
+                focus.position = Target();
+                var camera = CameraIntroFocus.Approach(focus, bossTalkZoom, introReturnTime);
+                var follow = StartCoroutine(FollowSpeaker(focus, Target));
+                yield return dialogue.PlayBossTalk(input, bossSprite != null ? bossSprite.sprite : null,
+                    b => bossSpeaking = b);
+                StopCoroutine(follow);
+                if (camera != null) camera.Release(introReturnTime);
+                yield return new WaitForSecondsRealtime(introReturnTime);
+                Destroy(focus.gameObject);
+                Destroy(dialogue);
+            }
+            if (!room.Player.IsDead) input.SetEnabled(true);
+        }
+
+        private IEnumerator FollowSpeaker(Transform focus, System.Func<Vector3> target)
+        {
+            Vector3 velocity = Vector3.zero;
+            while (true)
+            {
+                focus.position = Vector3.SmoothDamp(focus.position, target(), ref velocity, bossTalkPanTime,
+                    Mathf.Infinity, Time.unscaledDeltaTime);
+                yield return null;
+            }
         }
 
         private void Awake()

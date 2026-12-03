@@ -247,15 +247,15 @@ namespace NightmareTeddy.Enemies
             if (player != null) FaceMovement((Vector2)player.transform.position - body.position);
             OnIntroStart?.Invoke(bossName);
             OnHealthChanged?.Invoke(Health, MaxHealth);
-            if (hud != null && IntroMonologue.BossTalkPending) StartCoroutine(Talk());
+            if (hud != null) StartCoroutine(Talk());
         }
 
-        /// <summary>등장 연출이 끝나면 테디와 대화를 주고받고, 대화가 끝나야 추격(보스전)을 시작한다.</summary>
+        /// <summary>등장 연출 동안 입력을 막고, 이어서 테디와 대화를 주고받은 뒤에야 추격(보스전)을 시작한다.</summary>
         private IEnumerator Talk()
         {
             talking = true;
-            yield return new WaitForSeconds(introTime);
-            yield return hud.PlayBossTalk(transform, spriteRenderer != null ? spriteRenderer.sprite : null);
+            // 초상화는 등장 연출이 끝난 시점의 스프라이트를 쓰도록 hud가 대화 직전에 읽는다.
+            yield return hud.PlayBossTalk(transform, spriteRenderer, introTime);
             talking = false;
         }
 
