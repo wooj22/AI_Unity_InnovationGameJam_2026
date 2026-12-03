@@ -80,8 +80,15 @@ namespace NightmareTeddy.Player
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
         {
+            if (CombatEnabled) return TryReadAimPosition(out screenPosition);
             screenPosition = Vector2.zero;
-            if (!CombatEnabled) return false;
+            return false;
+        }
+
+        // 전투 입력이 잠겨도 조준점의 마지막 명중 표시는 커서를 따라갈 수 있다.
+        internal bool TryReadAimPosition(out Vector2 screenPosition)
+        {
+            screenPosition = Vector2.zero;
             if (Scripted)
             {
                 if (!ScriptAimPosition.HasValue) return false;

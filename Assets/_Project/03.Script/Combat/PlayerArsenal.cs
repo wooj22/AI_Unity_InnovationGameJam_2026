@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
 using UnityEngine;
@@ -90,6 +89,9 @@ namespace NightmareTeddy.Combat
         /// <summary>한 번 쐈을 때 (무기, 화면 좌표 사격 방향). 플레이어 반동용.</summary>
         public event Action<WeaponSpec, Vector2> Fired;
 
+        /// <summary>탄이 피해를 줬을 때. 처치였다면 true.</summary>
+        public event Action<bool> ShotHit;
+
         private void Awake()
         {
             if (slots == null || slots.Length == 0) slots = WeaponSpec.DefaultLoadout();
@@ -100,7 +102,7 @@ namespace NightmareTeddy.Combat
             effects = GetComponent<CombatEffects>();
             var filter = new ContactFilter2D { useTriggers = false };
             filter.SetLayerMask(targetLayers.value == 0 ? LayerMask.GetMask("Enemy", "Wall") : targetLayers.value);
-            bullets = new BulletSimulator(effects, filter, barrelHeight);
+            bullets = new BulletSimulator(effects, filter, barrelHeight, killed => ShotHit?.Invoke(killed));
         }
 
         private void OnEnable() => CheatMode.Changed += OnCheatChanged;
@@ -241,7 +243,9 @@ namespace NightmareTeddy.Combat
             int pellets = spec.Pellets;
             float step = pellets > 1 ? spec.SpreadAngle / pellets : 0f;
             bool tracer = spec.Kind == WeaponKind.AssaultRifle && ++rifleTracerCount % 4 == 0;
-            var volley = spec.Kind == WeaponKind.Shotgun ? new Dictionary<IDamageable, int>() : null;
+            var volley = spec.Kind == WeaponKind.Shotgun || (spec.Explodes && pellets > 1)
+                ? new BulletSimulator.Volley(pellets, spec.Kind == WeaponKind.Shotgun)
+                : null;
             for (int i = 0; i < pellets; i++)
             {
                 float angle = pellets > 1 ? -spec.SpreadAngle * 0.5f + step * (i + 0.5f) : 0f;

@@ -16,6 +16,9 @@ namespace NightmareTeddy.UI
         private const int DotHeight = 4;
         private const float OriginClearance = 8f;
         private const float ReticleClearance = 13f;
+        private const int HitMarkerSize = 32;
+        private const float HitMarkerDuration = 0.10f;
+        private const float KillMarkerDuration = 0.16f;
 
         [SerializeField, Range(0f, 1f)] private float lineOpacity = 0.24f;
 
@@ -25,8 +28,12 @@ namespace NightmareTeddy.UI
         private Canvas canvas;
         private RawImage reticle;
         private RawImage dottedLine;
+        private RawImage hitMarker;
         private Texture2D reticleTexture;
         private Texture2D dotTexture;
+        private Texture2D hitMarkerTexture;
+        private float markerUntil;
+        private bool killMarker;
         private bool showing;
         private bool previousCursorVisibility;
 
@@ -49,23 +56,65 @@ namespace NightmareTeddy.UI
             dottedLine.color = new Color(1f, 1f, 1f, lineOpacity);
             reticle = AddImage("Aim Reticle", reticleTexture);
             reticle.rectTransform.sizeDelta = Vector2.one * ReticleSize;
+            hitMarkerTexture = BuildHitMarkerTexture();
+            hitMarker = AddImage("Aim Hit Marker", hitMarkerTexture);
+            hitMarker.enabled = false;
+        }
+
+        private void OnEnable() => gun.ShotHit += ShowHitMarker;
+
+        private void ShowHitMarker(bool killed)
+        {
+            float now = Time.unscaledTime;
+            if (!killed && killMarker && now < markerUntil) return;
+
+            killMarker = killed;
+            markerUntil = now + (killed ? KillMarkerDuration : HitMarkerDuration);
+        }
+
+        private void UpdateHitMarker(Vector2 cursorPosition)
+        {
+            float remaining = markerUntil - Time.unscaledTime;
+            hitMarker.enabled = remaining > 0f;
+            if (!hitMarker.enabled) return;
+
+            float duration = killMarker ? KillMarkerDuration : HitMarkerDuration;
+            float fraction = Mathf.Clamp01(remaining / duration);
+            Color color = killMarker ? new Color32(255, 202, 81, 255) : Color.white;
+            color.a = Mathf.Clamp01(fraction * 2f);
+            hitMarker.color = color;
+            hitMarker.rectTransform.anchoredPosition = cursorPosition;
+            float size = killMarker ? Mathf.Round(Mathf.Lerp(34f, 40f, fraction)) : HitMarkerSize;
+            hitMarker.rectTransform.sizeDelta = Vector2.one * size;
         }
 
         private void LateUpdate()
         {
             var camera = Camera.main;
-            if ((player != null && player.Rail.Engaged) || !Application.isFocused || !input.isActiveAndEnabled || camera == null ||
-                !input.TryGetAimPosition(out var cursorPosition) || !camera.pixelRect.Contains(cursorPosition))
+            bool canShow = (player == null || !player.Rail.Engaged)
+                && Application.isFocused && input.isActiveAndEnabled && camera != null;
+            Vector2 cursorPosition = Vector2.zero;
+            bool aimVisible = canShow && input.TryGetAimPosition(out cursorPosition);
+            bool markerOnly = canShow && !aimVisible && showing && Time.unscaledTime < markerUntil
+                && input.TryReadAimPosition(out cursorPosition);
+            if ((!aimVisible && !markerOnly) || !camera.pixelRect.Contains(cursorPosition))
             {
                 SetShowing(false);
+                markerUntil = 0f;
                 return;
             }
 
-            var origin = gun.AimOrigin;
-            Vector3 screenOrigin = camera.WorldToScreenPoint(new Vector3(origin.x, origin.y, transform.position.z));
-            reticle.rectTransform.anchoredPosition = cursorPosition;
-            reticle.color = AmmoWarning(gun.Magazine);
-            PositionDots(screenOrigin, cursorPosition);
+            reticle.enabled = aimVisible;
+            if (aimVisible)
+            {
+                var origin = gun.AimOrigin;
+                Vector3 screenOrigin = camera.WorldToScreenPoint(new Vector3(origin.x, origin.y, transform.position.z));
+                reticle.rectTransform.anchoredPosition = cursorPosition;
+                reticle.color = AmmoWarning(gun.Magazine);
+                PositionDots(screenOrigin, cursorPosition);
+            }
+            else dottedLine.enabled = false;
+            UpdateHitMarker(cursorPosition);
             SetShowing(true);
         }
 
@@ -104,15 +153,23 @@ namespace NightmareTeddy.UI
 
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused) SetShowing(false);
+            if (focused) return;
+            markerUntil = 0f;
+            SetShowing(false);
         }
 
-        private void OnDisable() => SetShowing(false);
+        private void OnDisable()
+        {
+            gun.ShotHit -= ShowHitMarker;
+            markerUntil = 0f;
+            SetShowing(false);
+        }
 
         private void OnDestroy()
         {
             Destroy(reticleTexture);
             Destroy(dotTexture);
+            Destroy(hitMarkerTexture);
             if (canvas != null) Destroy(canvas.gameObject);
         }
 
@@ -151,6 +208,33 @@ namespace NightmareTeddy.UI
                 }
             }
             texture.SetPixels(pixels);
+            texture.Apply(false, true);
+            return texture;
+        }
+
+        private static Texture2D BuildHitMarkerTexture()
+        {
+            var texture = new Texture2D(HitMarkerSize, HitMarkerSize, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[HitMarkerSize * HitMarkerSize];
+            for (int y = 0; y < HitMarkerSize; y++)
+            {
+                for (int x = 0; x < HitMarkerSize; x++)
+                {
+                    int dx = Mathf.Abs(2 * x + 1 - HitMarkerSize);
+                    int dy = Mathf.Abs(2 * y + 1 - HitMarkerSize);
+                    int radius = dx + dy;
+                    int width = Mathf.Abs(dx - dy);
+                    if (radius >= 32 && radius <= 46 && width <= 2)
+                        pixels[y * HitMarkerSize + x] = Color.white;
+                    else if (radius >= 30 && radius <= 50 && width <= 6)
+                        pixels[y * HitMarkerSize + x] = new Color32(0, 0, 0, 210);
+                }
+            }
+            texture.SetPixels32(pixels);
             texture.Apply(false, true);
             return texture;
         }

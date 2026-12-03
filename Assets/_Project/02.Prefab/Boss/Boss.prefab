@@ -153,6 +153,11 @@ MonoBehaviour:
   baseColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
   hitFlashTime: 0.08
   phaseFlashTime: 0.3
+  phaseCameraIn: 0.55
+  phaseCameraZoom: 0.65
+  phaseChargeTime: 1.45
+  phaseImpactHold: 1.35
+  phaseCameraOut: 0.65
 --- !u!1 &6331524907271080807
 GameObject:
   m_ObjectHideFlags: 0

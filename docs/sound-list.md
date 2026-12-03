@@ -49,7 +49,7 @@
 | sfx_weapon_switch | 2 | 0.4 | 무기 교체 [1~4]·휠 | Switching weapons, heavy metal gun handling and a solid lock click, short (적용) |
 | sfx_casing | 3 | 0.5 | AR 탄피 | Single small brass bullet casing dropping on dark stone floor, two dull short metallic ticks, quiet, gritty (적용) |
 | sfx_bullet_wall | 2 | 0.4 | 탄이 벽에 맞음 | Bullet impact on stone wall with a short ricochet and small debris, punchy and short (적용) |
-| sfx_footstep | 3 | 0.5 | 플레이어 발걸음 | One soft muffled footstep of a heavy plush stuffed bear on stone, low padded fabric thump, very short, dark and quiet (적용) |
+| sfx_footstep | 3 | 0.5 | 플레이어 발걸음 | Footstep on stone floor, sharp heel tap and gritty scuff, close-miked, clear in the high mids, game UI-style footstep sound, no low end, short and dry (적용, 기존 저음 버전이 안 들려 교체) |
 | sfx_dash_roll | 1 | 0.5 | Space 구르기 | Fast heavy body roll on stone floor, cloth whoosh and thud |
 | sfx_dash_shoot | 2 | 0.6 | 사격 중 대시 (보라 잔상) | Quick dark backward whoosh of shadow energy, low distorted retro synth swoosh with a gritty tail, ominous, short (적용) |
 | sfx_player_hurt | 1 | 0.5 | 플레이어 피격 | Heavy body hit, thick fabric tearing with a dull punch |
@@ -94,6 +94,8 @@
 | sfx_boss_smoke_out | 2 | 1.0 | 연기로 사라짐 | Thick smoke dispersing, heavy dark whoosh |
 | sfx_boss_smoke_in | 2 | 1.0 | 연기에서 다시 나타남 | Smoke swirling together and bursting outward, heavy reappear impact |
 | sfx_boss_phase | 1 | 1.5 | 2·3페이즈 전환 | Monstrous roar with energy shockwave and ground rumble |
+| sfx_boss_phase_charge.wav | 1 | 1.45 | 2·3페이즈 전환 시작 | 합성 WAV. 지팡이를 들어 올리는 동안 금속 공명과 저음이 상승한다. |
+| sfx_boss_phase_aftershock.wav | 1 | 1.11 | 전환 충격 약 0.65초 뒤 | 합성 WAV. 낮은 진동과 돌 조각 소리가 두 번째 바닥 고리와 함께 사라진다. |
 | sfx_boss_die | 1 | 3.0 | 처치 연출 (deathSound, 기존 wav 교체) | Giant monster dying, distorted scream, body bursting with gore and heavy implosion |
 | sfx_crown_drop | 2 | 1.0 | 왕관 떨어짐 | Heavy metal crown falling and bouncing on stone floor |
 | sfx_cage_open | 1 | 1.5 | 구출 엔딩 새장 열림 (`BossRescue`) | Heavy rusty iron cage door unlocking with a clank and creaking slowly open, dark and heavy |

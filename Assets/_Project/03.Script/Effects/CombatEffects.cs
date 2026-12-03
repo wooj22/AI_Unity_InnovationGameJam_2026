@@ -105,6 +105,7 @@ namespace NightmareTeddy.Effects
             public Vector4 Wound;
             public float GoreStyle;
             public bool Finale;
+            public bool Unscaled;
         }
 
         private readonly List<Particle> active = new List<Particle>(240);
@@ -523,11 +524,12 @@ namespace NightmareTeddy.Effects
             audioSource.PlayOneShot(blastClip, soundVolume);
         }
 
-        private void GroundWave(Vector2 foot, float radius, Color color, float seconds, float delay = 0f, bool refract = false)
+        private void GroundWave(Vector2 foot, float radius, Color color, float seconds, float delay = 0f,
+            bool refract = false, bool unscaled = false)
         {
             var initialSize = new Vector2(1f, Direction8.GroundYScale) * (radius * 0.36f);
             Emit(ringSprite, foot, Vector2.zero, initialSize, 0f, color, seconds, seconds * 0.65f,
-                "Decal", expandTo: 2f / 0.36f, delay: delay, material: refract ? rippleMaterial : null);
+                "Decal", expandTo: 2f / 0.36f, delay: delay, material: refract ? rippleMaterial : null, unscaled: unscaled);
         }
 
         internal void RocketSmoke(Vector2 point, Vector2 direction)
@@ -709,7 +711,7 @@ namespace NightmareTeddy.Effects
 
         internal void BossCrownFlash(Vector2 head) =>
             Emit(muzzleGlow, head, Vector2.zero, new Vector2(1.9f, 0.92f), 0f,
-                new Color32(243, 192, 255, 235), 0.34f, 0.26f, "Effects", expandTo: 1.45f);
+                new Color32(243, 192, 255, 235), 0.34f, 0.26f, "Effects", expandTo: 1.45f, unscaled: true);
 
         /// <summary>날아가는 탄 하나. diameter는 화면 유닛. 레이저는 1×1 픽셀을 BulletSimulator가 길이·두께로 늘린다.</summary>
         public SpriteRenderer AcquireBullet(float diameter, Color color, bool laser = false)
@@ -789,19 +791,22 @@ namespace NightmareTeddy.Effects
         internal void BossPhaseImpact(Vector2 foot, float radius)
         {
             PlayCameraShake(Vector2.up, killShakeDistance * 1.5f, killShakeDuration * 1.7f, HitCameraShake.Priority.BossEvent);
-            GroundWave(foot, radius, new Color32(166, 121, 255, 245), 0.53f, refract: true);
-            GroundWave(foot, radius * 0.84f, new Color32(231, 194, 255, 190), 0.46f, 0.11f);
+            GroundWave(foot, radius, new Color32(166, 121, 255, 245), 0.53f, refract: true, unscaled: true);
+            GroundWave(foot, radius * 0.84f, new Color32(231, 194, 255, 190), 0.46f, 0.11f, unscaled: true);
             Emit(blastSprite, foot, Vector2.zero, new Vector2(radius, radius * Direction8.GroundYScale), 0f,
-                new Color32(125, 83, 237, 120), 0.51f, 0.42f, "Decal", expandTo: 1.6f);
+                new Color32(125, 83, 237, 120), 0.51f, 0.42f, "Decal", expandTo: 1.6f, unscaled: true);
             for (int i = 0; i < 14; i++)
             {
                 float angle = i * Mathf.PI * 2f / 14f;
                 Vector2 outward = Direction8.ToScreen(new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)));
                 Vector2 velocity = outward * 4.5f + Vector2.up * 1.5f;
                 Emit(pixel, foot + outward * 0.65f, velocity, new Vector2(0.21f, 0.055f),
-                    Rotation(velocity).eulerAngles.z, new Color32(221, 164, 255, 230), 0.45f, 0.26f, "Effects");
+                    Rotation(velocity).eulerAngles.z, new Color32(221, 164, 255, 230), 0.45f, 0.26f, "Effects", unscaled: true);
             }
         }
+
+        internal void BossPhaseAftershock(Vector2 foot, float radius) =>
+            GroundWave(foot, radius * 0.72f, new Color32(212, 181, 255, 154), 0.66f, unscaled: true);
 
         internal void RailBossImpact(Vector2 point, Vector2 away)
         {
@@ -1176,7 +1181,8 @@ namespace NightmareTeddy.Effects
         private SpriteRenderer Emit(Sprite sprite, Vector2 point, Vector2 velocity, Vector2 size,
             float angle, Color color, float lifetime, float fade, string layer, float grow = 0f,
             float expandTo = 0f, float delay = 0f, float floorY = float.NegativeInfinity, float lift = 0f, float spin = 0f,
-            Material material = null, GoreVisual gore = GoreVisual.None, Vector4 wound = default, float goreStyle = 0f, bool finale = false)
+            Material material = null, GoreVisual gore = GoreVisual.None, Vector4 wound = default, float goreStyle = 0f,
+            bool finale = false, bool unscaled = false)
         {
             var renderer = available.Count > 0 ? available.Pop() : NewRenderer("Combat particle");
             renderer.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, 0f, angle));
@@ -1195,7 +1201,7 @@ namespace NightmareTeddy.Effects
             {
                 Renderer = renderer, Velocity = velocity + Vector2.up * lift, Lifetime = lifetime, Fade = fade, Color = color, Grow = grow,
                 Age = -delay, ExpandTo = expandTo, InitialScale = renderer.transform.localScale, FloorY = floorY, Spin = spin,
-                Gore = gore, Wound = wound, GoreStyle = goreStyle, Finale = finale
+                Gore = gore, Wound = wound, GoreStyle = goreStyle, Finale = finale, Unscaled = unscaled
             });
             return renderer;
         }
@@ -1240,7 +1246,7 @@ namespace NightmareTeddy.Effects
             for (int i = active.Count - 1; i >= 0; i--)
             {
                 var particle = active[i];
-                float delta = particle.Finale ? finaleDelta : dt;
+                float delta = particle.Unscaled ? Time.unscaledDeltaTime : particle.Finale ? finaleDelta : dt;
                 particle.Age += delta;
                 if (particle.Age < 0f)
                 {

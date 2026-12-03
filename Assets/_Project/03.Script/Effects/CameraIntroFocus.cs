@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -17,9 +18,13 @@ namespace NightmareTeddy.Effects
 
         private Camera cam;
         private Transform target;
+        private float targetHeight;
         private float zoomScale = 0.5f;
         private float weight;
         private float blendFrom, blendTo, blendStart, blendTime;
+        private CinemachineBrain realtimeBrain;
+        private CinemachineBrain.UpdateMethods previousUpdateMethod;
+        private bool previousIgnoreTimeScale;
 
         internal float ZoomScale
         {
@@ -34,6 +39,7 @@ namespace NightmareTeddy.Effects
             if (main == null || target == null) return null;
             if (!main.TryGetComponent(out CameraIntroFocus focus)) focus = main.gameObject.AddComponent<CameraIntroFocus>();
             focus.target = target;
+            focus.targetHeight = focus.focusHeight;
             focus.ZoomScale = zoomScale;
             focus.weight = 1f;
             focus.blendTime = 0f;
@@ -45,13 +51,30 @@ namespace NightmareTeddy.Effects
         /// <summary>duration 동안 기존 뷰로 돌아온다 (실시간).</summary>
         public void Release(float duration)
         {
+            if (duration <= 0f)
+            {
+                weight = blendTime = 0f;
+                enabled = false;
+                return;
+            }
             BlendTo(0f, duration);
         }
 
-        internal static CameraIntroFocus Approach(Transform target, float zoomScale, float duration)
+        internal static CameraIntroFocus Approach(Transform target, float zoomScale, float duration,
+            float? height = null, bool whilePaused = false)
         {
             var focus = Hold(target, zoomScale);
             if (focus == null) return null;
+            if (height.HasValue) focus.targetHeight = height.Value;
+            if (whilePaused && focus.realtimeBrain == null && focus.TryGetComponent(out CinemachineBrain brain))
+            {
+                // Smart Update can wait on the player's physics clock, which is stopped during the cutscene.
+                focus.realtimeBrain = brain;
+                focus.previousUpdateMethod = brain.UpdateMethod;
+                focus.previousIgnoreTimeScale = brain.IgnoreTimeScale;
+                brain.UpdateMethod = CinemachineBrain.UpdateMethods.LateUpdate;
+                brain.IgnoreTimeScale = true;
+            }
             focus.weight = 0f;
             focus.BlendTo(1f, duration);
             return focus;
@@ -67,7 +90,14 @@ namespace NightmareTeddy.Effects
 
         private void Awake() => cam = GetComponent<Camera>();
         private void OnEnable() => RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
-        private void OnDisable() => RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+        private void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            if (realtimeBrain == null) return;
+            realtimeBrain.UpdateMethod = previousUpdateMethod;
+            realtimeBrain.IgnoreTimeScale = previousIgnoreTimeScale;
+            realtimeBrain = null;
+        }
 
         private void Update()
         {
@@ -95,7 +125,7 @@ namespace NightmareTeddy.Effects
             point = default;
             amount = 0f;
             if (active == null || !active.enabled || active.weight <= 0f || active.target == null) return false;
-            point = (Vector2)active.target.position + Vector2.up * active.focusHeight;
+            point = (Vector2)active.target.position + Vector2.up * active.targetHeight;
             amount = active.weight;
             return true;
         }

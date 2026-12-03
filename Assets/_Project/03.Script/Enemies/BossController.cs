@@ -19,7 +19,7 @@ namespace NightmareTeddy.Enemies
     [RequireComponent(typeof(Rigidbody2D), typeof(CircleCollider2D))]
     public class BossController : MonoBehaviour, IDamageable
     {
-        public enum State { Waiting, Intro, Chase, Summon, Dying, Dead, Teleport }
+        public enum State { Waiting, Intro, Chase, Summon, Dying, Dead, Teleport, PhaseTransition }
 
         [Serializable]
         public class SummonGroup
@@ -102,6 +102,14 @@ namespace NightmareTeddy.Enemies
         [SerializeField, Min(0f)] private float hitBloodInterval = 0.075f;
         [SerializeField] private float phaseFlashTime = 0.3f;
 
+        [Header("페이즈 전환 연출")]
+        [SerializeField, Min(0.1f)] private float phaseCameraIn = 0.55f;
+        [SerializeField, Range(0.1f, 1f)] private float phaseCameraZoom = 0.65f;
+        [SerializeField, Min(0.1f)] private float phaseChargeTime = 1.45f;
+        [SerializeField, Min(0.1f)] private float phaseImpactHold = 1.35f;
+        [SerializeField, Min(0.1f)] private float phaseCameraOut = 0.65f;
+        [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
+
         [Header("레일 밀림")]
         [SerializeField, Min(0f)] private float railPushSpeed = 1.4f;
         [Tooltip("마지막 레일 타격 뒤 밀림·피격 자세를 유지하는 시간")]
@@ -109,7 +117,6 @@ namespace NightmareTeddy.Enemies
         [Tooltip("stagger 클립이 없을 때 대신 멈춰 보일 dead 클립 위치(0~1)")]
         [SerializeField, Range(0f, 1f)] private float railHitPose = 0.15f;
         [SerializeField, Min(0.02f)] private float railBloodInterval = 0.06f;
-        [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
         [SerializeField, Min(0.05f)] private float phaseSeepInterval = 0.24f;
 
         public State Current { get; private set; } = State.Waiting;
@@ -144,6 +151,14 @@ namespace NightmareTeddy.Enemies
         private Coroutine deathRoutine;
         private float timeScaleBeforeDeath;
         private bool ownsSlowMotion;
+        private Coroutine phaseRoutine;
+        private BossPatternEffects.Smoke phaseCharge;
+        private CameraIntroFocus phaseCamera;
+        private PlayerInputReader phaseInput;
+        private bool phaseInputWasEnabled;
+        private float timeScaleBeforePhase;
+        private Transform phaseSprite;
+        private Vector3 phaseSpriteScale;
         private PlayerHealth player;
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
@@ -209,6 +224,11 @@ namespace NightmareTeddy.Enemies
 
         private void OnDisable()
         {
+            if (phaseRoutine != null)
+            {
+                StopCoroutine(phaseRoutine);
+                FinishPhaseTransition();
+            }
             if (crackOverlay != null) crackOverlay.enabled = false;
             ClearSummon();
             if (smoke != null) FinishTeleport();
@@ -226,7 +246,7 @@ namespace NightmareTeddy.Enemies
             if (bar == null) return;
             OnIntroStart += bar.Show;
             OnHealthChanged += bar.SetHealth;
-            OnPhaseChanged += bar.FlashPhase;
+            OnPhaseChanged += () => bar.FlashPhase(Phase, phaseImpactHold + phaseCameraOut + 0.25f);
             OnDefeated += bar.Hide;
         }
 
@@ -303,7 +323,7 @@ namespace NightmareTeddy.Enemies
         /// <summary>테스트에서 직접 부를 수 있게 분리.</summary>
         public void Step(float dt)
         {
-            if (Current is State.Dying or State.Dead) return;
+            if (Current is State.Dying or State.Dead or State.PhaseTransition) return;
             stateTime += dt;
             UpdateVisual(dt);
 
@@ -399,7 +419,7 @@ namespace NightmareTeddy.Enemies
         private void ReleaseSummon()
         {
             summonReleased = true;
-            summonOrigin = StaffTip();
+            summonOrigin = StaffTip(SummonProgress);
             var groups = Phase switch { 3 => phase3Groups, 2 => phase2Groups, _ => phase1Groups };
             if (groups == null || groups.Length == 0 || room == null || arena == null) return;
             // Rotate priority when there are too few free slots for all groups.
@@ -426,13 +446,13 @@ namespace NightmareTeddy.Enemies
             }
         }
 
-        private Vector2 StaffTip()
+        private Vector2 StaffTip(float progress)
         {
             if (spriteRenderer == null) return body.position + Vector2.up;
             if (staffTips == null || staffTips.Length < StaffDirections)
                 return new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y);
             int frames = staffTips.Length / StaffDirections;
-            int frame = Mathf.Min(Mathf.FloorToInt(SummonProgress * frames), frames - 1);
+            int frame = Mathf.Min(Mathf.FloorToInt(progress * frames), frames - 1);
             Vector2 tip = staffTips[frame * StaffDirections + (int)Facing];
             if (spriteRenderer.flipX) tip.x = -tip.x;
             return spriteRenderer.transform.TransformPoint(tip);
@@ -444,7 +464,7 @@ namespace NightmareTeddy.Enemies
             float progress = SummonProgress;
             float gather = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.04f, SummonRelease, progress));
             float travel = Mathf.InverseLerp(SummonRelease, 1f, progress);
-            Vector2 focus = summonReleased ? summonOrigin : StaffTip();
+            Vector2 focus = summonReleased ? summonOrigin : StaffTip(progress);
             summonCharge.Draw(focus + Vector2.up * 0.10f, Mathf.Lerp(0.40f, 0.22f, gather),
                 Mathf.Lerp(0.18f, 0.61f, gather), gather * (1f - Mathf.Clamp01(travel * 3.5f)), progress * 7f);
             float arc = Mathf.Sin(travel * Mathf.PI);
@@ -622,18 +642,116 @@ namespace NightmareTeddy.Enemies
             }
 
             int nextPhase = Health <= MaxHealth * phase3Ratio ? 3 : Health <= MaxHealth * phase2Ratio ? 2 : 1;
-            if (nextPhase > Phase)
+            if (nextPhase > Phase) phaseRoutine = StartCoroutine(PlayPhaseTransition(nextPhase));
+        }
+
+        private IEnumerator PlayPhaseTransition(int nextPhase)
+        {
+            if (Current == State.Summon) summonLeft = Interval;
+            Phase = nextPhase;
+            summonLeft = Mathf.Clamp(summonLeft, 0f, Interval);
+            SetState(State.PhaseTransition);
+            body.linearVelocity = Vector2.zero;
+            railPushLeft = 0f;
+            flashLeft = 0f;
+            SetVisualAlpha(1f);
+
+            phaseInput = player != null ? player.GetComponent<PlayerInputReader>() : null;
+            phaseInputWasEnabled = phaseInput != null && phaseInput.Enabled;
+            if (phaseInput != null) phaseInput.SetEnabled(false);
+            timeScaleBeforePhase = Time.timeScale;
+            Time.timeScale = 0f;
+
+            float height = spriteRenderer != null ? spriteRenderer.bounds.center.y - transform.position.y : 1f;
+            phaseCamera = CameraIntroFocus.Approach(transform, phaseCameraZoom, phaseCameraIn, height, whilePaused: true);
+            phaseCharge = new BossPatternEffects.Smoke(transform, summoning: true);
+            phaseSprite = spriteRenderer != null && spriteRenderer.transform != transform ? spriteRenderer.transform : null;
+            if (phaseSprite != null) phaseSpriteScale = phaseSprite.localScale;
+            GameAudio.Play(Sfx.BossPhaseCharge);
+
+            float chargeTime = Mathf.Max(phaseCameraIn, phaseChargeTime);
+            double started = Time.unscaledTimeAsDouble;
+            float elapsed = 0f;
+            while (elapsed < chargeTime)
             {
-                Phase = nextPhase;
-                GameAudio.Play(Sfx.BossPhase);
-                seepAt = Time.time + 0.15f;
-                summonLeft = Mathf.Min(summonLeft, Interval);
-                Flash(hitFlashColor, phaseFlashTime);
-                effects?.BossPhaseImpact(body.position, phase2WaveRadius);
-                if (spriteRenderer != null)
-                    effects?.BossCrownFlash(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y - 0.26f));
-                OnPhaseChanged?.Invoke();
+                float charge = Mathf.Clamp01(elapsed / chargeTime);
+                float brace = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.02f, 0.27f, charge));
+                float raise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.27f, 0.72f, charge));
+                float pose = Mathf.Lerp(0f, SummonRelease - 0.035f, raise);
+                ApplySpriteFrame("summon", pose, normalized: true);
+                ShapePhaseSprite(brace * (1f - raise) - raise * 0.42f);
+                float gather = Mathf.SmoothStep(0f, 1f, charge);
+                phaseCharge.Draw(StaffTip(pose), Mathf.Lerp(0.65f, 0.3f, gather),
+                    Mathf.Lerp(0.28f, 0.85f, gather), gather, elapsed * 12f);
+                yield return null;
+                elapsed = (float)(Time.unscaledTimeAsDouble - started);
             }
+
+            phaseCharge.Finish();
+            phaseCharge = null;
+            ApplySpriteFrame("summon", SummonRelease, normalized: true);
+            ShapePhaseSprite(1f);
+            GameAudio.Play(Sfx.BossPhase);
+            effects?.BossPhaseImpact(body.position, phase2WaveRadius);
+            if (spriteRenderer != null)
+                effects?.BossCrownFlash(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y - 0.26f));
+            OnPhaseChanged?.Invoke();
+
+            started = Time.unscaledTimeAsDouble;
+            elapsed = 0f;
+            bool aftershockPlayed = false;
+            while (elapsed < phaseImpactHold)
+            {
+                float recovery = Mathf.Clamp01(elapsed / phaseImpactHold);
+                float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 0.78f, recovery));
+                float pose = Mathf.Lerp(SummonRelease, 0.999f, settle);
+                ApplySpriteFrame("summon", pose, normalized: true);
+                ShapePhaseSprite(1f - Mathf.SmoothStep(0f, 1f, recovery / 0.28f));
+                if (!aftershockPlayed && recovery >= 0.48f)
+                {
+                    aftershockPlayed = true;
+                    GameAudio.Play(Sfx.BossPhaseAftershock);
+                    effects?.BossPhaseAftershock(body.position, phase2WaveRadius);
+                }
+                if (spriteRenderer != null)
+                    spriteRenderer.color = Color.Lerp(baseColor, new Color(1f, 0.72f, 1f, baseColor.a),
+                        1f - Mathf.Clamp01(elapsed / Mathf.Max(0.01f, phaseFlashTime)));
+                yield return null;
+                elapsed = (float)(Time.unscaledTimeAsDouble - started);
+            }
+
+            SetVisualAlpha(1f);
+            phaseCamera?.Release(phaseCameraOut);
+            yield return new WaitForSecondsRealtime(phaseCameraOut);
+            FinishPhaseTransition();
+        }
+
+        private void ShapePhaseSprite(float squash)
+        {
+            if (phaseSprite != null)
+                phaseSprite.localScale = Vector3.Scale(phaseSpriteScale, new Vector3(1f + squash * 0.09f, 1f - squash * 0.13f, 1f));
+        }
+
+        private void FinishPhaseTransition()
+        {
+            phaseCharge?.Finish();
+            phaseCharge = null;
+            ShapePhaseSprite(0f);
+            phaseSprite = null;
+            if (phaseCamera != null) phaseCamera.Release(0f);
+            phaseCamera = null;
+            Time.timeScale = timeScaleBeforePhase;
+            if (phaseInput != null && player != null && !player.IsDead)
+            {
+                phaseInput.EndFrame();
+                phaseInput.SetEnabled(phaseInputWasEnabled);
+            }
+            phaseInput = null;
+            phaseRoutine = null;
+            repathLeft = 0f;
+            seepAt = Time.time + 0.15f;
+            SetState(State.Chase);
+            SetVisualAlpha(1f);
         }
 
         private Vector2 BossWound(Vector2? impact, Vector2 direction)

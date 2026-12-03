@@ -23,6 +23,7 @@ namespace NightmareTeddy.Core
         ReloadInsert, ShotgunPump, Casing, Footstep, DashShoot,
         SoldierWindup, BoxDash, DollBlink, BossShadow, AmbCastle,
         GameStart, ShotgunHit,
+        BossPhaseCharge, BossPhaseAftershock,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>

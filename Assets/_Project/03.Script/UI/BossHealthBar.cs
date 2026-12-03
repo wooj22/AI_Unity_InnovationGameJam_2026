@@ -15,6 +15,8 @@ namespace NightmareTeddy.UI
         private float trailStart;
         private float trailFrom;
         private float flashUntil;
+        private float phaseLabelUntil;
+        private string bossName;
 
         internal BossHealthBar(GameObject root, Text name, Image frame, Image health, Image trail)
         {
@@ -29,9 +31,11 @@ namespace NightmareTeddy.UI
 
         public void Show(string bossName)
         {
+            this.bossName = bossName;
             name.text = bossName;
             health.fillAmount = trail.fillAmount = 1f;
             flashUntil = 0f;
+            phaseLabelUntil = 0f;
             frame.color = frameColor;
             root.SetActive(true);
         }
@@ -51,13 +55,23 @@ namespace NightmareTeddy.UI
             health.fillAmount = ratio;
         }
 
-        public void FlashPhase() => flashUntil = Time.unscaledTime + 0.3f;
+        public void FlashPhase(int phase, float labelDuration)
+        {
+            name.text = $"페이즈 {phase}";
+            flashUntil = Time.unscaledTime + 0.45f;
+            phaseLabelUntil = Time.unscaledTime + labelDuration;
+        }
 
         public void Hide() => root.SetActive(false);
 
         internal void Tick(float time)
         {
             if (!root.activeSelf) return;
+            if (phaseLabelUntil > 0f && time >= phaseLabelUntil)
+            {
+                name.text = bossName;
+                phaseLabelUntil = 0f;
+            }
             if (trail.fillAmount > health.fillAmount)
                 trail.fillAmount = Mathf.Lerp(trailFrom, health.fillAmount, (time - trailStart) / 0.3f);
             frame.color = time < flashUntil && Mathf.Repeat(flashUntil - time, 0.15f) > 0.075f

@@ -33,7 +33,9 @@ namespace NightmareTeddy.Editor
             bank.sfx = Enum.GetValues(typeof(Sfx)).Cast<Sfx>().Select(id =>
             {
                 var entry = bank.Find(id) ?? new SoundBank.SfxEntry { id = id };
-                string extension = id is Sfx.BazookaFire or Sfx.Explosion or Sfx.ShotgunFire or Sfx.ShotgunHit or Sfx.TutorialPop ? ".wav" : ".mp3";
+                bool usesWav = id is Sfx.BazookaFire or Sfx.Explosion or Sfx.ShotgunFire or Sfx.ShotgunHit
+                    or Sfx.TutorialPop or Sfx.BossPhaseCharge or Sfx.BossPhaseAftershock;
+                string extension = usesWav ? ".wav" : ".mp3";
                 entry.clip = Load(SfxDir + "sfx_" + Snake(id.ToString()) + extension, false) ?? entry.clip;
                 return entry;
             }).ToArray();

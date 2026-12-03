@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
@@ -12,6 +13,32 @@ namespace NightmareTeddy.Combat
     /// </summary>
     public sealed class BulletSimulator
     {
+        private enum HitResult { Miss, Hit, Kill }
+
+        public sealed class Volley
+        {
+            internal readonly Dictionary<IDamageable, int> Contacts;
+            private int remaining;
+            private bool hit;
+            private bool reported;
+
+            public Volley(int projectileCount, bool trackContacts)
+            {
+                remaining = projectileCount;
+                if (trackContacts) Contacts = new Dictionary<IDamageable, int>();
+            }
+
+            internal bool FinishProjectile(bool damaged, bool killed)
+            {
+                remaining--;
+                hit |= damaged;
+                if (reported || (!killed && (remaining > 0 || !hit))) return false;
+
+                reported = true;
+                return true;
+            }
+        }
+
         private struct Bullet
         {
             public WeaponSpec Spec;
@@ -28,7 +55,7 @@ namespace NightmareTeddy.Combat
             public SpriteRenderer Streak;  // 꼬리 안쪽의 밝은 줄 (trailLength가 있는 둥근 탄)
             public float SizeScale;
             public bool Tracer;
-            public Dictionary<IDamageable, int> Volley;
+            public Volley Volley;
         }
 
         private readonly List<Bullet> bullets = new List<Bullet>(64);
@@ -40,19 +67,21 @@ namespace NightmareTeddy.Combat
         private readonly LayerMask blastMask;
         private readonly int wallLayer;
         private readonly float barrelHeight;
+        private readonly Action<bool> shotHit;
 
-        public BulletSimulator(CombatEffects effects, ContactFilter2D filter, float barrelHeight)
+        public BulletSimulator(CombatEffects effects, ContactFilter2D filter, float barrelHeight, Action<bool> shotHit)
         {
             this.effects = effects;
             this.filter = filter;
             this.barrelHeight = barrelHeight;
+            this.shotHit = shotHit;
             blastMask = LayerMask.GetMask("Enemy");
             wallLayer = LayerMask.NameToLayer("Wall");
         }
 
         /// <summary>speedScale·sizeScale은 산탄을 불규칙하게 보이게 하는 탄별 배율 (sizeScale은 보이는 크기만).</summary>
         public void Launch(WeaponSpec spec, int damage, float groundRange, Vector2 origin, Vector2 groundAim, float muzzleDistance,
-            float speedScale = 1f, float sizeScale = 1f, bool tracer = false, Dictionary<IDamageable, int> volley = null)
+            float speedScale = 1f, float sizeScale = 1f, bool tracer = false, Volley volley = null)
         {
             Vector2 screenDirection = Direction8.ToScreen(groundAim);
             float screenScale = screenDirection.magnitude;
@@ -82,14 +111,14 @@ namespace NightmareTeddy.Combat
             });
             // 쏜 프레임에 총구까지는 바로 훑어 바로 앞 적도 맞힌다.
             int last = bullets.Count - 1;
-            if (!Advance(last, muzzleDistance)) Remove(last);
+            AdvanceOrFinish(last, muzzleDistance);
         }
 
         public void Tick(float dt)
         {
             for (int i = bullets.Count - 1; i >= 0; i--)
             {
-                if (!Advance(i, bullets[i].Speed * dt)) Remove(i);
+                AdvanceOrFinish(i, bullets[i].Speed * dt);
             }
         }
 
@@ -99,9 +128,23 @@ namespace NightmareTeddy.Combat
             for (int i = bullets.Count - 1; i >= 0; i--) Remove(i);
         }
 
-        /// <summary>distance만큼 전진. 탄이 사라져야 하면 false.</summary>
-        private bool Advance(int index, float distance)
+        private void AdvanceOrFinish(int index, float distance)
         {
+            if (Advance(index, distance, out HitResult result)) return;
+            var volley = bullets[index].Volley;
+            Remove(index);
+
+            bool damaged = result != HitResult.Miss;
+            bool killed = result == HitResult.Kill;
+            // 처치는 즉시 표시하고, 일반 명중은 뒤따르는 산탄의 처치 여부가 확정된 뒤 표시한다.
+            if (volley != null ? volley.FinishProjectile(damaged, killed) : damaged)
+                shotHit?.Invoke(killed);
+        }
+
+        /// <summary>distance만큼 전진. 탄이 사라져야 하면 false.</summary>
+        private bool Advance(int index, float distance, out HitResult result)
+        {
+            result = HitResult.Miss;
             var bullet = bullets[index];
             float step = Mathf.Min(distance, bullet.Remaining);
             float radius = bullet.Spec.BulletSize * 0.5f;
@@ -119,13 +162,11 @@ namespace NightmareTeddy.Combat
                 if (bullet.Spec.Explodes)
                 {
                     TrailRocket(ref bullet, hit.distance);
-                    Explode(bullet, point);
+                    result = Explode(bullet, point);
                 }
                 else
                 {
                     Vector2 surface = hit.distance > 0.0001f ? hit.point : point;
-                    target?.TakeDamage(new DamageInfo(bullet.Damage, bullet.GroundAim, 0f, AttackKind.Bullet,
-                        bullet.Spec.Kind, surface));
                     if (wall)
                     {
                         effects.WallImpact(surface, hit.distance > 0.0001f ? hit.normal : -bullet.Direction,
@@ -133,12 +174,15 @@ namespace NightmareTeddy.Combat
                     }
                     else
                     {
+                        result = ApplyDamage(target, new DamageInfo(bullet.Damage, bullet.GroundAim, 0f,
+                            AttackKind.Bullet, bullet.Spec.Kind, surface));
                         effects.EnemyImpact(surface, bullet.Direction, enemy != null && enemy.Data != null
                             ? enemy.Data.impactMaterial : EnemyData.ImpactMaterial.Generic);
-                        if (bullet.Volley != null)
+                        var contactsByTarget = bullet.Volley?.Contacts;
+                        if (contactsByTarget != null)
                         {
-                            bullet.Volley.TryGetValue(target, out int contacts);
-                            bullet.Volley[target] = ++contacts;
+                            contactsByTarget.TryGetValue(target, out int contacts);
+                            contactsByTarget[target] = ++contacts;
                             if (contacts == 1 && !GameAudio.Play(Sfx.ShotgunHit)) GameAudio.Play(Sfx.EnemyHit);
                             if (contacts == 3) effects.ShotgunImpact(surface, bullet.Direction);
                         }
@@ -154,7 +198,7 @@ namespace NightmareTeddy.Combat
             bullet.HiddenFor -= step;
             if (bullet.Remaining <= 0.0001f)
             {
-                if (bullet.Spec.Explodes) Explode(bullet, bullet.Position);
+                if (bullet.Spec.Explodes) result = Explode(bullet, bullet.Position);
                 return false;
             }
 
@@ -215,8 +259,9 @@ namespace NightmareTeddy.Combat
             bullet.DistanceToSmoke = mark - step;
         }
 
-        private void Explode(Bullet bullet, Vector2 point)
+        private HitResult Explode(Bullet bullet, Vector2 point)
         {
+            HitResult result = HitResult.Miss;
             Vector2 foot = point - Vector2.up * barrelHeight;
             HitQuery.Circle(foot, bullet.Spec.ExplosionRadius, blastMask, blast);
             blasted.Clear();
@@ -225,10 +270,21 @@ namespace NightmareTeddy.Combat
                 var target = c.GetComponentInParent<IDamageable>();
                 if (target == null || !blasted.Add(target)) continue;
                 Vector2 away = HitQuery.GroundDirection(foot, c.transform.position, bullet.GroundAim);
-                target.TakeDamage(new DamageInfo(bullet.Damage, away, bullet.Spec.ExplosionKnockback,
+                HitResult targetResult = ApplyDamage(target, new DamageInfo(bullet.Damage, away, bullet.Spec.ExplosionKnockback,
                     AttackKind.Explosion, bullet.Spec.Kind));
+                if (targetResult > result) result = targetResult;
             }
             effects.Explosion(point, foot, bullet.Spec.ExplosionRadius);
+            return result;
+        }
+
+        private static HitResult ApplyDamage(IDamageable target, DamageInfo info)
+        {
+            float previousHealth = target.Health;
+            target.TakeDamage(info);
+            float health = target.Health;
+            if (previousHealth <= 0f || health >= previousHealth) return HitResult.Miss;
+            return health <= 0f ? HitResult.Kill : HitResult.Hit;
         }
 
         private void Remove(int index)
