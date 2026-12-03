@@ -118,8 +118,10 @@ namespace NightmareTeddy.Player
                 && (Machine.Current == States.Idle || Machine.Current == States.Move || Machine.Current == States.Fire);
             if (enteringRail) Machine.ChangeState(States.Rail);
 
-            bool canReload = Input.Enabled && !Input.MovementOnly && !Health.IsDead && !Rail.Engaged;
-            if (!canReload) Gun.Magazine.CancelReload();
+            bool blocksReload = Input.MovementOnly || Health.IsDead || Rail.Engaged;
+            // A temporary input lock blocks new reloads but preserves the current reload.
+            if (blocksReload) Gun.Magazine.CancelReload();
+            bool canReload = Input.Enabled && !blocksReload;
             Gun.Tick(dt);
             int slot = Input.WeaponSlotPressed;
             if (slot >= 0 && !Health.IsDead) Gun.Select(slot);
