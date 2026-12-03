@@ -11,7 +11,7 @@
 | 보스 | `05.Art/Boss/ToyKingDirectional.png`, `04.Data/SpriteSets/Anim_Boss.asset` | 걷기·소환에 8방향 그림을 사용한다. 처치는 전용 파열·왕관 효과를 사용한다. |
 | 방 배경 | `05.Art/Tiles/RoomBackgrounds/Stage1.png`, `Stage2.png`, `Stage3.png`, `Boss.png` | 바닥·뒷벽이 한 장에 들어 있다. 순서대로 Stage 1~2, 3~4, 5~6, 7에 적용된다. Stage 1 바닥은 [2:1 격자 임시 수정본](art-requests/stage1-floor-fix.md)을 쓴다. |
 | 대문 | `03.Script/Effects/CastleGate.cs`, `WallOverlay.cs` | 런타임 임시 대문과 배경 뒷벽 오버레이를 사용한다. |
-| 타이틀 | `05.Art/UI/ui_title_teddy.png`, `ui_title_logo.png` | 두 텍스처를 `Title` 씬에서 참조한다. 타이틀 곰은 플레이어(핑크 곰) 팔레트로 재색칠하고 눈을 플레이어처럼 흰 물방울 눈 + X자 분홍 단추 눈으로 다시 그렸다(총·배경은 원본, 2026-12-03). |
+| 타이틀 | `05.Art/UI/ui_title_teddy.png`, `ui_title_logo.png` | 두 텍스처를 `Title` 씬에서 참조한다. 타이틀 곰은 플레이어(핑크 곰) 팔레트로 재색칠하고 눈을 플레이어 모델처럼 큰 X자 분홍 단추 눈(왼쪽) + 위가 비스듬히 잘린 흰 눈(오른쪽)으로 다시 그렸다(총·배경은 원본, 2026-12-03). |
 | HUD | `05.Art/UI/ui_hud_*.png`, `ui_bossbar_frame.png`, `ui_bossbar_fill.png` | 초상화, 체력 프레임, 지역 문패, 보스 체력바와 이름판에 기존 임시 리소스를 계속 사용한다. 탄창·무기 슬롯·대시·레일 UI는 `RoomHud`가 구성한다. |
 | 전투·보상 효과 | `CombatEffects`, `AugmentPicker` | 총구 섬광, 탄피, 혈흔, 발자국, 카드 효과 등을 런타임에 생성한다. |
 
