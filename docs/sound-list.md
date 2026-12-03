@@ -61,7 +61,7 @@
 | id | 우선 | 길이 | 쓰이는 곳 | ElevenLabs 프롬프트 |
 |---|---|---|---|---|
 | sfx_rail_deploy | 2 | 1.0 | [Ctrl] 궤도 전개 | Heavy mechanical transformation, gears grinding and tank treads unfolding with sparks and a hydraulic clunk (적용) |
-| sfx_rail_loop | 2 | 2.0 L | 주행 중 | Small tank treads rolling fast on stone, continuous heavy mechanical rumble and clatter, steady, seamless loop (적용, GameAudio.StartLoop) |
+| sfx_rail_loop | 2 | 2.0 L | 주행 중 (12-04 우정: 전기톱 날 레일에 맞춰 교체, v2a 채택) | Aggressive chainsaw engine at full throttle, high-pitched whining revving motor with spinning saw chain buzzing, over a low rumble of small metal tank treads rolling on stone, continuous steady sound, no start, no stop, seamless loop (적용, GameAudio.StartLoop) |
 | sfx_rail_retract | 2 | 1.0 | 궤도 접기 | Heavy mechanical folding with pressurized steam hiss release (적용) |
 | sfx_rail_ram | 2 | 0.5 | 몬스터·보스 박치기 | Brutal metal crash impact into a body, heavy thud with sparks and wet gore (적용) |
 | sfx_rail_ready | 3 | 0.5 | 쿨타임 완료 | Short low mechanical lock-in clunk with a dark retro synth blip, ready signal, not cheerful (적용) |
