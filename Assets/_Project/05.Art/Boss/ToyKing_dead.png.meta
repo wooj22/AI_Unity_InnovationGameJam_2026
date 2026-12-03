@@ -1,0 +1,2212 @@
+fileFormatVersion: 2
+guid: dbcf515d879a253428eb14e00ddbdb21
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6356600156250491309
+    second: ToyKing_dead_0
+  - first:
+      213: -6219056679749312991
+    second: ToyKing_dead_1
+  - first:
+      213: -577311044295956301
+    second: ToyKing_dead_2
+  - first:
+      213: 5698378620345005053
+    second: ToyKing_dead_3
+  - first:
+      213: 6151995205607044349
+    second: ToyKing_dead_4
+  - first:
+      213: -8693950779004077166
+    second: ToyKing_dead_5
+  - first:
+      213: -1118247490371317913
+    second: ToyKing_dead_6
+  - first:
+      213: -5280213470452336361
+    second: ToyKing_dead_7
+  - first:
+      213: 1830548628356619182
+    second: ToyKing_dead_8
+  - first:
+      213: 4322146297533061161
+    second: ToyKing_dead_9
+  - first:
+      213: 7516454062224605747
+    second: ToyKing_dead_10
+  - first:
+      213: -61376520267977301
+    second: ToyKing_dead_11
+  - first:
+      213: -3212431431935352836
+    second: ToyKing_dead_12
+  - first:
+      213: 2883688951671124154
+    second: ToyKing_dead_13
+  - first:
+      213: 3537997524838083462
+    second: ToyKing_dead_14
+  - first:
+      213: -8730369922355719357
+    second: ToyKing_dead_15
+  - first:
+      213: -8854214336495684131
+    second: ToyKing_dead_16
+  - first:
+      213: -5981302007251675015
+    second: ToyKing_dead_17
+  - first:
+      213: -7461575943267282843
+    second: ToyKing_dead_18
+  - first:
+      213: 9186341901543261444
+    second: ToyKing_dead_19
+  - first:
+      213: -7423858182409152505
+    second: ToyKing_dead_20
+  - first:
+      213: 4442073476375014972
+    second: ToyKing_dead_21
+  - first:
+      213: 4848486142969313182
+    second: ToyKing_dead_22
+  - first:
+      213: 334916697134280046
+    second: ToyKing_dead_23
+  - first:
+      213: -505360455974594239
+    second: ToyKing_dead_24
+  - first:
+      213: -4549204332280224813
+    second: ToyKing_dead_25
+  - first:
+      213: -8602874130018694832
+    second: ToyKing_dead_26
+  - first:
+      213: -7201569174611577886
+    second: ToyKing_dead_27
+  - first:
+      213: 6424369110970845218
+    second: ToyKing_dead_28
+  - first:
+      213: -6406714577714173872
+    second: ToyKing_dead_29
+  - first:
+      213: 8874567238558990699
+    second: ToyKing_dead_30
+  - first:
+      213: -3120153502558462113
+    second: ToyKing_dead_31
+  - first:
+      213: 11554223848872142
+    second: ToyKing_dead_32
+  - first:
+      213: -8120287059033030524
+    second: ToyKing_dead_33
+  - first:
+      213: 3215564631724907973
+    second: ToyKing_dead_34
+  - first:
+      213: -2889769464475960120
+    second: ToyKing_dead_35
+  - first:
+      213: -335961025106301725
+    second: ToyKing_dead_36
+  - first:
+      213: 7824002302626427392
+    second: ToyKing_dead_37
+  - first:
+      213: -7112266829224420192
+    second: ToyKing_dead_38
+  - first:
+      213: -3582650531874618653
+    second: ToyKing_dead_39
+  - first:
+      213: 1373612640165451165
+    second: ToyKing_dead_40
+  - first:
+      213: -140863117230154313
+    second: ToyKing_dead_41
+  - first:
+      213: 2074118618223968665
+    second: ToyKing_dead_42
+  - first:
+      213: 7437045594205030323
+    second: ToyKing_dead_43
+  - first:
+      213: -4425622585430807138
+    second: ToyKing_dead_44
+  - first:
+      213: -44429322685303707
+    second: ToyKing_dead_45
+  - first:
+      213: 8497227489474498196
+    second: ToyKing_dead_46
+  - first:
+      213: -4479683930537539483
+    second: ToyKing_dead_47
+  - first:
+      213: 1973909966487034588
+    second: ToyKing_dead_48
+  - first:
+      213: -2659895913435338320
+    second: ToyKing_dead_49
+  - first:
+      213: 6203270762783113101
+    second: ToyKing_dead_50
+  - first:
+      213: -8380493628382514486
+    second: ToyKing_dead_51
+  - first:
+      213: 545133895450038251
+    second: ToyKing_dead_52
+  - first:
+      213: -7094240886870357241
+    second: ToyKing_dead_53
+  - first:
+      213: -3409655579400175974
+    second: ToyKing_dead_54
+  - first:
+      213: -2883125738634820875
+    second: ToyKing_dead_55
+  - first:
+      213: -3847041961034151473
+    second: ToyKing_dead_56
+  - first:
+      213: 5496950449700169745
+    second: ToyKing_dead_57
+  - first:
+      213: 7613915818050317471
+    second: ToyKing_dead_58
+  - first:
+      213: -1659845477351483807
+    second: ToyKing_dead_59
+  - first:
+      213: 8304034823288155564
+    second: ToyKing_dead_60
+  - first:
+      213: -2632021002885274340
+    second: ToyKing_dead_61
+  - first:
+      213: 1649284486490466697
+    second: ToyKing_dead_62
+  - first:
+      213: 96192932571061475
+    second: ToyKing_dead_63
+  - first:
+      213: 7230687945664958443
+    second: ToyKing_dead_64
+  - first:
+      213: 1274567869660349954
+    second: ToyKing_dead_65
+  - first:
+      213: 5539158522625261925
+    second: ToyKing_dead_66
+  - first:
+      213: -2214332856210502050
+    second: ToyKing_dead_67
+  - first:
+      213: -2376633805908914866
+    second: ToyKing_dead_68
+  - first:
+      213: 7213916171203432914
+    second: ToyKing_dead_69
+  - first:
+      213: 5512570309146079491
+    second: ToyKing_dead_70
+  - first:
+      213: -7648697499631437487
+    second: ToyKing_dead_71
+  - first:
+      213: -6406266493152576122
+    second: ToyKing_dead_72
+  - first:
+      213: -349307736735190082
+    second: ToyKing_dead_73
+  - first:
+      213: 681602828440834584
+    second: ToyKing_dead_74
+  - first:
+      213: -7193844831755200860
+    second: ToyKing_dead_75
+  - first:
+      213: -146140656034349643
+    second: ToyKing_dead_76
+  - first:
+      213: -1450524380113955678
+    second: ToyKing_dead_77
+  - first:
+      213: 1552849496052810156
+    second: ToyKing_dead_78
+  - first:
+      213: 3765716470013529976
+    second: ToyKing_dead_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ToyKing_dead_E_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1168
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.44680852, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d86cd6b74acdc04b8c41b1924143e9b
+      internalID: -1744766071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1168
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab511b0cd1b21646a2a17c080aaa460
+      internalID: 947998915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1170
+        width: 59
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80b72af04a255f64f966823df13b1172
+      internalID: 1846270584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1168
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 000f8642ee93cd243aded10eaec09682
+      internalID: 1481354075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_0
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1168
+        width: 47
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5531915, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c16a27dd5afec634ea3f550899c19870
+      internalID: -1704449210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_0
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1166
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a81f8519003e364b9f7468eded0c550
+      internalID: 757901550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_0
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1169
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28fe2ed353fd6e74abe397ec08efb9e7
+      internalID: 1610806789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_0
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1167
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49f7755efaa8e1b4c9a388c4dbe89cda
+      internalID: -235461718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1041
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da60418b0ec4d7f4ca5889e69dde50a5
+      internalID: -1452202436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1040
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ed50ac0926e05c4783b0dc76412edc2
+      internalID: 1968041536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1042
+        width: 59
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1e7b7f0e84efa142a519a64743676c2
+      internalID: 1706896645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_1
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1041
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81467e68a5be5144c8b446fe43dc6807
+      internalID: -683412022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_1
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1040
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ccc5ac8caba9df498f2f4ec5f5f3d61
+      internalID: 259368264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_1
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1038
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e642c294f405a6c46a85007aef79d9f7
+      internalID: -1499624519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1041
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d407b9391bb3f7343b036214f249af3c
+      internalID: -1969429920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_1
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1040
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7a5fb157d5d2624084e4e28257f2741
+      internalID: 532574475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 913
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cccf4c16fa359014f8185f6575f87e9e
+      internalID: -1136449233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 913
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a14fef2df1e3449aa2a9edadc86bfc
+      internalID: 51995968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_2
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 915
+        width: 59
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28951b40f4d43ec48938ce3c8e10b0f0
+      internalID: -341868451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 913
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16cfb5eb80cf3a2438cba5753745f56f
+      internalID: -42602807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_2
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 913
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3609dd61b6d5335499940a7c1aec5b90
+      internalID: -1992336896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_2
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 911
+        width: 65
+        height: 77
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12987013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6a1785058435ca4d8ede8f59c3f9bb7
+      internalID: 993645559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 913
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c534378884cf9c549b42c059ff6971c3
+      internalID: 1381833014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_2
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 912
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f5d8d12afaf4a4691035089e23c0d9
+      internalID: -1948149807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_3
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 786
+        width: 49
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4489796, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f642d89e2d42f114893219a374419403
+      internalID: 923143974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_3
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 786
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a41dab9ee918cd4a9df54846f21d7cf
+      internalID: 1933374474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_3
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 788
+        width: 59
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.064935066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62a87f3e68dd75e4b8a4a9ee5c411eba
+      internalID: -530631006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_3
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 786
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 267542c18cf0d054890a81ac02ac13bb
+      internalID: -1407929398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_3
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 785
+        width: 49
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5510204, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 798b5989ca046144fa227e6538bb435e
+      internalID: -1245145881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_3
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 783
+        width: 65
+        height: 77
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12987013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33040ff7ea493d949bb430054d4a4902
+      internalID: -663000968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_3
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 786
+        width: 59
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.0945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c6f2a8d309f43c4b8483efbce7d331c
+      internalID: 931739244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_3
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 784
+        width: 49
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5510204, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf09fc52325f1641b8b1370177d3629
+      internalID: -312746998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_4
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 659
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3a7e1911470dfe4cbe721d3fe187b2e
+      internalID: -732740544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_4
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 659
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c41ad9b7b4968e469dfdfd28d2e8cf4
+      internalID: -561519079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_4
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 660
+        width: 59
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.06410257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c454d65138c6dd1458f6c9bfa631dcd4
+      internalID: 1833524916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_4
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 658
+        width: 50
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cb2eb0fdf974ac419b8bca5ac24ba30
+      internalID: 1601372327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_4
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 658
+        width: 50
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c21624e698249e744a6e2811873781d3
+      internalID: -595433751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_4
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 656
+        width: 65
+        height: 76
+      alignment: 9
+      pivot: {x: 0.6, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6da09bb339a332449fb1581c2057705
+      internalID: -1730252684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_4
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 658
+        width: 59
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.0945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec6a1109ac0ac36498ac628aad7fe52f
+      internalID: -1860230629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_4
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 657
+        width: 50
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74ab6a565124b204c946b8e85540bbb2
+      internalID: -677972873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_5
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 531
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9477e79a266ecd048a0d11d7753a464a
+      internalID: -991466320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 531
+        width: 65
+        height: 79
+      alignment: 9
+      pivot: {x: 0.4, y: 0.07594936}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7271db2a1eea0d45a51bfe9985fc16a
+      internalID: -68327716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 533
+        width: 58
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.051282052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4136139ed8390644eb385b0edda795e9
+      internalID: -1615039982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_5
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 531
+        width: 51
+        height: 78
+      alignment: 9
+      pivot: {x: 0.47058824, y: 0.07692308}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1fe4bbef80d27f4d85a63f7633ebde9
+      internalID: -437088722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_5
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 530
+        width: 51
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5294118, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89d0473abe1bd8843a65a259ee48f732
+      internalID: 1303703274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_5
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 528
+        width: 65
+        height: 76
+      alignment: 9
+      pivot: {x: 0.6, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fac02ce48e04bd848abff6d1e4e1d3e6
+      internalID: 1654934325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_5
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 530
+        width: 58
+        height: 73
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.09589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4855671d0eecb742b11c71e2611ac3f
+      internalID: -569885237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_5
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 530
+        width: 51
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5294118, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32fab2b4e951e664f811111b2f15d015
+      internalID: -1399998096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_6
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 403
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46153846, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b8269458334b84e9362a148caaa364
+      internalID: -972645994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 404
+        width: 65
+        height: 79
+      alignment: 9
+      pivot: {x: 0.4, y: 0.06329114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f123d71e314f3d445af03060bf3abd87
+      internalID: 1446938394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 406
+        width: 58
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.038961038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b0f42cc0763676478082752b16a50f3
+      internalID: -1799715891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_6
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 404
+        width: 53
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4716981, y: 0.06410257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a8bd24f3f4d9204da5a7fce914b77bd
+      internalID: 1289215934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_6
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 403
+        width: 52
+        height: 75
+      alignment: 9
+      pivot: {x: 0.53846157, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a3d38612b230c040aa4ba6c5df14413
+      internalID: -1964140189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_6
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 400
+        width: 65
+        height: 75
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 128b1b43a2b2faf48a5ccce1fe949bfa
+      internalID: -97706824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_6
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 403
+        width: 58
+        height: 71
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.08450704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81e426bbe5fd08f4f89b45e50e2c8db1
+      internalID: -1490916787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_6
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 402
+        width: 53
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5283019, y: 0.0945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201aeda598da7b242821f9ce9a5065d0
+      internalID: 101986008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_7
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 275
+        width: 55
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ea8aafd45c6ece4bba1f35a53c0e136
+      internalID: -1442991990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_7
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 277
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.051282052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48a8aa7b1f9282946aa44547b676b4ee
+      internalID: 1533254032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 278
+        width: 58
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.038961038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52091e5015c312a4d814f106e734556d
+      internalID: 1033025831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_7
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 276
+        width: 55
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4909091, y: 0.06410257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44cf2e0f410706945b77f5f35b727a8b
+      internalID: 505338468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_7
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 275
+        width: 55
+        height: 75
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67c27e3524a929d4da28df5d4630b869
+      internalID: -1999860919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_7
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 272
+        width: 65
+        height: 74
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12162162}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad987ef9f71e444cb255712b5ef54ba
+      internalID: -282111658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_7
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 275
+        width: 58
+        height: 70
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.08571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf5fd08f7ed29e6478f83e13e6d0be52
+      internalID: 843199389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_7
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 275
+        width: 54
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5185185, y: 0.083333336}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b3f8606020dd44fbdd78ceb5d5ab86
+      internalID: 236038033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_8
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 147
+        width: 56
+        height: 77
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eea9c141246a6d439038c785cc15738
+      internalID: 1695246216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_8
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 149
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4, y: 0.051282052}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fd96fc8ae329c14ba8cd62c22970183
+      internalID: 119698600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_8
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 151
+        width: 57
+        height: 76
+      alignment: 9
+      pivot: {x: 0.47368422, y: 0.02631579}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2135816e06dc60f49ab01c58de5502c0
+      internalID: 1546311362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_8
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 148
+        width: 57
+        height: 78
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.06410257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15193a2a3c76d154d982ce009d3c0168
+      internalID: 199189702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_8
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 147
+        width: 56
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5535714, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f13743425e7db4d4aa246dfa9e2a18e4
+      internalID: 1172564269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_8
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 144
+        width: 65
+        height: 73
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12328767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5257c518f165b647acc8e1bd81d9ef2
+      internalID: -273389201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_8
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 147
+        width: 57
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5263158, y: 0.0882353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2d9e16a80c36cb46a8de70d08af3cc3
+      internalID: -1848852838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_8
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 147
+        width: 57
+        height: 71
+      alignment: 9
+      pivot: {x: 0.50877196, y: 0.08450704}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07c59090699f712449e268d86de28686
+      internalID: -941518876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_E_9
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 20
+        width: 57
+        height: 75
+      alignment: 9
+      pivot: {x: 0.4385965, y: 0.06666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 468c950e70db10d4c8697d593d756ba8
+      internalID: 1537884652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NE_9
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 22
+        width: 65
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4, y: 0.038961038}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d3fc9f2cb63e5f4ba9de1e0c7e549af
+      internalID: -1901859349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_N_9
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 23
+        width: 57
+        height: 77
+      alignment: 9
+      pivot: {x: 0.47368422, y: 0.025974026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74727bc5bd635ec47921f5afb11c0e25
+      internalID: 2095078896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_NW_9
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 20
+        width: 57
+        height: 78
+      alignment: 9
+      pivot: {x: 0.49122807, y: 0.06410257}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a11c9c11c09f74479ad77a26c89719a
+      internalID: 1984207217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_W_9
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 19
+        width: 57
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5614035, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 038a909f34144b3478fded80ab42f6c7
+      internalID: -125173526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SW_9
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 16
+        width: 65
+        height: 73
+      alignment: 9
+      pivot: {x: 0.6, y: 0.12328767}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e043fea7ad2a0ce47b3814a97f0ef261
+      internalID: 958864184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_S_9
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 19
+        width: 57
+        height: 67
+      alignment: 9
+      pivot: {x: 0.5263158, y: 0.08955224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d697a1e6cc49ac74b9562bd881eae8b2
+      internalID: -610092982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_dead_SE_9
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 20
+        width: 57
+        height: 70
+      alignment: 9
+      pivot: {x: 0.50877196, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90810ea2ec48b024b983c25bdbf8d5bc
+      internalID: 303316521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9d05e4e6a8401354498a187d8b41befb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ToyKing_dead_E_0: -1744766071
+      ToyKing_dead_E_1: -1452202436
+      ToyKing_dead_E_2: -1136449233
+      ToyKing_dead_E_3: 923143974
+      ToyKing_dead_E_4: -732740544
+      ToyKing_dead_E_5: -991466320
+      ToyKing_dead_E_6: -972645994
+      ToyKing_dead_E_7: -1442991990
+      ToyKing_dead_E_8: 1695246216
+      ToyKing_dead_E_9: 1537884652
+      ToyKing_dead_NE_0: 947998915
+      ToyKing_dead_NE_1: 1968041536
+      ToyKing_dead_NE_2: 51995968
+      ToyKing_dead_NE_3: 1933374474
+      ToyKing_dead_NE_4: -561519079
+      ToyKing_dead_NE_5: -68327716
+      ToyKing_dead_NE_6: 1446938394
+      ToyKing_dead_NE_7: 1533254032
+      ToyKing_dead_NE_8: 119698600
+      ToyKing_dead_NE_9: -1901859349
+      ToyKing_dead_NW_0: 1481354075
+      ToyKing_dead_NW_1: -683412022
+      ToyKing_dead_NW_2: -42602807
+      ToyKing_dead_NW_3: -1407929398
+      ToyKing_dead_NW_4: 1601372327
+      ToyKing_dead_NW_5: -437088722
+      ToyKing_dead_NW_6: 1289215934
+      ToyKing_dead_NW_7: 505338468
+      ToyKing_dead_NW_8: 199189702
+      ToyKing_dead_NW_9: 1984207217
+      ToyKing_dead_N_0: 1846270584
+      ToyKing_dead_N_1: 1706896645
+      ToyKing_dead_N_2: -341868451
+      ToyKing_dead_N_3: -530631006
+      ToyKing_dead_N_4: 1833524916
+      ToyKing_dead_N_5: -1615039982
+      ToyKing_dead_N_6: -1799715891
+      ToyKing_dead_N_7: 1033025831
+      ToyKing_dead_N_8: 1546311362
+      ToyKing_dead_N_9: 2095078896
+      ToyKing_dead_SE_0: -235461718
+      ToyKing_dead_SE_1: 532574475
+      ToyKing_dead_SE_2: -1948149807
+      ToyKing_dead_SE_3: -312746998
+      ToyKing_dead_SE_4: -677972873
+      ToyKing_dead_SE_5: -1399998096
+      ToyKing_dead_SE_6: 101986008
+      ToyKing_dead_SE_7: 236038033
+      ToyKing_dead_SE_8: -941518876
+      ToyKing_dead_SE_9: 303316521
+      ToyKing_dead_SW_0: 757901550
+      ToyKing_dead_SW_1: -1499624519
+      ToyKing_dead_SW_2: 993645559
+      ToyKing_dead_SW_3: -663000968
+      ToyKing_dead_SW_4: -1730252684
+      ToyKing_dead_SW_5: 1654934325
+      ToyKing_dead_SW_6: -97706824
+      ToyKing_dead_SW_7: -282111658
+      ToyKing_dead_SW_8: -273389201
+      ToyKing_dead_SW_9: 958864184
+      ToyKing_dead_S_0: 1610806789
+      ToyKing_dead_S_1: -1969429920
+      ToyKing_dead_S_2: 1381833014
+      ToyKing_dead_S_3: 931739244
+      ToyKing_dead_S_4: -1860230629
+      ToyKing_dead_S_5: -569885237
+      ToyKing_dead_S_6: -1490916787
+      ToyKing_dead_S_7: 843199389
+      ToyKing_dead_S_8: -1848852838
+      ToyKing_dead_S_9: -610092982
+      ToyKing_dead_W_0: -1704449210
+      ToyKing_dead_W_1: 259368264
+      ToyKing_dead_W_2: -1992336896
+      ToyKing_dead_W_3: -1245145881
+      ToyKing_dead_W_4: -595433751
+      ToyKing_dead_W_5: 1303703274
+      ToyKing_dead_W_6: -1964140189
+      ToyKing_dead_W_7: -1999860919
+      ToyKing_dead_W_8: 1172564269
+      ToyKing_dead_W_9: -125173526
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

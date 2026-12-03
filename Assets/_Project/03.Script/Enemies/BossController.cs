@@ -553,6 +553,8 @@ namespace NightmareTeddy.Enemies
                 float elapsed = (float)(Time.unscaledTimeAsDouble - started);
                 float progress = Mathf.Clamp01(elapsed / duration);
                 if (elapsed >= deathSlowTime) RestoreDeathTimeScale();
+                if (progress < BossDefeatEffects.BurstAt)
+                    ApplySpriteFrame("dead", progress / BossDefeatEffects.BurstAt, normalized: true);
                 deathEffects?.Draw(progress);
                 if (progress < BossDefeatEffects.BurstAt)
                 {
@@ -610,7 +612,7 @@ namespace NightmareTeddy.Enemies
             health.TakeDamage(data.contactDamage, transform.position);
         }
 
-        // ---- 표시: Anim_Boss (walk / summon) ----
+        // ---- 표시: Anim_Boss ----
         private void FaceMovement(Vector2 direction)
         {
             Facing = data != null && data.spriteSet != null && data.spriteSet.EightDirectional
@@ -635,21 +637,32 @@ namespace NightmareTeddy.Enemies
                 spriteRenderer.color = flashLeft > 0f ? flashColor : phaseColor;
             }
 
+            if (Current == State.Summon)
+            {
+                ApplySpriteFrame("summon", Mathf.Clamp01(stateTime / Mathf.Max(0.01f, summonCast)), normalized: true);
+                return;
+            }
+
+            bool moving = Current == State.Chase && body.linearVelocity.sqrMagnitude > 0.001f;
+            if (moving) ApplySpriteFrame("walk", animTime);
+            else if (!ApplySpriteFrame("idle", Current == State.Teleport ? 0f : animTime))
+                ApplySpriteFrame("walk", 0f);
+        }
+
+        private bool ApplySpriteFrame(string clipName, float time, bool normalized = false)
+        {
             var set = data != null ? data.spriteSet : null;
-            if (set == null) return;
-            string clipName = Current == State.Summon ? "summon" : "walk";
-            var clip = set.Find(clipName);
-            if (clip == null) return;
+            var clip = set != null ? set.Find(clipName) : null;
+            if (spriteRenderer == null || clip == null) return false;
             bool flip = false;
             Dir8 dir = set.EightDirectional ? Facing : Direction8.ToSpriteDir(Facing, out flip);
             var frames = clip.Frames(dir);
-            if (frames == null || frames.Length == 0) return;
-            bool moving = Current == State.Chase && body.linearVelocity.sqrMagnitude > 0.001f;
-            int frame = clip.fps <= 0f ? 0 : Mathf.FloorToInt(animTime * clip.fps);
-            if (Current is State.Intro or State.Teleport || (Current == State.Chase && !moving)) frame = 0;
+            if (frames == null || frames.Length == 0) return false;
+            int frame = Mathf.FloorToInt(time * (normalized ? frames.Length : Mathf.Max(0f, clip.fps)));
             frame = clip.loop ? frame % frames.Length : Mathf.Min(frame, frames.Length - 1);
             spriteRenderer.sprite = frames[frame];
             spriteRenderer.flipX = flip;
+            return true;
         }
     }
 }

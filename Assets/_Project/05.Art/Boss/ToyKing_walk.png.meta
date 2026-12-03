@@ -1,0 +1,2212 @@
+fileFormatVersion: 2
+guid: f5dcb545d362f0a4ba47a6e404266caa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4989883483053212963
+    second: ToyKing_walk_0
+  - first:
+      213: 5798261522128708194
+    second: ToyKing_walk_1
+  - first:
+      213: -9002457340605157069
+    second: ToyKing_walk_2
+  - first:
+      213: 5335487288470645072
+    second: ToyKing_walk_3
+  - first:
+      213: 7467478058121854427
+    second: ToyKing_walk_4
+  - first:
+      213: -483364747924128823
+    second: ToyKing_walk_5
+  - first:
+      213: -2665513933878234528
+    second: ToyKing_walk_6
+  - first:
+      213: -6121761828039564547
+    second: ToyKing_walk_7
+  - first:
+      213: -4268823820492310858
+    second: ToyKing_walk_8
+  - first:
+      213: -8591409667720421280
+    second: ToyKing_walk_9
+  - first:
+      213: 6656188944230036230
+    second: ToyKing_walk_10
+  - first:
+      213: -5570159416129400719
+    second: ToyKing_walk_11
+  - first:
+      213: -1678208837432985234
+    second: ToyKing_walk_12
+  - first:
+      213: 7481132227027457080
+    second: ToyKing_walk_13
+  - first:
+      213: 2469077808942177478
+    second: ToyKing_walk_14
+  - first:
+      213: 9195405765521469884
+    second: ToyKing_walk_15
+  - first:
+      213: -1138392997333284881
+    second: ToyKing_walk_16
+  - first:
+      213: 4878086700776710032
+    second: ToyKing_walk_17
+  - first:
+      213: -5070854925093622209
+    second: ToyKing_walk_18
+  - first:
+      213: 6921179836821030987
+    second: ToyKing_walk_19
+  - first:
+      213: 193876807514163653
+    second: ToyKing_walk_20
+  - first:
+      213: -866958725537421914
+    second: ToyKing_walk_21
+  - first:
+      213: -8369068633094120418
+    second: ToyKing_walk_22
+  - first:
+      213: -1006949038120819064
+    second: ToyKing_walk_23
+  - first:
+      213: 7974853776765956418
+    second: ToyKing_walk_24
+  - first:
+      213: -6318419790603371503
+    second: ToyKing_walk_25
+  - first:
+      213: 8812632289854545999
+    second: ToyKing_walk_26
+  - first:
+      213: 4430528742356690265
+    second: ToyKing_walk_27
+  - first:
+      213: -7661249609830440333
+    second: ToyKing_walk_28
+  - first:
+      213: 1683238582402082002
+    second: ToyKing_walk_29
+  - first:
+      213: 7292891609336456745
+    second: ToyKing_walk_30
+  - first:
+      213: 6362860041694704937
+    second: ToyKing_walk_31
+  - first:
+      213: 5940521667485380750
+    second: ToyKing_walk_32
+  - first:
+      213: -4463718402037029571
+    second: ToyKing_walk_33
+  - first:
+      213: 2089066443377156237
+    second: ToyKing_walk_34
+  - first:
+      213: -8646270850884289501
+    second: ToyKing_walk_35
+  - first:
+      213: -8554212365638994322
+    second: ToyKing_walk_36
+  - first:
+      213: -2946092905881913485
+    second: ToyKing_walk_37
+  - first:
+      213: 9136284642913821073
+    second: ToyKing_walk_38
+  - first:
+      213: -7859133522369443006
+    second: ToyKing_walk_39
+  - first:
+      213: -6071969954719749030
+    second: ToyKing_walk_40
+  - first:
+      213: 2057467451766104959
+    second: ToyKing_walk_41
+  - first:
+      213: 4811626439845229796
+    second: ToyKing_walk_42
+  - first:
+      213: -4278938212493460459
+    second: ToyKing_walk_43
+  - first:
+      213: 1073238303593644965
+    second: ToyKing_walk_44
+  - first:
+      213: 6820721279581279411
+    second: ToyKing_walk_45
+  - first:
+      213: -3334784763607893810
+    second: ToyKing_walk_46
+  - first:
+      213: -1596741627095529704
+    second: ToyKing_walk_47
+  - first:
+      213: 1557217955641146297
+    second: ToyKing_walk_48
+  - first:
+      213: 8606596979694851402
+    second: ToyKing_walk_49
+  - first:
+      213: 5510631131646822675
+    second: ToyKing_walk_50
+  - first:
+      213: -6327977974853937089
+    second: ToyKing_walk_51
+  - first:
+      213: 1313340187427847414
+    second: ToyKing_walk_52
+  - first:
+      213: -413519951485397716
+    second: ToyKing_walk_53
+  - first:
+      213: 7455403341337712355
+    second: ToyKing_walk_54
+  - first:
+      213: -6249042795664618216
+    second: ToyKing_walk_55
+  - first:
+      213: -2275922389280941257
+    second: ToyKing_walk_56
+  - first:
+      213: -1377790551698607947
+    second: ToyKing_walk_57
+  - first:
+      213: -4727833153079189377
+    second: ToyKing_walk_58
+  - first:
+      213: -2488257591625452759
+    second: ToyKing_walk_59
+  - first:
+      213: 6564095375981050565
+    second: ToyKing_walk_60
+  - first:
+      213: -4035173481149213310
+    second: ToyKing_walk_61
+  - first:
+      213: -9124411623486619557
+    second: ToyKing_walk_62
+  - first:
+      213: -968247072791357489
+    second: ToyKing_walk_63
+  - first:
+      213: 7272341987704754251
+    second: ToyKing_walk_64
+  - first:
+      213: -6968038937732771324
+    second: ToyKing_walk_65
+  - first:
+      213: 883398684249845943
+    second: ToyKing_walk_66
+  - first:
+      213: 7303652404871755057
+    second: ToyKing_walk_67
+  - first:
+      213: -1089100037529991442
+    second: ToyKing_walk_68
+  - first:
+      213: 5095701697068127916
+    second: ToyKing_walk_69
+  - first:
+      213: -5688486149158454669
+    second: ToyKing_walk_70
+  - first:
+      213: -1479711171604250238
+    second: ToyKing_walk_71
+  - first:
+      213: 362316219284194502
+    second: ToyKing_walk_72
+  - first:
+      213: 5404321946051360700
+    second: ToyKing_walk_73
+  - first:
+      213: -3916333292768594909
+    second: ToyKing_walk_74
+  - first:
+      213: 548144580828709692
+    second: ToyKing_walk_75
+  - first:
+      213: 1770019863460040956
+    second: ToyKing_walk_76
+  - first:
+      213: -676025733384421845
+    second: ToyKing_walk_77
+  - first:
+      213: -1669473345199265049
+    second: ToyKing_walk_78
+  - first:
+      213: 5031661112886758908
+    second: ToyKing_walk_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ToyKing_walk_E_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1168
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f9844affd977754190d37478b8b53cf
+      internalID: 1510134615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1168
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53a4546d0987842479515cc7dd9c82eb
+      internalID: -1040519121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1170
+        width: 59
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f5e647e5065bc48b9965e2d24bc318
+      internalID: -1952310304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1168
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95041b218b4b64f4ebd9b4f10265e915
+      internalID: -665422117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_0
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1168
+        width: 47
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5531915, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21fe7733fddadca4ea0d9c8fe3c73de3
+      internalID: -1018640467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_0
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 1166
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ae1ac6a9427c6443ad418f61beb555d
+      internalID: -856609884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_0
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1169
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d519c5dd2a37eee48b397fc072477265
+      internalID: -2095647972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_0
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1167
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ec7dbe514888a34693b3617d8a2ebbc
+      internalID: -1939913194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_1
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1043
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.42307693, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8819411c69fc4c47aa55720d8666074
+      internalID: -2071295389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_1
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 1043
+        width: 65
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ba93a67284efa940b82f9052f3d18b7
+      internalID: 277030549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1045
+        width: 58
+        height: 75
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.053333335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 757089d94b162224cbebfa9378de1102
+      internalID: -1649355228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_1
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 1042
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.48, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3db6223814ddc24c93f82c801d7ec83
+      internalID: -227487902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_1
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 1042
+        width: 52
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5769231, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 705085d16c0eda34f810283da5c149f1
+      internalID: 410834084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_1
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 1041
+        width: 65
+        height: 76
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80d46f5701c7d8a4f8eab0299dad7342
+      internalID: 368881138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_1
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 1043
+        width: 58
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91daa0b3d1938f44390e9fb13cb9f3b4
+      internalID: 1886394924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_1
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1042
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.52, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86728ca256ea26d49b0873078367b798
+      internalID: -985479544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 915
+        width: 54
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4074074, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d0520215b8d21c4e946e95e4904829c
+      internalID: -582044867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_2
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 916
+        width: 66
+        height: 77
+      alignment: 9
+      pivot: {x: 0.37878788, y: 0.064935066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15172378c484daf47b1ab93162353874
+      internalID: -1131955836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 917
+        width: 55
+        height: 75
+      alignment: 9
+      pivot: {x: 0.47272727, y: 0.053333335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 778d6c04d53ec5747baf241706fa3c72
+      internalID: -416705099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_2
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 914
+        width: 53
+        height: 77
+      alignment: 9
+      pivot: {x: 0.49056605, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f8e6efe09b0589408207a3edcf4b7fd
+      internalID: 819317040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_2
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 914
+        width: 54
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5925926, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b7707cefa15ecb4bbbc7980308ddc2d
+      internalID: -500242031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_2
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 914
+        width: 66
+        height: 75
+      alignment: 9
+      pivot: {x: 0.6212121, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40ffdf64a4087aa48924cc41dcddd113
+      internalID: 267908651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_2
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 916
+        width: 55
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5272727, y: 0.067567565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69da85919f2db6e4494fda4038cbdaaf
+      internalID: -1464611232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_2
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 916
+        width: 53
+        height: 75
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.06666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 298550d0701d27847a9a56135c15f22b
+      internalID: -2044871917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_3
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 787
+        width: 54
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4074074, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1170a142d8c436c4aafa68de2176d6fc
+      internalID: 2026448608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_3
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 788
+        width: 66
+        height: 77
+      alignment: 9
+      pivot: {x: 0.37878788, y: 0.064935066}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7617023b7484e724ab3bf7644af09751
+      internalID: 2131203162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_3
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 789
+        width: 55
+        height: 75
+      alignment: 9
+      pivot: {x: 0.47272727, y: 0.053333335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6175b20e6349fc34c89b45ec82934239
+      internalID: -1496545380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_3
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 786
+        width: 53
+        height: 77
+      alignment: 9
+      pivot: {x: 0.49056605, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b3d70c590ebd646af630df782c61b6
+      internalID: -811467730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_3
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 786
+        width: 54
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5925926, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25c18eac531104049b258a465911682f
+      internalID: -1885477321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_3
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 786
+        width: 66
+        height: 75
+      alignment: 9
+      pivot: {x: 0.6212121, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbed11d5981f26444b3a9d7d14bdfd19
+      internalID: -1614030769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_3
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 788
+        width: 55
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5272727, y: 0.067567565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc30172c253d06a419ac4e6a8410f00b
+      internalID: -669003308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_3
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 788
+        width: 53
+        height: 75
+      alignment: 9
+      pivot: {x: 0.509434, y: 0.06666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 772806f336ee6fa42a844502d46de4d2
+      internalID: 1872262447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_4
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 659
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.42307693, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 092587ee6aec84945b01e7fc1e498781
+      internalID: 538785326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_4
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 659
+        width: 65
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 331c00093580a3f4ba1875314a897100
+      internalID: 724454775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_4
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 661
+        width: 58
+        height: 75
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.053333335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f16a8588b8bb8498543279355015e6
+      internalID: 717877019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 658
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.48, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a04b006d4ab71141a0ab4c884cb18eb
+      internalID: 1584736177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_4
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 658
+        width: 52
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5769231, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40536eff59e02f94dbe556aaa13738c0
+      internalID: 361589706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_4
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 657
+        width: 65
+        height: 76
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54c058e313f0ce748902094eb972a14f
+      internalID: 2136864339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_4
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 659
+        width: 58
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a400db6dd09c57b4fb4078e7d464fc64
+      internalID: 1030607297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_4
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 658
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.52, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d148b05bb54e916439b9cce3aa012250
+      internalID: -1983694145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_5
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 528
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7719638cd62c1c949a76ce15c37c69da
+      internalID: -923871769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 528
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff5ec677426cbc498b0afc26c765d2b
+      internalID: 130759707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 530
+        width: 59
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69a46c01ce081f645b39bed2be6d35d1
+      internalID: 1390692120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 528
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1795cd95dfb6a4744828d4a029fcfe2b
+      internalID: -2023948058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_5
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 528
+        width: 47
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5531915, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d00cf41454be5f94d8d988a4b9fe692a
+      internalID: 240123686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_5
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 526
+        width: 65
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89d1a696511aba54e8d260b77c93393b
+      internalID: -1403785892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 529
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3018b8796d509e4bbc5a867aaffe8cf
+      internalID: 1917376114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_5
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 527
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1642f4dbb5d21004c8ae74128da88372
+      internalID: 653298514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_6
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 402
+        width: 42
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f70f9654962c8248bd82a1d271a8289
+      internalID: -83520325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 402
+        width: 62
+        height: 78
+      alignment: 9
+      pivot: {x: 0.41935483, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a65c7e162ed9d67408d6cc292512c17e
+      internalID: 1329624658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_6
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 404
+        width: 62
+        height: 76
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.065789476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37e39bd5b379f634fa39672563243987
+      internalID: 1327263233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_6
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 403
+        width: 47
+        height: 76
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.078947365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 511d04716b9eadc4a8ed354f0144300c
+      internalID: 101121965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_6
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 401
+        width: 42
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f50cb614f2eaea342af79166b1ba18da
+      internalID: -2088160243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_6
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 401
+        width: 62
+        height: 77
+      alignment: 9
+      pivot: {x: 0.58064514, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cbfef39d4e487f4d8ac3dd3c4a0dc00
+      internalID: -1703845073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_6
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 403
+        width: 62
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77d40f325e7dc2a4dbf51c0408f611c6
+      internalID: 614375983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_6
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 402
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3d3ed9519c1a9149a8dd85245f3448a
+      internalID: 2088309934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_7
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 273
+        width: 44
+        height: 79
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.101265825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb025361a82a0ae4e8fa6562bf74b7f9
+      internalID: 1101776264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_7
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 273
+        width: 61
+        height: 79
+      alignment: 9
+      pivot: {x: 0.4262295, y: 0.101265825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b1cd06b6eba1494fa706d285cf6021f
+      internalID: -22097228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_7
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 275
+        width: 63
+        height: 77
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dd8e8020a29207439c2b384c26a7bdb
+      internalID: 76489079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_7
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 276
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.065789476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 962d462c455f85c419e9ea1b5dfdb0f6
+      internalID: 1785780025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_7
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 273
+        width: 44
+        height: 78
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40d61faa61a325c49b84183fadc762f5
+      internalID: 754364797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_7
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 275
+        width: 61
+        height: 75
+      alignment: 9
+      pivot: {x: 0.57377046, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d2ea037868fc9247817e9fe3356caf9
+      internalID: -208348937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_7
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 276
+        width: 63
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.067567565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66a4d01fbe4651843b4bcd30f5c7282c
+      internalID: -1981409579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_7
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 275
+        width: 48
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60ac2230765f71445b183a4cab5f1a62
+      internalID: 1270984730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_8
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 145
+        width: 44
+        height: 79
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.101265825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a964e114b4602447a34ca595ed0d5fb
+      internalID: 302197535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_8
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 145
+        width: 61
+        height: 79
+      alignment: 9
+      pivot: {x: 0.4262295, y: 0.101265825}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67b10c6e2859c5940aac165fbd40bdea
+      internalID: 1253632807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_8
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 147
+        width: 63
+        height: 77
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.077922076}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e3e5293d3dd2a46aa9125ba32f9738
+      internalID: 908588412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_8
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 148
+        width: 48
+        height: 76
+      alignment: 9
+      pivot: {x: 0.47916666, y: 0.065789476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf94ad488e1b5ed4cac5f3417db27037
+      internalID: 1397104460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_8
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 145
+        width: 44
+        height: 78
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: becf325ddee0cfc4e825dc4202f47653
+      internalID: -1998635228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_8
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 147
+        width: 61
+        height: 75
+      alignment: 9
+      pivot: {x: 0.57377046, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b453c30b2a36b254aa0e1f2fb334b2fd
+      internalID: -1608717188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_8
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 148
+        width: 63
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.067567565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feae06ec7bb8b2e4f874fe8beb4bfd66
+      internalID: 193412145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_8
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 147
+        width: 48
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5208333, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d501a981e3cf1a42a5ee5bac2e4372a
+      internalID: 1807055435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_E_9
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 18
+        width: 42
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0242994288ec4b740beeec4da90de73d
+      internalID: -654707518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NE_9
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 18
+        width: 62
+        height: 78
+      alignment: 9
+      pivot: {x: 0.41935483, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef2b72328706cc348b8d30cc062952e7
+      internalID: 137083078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_N_9
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 20
+        width: 62
+        height: 76
+      alignment: 9
+      pivot: {x: 0.4516129, y: 0.065789476}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f83661284657ea043b3e03f9f4a6f8e8
+      internalID: -1030254105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_NW_9
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 19
+        width: 47
+        height: 76
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.078947365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c35914143ce5a554b8ef6651b1531a60
+      internalID: 1727488243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_W_9
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 17
+        width: 42
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.102564104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea37c5beecf1f7842afbafea3f92acfc
+      internalID: -1960303583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SW_9
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 17
+        width: 62
+        height: 77
+      alignment: 9
+      pivot: {x: 0.58064514, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 605912ad34387084886f40062b361e95
+      internalID: -535740641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_S_9
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 19
+        width: 62
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5483871, y: 0.08}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52a2eddbf4f307f41917562147ab5ff6
+      internalID: -1772294929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_walk_SE_9
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 18
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5d6aa44ecef43e489a7afca9d81aba1
+      internalID: -1436202371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8fdd4f4d7691f7c42ba190dc539166bc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ToyKing_walk_E_0: 1510134615
+      ToyKing_walk_E_1: -2071295389
+      ToyKing_walk_E_2: -582044867
+      ToyKing_walk_E_3: 2026448608
+      ToyKing_walk_E_4: 538785326
+      ToyKing_walk_E_5: -923871769
+      ToyKing_walk_E_6: -83520325
+      ToyKing_walk_E_7: 1101776264
+      ToyKing_walk_E_8: 302197535
+      ToyKing_walk_E_9: -654707518
+      ToyKing_walk_NE_0: -1040519121
+      ToyKing_walk_NE_1: 277030549
+      ToyKing_walk_NE_2: -1131955836
+      ToyKing_walk_NE_3: 2131203162
+      ToyKing_walk_NE_4: 724454775
+      ToyKing_walk_NE_5: 130759707
+      ToyKing_walk_NE_6: 1329624658
+      ToyKing_walk_NE_7: -22097228
+      ToyKing_walk_NE_8: 1253632807
+      ToyKing_walk_NE_9: 137083078
+      ToyKing_walk_NW_0: -665422117
+      ToyKing_walk_NW_1: -227487902
+      ToyKing_walk_NW_2: 819317040
+      ToyKing_walk_NW_3: -811467730
+      ToyKing_walk_NW_4: 1584736177
+      ToyKing_walk_NW_5: -2023948058
+      ToyKing_walk_NW_6: 101121965
+      ToyKing_walk_NW_7: 1785780025
+      ToyKing_walk_NW_8: 1397104460
+      ToyKing_walk_NW_9: 1727488243
+      ToyKing_walk_N_0: -1952310304
+      ToyKing_walk_N_1: -1649355228
+      ToyKing_walk_N_2: -416705099
+      ToyKing_walk_N_3: -1496545380
+      ToyKing_walk_N_4: 717877019
+      ToyKing_walk_N_5: 1390692120
+      ToyKing_walk_N_6: 1327263233
+      ToyKing_walk_N_7: 76489079
+      ToyKing_walk_N_8: 908588412
+      ToyKing_walk_N_9: -1030254105
+      ToyKing_walk_SE_0: -1939913194
+      ToyKing_walk_SE_1: -985479544
+      ToyKing_walk_SE_2: -2044871917
+      ToyKing_walk_SE_3: 1872262447
+      ToyKing_walk_SE_4: -1983694145
+      ToyKing_walk_SE_5: 653298514
+      ToyKing_walk_SE_6: 2088309934
+      ToyKing_walk_SE_7: 1270984730
+      ToyKing_walk_SE_8: 1807055435
+      ToyKing_walk_SE_9: -1436202371
+      ToyKing_walk_SW_0: -856609884
+      ToyKing_walk_SW_1: 368881138
+      ToyKing_walk_SW_2: 267908651
+      ToyKing_walk_SW_3: -1614030769
+      ToyKing_walk_SW_4: 2136864339
+      ToyKing_walk_SW_5: -1403785892
+      ToyKing_walk_SW_6: -1703845073
+      ToyKing_walk_SW_7: -208348937
+      ToyKing_walk_SW_8: -1608717188
+      ToyKing_walk_SW_9: -535740641
+      ToyKing_walk_S_0: -2095647972
+      ToyKing_walk_S_1: 1886394924
+      ToyKing_walk_S_2: -1464611232
+      ToyKing_walk_S_3: -669003308
+      ToyKing_walk_S_4: 1030607297
+      ToyKing_walk_S_5: 1917376114
+      ToyKing_walk_S_6: 614375983
+      ToyKing_walk_S_7: -1981409579
+      ToyKing_walk_S_8: 193412145
+      ToyKing_walk_S_9: -1772294929
+      ToyKing_walk_W_0: -1018640467
+      ToyKing_walk_W_1: 410834084
+      ToyKing_walk_W_2: -500242031
+      ToyKing_walk_W_3: -1885477321
+      ToyKing_walk_W_4: 361589706
+      ToyKing_walk_W_5: 240123686
+      ToyKing_walk_W_6: -2088160243
+      ToyKing_walk_W_7: 754364797
+      ToyKing_walk_W_8: -1998635228
+      ToyKing_walk_W_9: -1960303583
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

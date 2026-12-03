@@ -1,0 +1,2628 @@
+fileFormatVersion: 2
+guid: d484a89d579d69e46a319aacac5ad703
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6730187127996212402
+    second: ToyKing_summon_0
+  - first:
+      213: 4086096407579723106
+    second: ToyKing_summon_1
+  - first:
+      213: 1405145068934842911
+    second: ToyKing_summon_2
+  - first:
+      213: 7931242416554075999
+    second: ToyKing_summon_3
+  - first:
+      213: 7079348814688867114
+    second: ToyKing_summon_4
+  - first:
+      213: -5462995841532908003
+    second: ToyKing_summon_5
+  - first:
+      213: 4535768231994606383
+    second: ToyKing_summon_6
+  - first:
+      213: -3104294350520979660
+    second: ToyKing_summon_7
+  - first:
+      213: -3807248448217679972
+    second: ToyKing_summon_8
+  - first:
+      213: -3016652577606094779
+    second: ToyKing_summon_9
+  - first:
+      213: 1167318876995559162
+    second: ToyKing_summon_10
+  - first:
+      213: -2859578102881102921
+    second: ToyKing_summon_11
+  - first:
+      213: -8482757838043742460
+    second: ToyKing_summon_12
+  - first:
+      213: 4968406736947121266
+    second: ToyKing_summon_13
+  - first:
+      213: 6506341887850362145
+    second: ToyKing_summon_14
+  - first:
+      213: -3867269873018514772
+    second: ToyKing_summon_15
+  - first:
+      213: -8302341578061359619
+    second: ToyKing_summon_16
+  - first:
+      213: 6716112632391136530
+    second: ToyKing_summon_17
+  - first:
+      213: -3552515339366697994
+    second: ToyKing_summon_18
+  - first:
+      213: 4022418823830876709
+    second: ToyKing_summon_19
+  - first:
+      213: -369147360355918299
+    second: ToyKing_summon_20
+  - first:
+      213: -5569561700974640272
+    second: ToyKing_summon_21
+  - first:
+      213: 8969833134111318455
+    second: ToyKing_summon_22
+  - first:
+      213: -7231601575215209076
+    second: ToyKing_summon_23
+  - first:
+      213: 5889237752188359907
+    second: ToyKing_summon_24
+  - first:
+      213: 6354774543764875210
+    second: ToyKing_summon_25
+  - first:
+      213: 1422432790055290635
+    second: ToyKing_summon_26
+  - first:
+      213: -4159664545083166054
+    second: ToyKing_summon_27
+  - first:
+      213: 5581788058085626041
+    second: ToyKing_summon_28
+  - first:
+      213: 1827367377354455300
+    second: ToyKing_summon_29
+  - first:
+      213: 8873208762058018771
+    second: ToyKing_summon_30
+  - first:
+      213: -1001470061461398059
+    second: ToyKing_summon_31
+  - first:
+      213: -2224424905113593352
+    second: ToyKing_summon_32
+  - first:
+      213: 8539127623918386132
+    second: ToyKing_summon_33
+  - first:
+      213: -7217583774539401655
+    second: ToyKing_summon_34
+  - first:
+      213: -1674643243926808394
+    second: ToyKing_summon_35
+  - first:
+      213: 2494308234691555130
+    second: ToyKing_summon_36
+  - first:
+      213: 6952084214313515283
+    second: ToyKing_summon_37
+  - first:
+      213: 5325728470785701921
+    second: ToyKing_summon_38
+  - first:
+      213: 2721748783200857890
+    second: ToyKing_summon_39
+  - first:
+      213: -2979796982189295812
+    second: ToyKing_summon_40
+  - first:
+      213: 8251100135802207468
+    second: ToyKing_summon_41
+  - first:
+      213: 1198777750487036397
+    second: ToyKing_summon_42
+  - first:
+      213: -6730227055241539700
+    second: ToyKing_summon_43
+  - first:
+      213: 7204583252803897035
+    second: ToyKing_summon_44
+  - first:
+      213: 6584026687521806375
+    second: ToyKing_summon_45
+  - first:
+      213: 8988968197231784245
+    second: ToyKing_summon_46
+  - first:
+      213: -8175478582315050456
+    second: ToyKing_summon_47
+  - first:
+      213: 2039781384606454139
+    second: ToyKing_summon_48
+  - first:
+      213: -7311796685345285132
+    second: ToyKing_summon_49
+  - first:
+      213: 1255041864988800822
+    second: ToyKing_summon_50
+  - first:
+      213: 2392253939882686592
+    second: ToyKing_summon_51
+  - first:
+      213: -5654452427226006820
+    second: ToyKing_summon_52
+  - first:
+      213: -6929256833331730168
+    second: ToyKing_summon_53
+  - first:
+      213: -3776087051886519649
+    second: ToyKing_summon_54
+  - first:
+      213: -1254821996454865727
+    second: ToyKing_summon_55
+  - first:
+      213: -4663663425872942462
+    second: ToyKing_summon_56
+  - first:
+      213: -8700294022944990611
+    second: ToyKing_summon_57
+  - first:
+      213: 8157851353722820765
+    second: ToyKing_summon_58
+  - first:
+      213: -5718775655122024963
+    second: ToyKing_summon_59
+  - first:
+      213: 4012910044041356404
+    second: ToyKing_summon_60
+  - first:
+      213: 596323873000960100
+    second: ToyKing_summon_61
+  - first:
+      213: -4215846109747283708
+    second: ToyKing_summon_62
+  - first:
+      213: -2010912940056560900
+    second: ToyKing_summon_63
+  - first:
+      213: -3353229731156292954
+    second: ToyKing_summon_64
+  - first:
+      213: 5830079363947805802
+    second: ToyKing_summon_65
+  - first:
+      213: -3449516756328625593
+    second: ToyKing_summon_66
+  - first:
+      213: 206052280510502325
+    second: ToyKing_summon_67
+  - first:
+      213: -5998708007438991424
+    second: ToyKing_summon_68
+  - first:
+      213: 2099093766990958136
+    second: ToyKing_summon_69
+  - first:
+      213: -383706728112276384
+    second: ToyKing_summon_70
+  - first:
+      213: -1330760105502900328
+    second: ToyKing_summon_71
+  - first:
+      213: 635426312017736433
+    second: ToyKing_summon_72
+  - first:
+      213: 6831665443925003800
+    second: ToyKing_summon_73
+  - first:
+      213: -5629154162705583779
+    second: ToyKing_summon_74
+  - first:
+      213: -624913709331886536
+    second: ToyKing_summon_75
+  - first:
+      213: -835160740468820978
+    second: ToyKing_summon_76
+  - first:
+      213: 8109869952885128517
+    second: ToyKing_summon_77
+  - first:
+      213: 1871290910609171058
+    second: ToyKing_summon_78
+  - first:
+      213: -1179431435270783698
+    second: ToyKing_summon_79
+  - first:
+      213: 71102735875050937
+    second: ToyKing_summon_80
+  - first:
+      213: -4274513308643027113
+    second: ToyKing_summon_81
+  - first:
+      213: -1577758567165650659
+    second: ToyKing_summon_82
+  - first:
+      213: -3517697815842352148
+    second: ToyKing_summon_83
+  - first:
+      213: 8538059844623068007
+    second: ToyKing_summon_84
+  - first:
+      213: -8631862209591835203
+    second: ToyKing_summon_85
+  - first:
+      213: -1402836391623703112
+    second: ToyKing_summon_86
+  - first:
+      213: -8561685406733732314
+    second: ToyKing_summon_87
+  - first:
+      213: 9071559916549110534
+    second: ToyKing_summon_88
+  - first:
+      213: -1309444789180905848
+    second: ToyKing_summon_89
+  - first:
+      213: -1226479394325294958
+    second: ToyKing_summon_90
+  - first:
+      213: 7176408006927062387
+    second: ToyKing_summon_91
+  - first:
+      213: 7915227408130294608
+    second: ToyKing_summon_92
+  - first:
+      213: 2039385341280110959
+    second: ToyKing_summon_93
+  - first:
+      213: -4839304233415725964
+    second: ToyKing_summon_94
+  - first:
+      213: -4389568830244979495
+    second: ToyKing_summon_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ToyKing_summon_E_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1424
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa57f5b65e7e28f4d93a0b97fd949f48
+      internalID: 960708625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1424
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e9b968b2a9851a4f91b75fff09b4d6f
+      internalID: -643055090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1426
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a57aaf425fab344cb078a6b880d4d8f
+      internalID: 764185794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1424
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa14fd9dd11b13843bbd8e3704e4d3e3
+      internalID: 1098120896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_0
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 1424
+        width: 46
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54347825, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6e9f9b012b0d2d4c82dcb43313ceb96
+      internalID: 951424930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_0
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 1422
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44202115a71486a489e16f38e45d33a0
+      internalID: -907620072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_0
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 1425
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb4091ee4381c3b4b88aca6e27504dcb
+      internalID: 2006023430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_0
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1423
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39080feadc85e9640ab821372890384d
+      internalID: -977780824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_1
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1296
+        width: 49
+        height: 78
+      alignment: 9
+      pivot: {x: 0.42857143, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f78b7851324c5f4ba7e8a32a2d9227b
+      internalID: -1074468562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1296
+        width: 66
+        height: 78
+      alignment: 9
+      pivot: {x: 0.3939394, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69257939c60bd3c45b60f5a9d75f3c4e
+      internalID: 1583194894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1298
+        width: 59
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45762712, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d23a5e47bbaa074abd2463f9df31b78
+      internalID: -1424205343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_1
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 1296
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f120249e7ef25e14db37d80ddbc9c1b6
+      internalID: -1182989256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_1
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 1296
+        width: 49
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5714286, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9de357b569d009548a75268ad9eeb604
+      internalID: -94304690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_1
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 1294
+        width: 66
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6060606, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20c0b38725a89574886d84307394d396
+      internalID: -287029609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1297
+        width: 59
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5423729, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96bfa53e549da5e4a8e1fb9055a63f51
+      internalID: 1342770503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_1
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 1295
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76ebdcbb585b7ab47a733b859e671059
+      internalID: 756987364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_2
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1168
+        width: 53
+        height: 78
+      alignment: 9
+      pivot: {x: 0.3962264, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3c8d5ee72ae0d44f9d1bc38c51d0ab7
+      internalID: -83243220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1168
+        width: 68
+        height: 78
+      alignment: 9
+      pivot: {x: 0.38235295, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b421c0a90c95444a3fd46d0f7b36fc
+      internalID: -57570100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_2
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1170
+        width: 58
+        height: 76
+      alignment: 9
+      pivot: {x: 0.46551725, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d28977a6723c61547b94bb0db145efee
+      internalID: -84579402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_2
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 1168
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d519f0ea867ee3542a5648b3093f3d38
+      internalID: 305610787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_2
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1168
+        width: 53
+        height: 76
+      alignment: 9
+      pivot: {x: 0.6037736, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6931bbb24932aa34197a9342a6b7afe4
+      internalID: 23761437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_2
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1166
+        width: 68
+        height: 78
+      alignment: 9
+      pivot: {x: 0.61764705, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a0357020d7b11a42bf6c8b6012d05d4
+      internalID: 629980629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_2
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 1169
+        width: 58
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5344828, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a7ff476f57cf984fa76ddbc2466d5cf
+      internalID: -1148764574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_2
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1167
+        width: 50
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7162f381332c93145ad4cc433d895249
+      internalID: 465229610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_3
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1040
+        width: 53
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3962264, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbc10f404cf312e4da851305f2d3e3eb
+      internalID: 1494630977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_3
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 1040
+        width: 67
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3880597, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1584b8d1e6b33884485936ddebf757a2
+      internalID: 749408265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_3
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 1042
+        width: 56
+        height: 75
+      alignment: 9
+      pivot: {x: 0.48214287, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea550254ea536ef4a8e54278ec5a54c7
+      internalID: -1895446364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_3
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 1040
+        width: 54
+        height: 76
+      alignment: 9
+      pivot: {x: 0.537037, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6057a920bce3d154880fea54e28266e5
+      internalID: 1192847771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_3
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 1040
+        width: 53
+        height: 76
+      alignment: 9
+      pivot: {x: 0.6037736, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a79b6b52eade8784da4983b1ed8188a7
+      internalID: 174578707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_3
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 1038
+        width: 67
+        height: 78
+      alignment: 9
+      pivot: {x: 0.6119403, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f89d38c6fb9b7d94c89418e5c4f57a2d
+      internalID: 1749424268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_3
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 1041
+        width: 56
+        height: 75
+      alignment: 9
+      pivot: {x: 0.51785713, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3092a1c7684c0c048b1483ef30219758
+      internalID: -911302126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_3
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 1039
+        width: 54
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46296296, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf277c13bbc1bc54485b2367da5a0331
+      internalID: -1742885411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_4
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 912
+        width: 46
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a3fde538cf4584393e6b557a890fed
+      internalID: -1570632783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_4
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 912
+        width: 59
+        height: 77
+      alignment: 9
+      pivot: {x: 0.42372882, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9b64d3ea8d925e4d8df3a6e46f0dc82
+      internalID: -162584842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_4
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 914
+        width: 54
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0945946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c6ad490c43501f478a06e31f4a5e69f
+      internalID: -1018782905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_4
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 912
+        width: 56
+        height: 80
+      alignment: 9
+      pivot: {x: 0.5535714, y: 0.1125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca20fa67e2fb6424592891e3faf01866
+      internalID: -410255908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_4
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 912
+        width: 46
+        height: 75
+      alignment: 9
+      pivot: {x: 0.54347825, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006599554fbb47a45b6125023b706f1c
+      internalID: -2069501266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_4
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 910
+        width: 59
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5762712, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f129b3016bf8f1749802b419e361e360
+      internalID: -2108455050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_4
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 913
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aaffb6eadbc53549b7275f31a50ee0f
+      internalID: 984515883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_4
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 911
+        width: 56
+        height: 78
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c203bb3225acb4843b1500003beac869
+      internalID: 1579657426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_5
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 784
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 803302fc9c0eff54d81ce51a00cca0c0
+      internalID: 162271904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 784
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.41666666, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbe424328c075b94ba4b944bfe223c4b
+      internalID: -1865918511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 786
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.093333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29439c99ac72ea94fa7cfc6391026a90
+      internalID: 44562394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_5
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 784
+        width: 56
+        height: 82
+      alignment: 9
+      pivot: {x: 0.5535714, y: 0.1097561}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a42b20c09979f4f4d822263ebd8e7204
+      internalID: -394280783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_5
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 784
+        width: 50
+        height: 80
+      alignment: 9
+      pivot: {x: 0.6, y: 0.1125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d36377761ff52e041bf68130f2d1f913
+      internalID: -1464623094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_5
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 782
+        width: 60
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5833333, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4ea0c81b927c54eac4020fc5e6beb6
+      internalID: 111555548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_5
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 785
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40953d547ea9b74d90dd1620dc50d49
+      internalID: 1995739982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_5
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 783
+        width: 56
+        height: 78
+      alignment: 9
+      pivot: {x: 0.44642857, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0322da217201dc2449b47b2879beef22
+      internalID: 591919716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_6
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 656
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01d622a8e23b3754c9a9868339af2019
+      internalID: 1648388257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_6
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 656
+        width: 65
+        height: 75
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2b8c3950293e50469953e5c373e3d45
+      internalID: 1441604801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 658
+        width: 54
+        height: 73
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cfec7289c1e6df47b276e279941b04b
+      internalID: 719911590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_6
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 656
+        width: 54
+        height: 79
+      alignment: 9
+      pivot: {x: 0.5555556, y: 0.11392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 065e06fb4edc99b4d9fcfb6d7218ee6a
+      internalID: 57844274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_6
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 656
+        width: 52
+        height: 80
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.1125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e74ebda3b52c6d640bb1776b290b2689
+      internalID: -612920569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_6
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 654
+        width: 65
+        height: 79
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.1392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dfe51027beabb54cbe29630ce035064
+      internalID: -1174743677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_6
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 657
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f623f8bc44c6f9748900fd1ec7f51383
+      internalID: -1200329669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_6
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 655
+        width: 54
+        height: 78
+      alignment: 9
+      pivot: {x: 0.44444445, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18927034f7d0e0e418acb4722d46e12c
+      internalID: -1400663395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_7
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 528
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d558d5472ffbd624d9a779271bee4ab0
+      internalID: -2105618533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_7
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 528
+        width: 66
+        height: 75
+      alignment: 9
+      pivot: {x: 0.37878788, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7525fdaae612f54fa54bc4764afe6bd
+      internalID: 1490002206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 530
+        width: 54
+        height: 72
+      alignment: 9
+      pivot: {x: 0.5, y: 0.097222224}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bdf57557fff8db488be8f7e5e46e8d5
+      internalID: -192324949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_7
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 528
+        width: 53
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5471698, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86219acefbb526540aeb977b35ddcae6
+      internalID: 385964924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_7
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 528
+        width: 52
+        height: 80
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.1125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a889e2a8414e7ed40b8c8611b5744b3d
+      internalID: 1649127053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_7
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 526
+        width: 66
+        height: 80
+      alignment: 9
+      pivot: {x: 0.6212121, y: 0.1375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49462fd42ac4cc54195f9c5ad61ce42b
+      internalID: -49443938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_7
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 529
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e5bf6624676e184f90ca83b10043845
+      internalID: -1438240670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_7
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 527
+        width: 53
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4528302, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70ffda19b91cf184b981b87f97c1f7a2
+      internalID: 2103067366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_8
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 400
+        width: 52
+        height: 77
+      alignment: 9
+      pivot: {x: 0.3846154, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01264538d944ad4428304b25c9d3c5bc
+      internalID: -1437304845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_8
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 400
+        width: 66
+        height: 76
+      alignment: 9
+      pivot: {x: 0.37878788, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9043a2e436d6c945bd749081d4ea2bd
+      internalID: 1638154168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_8
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 402
+        width: 54
+        height: 73
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09589041}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 491aed0fa2b305947b56bfcb5244f075
+      internalID: -1297746616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 400
+        width: 55
+        height: 79
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.11392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f5e0db963bda304786ac44593d212e1
+      internalID: -819662940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_8
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 400
+        width: 52
+        height: 80
+      alignment: 9
+      pivot: {x: 0.61538464, y: 0.1125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3ba544080e29fe4ea9005cec412da9b
+      internalID: -277292243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_8
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 398
+        width: 66
+        height: 79
+      alignment: 9
+      pivot: {x: 0.6212121, y: 0.1392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0717ffd72fdd9164a8b51e3e502ae60c
+      internalID: -520911211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_8
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 401
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbef7969ab5999c45ac345031bc2e8b7
+      internalID: -272007195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_8
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 399
+        width: 55
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45454547, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e28a4daa280b54c88f93533ac66924
+      internalID: -1427054124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_9
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 272
+        width: 51
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4117647, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3085ae64ad43557438e40518b4100e69
+      internalID: -1317795879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_9
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 272
+        width: 63
+        height: 78
+      alignment: 9
+      pivot: {x: 0.41269842, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e356629a79191f4e9ff12e7bfd95336
+      internalID: -1435601374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_9
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 274
+        width: 54
+        height: 76
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc404479b7ff0c349b9b959e6cb11d45
+      internalID: -1233149668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_9
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 272
+        width: 57
+        height: 83
+      alignment: 9
+      pivot: {x: 0.5614035, y: 0.10843374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8681331271f421428e7975dba86ca1d
+      internalID: 126625057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_9
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 272
+        width: 51
+        height: 81
+      alignment: 9
+      pivot: {x: 0.5882353, y: 0.11111111}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4edf8d58410b5c44b9640eaa2ada1c1d
+      internalID: -1159171459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_9
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 270
+        width: 63
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5873016, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f2a77cd20698b42a6ae0bbc6618343
+      internalID: 1214836401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_9
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 273
+        width: 54
+        height: 75
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de75cd6171c59fc4ab0d20825e6d719e
+      internalID: 590728297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_9
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 271
+        width: 57
+        height: 78
+      alignment: 9
+      pivot: {x: 0.4385965, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d1933850f77244fb5ee99bc18c00ff
+      internalID: 1301409710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_10
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 145
+        width: 46
+        height: 77
+      alignment: 9
+      pivot: {x: 0.47826087, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dfaf2aa4c07b9f499eb8ff10a9af848
+      internalID: 2122577433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_10
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 144
+        width: 58
+        height: 79
+      alignment: 9
+      pivot: {x: 0.44827586, y: 0.11392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6235ad752e01f04408a655b97b679ed5
+      internalID: -1131525413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_10
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 146
+        width: 54
+        height: 77
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 874102fb9c67cc04a99dc74115f9010e
+      internalID: -1888281334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_10
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 145
+        width: 59
+        height: 82
+      alignment: 9
+      pivot: {x: 0.55932206, y: 0.09756097}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83aa671f657184848b9cb3a7135570d3
+      internalID: 1800490759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_10
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 144
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5217391, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10409defe7fffb1408330af7ea3df770
+      internalID: -1941624763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_10
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 142
+        width: 58
+        height: 77
+      alignment: 9
+      pivot: {x: 0.55172414, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c26ac86a5663b5489baa9dfc29b5053
+      internalID: -29239034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_10
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 145
+        width: 54
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10810811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f77547158ae9e4db51de767caf2d84
+      internalID: 2049379589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_10
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 143
+        width: 59
+        height: 77
+      alignment: 9
+      pivot: {x: 0.44067797, y: 0.12987013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee4b0e1834b18e488ed8f81ca64d138
+      internalID: -516728109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_E_11
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 17
+        width: 50
+        height: 77
+      alignment: 9
+      pivot: {x: 0.46, y: 0.103896104}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a342ef464bced7c42b88632df1a1ee5c
+      internalID: -1360117741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NE_11
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 16
+        width: 60
+        height: 79
+      alignment: 9
+      pivot: {x: 0.43333334, y: 0.11392405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4046eb5e0a526f74285b9df340e8db37
+      internalID: 689200202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_N_11
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 18
+        width: 54
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08974359}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79ecda88547bd9d4da2dc43c55c0ead6
+      internalID: 1125448234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_NW_11
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 17
+        width: 60
+        height: 81
+      alignment: 9
+      pivot: {x: 0.55, y: 0.09876543}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e818c369cb131674b92b45534cf9d61e
+      internalID: -1687640447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_W_11
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 17
+        width: 50
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54, y: 0.10526316}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0d1c68f17e4794bb09b5bfec7afbfc
+      internalID: 426819132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SW_11
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 14
+        width: 60
+        height: 77
+      alignment: 9
+      pivot: {x: 0.56666666, y: 0.14285715}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54ae92e7485ca7f4180a3b9a3cacc408
+      internalID: 2100137219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_S_11
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 17
+        width: 54
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.10810811}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0618eb4c727981644a5bd45fe154b38b
+      internalID: 1236941229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_summon_SE_11
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 15
+        width: 60
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45, y: 0.12987013}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f91553e7e31e294a89cb62725bb239a
+      internalID: 1460507127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f074d54ba4f75ae4cbbdf05ed2823f90
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ToyKing_summon_E_0: 960708625
+      ToyKing_summon_E_1: -1074468562
+      ToyKing_summon_E_10: 2122577433
+      ToyKing_summon_E_11: -1360117741
+      ToyKing_summon_E_2: -83243220
+      ToyKing_summon_E_3: 1494630977
+      ToyKing_summon_E_4: -1570632783
+      ToyKing_summon_E_5: 162271904
+      ToyKing_summon_E_6: 1648388257
+      ToyKing_summon_E_7: -2105618533
+      ToyKing_summon_E_8: -1437304845
+      ToyKing_summon_E_9: -1317795879
+      ToyKing_summon_NE_0: -643055090
+      ToyKing_summon_NE_1: 1583194894
+      ToyKing_summon_NE_10: -1131525413
+      ToyKing_summon_NE_11: 689200202
+      ToyKing_summon_NE_2: -57570100
+      ToyKing_summon_NE_3: 749408265
+      ToyKing_summon_NE_4: -162584842
+      ToyKing_summon_NE_5: -1865918511
+      ToyKing_summon_NE_6: 1441604801
+      ToyKing_summon_NE_7: 1490002206
+      ToyKing_summon_NE_8: 1638154168
+      ToyKing_summon_NE_9: -1435601374
+      ToyKing_summon_NW_0: 1098120896
+      ToyKing_summon_NW_1: -1182989256
+      ToyKing_summon_NW_10: 1800490759
+      ToyKing_summon_NW_11: -1687640447
+      ToyKing_summon_NW_2: 305610787
+      ToyKing_summon_NW_3: 1192847771
+      ToyKing_summon_NW_4: -410255908
+      ToyKing_summon_NW_5: -394280783
+      ToyKing_summon_NW_6: 57844274
+      ToyKing_summon_NW_7: 385964924
+      ToyKing_summon_NW_8: -819662940
+      ToyKing_summon_NW_9: 126625057
+      ToyKing_summon_N_0: 764185794
+      ToyKing_summon_N_1: -1424205343
+      ToyKing_summon_N_10: -1888281334
+      ToyKing_summon_N_11: 1125448234
+      ToyKing_summon_N_2: -84579402
+      ToyKing_summon_N_3: -1895446364
+      ToyKing_summon_N_4: -1018782905
+      ToyKing_summon_N_5: 44562394
+      ToyKing_summon_N_6: 719911590
+      ToyKing_summon_N_7: -192324949
+      ToyKing_summon_N_8: -1297746616
+      ToyKing_summon_N_9: -1233149668
+      ToyKing_summon_SE_0: -977780824
+      ToyKing_summon_SE_1: 756987364
+      ToyKing_summon_SE_10: -516728109
+      ToyKing_summon_SE_11: 1460507127
+      ToyKing_summon_SE_2: 465229610
+      ToyKing_summon_SE_3: -1742885411
+      ToyKing_summon_SE_4: 1579657426
+      ToyKing_summon_SE_5: 591919716
+      ToyKing_summon_SE_6: -1400663395
+      ToyKing_summon_SE_7: 2103067366
+      ToyKing_summon_SE_8: -1427054124
+      ToyKing_summon_SE_9: 1301409710
+      ToyKing_summon_SW_0: -907620072
+      ToyKing_summon_SW_1: -287029609
+      ToyKing_summon_SW_10: -29239034
+      ToyKing_summon_SW_11: 2100137219
+      ToyKing_summon_SW_2: 629980629
+      ToyKing_summon_SW_3: 1749424268
+      ToyKing_summon_SW_4: -2108455050
+      ToyKing_summon_SW_5: 111555548
+      ToyKing_summon_SW_6: -1174743677
+      ToyKing_summon_SW_7: -49443938
+      ToyKing_summon_SW_8: -520911211
+      ToyKing_summon_SW_9: 1214836401
+      ToyKing_summon_S_0: 2006023430
+      ToyKing_summon_S_1: 1342770503
+      ToyKing_summon_S_10: 2049379589
+      ToyKing_summon_S_11: 1236941229
+      ToyKing_summon_S_2: -1148764574
+      ToyKing_summon_S_3: -911302126
+      ToyKing_summon_S_4: 984515883
+      ToyKing_summon_S_5: 1995739982
+      ToyKing_summon_S_6: -1200329669
+      ToyKing_summon_S_7: -1438240670
+      ToyKing_summon_S_8: -272007195
+      ToyKing_summon_S_9: 590728297
+      ToyKing_summon_W_0: 951424930
+      ToyKing_summon_W_1: -94304690
+      ToyKing_summon_W_10: -1941624763
+      ToyKing_summon_W_11: 426819132
+      ToyKing_summon_W_2: 23761437
+      ToyKing_summon_W_3: 174578707
+      ToyKing_summon_W_4: -2069501266
+      ToyKing_summon_W_5: -1464623094
+      ToyKing_summon_W_6: -612920569
+      ToyKing_summon_W_7: 1649127053
+      ToyKing_summon_W_8: -277292243
+      ToyKing_summon_W_9: -1159171459
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -47,7 +47,11 @@ namespace NightmareTeddy.Editor
             int warnings = 0;
             foreach (var (prefix, setName, folder) in Sets)
             {
-                if (setName == "Boss" && BossDirectionalSpriteBuilder.TryBuild()) continue;
+                if (setName == "Boss")
+                {
+                    EnemySpriteAnimBaker.LinkBakedBoss();
+                    continue;
+                }
                 // 애니 이름 → (se, ne)
                 var clips = new SortedDictionary<string, (Sprite[] se, Sprite[] ne)>();
                 string dir = $"{ArtRoot}/{folder}";

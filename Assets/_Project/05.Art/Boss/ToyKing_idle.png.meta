@@ -1,0 +1,1796 @@
+fileFormatVersion: 2
+guid: 8d1d182a7d2cb6e439ef586f386bc87c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7295588446486104366
+    second: ToyKing_idle_0
+  - first:
+      213: 1644112627012606999
+    second: ToyKing_idle_1
+  - first:
+      213: 5071475600935173468
+    second: ToyKing_idle_2
+  - first:
+      213: 1707059230497925725
+    second: ToyKing_idle_3
+  - first:
+      213: -3873694803090313478
+    second: ToyKing_idle_4
+  - first:
+      213: 5784566074948729673
+    second: ToyKing_idle_5
+  - first:
+      213: 3357129902579449054
+    second: ToyKing_idle_6
+  - first:
+      213: 3940514002924513843
+    second: ToyKing_idle_7
+  - first:
+      213: 4970091698336345425
+    second: ToyKing_idle_8
+  - first:
+      213: 1202515544692976783
+    second: ToyKing_idle_9
+  - first:
+      213: 5687460529852859646
+    second: ToyKing_idle_10
+  - first:
+      213: 2598159469170092484
+    second: ToyKing_idle_11
+  - first:
+      213: 1543905257844841660
+    second: ToyKing_idle_12
+  - first:
+      213: -380101204534259284
+    second: ToyKing_idle_13
+  - first:
+      213: 5500083292338785027
+    second: ToyKing_idle_14
+  - first:
+      213: 7140348080866650180
+    second: ToyKing_idle_15
+  - first:
+      213: -2727910656071312557
+    second: ToyKing_idle_16
+  - first:
+      213: 4441365060168606257
+    second: ToyKing_idle_17
+  - first:
+      213: 6110861186342088602
+    second: ToyKing_idle_18
+  - first:
+      213: 6892270588293518053
+    second: ToyKing_idle_19
+  - first:
+      213: -7697709982628367880
+    second: ToyKing_idle_20
+  - first:
+      213: 4815073853985500596
+    second: ToyKing_idle_21
+  - first:
+      213: 3765748218086416803
+    second: ToyKing_idle_22
+  - first:
+      213: 9198736014276980954
+    second: ToyKing_idle_23
+  - first:
+      213: -1733392826568227740
+    second: ToyKing_idle_24
+  - first:
+      213: -4883994217664358322
+    second: ToyKing_idle_25
+  - first:
+      213: -2496250556525098896
+    second: ToyKing_idle_26
+  - first:
+      213: -4400552237954507228
+    second: ToyKing_idle_27
+  - first:
+      213: -1633682068946329393
+    second: ToyKing_idle_28
+  - first:
+      213: -3802651589467118774
+    second: ToyKing_idle_29
+  - first:
+      213: -7059199277513660751
+    second: ToyKing_idle_30
+  - first:
+      213: -40026021063005323
+    second: ToyKing_idle_31
+  - first:
+      213: 3449107669822673124
+    second: ToyKing_idle_32
+  - first:
+      213: 4303237720778973608
+    second: ToyKing_idle_33
+  - first:
+      213: -3045146387004404132
+    second: ToyKing_idle_34
+  - first:
+      213: -1327686612958404112
+    second: ToyKing_idle_35
+  - first:
+      213: 2385971787205827669
+    second: ToyKing_idle_36
+  - first:
+      213: -4448076041887048834
+    second: ToyKing_idle_37
+  - first:
+      213: -5386707485982956743
+    second: ToyKing_idle_38
+  - first:
+      213: 1045089265093363832
+    second: ToyKing_idle_39
+  - first:
+      213: -5548448841497369501
+    second: ToyKing_idle_40
+  - first:
+      213: 4422696691346687886
+    second: ToyKing_idle_41
+  - first:
+      213: -6153118601067880141
+    second: ToyKing_idle_42
+  - first:
+      213: -8934419180638425500
+    second: ToyKing_idle_43
+  - first:
+      213: 5360194098871587929
+    second: ToyKing_idle_44
+  - first:
+      213: 667709127902374432
+    second: ToyKing_idle_45
+  - first:
+      213: 2013159988491512017
+    second: ToyKing_idle_46
+  - first:
+      213: -7015148313163197985
+    second: ToyKing_idle_47
+  - first:
+      213: 5287945500423270842
+    second: ToyKing_idle_48
+  - first:
+      213: 2484821089204831659
+    second: ToyKing_idle_49
+  - first:
+      213: -8868463457820186090
+    second: ToyKing_idle_50
+  - first:
+      213: 7392508935863976621
+    second: ToyKing_idle_51
+  - first:
+      213: -6486189102865383198
+    second: ToyKing_idle_52
+  - first:
+      213: -7960357488464178302
+    second: ToyKing_idle_53
+  - first:
+      213: -9197426332389172194
+    second: ToyKing_idle_54
+  - first:
+      213: 6662148175881627564
+    second: ToyKing_idle_55
+  - first:
+      213: 4711600931625844980
+    second: ToyKing_idle_56
+  - first:
+      213: -6271583898069347714
+    second: ToyKing_idle_57
+  - first:
+      213: -8011586305712272703
+    second: ToyKing_idle_58
+  - first:
+      213: 7247246915822452368
+    second: ToyKing_idle_59
+  - first:
+      213: 2967830561101718523
+    second: ToyKing_idle_60
+  - first:
+      213: -615904083495163339
+    second: ToyKing_idle_61
+  - first:
+      213: -659983868529581003
+    second: ToyKing_idle_62
+  - first:
+      213: 6752937862284372207
+    second: ToyKing_idle_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ToyKing_idle_E_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 912
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d9748115eae8cd48a7f9572c0d450ad
+      internalID: 354376214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_0
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 912
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13413efe701d5e94d8a56bec5ac115a2
+      internalID: 182944790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_0
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 914
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cacd8db18224d8428dd935c9fea6b4d
+      internalID: -1808180428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_0
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 912
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1942428aa3425a047ab19d71cee114e3
+      internalID: 470295552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_0
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 912
+        width: 46
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54347825, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 169edf8dbb88015489ca35b36c23b6c5
+      internalID: -318382008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_0
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 910
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0152280a115d65848a44369dedfd5d14
+      internalID: 1798632959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_0
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 913
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e689501987ccd34fbfd4ed04eccc1d6
+      internalID: 2065676563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_0
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 911
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c499a89fbe896941a2e42dccef8901d
+      internalID: -1068617748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_1
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 784
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfba99ad2bf9d264da776a5d0430b26a
+      internalID: 1836558223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_1
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 784
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8b3193602cf0da499ab7458c3c33401
+      internalID: -987255154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_1
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 786
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c9f1a17ec011a94abe58d4904e0dd91
+      internalID: -47007707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_1
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 784
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eedd2306c2c093343a3deb21a889fe34
+      internalID: -770336489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_1
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 784
+        width: 46
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54347825, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d26a9c8329859942a41cdf5525dd238
+      internalID: 693853561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_1
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 782
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba14528677abf1448a46fb3aeba8a156
+      internalID: 1159374894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_1
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 785
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81327d481fdb4a543bb2a708aedaa787
+      internalID: 1651134884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_1
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 783
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f930ba2300258d745a40e7a0384b9d01
+      internalID: -560181847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_2
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 656
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f5fcf1453143e345bc39296cd66e1b8
+      internalID: -2103503762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_2
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 656
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f6e9ab00bff6a344bb522a30757d42a
+      internalID: 327418048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_2
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 658
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a3cd1bfdeb92b34180d89687884147f
+      internalID: -257326103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_2
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 656
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3682709e8c3be4e81118ba18c74686
+      internalID: 1922528142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_2
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 656
+        width: 45
+        height: 76
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4362db3b0d20bf344b7addb353a12544
+      internalID: 1447865893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_2
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 654
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a4ecd6c2597f0e4b898ad3b320c09ee
+      internalID: 375762158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_2
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 657
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03dc4e2c939fca24eb5cd9cf9c4027bd
+      internalID: 983814470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_2
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 655
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c0a20ddba29f9545a1fdf3cb1a10d6f
+      internalID: 1690387786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_3
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 528
+        width: 45
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b769f665db6e0c45900a9d64124a80d
+      internalID: -828185291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_3
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 528
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ee226bc1139ae84c91fd974d53e47b7
+      internalID: -326831464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_3
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 530
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aedd7fcedd34c1448de9df2d251a00a
+      internalID: 1351990847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_3
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 528
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867b033ddc2a3794ea15267049ca8c62
+      internalID: -688410825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_3
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 528
+        width: 45
+        height: 76
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057b276eae183824ebce0ddda6fa8dfc
+      internalID: -1738914570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_3
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 526
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b23f3d88c8278544ab619fbb551cb5c
+      internalID: -1683087670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_3
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 529
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8c2d9c27c296cb4eb0f8b503e942311
+      internalID: 1231255549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_3
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 527
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d25b9d8c14837f74fb0b717919c50f9a
+      internalID: 1875001978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_4
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 400
+        width: 45
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab17ff7018b8d3146979521bfd29c681
+      internalID: 583344914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_4
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 400
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16260126670d08044aea3b12dfa8ab68
+      internalID: -1806183614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_4
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 402
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd6630f152c4c4349a1226571f7c19d2
+      internalID: -1503114147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_4
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 400
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb7c73e3d44482445acdb9f49f92066f
+      internalID: 1612390814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_4
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 400
+        width: 45
+        height: 76
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b40b61a671782f4f8e8ca0c7a842651
+      internalID: -98361031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_4
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 398
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e4362570f7f09d4bb7bb9738c1a92ed
+      internalID: -489865817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_4
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 401
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e1ba5f5178280d4fbf69089efdac491
+      internalID: 1690155559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_4
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 399
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e319ec728b79647950851f31226bcf
+      internalID: 1930042988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_5
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 272
+        width: 45
+        height: 78
+      alignment: 9
+      pivot: {x: 0.46666667, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0399bb3b93183214288c7551ecb109ac
+      internalID: 486122757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_5
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 272
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f0969f2a41d064fa84750efb1cc1ad
+      internalID: -942869359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 274
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92d73cc64315224687d97b5014edee6
+      internalID: 1465147166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_5
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 272
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390c1afb1b457bd4db6feaaf1b391230
+      internalID: -1851469914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_5
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 272
+        width: 45
+        height: 76
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a32645268bdcd54dbf020403f8edccd
+      internalID: -967491535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_5
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 270
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c18caaf2c61e014ab453ffe59997cb0
+      internalID: 351923215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_5
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 273
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5388115ba7458a4d8d1da29c8f199ee
+      internalID: -557661543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_5
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 271
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 853b1bc87a8688a46a2ffeda436b5035
+      internalID: -1247255227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_6
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 144
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e008ace1680bd1046833d62ab49cc01f
+      internalID: -320537547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_6
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 144
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41eb0fc543b9615438e8c34ac3126077
+      internalID: -569745429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 146
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28569bb8b10b25841819f68f3e0fdf10
+      internalID: -773596929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_6
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 144
+        width: 47
+        height: 77
+      alignment: 9
+      pivot: {x: 0.4680851, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b7f214c0716caa499d6b7581823181f
+      internalID: -2146447954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 144
+        width: 45
+        height: 76
+      alignment: 9
+      pivot: {x: 0.53333336, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc728c510171b64c80d6fec987a509e
+      internalID: -935180722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_6
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 142
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d980ae54bc58324eb9d1784c0db2aef
+      internalID: -516216210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_6
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 145
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0310aabe07b964785293727cb64a5e
+      internalID: -1863948516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_6
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 143
+        width: 47
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5319149, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d947f08c6fdb84b4c96ec9962820d34f
+      internalID: -517423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_E_7
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 16
+        width: 46
+        height: 78
+      alignment: 9
+      pivot: {x: 0.45652175, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f803a3840fb0a4a8a23c4ae51be076
+      internalID: 921518495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NE_7
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 16
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.40625, y: 0.115384616}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeffe71560339464d81b447fc7cb420e
+      internalID: -935294791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_N_7
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 18
+        width: 60
+        height: 76
+      alignment: 9
+      pivot: {x: 0.45, y: 0.09210526}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723685a23d662034a8bcadd858d8a7ca
+      internalID: 1475007647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_NW_7
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 16
+        width: 48
+        height: 77
+      alignment: 9
+      pivot: {x: 0.45833334, y: 0.116883114}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c183e2a04000619458370953d3062b97
+      internalID: 1767038164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_W_7
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 16
+        width: 46
+        height: 76
+      alignment: 9
+      pivot: {x: 0.54347825, y: 0.118421055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5995f8171e94bc48913524d3ee068b5
+      internalID: 442315925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SW_7
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 14
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.59375, y: 0.14102565}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a482a37f34231494193601c5389cb6d4
+      internalID: -1118002833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_S_7
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 17
+        width: 60
+        height: 75
+      alignment: 9
+      pivot: {x: 0.55, y: 0.10666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6973db2e5cdf50643baa208162c8eb3f
+      internalID: 1889112986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ToyKing_idle_SE_7
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 15
+        width: 48
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5416667, y: 0.12820514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e6dff5b7476c145be2be0d03f2b2b0
+      internalID: -1952048198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ccbbde77e389cd94b83f824759c933b4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ToyKing_idle_E_0: 354376214
+      ToyKing_idle_E_1: 1836558223
+      ToyKing_idle_E_2: -2103503762
+      ToyKing_idle_E_3: -828185291
+      ToyKing_idle_E_4: 583344914
+      ToyKing_idle_E_5: 486122757
+      ToyKing_idle_E_6: -320537547
+      ToyKing_idle_E_7: 921518495
+      ToyKing_idle_NE_0: 182944790
+      ToyKing_idle_NE_1: -987255154
+      ToyKing_idle_NE_2: 327418048
+      ToyKing_idle_NE_3: -326831464
+      ToyKing_idle_NE_4: -1806183614
+      ToyKing_idle_NE_5: -942869359
+      ToyKing_idle_NE_6: -569745429
+      ToyKing_idle_NE_7: -935294791
+      ToyKing_idle_NW_0: 470295552
+      ToyKing_idle_NW_1: -770336489
+      ToyKing_idle_NW_2: 1922528142
+      ToyKing_idle_NW_3: -688410825
+      ToyKing_idle_NW_4: 1612390814
+      ToyKing_idle_NW_5: -1851469914
+      ToyKing_idle_NW_6: -2146447954
+      ToyKing_idle_NW_7: 1767038164
+      ToyKing_idle_N_0: -1808180428
+      ToyKing_idle_N_1: -47007707
+      ToyKing_idle_N_2: -257326103
+      ToyKing_idle_N_3: 1351990847
+      ToyKing_idle_N_4: -1503114147
+      ToyKing_idle_N_5: 1465147166
+      ToyKing_idle_N_6: -773596929
+      ToyKing_idle_N_7: 1475007647
+      ToyKing_idle_SE_0: -1068617748
+      ToyKing_idle_SE_1: -560181847
+      ToyKing_idle_SE_2: 1690387786
+      ToyKing_idle_SE_3: 1875001978
+      ToyKing_idle_SE_4: 1930042988
+      ToyKing_idle_SE_5: -1247255227
+      ToyKing_idle_SE_6: -517423
+      ToyKing_idle_SE_7: -1952048198
+      ToyKing_idle_SW_0: 1798632959
+      ToyKing_idle_SW_1: 1159374894
+      ToyKing_idle_SW_2: 375762158
+      ToyKing_idle_SW_3: -1683087670
+      ToyKing_idle_SW_4: -489865817
+      ToyKing_idle_SW_5: 351923215
+      ToyKing_idle_SW_6: -516216210
+      ToyKing_idle_SW_7: -1118002833
+      ToyKing_idle_S_0: 2065676563
+      ToyKing_idle_S_1: 1651134884
+      ToyKing_idle_S_2: 983814470
+      ToyKing_idle_S_3: 1231255549
+      ToyKing_idle_S_4: 1690155559
+      ToyKing_idle_S_5: -557661543
+      ToyKing_idle_S_6: -1863948516
+      ToyKing_idle_S_7: 1889112986
+      ToyKing_idle_W_0: -318382008
+      ToyKing_idle_W_1: 693853561
+      ToyKing_idle_W_2: 1447865893
+      ToyKing_idle_W_3: -1738914570
+      ToyKing_idle_W_4: -98361031
+      ToyKing_idle_W_5: -967491535
+      ToyKing_idle_W_6: -935180722
+      ToyKing_idle_W_7: 442315925
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

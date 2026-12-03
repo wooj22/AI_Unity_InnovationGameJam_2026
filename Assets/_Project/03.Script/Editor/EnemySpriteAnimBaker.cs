@@ -18,7 +18,7 @@ namespace NightmareTeddy.Editor
     ///   → 슬라이스 → 04.Data/SpriteSets/Anim_EnemyModelStage{n}.asset의 idle·walk 클립 갱신 (hidden 등 다른 클립은 유지).
     /// 메뉴: Nightmare Teddy/Art/Bake Enemy Animations
     /// </summary>
-    public static class EnemySpriteAnimBaker
+    public static partial class EnemySpriteAnimBaker
     {
         private const string ModelDir = "Assets/_Project/05.Art/Enemies_3D";
         private const string ArtDir = "Assets/_Project/05.Art/Enemies";
@@ -40,6 +40,7 @@ namespace NightmareTeddy.Editor
             public string Name;
             public int Frames;
             public float Fps;
+            public bool Loop = true;
             public PoseFn Pose;
         }
 
@@ -47,6 +48,10 @@ namespace NightmareTeddy.Editor
         {
             public int Stage;
             public string Model;
+            public string TexturePath;
+            public string OutputPrefix;
+            public string SpriteSetPath;
+            public bool TrimFrames;
             public float TargetHeightPx; // 쉬는 자세 S 방향 화면 높이(px). 기존 스프라이트 크기에 맞춘다.
             public Action<Rig> Setup;
             public ClipDef[] Clips;
@@ -139,26 +144,29 @@ namespace NightmareTeddy.Editor
         private static IEnumerable<string> Bake(EnemyDef def)
         {
             var paths = new List<string>();
+            var frameRects = new List<RectInt[,]>();
             using (var rig = new Rig(def))
             {
                 foreach (var clip in def.Clips)
                 {
-                    var sheet = RenderClip(rig, clip);
-                    string path = $"{ArtDir}/stage{def.Stage}_enemy_{clip.Name}.png";
+                    var rects = def.TrimFrames ? new RectInt[clip.Frames, Columns.Length] : null;
+                    var sheet = RenderClip(rig, clip, rects);
+                    string path = SheetPath(def, clip);
                     File.WriteAllBytes(path, sheet.EncodeToPNG());
                     Object.DestroyImmediate(sheet);
                     paths.Add(path);
+                    frameRects.Add(rects);
                 }
             }
             AssetDatabase.Refresh();
             var clipSprites = new Dictionary<string, Sprite[][]>();
             for (int i = 0; i < def.Clips.Length; i++)
-                clipSprites[def.Clips[i].Name] = Slice(paths[i], def.Stage, def.Clips[i]);
+                clipSprites[def.Clips[i].Name] = Slice(paths[i], def.Clips[i], frameRects[i]);
             UpdateSpriteSet(def, clipSprites);
             return paths;
         }
 
-        private static Texture2D RenderClip(Rig rig, ClipDef clip)
+        private static Texture2D RenderClip(Rig rig, ClipDef clip, RectInt[,] frameRects = null)
         {
             var sheet = new Texture2D(Cell * Columns.Length, Cell * clip.Frames, TextureFormat.RGBA32, false);
             sheet.SetPixels32(new Color32[sheet.width * sheet.height]);
@@ -172,15 +180,37 @@ namespace NightmareTeddy.Editor
                 {
                     float groundAngle = c * 45f; // E=0, NE=45, ... 반시계
                     var px = rig.Render(90f - groundAngle);
-                    sheet.SetPixels32(c * Cell, rowY, Cell, Cell, px);
+                    int columnX = c * Cell;
+                    sheet.SetPixels32(columnX, rowY, Cell, Cell, px);
+                    if (frameRects != null) frameRects[f, c] = TrimFrame(px, columnX, rowY);
                 }
             }
             sheet.Apply();
             return sheet;
         }
 
-        private static Sprite[][] Slice(string path, int stage, ClipDef clip)
+        private static string SheetPath(EnemyDef def, ClipDef clip) =>
+            $"{def.OutputPrefix ?? $"{ArtDir}/stage{def.Stage}_enemy"}_{clip.Name}.png";
+
+        private static RectInt TrimFrame(Color32[] pixels, int columnX, int rowY)
         {
+            // Include the foot anchor even if the projected feet land away from it.
+            int left = Cell / 2, right = left, bottom = PivotPx, top = bottom;
+            for (int y = 0; y < Cell; y++)
+            for (int x = 0; x < Cell; x++)
+            {
+                if (pixels[y * Cell + x].a == 0) continue;
+                left = Mathf.Min(left, x);
+                right = Mathf.Max(right, x);
+                bottom = Mathf.Min(bottom, y);
+                top = Mathf.Max(top, y);
+            }
+            return new RectInt(columnX + left, rowY + bottom, right - left + 1, top - bottom + 1);
+        }
+
+        private static Sprite[][] Slice(string path, ClipDef clip, RectInt[,] frameRects)
+        {
+            string prefix = Path.GetFileNameWithoutExtension(path);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
@@ -203,14 +233,18 @@ namespace NightmareTeddy.Editor
             for (int f = 0; f < clip.Frames; f++)
             for (int c = 0; c < Columns.Length; c++)
             {
-                string name = SpriteName(stage, clip.Name, Columns[c], f);
+                string name = SpriteName(prefix, Columns[c], f);
                 var id = existing.TryGetValue(name, out var old) ? old : GUID.Generate();
+                int columnX = c * Cell;
+                int rowY = (clip.Frames - 1 - f) * Cell;
+                var rect = frameRects == null ? new RectInt(columnX, rowY, Cell, Cell) : frameRects[f, c];
                 rects.Add(new SpriteRect
                 {
                     name = name,
-                    rect = new Rect(c * Cell, (clip.Frames - 1 - f) * Cell, Cell, Cell),
+                    rect = new Rect(rect.x, rect.y, rect.width, rect.height),
                     alignment = SpriteAlignment.Custom,
-                    pivot = new Vector2(0.5f, (float)PivotPx / Cell),
+                    pivot = new Vector2((columnX + Cell * 0.5f - rect.x) / rect.width,
+                        (float)(rowY + PivotPx - rect.y) / rect.height),
                     spriteID = id,
                 });
                 pairs.Add(new SpriteNameFileIdPair(name, id));
@@ -219,7 +253,12 @@ namespace NightmareTeddy.Editor
             provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(pairs);
             provider.Apply();
             importer.SaveAndReimport();
+            return LoadSlicedFrames(path, clip);
+        }
 
+        private static Sprite[][] LoadSlicedFrames(string path, ClipDef clip)
+        {
+            string prefix = Path.GetFileNameWithoutExtension(path);
             var byName = new Dictionary<string, Sprite>();
             foreach (var o in AssetDatabase.LoadAllAssetsAtPath(path))
                 if (o is Sprite s) byName[s.name] = s;
@@ -228,17 +267,20 @@ namespace NightmareTeddy.Editor
             {
                 result[c] = new Sprite[clip.Frames];
                 for (int f = 0; f < clip.Frames; f++)
-                    result[c][f] = byName[SpriteName(stage, clip.Name, Columns[c], f)];
+                {
+                    string name = SpriteName(prefix, Columns[c], f);
+                    if (!byName.TryGetValue(name, out result[c][f]))
+                        throw new InvalidOperationException($"스프라이트 {name}을 찾을 수 없습니다. ({path})");
+                }
             }
             return result;
         }
 
-        private static string SpriteName(int stage, string clip, Dir8 dir, int frame) =>
-            $"stage{stage}_enemy_{clip}_{dir}_{frame}";
+        private static string SpriteName(string prefix, Dir8 dir, int frame) => $"{prefix}_{dir}_{frame}";
 
-        private static void UpdateSpriteSet(EnemyDef def, Dictionary<string, Sprite[][]> clipSprites)
+        private static void UpdateSpriteSet(EnemyDef def, Dictionary<string, Sprite[][]> clipSprites, bool keepTiming = false)
         {
-            string path = $"{SetDir}/Anim_EnemyModelStage{def.Stage}.asset";
+            string path = def.SpriteSetPath ?? $"{SetDir}/Anim_EnemyModelStage{def.Stage}.asset";
             var set = AssetDatabase.LoadAssetAtPath<SpriteAnimationSet>(path);
             if (set == null) { Debug.LogError($"[EnemySpriteAnimBaker] {path} 없음"); return; }
             var field = typeof(SpriteAnimationSet).GetField("clips", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -247,9 +289,16 @@ namespace NightmareTeddy.Editor
             {
                 var frames = clipSprites[clipDef.Name];
                 var clip = clips.Find(c => string.Equals(c.name, clipDef.Name, StringComparison.OrdinalIgnoreCase));
-                if (clip == null) { clip = new SpriteAnimationSet.Clip { name = clipDef.Name }; clips.Add(clip); }
-                clip.fps = clipDef.Fps;
-                clip.loop = true;
+                if (clip == null)
+                {
+                    clip = new SpriteAnimationSet.Clip { name = clipDef.Name, fps = clipDef.Fps, loop = clipDef.Loop };
+                    clips.Add(clip);
+                }
+                else if (!keepTiming)
+                {
+                    clip.fps = clipDef.Fps;
+                    clip.loop = clipDef.Loop;
+                }
                 clip.e = frames[0]; clip.ne = frames[1]; clip.n = frames[2]; clip.nw = frames[3];
                 clip.w = frames[4]; clip.sw = frames[5]; clip.s = frames[6]; clip.se = frames[7];
             }
@@ -339,10 +388,16 @@ namespace NightmareTeddy.Editor
                 tris = smr.sharedMesh.triangles;
 
                 var mat = smr.sharedMaterial;
-                var t2d = (mat.HasProperty("_BaseMap") ? mat.GetTexture("_BaseMap") : mat.mainTexture) as Texture2D;
-                tint = mat.HasProperty("_BaseColor") ? mat.GetColor("_BaseColor") : Color.white;
+                string texturePath = def.TexturePath;
+                tint = Color.white;
+                if (texturePath == null)
+                {
+                    var t2d = (mat.HasProperty("_BaseMap") ? mat.GetTexture("_BaseMap") : mat.mainTexture) as Texture2D;
+                    texturePath = AssetDatabase.GetAssetPath(t2d);
+                    tint = mat.HasProperty("_BaseColor") ? mat.GetColor("_BaseColor") : Color.white;
+                }
                 var readable = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-                readable.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(t2d)));
+                readable.LoadImage(File.ReadAllBytes(texturePath));
                 tex = readable.GetPixels32();
                 texW = readable.width;
                 texH = readable.height;
