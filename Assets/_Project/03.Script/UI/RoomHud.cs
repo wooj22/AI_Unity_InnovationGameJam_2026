@@ -60,13 +60,21 @@ namespace NightmareTeddy.UI
         [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
         [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
         [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
-        [Header("지역 이름 배너 (화면 중앙)")]
-        [Tooltip("떠 있는 전체 시간 (초). 첫 웨이브는 배너가 사라진 뒤 나온다.")]
+        [Header("지역 이름 배너 (중앙 → 상단 고정)")]
+        [Tooltip("중앙에 크게 떠 있다가 상단으로 옮겨 가기까지의 전체 시간 (초). 첫 웨이브는 이 시간 뒤에 나온다.")]
         [SerializeField, Min(0.5f)] private float bannerDuration = 2.8f;
         [Tooltip("픽셀 배율 (정수 권장)")]
         [SerializeField, Min(1f)] private float bannerScale = 2f;
         [Tooltip("화면 중앙에서의 위치 (UI 픽셀). 위로 올려 플레이어를 가리지 않게 한다.")]
         [SerializeField] private Vector2 bannerOffset = new Vector2(0f, 28f);
+        [Tooltip("중앙에서 상단으로 옮겨 가는 시간 (초). bannerDuration의 마지막 구간이다.")]
+        [SerializeField, Min(0.05f)] private float bannerDockTime = 0.5f;
+        [Tooltip("상단에 남아 있을 때의 픽셀 배율")]
+        [SerializeField, Min(0.25f)] private float bannerDockScale = 1f;
+        [Tooltip("상단에 남아 있을 때 화면 위 가장자리와의 간격 (UI 픽셀)")]
+        [SerializeField, Min(0f)] private float bannerDockMargin = 4f;
+        [Tooltip("상단에 남아 있을 때의 불투명도")]
+        [SerializeField, Range(0.1f, 1f)] private float bannerDockAlpha = 0.85f;
         [Header("오프닝 독백 (Stage 1)")]
         [Tooltip("독백 동안 카메라 크기 배율. 0.5 = 플레이어에게 2배 확대")]
         [SerializeField, Range(0.2f, 1f)] private float introZoomScale = 0.5f;
@@ -89,6 +97,7 @@ namespace NightmareTeddy.UI
         private Image healthFill;
         private Image dashFill;
         private Image dashIcon;
+        private Text dashKey;
         private Image railFill;
         private Image railIcon;
         private Text railKey;
@@ -116,7 +125,7 @@ namespace NightmareTeddy.UI
         private float playerTop = 1f;
         private int lastHealth;
         private float damageFlashUntil;
-        private float bannerUntil;
+        private float bannerStart = -1f;
         private float controlsBottom;
         private ControlsTutorial tutorial;
         private CanvasGroup hudGroup;
@@ -184,6 +193,13 @@ namespace NightmareTeddy.UI
                 tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
                     dashPlate, magazinePanel);
             }
+            // 레일 모드를 습득한 뒤 들어온 다음 Stage: [Ctrl] 레일 모드 안내 팝업 하나를 레일 다이얼에 잇는다.
+            else if (ControlsTutorial.RailPending)
+            {
+                tutorial = gameObject.AddComponent<ControlsTutorial>();
+                tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
+                    dashPlate, magazinePanel, railPlate, true);
+            }
         }
 
         private IEnumerator BeginTutorialLater()
@@ -241,7 +257,7 @@ namespace NightmareTeddy.UI
             float progress = player.Machine.Current == player.States.Dash ? 0f : player.Motor.DashCooldownProgress;
             dashFill.fillAmount = progress;
             dashFill.color = progress >= 1f ? Light : Trim;
-            dashIcon.color = progress >= 1f ? Light : Trim;
+            dashIcon.color = dashKey.color = progress >= 1f ? Light : Trim;
             var rail = player.Rail;
             bool showRail = rail.Available || rail.Engaged;
             railPlate.gameObject.SetActive(showRail);
@@ -318,7 +334,7 @@ namespace NightmareTeddy.UI
 
         private void OnEntered()
         {
-            if (banner != null) bannerUntil = Time.unscaledTime + bannerDuration;
+            if (banner != null) bannerStart = Time.unscaledTime;
             if (tutorial != null) StartCoroutine(BeginTutorialLater());
         }
 
@@ -348,13 +364,24 @@ namespace NightmareTeddy.UI
         {
             if (banner != null)
             {
-                // 중앙에서 살짝 크게 튀어나왔다가 자리 잡고, 끝에서 조금 커지며 사라진다.
-                float left = bannerUntil - time;
-                float shown = bannerDuration - left;
-                banner.alpha = Mathf.Clamp01(Mathf.Min(shown / 0.3f, left / 0.5f));
+                // 중앙에서 살짝 크게 튀어나왔다가 자리 잡고, 마지막 구간에 화면 중앙 상단으로 작아지며 옮겨 가 남는다.
+                if (bannerStart < 0f)
+                {
+                    banner.alpha = 0f;
+                    return;
+                }
+                float shown = time - bannerStart;
+                float dockTime = Mathf.Min(bannerDockTime, bannerDuration);
+                float dock = Mathf.Clamp01((shown - (bannerDuration - dockTime)) / dockTime);
+                dock = dock * dock * (3f - 2f * dock);
                 float pop = 1f - Mathf.Clamp01(shown / 0.3f);
-                float fade = 1f - Mathf.Clamp01(left / 0.5f);
-                banner.transform.localScale = Vector3.one * (bannerScale * (1f + 0.25f * pop * pop + 0.1f * fade));
+                float centerScale = bannerScale * (1f + 0.25f * pop * pop);
+                float scale = Mathf.Lerp(centerScale, bannerDockScale, dock);
+                var rect = (RectTransform)banner.transform;
+                float top = ((RectTransform)rect.parent).rect.height * 0.5f - bannerDockMargin - rect.sizeDelta.y * 0.5f * bannerDockScale;
+                rect.anchoredPosition = Vector2.Lerp(bannerOffset, new Vector2(0f, top), dock);
+                rect.localScale = Vector3.one * scale;
+                banner.alpha = Mathf.Lerp(Mathf.Clamp01(shown / 0.3f), bannerDockAlpha, dock);
             }
         }
 
@@ -483,7 +510,9 @@ namespace NightmareTeddy.UI
             dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
 
             dashPlate = BuildCooldownDial(host, "Dash cooldown", new Vector2(x, bottom), size, out dashFill);
-            dashIcon = Picture(dashPlate, "Dash icon", Center, Vector2.zero, dashIconSprite.rect.size, Light, dashIconSprite);
+            dashIcon = Picture(dashPlate, "Dash icon", Center, new Vector2(0f, 3f), dashIconSprite.rect.size, Light, dashIconSprite);
+            var dashKeyRect = Place(dashPlate, "Dash key", Center, new Vector2(0f, -6f), new Vector2(26f, 8f));
+            dashKey = Label(dashKeyRect, "Space", Light, 7, false);
 
             railPlate = BuildCooldownDial(host, "Rail mode cooldown",
                 new Vector2(x + DashDialSize + CenterGap, bottom), size, out railFill);
