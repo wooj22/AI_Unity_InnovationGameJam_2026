@@ -89,8 +89,9 @@ namespace NightmareTeddy.Core
             yield return dialogue.PlayTimed("데리러 왔어.", 0.55f);
 
             Vector3 doorFoot = cage + (Vector3)doorwayOffset;
-            Vector3 doorCenter = doorFoot + Vector3.up * 0.70f;
-            var portal = MakeSprite("Door to waking", doorway, doorCenter, "Actors", ActorDepth.OrderAt(doorFoot.y) - 1);
+            Vector3 doorDirection = Direction8.ToVector(Dir8.NE);
+            Vector3 doorInside = doorFoot + doorDirection * 0.45f;
+            var portal = MakeSprite("Door to waking", doorway, doorFoot, "Actors", ActorDepth.OrderAt(doorInside.y) - 1);
             SetOpacity(portal, 0f);
             GameAudio.Play(Sfx.PortalOpen);
             yield return Fade(portal, 0f, 1f, 0.45f);
@@ -98,7 +99,7 @@ namespace NightmareTeddy.Core
             Vector3 teddyStart = player.transform.position;
             Vector3 besideDoor = doorFoot + new Vector3(-0.65f, -0.32f, 0f);
             Vector3 teddyStop = Vector3.MoveTowards(teddyStart, besideDoor, 0.85f);
-            Vector3 childStop = Vector3.Lerp(teddyStop, doorFoot, 0.55f);
+            Vector3 childStop = Vector3.Lerp(teddyStop, doorFoot - doorDirection * 0.34f, 0.55f);
             var hands = MakeSprite("Teddy holds the child's hand", joinedHands, HandPosition(teddyStart, child.transform.position),
                 "Effects", 1);
             yield return WalkTeddy(player, teddyStop, childStop, hands, 0.7f);
@@ -113,14 +114,16 @@ namespace NightmareTeddy.Core
             yield return dialogue.PlayTimed("눈 떠. 괜찮아.", 0.45f);
             yield return Fade(hands, 1f, 0f, 0.18f);
             yield return WalkChild(doorFoot, 0.6f);
-            yield return Fade(child, 1f, 0f, 0.32f);
+            yield return WalkChild(doorInside, 0.32f, fadeOut: true);
             child.gameObject.SetActive(false);
             StartEndingMusic();
 
-            var bedroom = MakeSprite("Bedroom beyond the doorway", bedroomArt, doorCenter, "Effects", 2);
+            // Keep the view through the door behind Teddy, with the child above the bed.
+            var bedroom = MakeSprite("Bedroom beyond the doorway", bedroomArt, doorFoot,
+                portal.sortingLayerName, portal.sortingOrder + 1);
             var wakingChild = MakeSprite("Child wakes beyond the doorway", null,
-                doorCenter + new Vector3(-0.08f, -0.27f, 0f), "Effects", 3);
-            wakingChild.transform.localScale = Vector3.one * 0.62f;
+                doorFoot + Vector3.up * (33f / 32f), bedroom.sortingLayerName, bedroom.sortingOrder + 1);
+            wakingChild.transform.localScale = Vector3.one * 0.72f;
             var wakeAnimation = AnimateChild(wakingChild, "wake", paused: true);
             wakeAnimation.Face(Direction8.ToVector(Dir8.SE));
             SetOpacity(bedroom, 0f);
@@ -150,10 +153,12 @@ namespace NightmareTeddy.Core
         private void CreateSprites()
         {
             Vector2 center = Vector2.one * 0.5f;
+            // Both portal frames use the same threshold anchor, 81 pixels from the top.
+            Vector2 threshold = new Vector2(0.5f, 15f / 96f);
             closedCage = Art("Closed cage", new Rect(0, 0, 48, 64), new Vector2(0.5f, 0f), childEndingScenery);
             openCage = Art("Open cage", new Rect(0, 64, 48, 64), new Vector2(0.5f, 0f));
-            doorway = Art("Golden doorway", new Rect(64, 64, 64, 64), center);
-            bedroomArt = Art("Bedroom interior", new Rect(64, 0, 64, 64), center, childEndingScenery);
+            doorway = Art("Golden doorway", new Rect(64, 32, 96, 96), threshold, childEndingScenery);
+            bedroomArt = Art("Bedroom interior", new Rect(160, 32, 96, 96), threshold, childEndingScenery);
             nightmareStain = Art("Nightmare stain", new Rect(64, 32, 32, 32), center);
             joinedHands = Art("Joined hands", new Rect(97, 53, 12, 8), center);
         }
@@ -184,15 +189,18 @@ namespace NightmareTeddy.Core
             return animation;
         }
 
-        private IEnumerator WalkChild(Vector3 target, float duration)
+        private IEnumerator WalkChild(Vector3 target, float duration, bool fadeOut = false)
         {
             Vector3 from = BeginChildWalk(target);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
-                MoveChild(from, target, elapsed / duration);
+                float progress = elapsed / duration;
+                MoveChild(from, target, progress);
+                if (fadeOut) SetOpacity(child, 1f - progress);
                 yield return null;
             }
             EndChildWalk(target);
+            if (fadeOut) SetOpacity(child, 0f);
         }
 
         private Vector3 BeginChildWalk(Vector3 target)
