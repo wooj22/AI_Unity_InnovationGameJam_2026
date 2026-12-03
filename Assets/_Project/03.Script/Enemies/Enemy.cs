@@ -58,6 +58,7 @@ namespace NightmareTeddy.Enemies
         private Vector3 spriteBaseScale;
         private readonly RaycastHit2D[] nudgeHits = new RaycastHit2D[4];
         private AmbushDasher ambush;
+        private ChaseMover chase;
         [Header("스프라이트 애니메이션")]
         [Tooltip("이 속도(유닛/초)보다 빠르게 움직이면 walk 클립을 재생한다")]
         [SerializeField] private float walkSpeedThreshold = 0.1f;
@@ -118,6 +119,7 @@ namespace NightmareTeddy.Enemies
                 spriteBaseScale = spriteRenderer.transform.localScale;
             }
             TryGetComponent(out ambush);
+            TryGetComponent(out chase);
             shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
@@ -376,6 +378,9 @@ namespace NightmareTeddy.Enemies
                 return hiddenSprite;
             bool moving = carryingDeathPart ? movingDeathPart : !IsDead && body != null
                 && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
+            // 발레리나는 회전하며 걷는 동안 idle(받침대 자세)을 쓰고, 돌진할 때만 walk(다리 들기)를 쓴다
+            if (data != null && data.spinWhileMoving && !carryingDeathPart)
+                moving = chase != null && chase.IsDashing;
             return moving && walkSprite != null ? walkSprite : directionalSprite;
         }
 
@@ -390,7 +395,7 @@ namespace NightmareTeddy.Enemies
         {
             SkipSpawn();
             if (ambush != null) ambush.SetStartHidden(false);
-            if (TryGetComponent(out ChaseMover chase)) chase.enabled = false;
+            if (chase != null) chase.enabled = false;
             flashLeft = 0f;
             if (spriteRenderer != null) spriteRenderer.color = data.tint;
             body.linearVelocity = Vector2.zero;

@@ -25,9 +25,8 @@ MonoBehaviour:
   windUpTime: 0.5
   sprintTime: 1
   sprintMultiplier: 2
-  blinkWarnTime: 0.4
-  blinkDistance: 2
-  blinkKeepDistance: 1
+  spinWhileMoving: 1
+  spinRate: 12
   detectRadius: 4
   popTime: 0.5
   aimTime: 0.4

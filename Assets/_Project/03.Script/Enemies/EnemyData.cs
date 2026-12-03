@@ -28,8 +28,8 @@ namespace NightmareTeddy.Enemies
             Chase,
             /// <summary>걷기 → 태엽 감기(정지·떨림) → 질주 반복 (파랑 병정)</summary>
             WindUpSprint,
-            /// <summary>걷기 → 깜빡임 예고 → 플레이어 쪽 순간이동 반복 (금색 인형)</summary>
-            Blink
+            /// <summary>걷기 → 조준(aimTime, 정지·떨림) → 플레이어 쪽 돌진(dashSpeed × dashTime) 반복 (금색 인형). 값 2는 예전 Blink 자리</summary>
+            ChaseDash
         }
 
         [Header("추적형 이동 패턴 (ChaseMover)")]
@@ -42,14 +42,12 @@ namespace NightmareTeddy.Enemies
         public float sprintTime = 1f;
         [Tooltip("태엽 감기: 질주 속도 = moveSpeed × 이 값")]
         public float sprintMultiplier = 2f;
-        [Tooltip("순간이동: 멈춰서 깜빡이는 예고 시간 (초)")]
-        public float blinkWarnTime = 0.4f;
-        [Tooltip("순간이동: 한 번에 이동하는 최대 바닥 거리")]
-        public float blinkDistance = 2f;
-        [Tooltip("순간이동: 플레이어와 최소한 이만큼 바닥 거리를 남긴다")]
-        public float blinkKeepDistance = 1f;
+        [Tooltip("이동 중 8방향 얼굴을 차례로 돌리며 빙글빙글 돈다 (발레리나 인형). 돌진 중에는 walk 클립(다리 들기)을 쓴다")]
+        public bool spinWhileMoving;
+        [Tooltip("빙글빙글: 초당 넘기는 방향 수 (8이면 1초에 한 바퀴)")]
+        public float spinRate = 12f;
 
-        [Header("기습 돌진형 전용 (거리는 바닥 기준)")]
+        [Header("돌진 (기습 돌진형·ChaseDash 공용)")]
         public float detectRadius = 4f;
         public float popTime = 0.5f;
         public float aimTime = 0.4f;
