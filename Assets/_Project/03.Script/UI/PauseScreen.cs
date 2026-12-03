@@ -46,7 +46,8 @@ namespace NightmareTeddy.UI
             if (pauseKey == null || !pauseKey.WasPressedThisFrame() || leaving || resuming) return;
             if (showingSettings) BackFromSettings();
             else if (paused) Resume();
-            else if (!SceneFlow.IsBusy && !player.IsDead && input.Enabled && !input.Scripted && Time.timeScale > 0f)
+            else if (!SceneFlow.IsBusy && !player.IsDead && input.Enabled && !input.Scripted
+                && !input.StageEntryMove.HasValue && Time.timeScale > 0f)
                 Open();
         }
 

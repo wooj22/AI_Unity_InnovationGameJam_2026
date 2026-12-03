@@ -93,6 +93,7 @@ namespace NightmareTeddy.Core
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
+        private bool continuesWithPlayer;
         private bool finalWaveSpawned;
         private bool ownsClearSlow;
         private float timeScaleBeforeClear;
@@ -133,10 +134,19 @@ namespace NightmareTeddy.Core
         {
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
-            player.Set(GameSession.Health);
-            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
-                GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
+            if (!continuesWithPlayer)
+            {
+                player.Set(GameSession.Health);
+                gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
+                    GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
+            }
             StartCoroutine(Run());
+        }
+
+        internal void EnterWithCurrentPlayer()
+        {
+            continuesWithPlayer = true;
+            gameObject.SetActive(true);
         }
 
         private void Update()
@@ -147,7 +157,7 @@ namespace NightmareTeddy.Core
 
         private IEnumerator Run()
         {
-            input.SetEnabled(false);
+            if (!continuesWithPlayer) input.SetEnabled(false);
             // Stage 1 입장(독백·조작 연출 전)은 오르골 도입부만. 다른 Stage는 앞 Stage 곡이 작게 이어지고 있다.
             if (roomIndex == 1) GameAudio.PlayBgmIntro(Bgm.Area1);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
@@ -428,10 +438,16 @@ namespace NightmareTeddy.Core
             StartCoroutine(Leave());
         }
 
-        /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
+        /// <summary>증강 카드 선택 뒤 다음 Stage로 넘어간다. 새 씬을 로드할 때만 플레이어 상태를 저장한다.</summary>
         private IEnumerator Leave()
         {
             if (!IsBossRoom && ExitInterlude != null) yield return ExitInterlude();
+            if (StageExit != null)
+            {
+                StageExit();
+                yield break;
+            }
+
             GameSession.Health = player.Current;
             GameSession.MagazineRounds = gun.SaveRounds();
             GameSession.WeaponSlot = gun.CurrentIndex;
@@ -439,8 +455,7 @@ namespace NightmareTeddy.Core
             GameSession.MagazineUpgrades = gun.MagazineUpgrades;
             GameSession.ReloadUpgrades = gun.ReloadUpgrades;
             GameSession.RoomIndex = roomIndex + 1;
-            if (StageExit != null) StageExit();
-            else SceneFlow.Load(GameSession.CurrentRoomScene);
+            SceneFlow.Load(GameSession.CurrentRoomScene);
         }
     }
 }

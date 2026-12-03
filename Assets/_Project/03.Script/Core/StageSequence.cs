@@ -217,8 +217,7 @@ namespace NightmareTeddy.Core
                 yield return null;
             }
 
-            input.Scripted = true;
-            input.ScriptMove = InwardInput;
+            input.StageEntryMove = InwardInput;
 
             to.Root.SetActive(true);
             NearestOnWalls(to, gap, out int entrySegment);
@@ -242,12 +241,10 @@ namespace NightmareTeddy.Core
                 yield return null;
             }
 
-            input.ScriptMove = Vector2.zero;
-            input.Scripted = false;
-            input.SetEnabled(false);
+            input.StageEntryMove = null;
             to.Walls.points = to.WallPoints;
             Destroy(from.Root);
-            to.Room.gameObject.SetActive(true); // HUD·이름 배너·웨이브 시작
+            to.Room.EnterWithCurrentPlayer(); // HUD·이름 배너·웨이브 시작
         }
 
         /// <summary>플레이어가 벽 선 너머(벽 뒤)로 나가면 벽을 캐릭터 위로 올려 반투명하게 한다.</summary>

@@ -20,9 +20,11 @@ namespace NightmareTeddy.Player
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
         public bool Enabled { get; private set; } = true;
         public bool MovementOnly { get; private set; }
-        private bool CombatEnabled => Enabled && !MovementOnly;
+        internal Vector2? StageEntryMove { get; set; }
+        private bool WeaponHandlingEnabled => Enabled && !MovementOnly;
+        private bool CombatEnabled => WeaponHandlingEnabled && !StageEntryMove.HasValue;
 
-        public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
+        public Vector2 Move => !Enabled ? Vector2.zero : StageEntryMove ?? (Scripted ? ScriptMove : move.ReadValue<Vector2>());
         public bool SprintHeld => CombatEnabled && (Scripted ? ScriptSprint : sprint.IsPressed());
         public bool DashPressed => CombatEnabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
         /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
@@ -45,7 +47,7 @@ namespace NightmareTeddy.Player
         }
 
         public bool FireHeld => CombatEnabled && (Scripted ? ScriptFire : fire.IsPressed());
-        public bool ReloadPressed => CombatEnabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
+        public bool ReloadPressed => WeaponHandlingEnabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
         public bool RailPressed => CombatEnabled && (Scripted ? scriptRailPressed : rail.WasPressedThisFrame());
 
         /// <summary>이번 프레임에 누른 무기 슬롯 키(1~4)의 인덱스(0~3). 없으면 -1.</summary>
@@ -53,7 +55,7 @@ namespace NightmareTeddy.Player
         {
             get
             {
-                if (!CombatEnabled) return -1;
+                if (!WeaponHandlingEnabled) return -1;
                 if (Scripted) return scriptWeaponSlot;
                 for (int i = 0; i < weaponSlots.Length; i++)
                     if (weaponSlots[i].WasPressedThisFrame()) return i;
@@ -66,7 +68,7 @@ namespace NightmareTeddy.Player
         {
             get
             {
-                if (!CombatEnabled || Scripted) return 0;
+                if (!WeaponHandlingEnabled || Scripted) return 0;
                 float value = weaponScroll.ReadValue<float>();
                 return value > 0.01f ? -1 : value < -0.01f ? 1 : 0;
             }
