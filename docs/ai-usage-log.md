@@ -494,3 +494,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 20:49 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 20:49 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 | Codex + ImageGen (타이틀 연출) | 플레이어 FBX에서 구운 스프라이트와 Stage 1 배경을 참조해 타이틀 아트를 생성하고, 우정의 확인 후 큰 장난감 총과 핏자국을 추가했다. Codex가 픽셀 로고 14글자의 독립 부유 애니메이션과 씬 연결을 구현했다. |
+| 2026-12-03 | Codex (타이틀 로고 조정) | 우정 요청에 따라 각 줄이 수평을 유지한 채 작게 떠다니도록 바꾸고, 로고를 기준 해상도에서 10px 내렸다. |

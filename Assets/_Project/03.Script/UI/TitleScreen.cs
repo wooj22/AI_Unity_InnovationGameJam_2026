@@ -10,14 +10,13 @@ namespace NightmareTeddy.UI
     {
         private static readonly Color Amber = new Color32(255, 153, 63, 255);
         private static readonly Color Violet = new Color32(137, 65, 199, 255);
-        private const int TopLineLetters = 9;
-        private const int BottomLineLetters = 5;
+        private const int LogoAtlasColumns = 9;
         [SerializeField] private Texture2D logo;
         [SerializeField] private Texture2D background;
         [SerializeField] private Font font;
         [SerializeField] private float logoWidth = 420f;
-        [SerializeField] private float logoHeightOffset = 166f;
-        [SerializeField, Min(0f)] private float logoFloatHeight = 6f;
+        [SerializeField] private float logoHeightOffset = 156f;
+        [SerializeField, Min(0f)] private float logoFloatHeight = 3.5f;
         [SerializeField, Min(0.1f)] private float logoFloatPeriod = 2.8f;
         [Tooltip("메인 메뉴의 가로 위치 (기준 해상도 960×540, 0이 화면 중앙)")]
         [SerializeField] private float buttonsOffsetX = 296f;
@@ -32,8 +31,8 @@ namespace NightmareTeddy.UI
         private RectTransform main;
         private RectTransform settingsPage;
         private CanvasGroup logoEntrance;
-        private readonly (RectTransform rect, Vector2 restPosition)[] logoLetters =
-            new (RectTransform, Vector2)[TopLineLetters + BottomLineLetters];
+        private RectTransform logoTopLine;
+        private RectTransform logoBottomLine;
         private CanvasGroup settingsEntrance;
         private MenuButtonEffects[] buttonEffects;
         private Image[] embers;
@@ -125,39 +124,36 @@ namespace NightmareTeddy.UI
             var rect = MenuView.Place(main, "Nightmare Teddy logo",
                 new Vector2(0f, logoHeightOffset), Vector2.zero);
             logoEntrance = rect.gameObject.AddComponent<CanvasGroup>();
-            BuildLogoLine(rect, "NIGHTMARE", 0, 21f, 16f, 0.5f);
-            BuildLogoLine(rect, "TEDDY", TopLineLetters, 34f, -16f, 0f);
+            float scale = logoWidth / 190f;
+            logoTopLine = BuildLogoLine(rect, "NIGHTMARE", 21f, 16f, 0.5f, scale);
+            logoBottomLine = BuildLogoLine(rect, "TEDDY", 34f, -16f, 0f, scale);
         }
 
-        private void BuildLogoLine(RectTransform parent, string word, int start, float spacing, float y, float uvY)
+        private RectTransform BuildLogoLine(RectTransform parent, string word, float spacing, float y,
+            float uvY, float scale)
         {
             // Each row of the atlas uses nine equal cells, ordered left to right.
-            float scale = logoWidth / 190f;
-            float uvWidth = 1f / TopLineLetters;
+            float uvWidth = 1f / LogoAtlasColumns;
             var size = new Vector2(logo.width * uvWidth, logo.height * 0.5f) * scale;
+            var line = MenuView.Place(parent, word, Vector2.zero, Vector2.zero);
             for (int i = 0; i < word.Length; i++)
             {
                 var center = new Vector2((i - (word.Length - 1) * 0.5f) * spacing, y) * scale;
-                RectTransform letter = MenuView.Place(parent, word[i].ToString(), center, size);
+                RectTransform letter = MenuView.Place(line, word[i].ToString(), center, size);
                 var image = letter.gameObject.AddComponent<RawImage>();
                 image.texture = logo;
                 image.uvRect = new Rect(i * uvWidth, uvY, uvWidth, 0.5f);
                 image.raycastTarget = false;
-                logoLetters[start + i] = (letter, center);
             }
+            return line;
         }
 
         private void AnimateLogo(float pageTime, float time)
         {
             logoEntrance.alpha = Ease(pageTime / 0.44f);
             float phase = time * (2f * Mathf.PI / logoFloatPeriod);
-            for (int i = 0; i < logoLetters.Length; i++)
-            {
-                (RectTransform letter, Vector2 center) = logoLetters[i];
-                float letterPhase = phase + i * 1.17f;
-                letter.anchoredPosition = center + Vector2.up * (Mathf.Sin(letterPhase) * logoFloatHeight);
-                letter.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(letterPhase) * 1.6f);
-            }
+            logoTopLine.anchoredPosition = Vector2.up * (Mathf.Sin(phase) * logoFloatHeight);
+            logoBottomLine.anchoredPosition = Vector2.up * (Mathf.Sin(phase + 0.8f) * logoFloatHeight);
         }
 
         private MenuButtonEffects[] BuildButtonEffects()
