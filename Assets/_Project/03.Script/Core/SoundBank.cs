@@ -15,6 +15,9 @@ namespace NightmareTeddy.Core
         CardAppear, CardFlip, CardHover,
         DialogueBlip, DialogueNext,
         BossSmokeOut, BossSmokeIn, CrownDrop, CageOpen, PortalOpen, ChildWake,
+        WeaponSwitch, DryFire, BulletWall,
+        RailDeploy, RailLoop, RailRetract, RailRam, RailReady,
+        SoldierSpawn, BoxLand, DollSpawn,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>

@@ -143,6 +143,7 @@ namespace NightmareTeddy.Combat
             if (index < 0 || index >= slots.Length || index == CurrentIndex || !CanUse(index)) return;
             Magazine.CancelReload();
             CurrentIndex = index;
+            GameAudio.Play(Sfx.WeaponSwitch);
             WeaponChanged?.Invoke();
         }
 

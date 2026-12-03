@@ -44,10 +44,10 @@
 | sfx_reload_insert | 2 | 0.4 | 재장전 중간 — 새 탄창 삽입 | Slamming a magazine into a rifle, firm heavy metallic click |
 | sfx_reload_complete | 1 | 0.5 | 재장전 완료 — 노리쇠 | Gun bolt charging handle rack, crisp heavy metallic slide |
 | sfx_shotgun_pump | 2 | 0.5 | 샷건 발사 뒤 | Heavy shotgun pump action rack |
-| sfx_dry_fire | 2 | 0.3 | 장전 중 사격 시도 ('장전중' 팝업) | Empty gun dry fire click, metallic |
-| sfx_weapon_switch | 2 | 0.4 | 무기 교체 [1~4]·휠 | Switching weapons, heavy metal gun handling and lock click |
+| sfx_dry_fire | 2 | 0.3 | 장전 중 사격 시도 ('장전중' 팝업) | Empty gun trigger dry fire click, dull metallic, short (적용) |
+| sfx_weapon_switch | 2 | 0.4 | 무기 교체 [1~4]·휠 | Switching weapons, heavy metal gun handling and a solid lock click, short (적용) |
 | sfx_casing | 3 | 0.4 | AR 탄피 | Brass bullet casings bouncing on stone floor |
-| sfx_bullet_wall | 2 | 0.4 | 탄이 벽에 맞음 | Bullet impact on stone wall with ricochet and debris |
+| sfx_bullet_wall | 2 | 0.4 | 탄이 벽에 맞음 | Bullet impact on stone wall with a short ricochet and small debris, punchy and short (적용) |
 | sfx_footstep | 3 | 0.3 | 플레이어 발걸음 | Muffled heavy footstep on stone floor, soft fabric thud |
 | sfx_dash_roll | 1 | 0.5 | Space 구르기 | Fast heavy body roll on stone floor, cloth whoosh and thud |
 | sfx_dash_shoot | 2 | 0.5 | 사격 중 대시 (보라 잔상) | Fast dark energy whoosh, retro synth swoosh |
@@ -59,11 +59,11 @@
 
 | id | 우선 | 길이 | 쓰이는 곳 | ElevenLabs 프롬프트 |
 |---|---|---|---|---|
-| sfx_rail_deploy | 2 | 1.0 | [Ctrl] 궤도 전개 | Heavy mechanical transformation, gears grinding and tank treads unfolding with sparks |
-| sfx_rail_loop | 2 | 2.0 L | 주행 중 | Tank treads rolling on stone, continuous heavy mechanical rumble, loopable |
-| sfx_rail_retract | 2 | 1.0 | 궤도 접기 | Heavy mechanical folding with pressurized steam release |
-| sfx_rail_ram | 2 | 0.5 | 몬스터·보스 박치기 | Brutal metal crash impact with sparks and gore |
-| sfx_rail_ready | 3 | 0.5 | 쿨타임 완료 | Short mechanical lock-in click with retro synth blip |
+| sfx_rail_deploy | 2 | 1.0 | [Ctrl] 궤도 전개 | Heavy mechanical transformation, gears grinding and tank treads unfolding with sparks and a hydraulic clunk (적용) |
+| sfx_rail_loop | 2 | 2.0 L | 주행 중 | Small tank treads rolling fast on stone, continuous heavy mechanical rumble and clatter, steady, seamless loop (적용, GameAudio.StartLoop) |
+| sfx_rail_retract | 2 | 1.0 | 궤도 접기 | Heavy mechanical folding with pressurized steam hiss release (적용) |
+| sfx_rail_ram | 2 | 0.5 | 몬스터·보스 박치기 | Brutal metal crash impact into a body, heavy thud with sparks and wet gore (적용) |
+| sfx_rail_ready | 3 | 0.5 | 쿨타임 완료 | Short low mechanical lock-in clunk with a dark retro synth blip, ready signal, not cheerful (적용) |
 
 ## SFX — 몬스터
 
@@ -71,14 +71,14 @@
 |---|---|---|---|---|
 | sfx_enemy_hit | 1 | 0.3 | 총알 명중 (공용) | Bullet hitting flesh, wet heavy squelch impact, short |
 | sfx_gore_burst | 1 | 0.8 | 처치 파열 공용 | Gory splatter burst, wet flesh explosion, brutal |
-| sfx_soldier_spawn | 2 | 0.8 | 병정 등장 (기동음) | Rusty clockwork mechanism grinding to life, heavy ratchet and metal creak |
+| sfx_soldier_spawn | 2 | 0.8 | 병정 등장 (기동음) | Rusty clockwork mechanism grinding to life, heavy ratchet clicks and a wooden footstep thud (적용) |
 | sfx_soldier_windup | 2 | 0.6 | 파랑 병정 태엽 감기 | Rapid rusty ratchet winding under tension, mechanical strain |
 | sfx_soldier_die | 1 | 0.8 | 병정 처치 | Wooden body smashed apart, wood splintering, gears scattering and wet splat |
-| sfx_box_land | 2 | 0.5 | 깜짝 상자 낙하 착지 | Heavy wooden crate slamming onto stone floor |
+| sfx_box_land | 2 | 0.5 | 깜짝 상자 낙하 착지 | Heavy wooden crate slamming onto stone floor, deep thud with a spring rattle (적용) |
 | sfx_box_open | 1 | 0.6 | 상자 뚜껑 열림 (boxPopClip) | Wooden lid bursting open with a violent metal spring snap and creak |
 | sfx_box_dash | 2 | 0.5 | 상자 점프 돌진 | Heavy coiled spring launching, metallic twang and whoosh |
 | sfx_box_die | 1 | 0.8 | 상자 처치 | Wooden crate breaking apart, springs tearing loose and wet splat |
-| sfx_doll_spawn | 2 | 0.8 | 인형 등장 | Ceramic grinding and cracking as something rises, unsettling creak |
+| sfx_doll_spawn | 2 | 0.8 | 인형 등장 | Porcelain doll rising, ceramic grinding and cracking with an unsettling creak, dark (적용) |
 | sfx_doll_blink | 2 | 0.6 | 금색 인형 순간이동 | Short distorted teleport, glitchy retro synth warp |
 | sfx_doll_die | 1 | 0.8 | 인형 처치 | Porcelain shattering with wet stuffing splat |
 | sfx_last_kill | 2 | 1.5 | 마지막 적 슬로모션 파열 | Slow motion heavy impact, deep bass drop and gore burst |

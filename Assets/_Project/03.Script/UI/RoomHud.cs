@@ -329,7 +329,11 @@ namespace NightmareTeddy.UI
         {
             var magazine = arsenal.Magazine;
             bool blocked = player.Input.FireHeld && magazine.IsReloading && !health.IsDead;
-            if (blocked && !fireBlocked) reloadPopupStart = time;
+            if (blocked && !fireBlocked)
+            {
+                reloadPopupStart = time;
+                GameAudio.Play(Sfx.DryFire);
+            }
             fireBlocked = blocked;
 
             float t = (time - reloadPopupStart) / reloadPopupDuration;

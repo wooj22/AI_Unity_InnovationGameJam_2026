@@ -207,7 +207,13 @@ namespace NightmareTeddy.Effects
                 EnemyData.ImpactMaterial.Spring => boxLandClip,
                 _ => dollLandClip
             };
-            audioSource.PlayOneShot(clip, soundVolume * 0.34f);
+            var sfx = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => Sfx.SoldierSpawn,
+                EnemyData.ImpactMaterial.Spring => Sfx.BoxLand,
+                _ => Sfx.DollSpawn
+            };
+            if (!GameAudio.Play(sfx)) audioSource.PlayOneShot(clip, soundVolume * 0.34f);
             if (material == EnemyData.ImpactMaterial.Cloth) return;
 
             float spread = material == EnemyData.ImpactMaterial.Spring ? 1.15f : 0.6f;
@@ -398,6 +404,7 @@ namespace NightmareTeddy.Effects
 
         internal void WallImpact(Vector2 point, Vector2 normal, bool heated = false)
         {
+            GameAudio.Play(Sfx.BulletWall);
             float angle = Rotation(normal).eulerAngles.z;
             Emit(dustSprite, point, Vector2.zero, new Vector2(0.44f, 0.72f), angle,
                 new Color32(52, 40, 55, 205), 1.2f, 0.45f, "Effects");

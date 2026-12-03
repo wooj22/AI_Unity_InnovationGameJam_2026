@@ -263,6 +263,83 @@ MonoBehaviour:
     pitch: {x: 0.95, y: 1.05}
     trimStart: 0
     trimLength: 0
+  - id: 35
+    clip: {fileID: 8300000, guid: 7a39e84082340624fa334616a9408723, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 36
+    clip: {fileID: 8300000, guid: b56be290a82c71c4cbb2f56bfc302603, type: 3}
+    volume: 0.7
+    minInterval: 0.15
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 37
+    clip: {fileID: 8300000, guid: f22246b2afe1edc4ebeea1906e8939bf, type: 3}
+    volume: 0.45
+    minInterval: 0.07
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 38
+    clip: {fileID: 8300000, guid: 9483a0f02752e0747b789c747ba6103b, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 39
+    clip: {fileID: 8300000, guid: 8d2e936fd169f9b4fa050bee27fc4a62, type: 3}
+    volume: 0.55
+    minInterval: 0
+    pitch: {x: 1, y: 1}
+    trimStart: 0.06
+    trimLength: 0
+  - id: 40
+    clip: {fileID: 8300000, guid: c5c4f1fbb951a38429114e0a6a4dce53, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 41
+    clip: {fileID: 8300000, guid: 5d0b12aa1fb099e43ba2362b6e86ac3b, type: 3}
+    volume: 0.9
+    minInterval: 0.06
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 42
+    clip: {fileID: 8300000, guid: 9718a22fcb7ea7a4e911d904d937b5f5, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 43
+    clip: {fileID: 8300000, guid: 05f63069ff78839408a6a21fb619076e, type: 3}
+    volume: 0.6
+    minInterval: 0.08
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 44
+    clip: {fileID: 8300000, guid: 19c135ef7c03ba0418e148013275948e, type: 3}
+    volume: 0.7
+    minInterval: 0.08
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 45
+    clip: {fileID: 8300000, guid: 906613ba09a412a46a90ad410f97858d, type: 3}
+    volume: 0.6
+    minInterval: 0.08
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
   bgm:
   - id: 1
     clip: {fileID: 8300000, guid: 52b99486f1633474c951d6cd7510db7c, type: 3}

@@ -33,6 +33,7 @@ namespace NightmareTeddy.Core
         private float duckLevel = 1f;
         private readonly Dictionary<Sfx, float> lastPlayed = new Dictionary<Sfx, float>();
         private readonly Dictionary<SoundBank.SfxEntry, AudioClip> trimmed = new Dictionary<SoundBank.SfxEntry, AudioClip>();
+        private readonly Dictionary<Sfx, AudioSource> loops = new Dictionary<Sfx, AudioSource>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Boot()
@@ -87,6 +88,31 @@ namespace NightmareTeddy.Core
             source.pitch = Random.Range(e.pitch.x, e.pitch.y);
             source.PlayOneShot(instance.Trimmed(e), e.volume * instance.bank.sfxVolume * volumeScale);
             return true;
+        }
+
+        /// <summary>계속 도는 효과음(레일 주행 등)을 켠다. 이미 돌고 있으면 그대로 둔다.</summary>
+        public static void StartLoop(Sfx id)
+        {
+            if (instance == null || instance.bank == null) return;
+            var e = instance.bank.Find(id);
+            if (e == null || e.clip == null) return;
+            if (!instance.loops.TryGetValue(id, out var source))
+            {
+                source = instance.gameObject.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.loop = true;
+                instance.loops[id] = source;
+            }
+            source.volume = e.volume * instance.bank.sfxVolume;
+            if (source.isPlaying) return;
+            source.clip = instance.Trimmed(e);
+            source.pitch = 1f;
+            source.Play();
+        }
+
+        public static void StopLoop(Sfx id)
+        {
+            if (instance != null && instance.loops.TryGetValue(id, out var source)) source.Stop();
         }
 
         /// <summary>trimStart·trimLength를 준 항목은 그 구간만 잘라 짧은 페이드를 입힌 사본을 한 번 만들어 쓴다.</summary>
