@@ -56,7 +56,7 @@ namespace NightmareTeddy.Core
             CreateSprites();
             var cageRenderer = GetComponent<SpriteRenderer>();
             cageRenderer.sprite = openCage;
-            if (cageSound != null) AudioSource.PlayClipAtPoint(cageSound, cage, 0.55f);
+            if (!GameAudio.Play(Sfx.CageOpen) && cageSound != null) AudioSource.PlayClipAtPoint(cageSound, cage, 0.55f);
 
             Vector3 childStart = cage + new Vector3(0.05f, -0.10f, 0f);
             Vector3 childByTeddy = Vector3.Lerp(childStart, player.transform.position, 0.6f);
@@ -69,6 +69,7 @@ namespace NightmareTeddy.Core
             Vector3 doorCenter = doorFoot + Vector3.up * 0.70f;
             var portal = MakeSprite("Door to waking", doorway, doorCenter, "Actors", ActorDepth.OrderAt(doorFoot.y) - 1);
             SetOpacity(portal, 0f);
+            GameAudio.Play(Sfx.PortalOpen);
             yield return Fade(portal, 0f, 1f, 0.45f);
 
             Vector3 teddyStart = player.transform.position;
@@ -97,6 +98,7 @@ namespace NightmareTeddy.Core
             yield return Fade(bedroom, 0f, 1f, 0.4f);
             yield return new WaitForSecondsRealtime(0.35f);
             bedroom.sprite = wakingChild;
+            GameAudio.Play(Sfx.ChildWake);
             GameSession.CompleteGame();
             yield return new WaitForSecondsRealtime(wakeHold);
             portal.enabled = false;
@@ -202,6 +204,12 @@ namespace NightmareTeddy.Core
 
         private void StartEndingMusic()
         {
+            // 은행에 엔딩곡이 있으면 GameAudio가 틀고, 타이틀로 넘어갈 때 타이틀곡으로 교차 페이드한다.
+            if (GameAudio.HasBgm(Bgm.Ending))
+            {
+                GameAudio.PlayBgm(Bgm.Ending);
+                return;
+            }
             if (endingMusic == null) return;
             music = gameObject.AddComponent<AudioSource>();
             music.clip = endingMusic;

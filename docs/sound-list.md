@@ -28,7 +28,7 @@
 | bgm_area3 | 1 | 90 L | Stage 5·6 (도자기 인형). 처음부터 비트 | Dark tense nightmare battle music for a tower of porcelain dolls, an eerie music box and celesta melody in a dark waltz-like 6/8 feel, heavy live drums and timpani with a strong driving pulse from the very first second, low strings, soft distant wordless choir pad, minor key, organic acoustic instruments, building dread but restrained and not loud, strong beat for a gun-shooting hack-and-slash action game, not cute, not club, not EDM, no synth, seamless loop, instrumental |
 | (기록) bgm_stage | - | 90 | 사용 안 함. 단일 스테이지곡 v2 (우정 12-03: 첫 버전이 클럽 같아 교체 → v2 "나쁘지 않은 방향, 비트감 더, 오르골 베이스 좋음, 너무 디지털" → Stage별 3곡으로 분리). v2의 50초 부근은 보스전 느낌으로 좋다는 의견 | Dark tense retro 16-bit synth track ... (v2) |
 | bgm_boss | 1 | 90 L | Stage 7 보스전 | Epic retro boss battle, fast tempo, aggressive synth lead and distorted bass, dramatic minor-key melody with a regal menacing theme, heavy drums, intense and heroic, not cute, not horror, seamless loop, instrumental |
-| bgm_ending | 2 | 30 | 보스 처치 후 흰 페이드·타이틀 복귀 | Retro synth ending theme, the nightmare fades, bittersweet hopeful melody resolving to major key, slow and warm, instrumental |
+| bgm_ending | 1 | 45 | 보스 구출 엔딩: 아이가 빛의 문을 건너면 시작, 타이틀로 넘어가며 타이틀곡과 교차 페이드 | Bittersweet ending theme after a nightmare, a slow lonely music box melody joined by soft cello and felt piano, warm but sad, the child wakes up safe while the teddy bear stays behind forever, quiet and tender, minor key gently resolving toward major, no drums, not cute, not cheerful, not horror, instrumental |
 | bgm_intro | 3 | 40 L | 오프닝 독백 | Quiet retro synth pad with a lonely minor-key melody, night before a battle, determined and melancholic, not scary, loop, instrumental |
 
 ## SFX — 플레이어 / 무기
@@ -95,6 +95,9 @@
 | sfx_boss_phase | 1 | 1.5 | 2·3페이즈 전환 | Monstrous roar with energy shockwave and ground rumble |
 | sfx_boss_die | 1 | 3.0 | 처치 연출 (deathSound, 기존 wav 교체) | Giant monster dying, distorted scream, body bursting with gore and heavy implosion |
 | sfx_crown_drop | 2 | 1.0 | 왕관 떨어짐 | Heavy metal crown falling and bouncing on stone floor |
+| sfx_cage_open | 1 | 1.5 | 구출 엔딩 새장 열림 (`BossRescue`) | Heavy rusty iron cage door unlocking with a clank and creaking slowly open, dark and heavy |
+| sfx_portal_open | 1 | 2.0 | 구출 엔딩 빛의 문 등장 | A warm soft glowing doorway of light opening in a dark castle, slow ethereal swell with a low soft choir pad, hopeful but quiet, not cute, no sparkle, no chimes |
+| sfx_child_wake | 1 | 2.0 | 구출 엔딩 아이가 깨어남 | Waking up from a nightmare, a gentle soft warm swell resolving into calm silence, quiet and tender, not cute, no chimes, no bells |
 
 ## SFX — 진행 / UI
 

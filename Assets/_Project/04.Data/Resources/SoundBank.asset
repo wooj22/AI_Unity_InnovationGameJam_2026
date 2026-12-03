@@ -221,6 +221,48 @@ MonoBehaviour:
     pitch: {x: 0.95, y: 1.05}
     trimStart: 0.045
     trimLength: 0
+  - id: 29
+    clip: {fileID: 8300000, guid: f68efa803b310724499a7950ff88fbf3, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 30
+    clip: {fileID: 8300000, guid: 7d3db6defe185984387e59126166da5f, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 31
+    clip: {fileID: 8300000, guid: 4124eccb6f6595e44b08c1db85135509, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 32
+    clip: {fileID: 8300000, guid: 3bf03559fa9f69942ac29908753744dc, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 33
+    clip: {fileID: 8300000, guid: e577d42c11bc43a4d9421e8aede08947, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
+  - id: 34
+    clip: {fileID: 8300000, guid: 54db1f9ba4d07f74097d7fc1e48015ea, type: 3}
+    volume: 1
+    minInterval: 0.03
+    pitch: {x: 0.95, y: 1.05}
+    trimStart: 0
+    trimLength: 0
   bgm:
   - id: 1
     clip: {fileID: 8300000, guid: 52b99486f1633474c951d6cd7510db7c, type: 3}
@@ -240,5 +282,9 @@ MonoBehaviour:
     introEnd: 0
   - id: 5
     clip: {fileID: 8300000, guid: 4d0c8a80f43094749aa7e5806bb7fee7, type: 3}
+    volume: 1
+    introEnd: 0
+  - id: 6
+    clip: {fileID: 8300000, guid: 68e8bc6e2101bba47919f52d00a07863, type: 3}
     volume: 1
     introEnd: 0

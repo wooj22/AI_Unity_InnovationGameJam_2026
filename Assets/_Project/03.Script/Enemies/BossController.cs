@@ -385,6 +385,7 @@ namespace NightmareTeddy.Enemies
             smoke = new BossPatternEffects.Smoke(transform, Enraged);
             destinationMarked = false;
             SetState(State.Teleport);
+            GameAudio.Play(Sfx.BossSmokeOut);
             UpdateTeleport(0f);
         }
 
@@ -432,6 +433,7 @@ namespace NightmareTeddy.Enemies
             float reform = Mathf.Clamp01((elapsed - teleportTravelTime) / teleportReformTime);
             if (body.position != teleportDestination)
             {
+                GameAudio.Play(Sfx.BossSmokeIn);
                 transform.position = new Vector3(teleportDestination.x, teleportDestination.y, transform.position.z);
                 body.position = teleportDestination;
                 FaceMovement((Vector2)player.transform.position - teleportDestination);

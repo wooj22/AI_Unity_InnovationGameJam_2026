@@ -124,6 +124,8 @@ namespace NightmareTeddy.Core
 
         public static void StopBgm() => instance?.Switch(Bgm.None, false);
 
+        public static bool HasBgm(Bgm id) => instance != null && instance.bank != null && instance.bank.Find(id)?.clip != null;
+
         /// <summary>증강 시작 ~ 다음 Stage 배너까지 곡을 유지한 채 볼륨만 줄인다.</summary>
         public static void DuckBgm()
         {

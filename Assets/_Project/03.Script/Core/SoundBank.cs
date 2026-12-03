@@ -14,10 +14,11 @@ namespace NightmareTeddy.Core
         // 새 id는 끝에만 붙인다 (SoundBank 에셋이 정수로 저장한다).
         CardAppear, CardFlip, CardHover,
         DialogueBlip, DialogueNext,
+        BossSmokeOut, BossSmokeIn, CrownDrop, CageOpen, PortalOpen, ChildWake,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>
-    public enum Bgm { None, Title, Area1, Area2, Area3, Boss }
+    public enum Bgm { None, Title, Area1, Area2, Area3, Boss, Ending }
 
     /// <summary>
     /// ElevenLabs로 만든 사운드 목록. Resources/SoundBank 에셋 하나를 GameAudio가 읽는다.
