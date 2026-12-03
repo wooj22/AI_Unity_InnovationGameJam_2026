@@ -22,7 +22,11 @@ namespace NightmareTeddy.Combat
             public float Speed;           // 화면 유닛/초
             public float Remaining;       // 남은 화면 거리
             public float HiddenFor;       // 총구를 지날 때까지 숨김 거리
+            public float DistanceToSmoke;
             public SpriteRenderer Renderer;
+            public SpriteRenderer Glow;
+            public bool Tracer;
+            public Dictionary<IDamageable, int> Volley;
         }
 
         private readonly List<Bullet> bullets = new List<Bullet>(64);
@@ -46,7 +50,7 @@ namespace NightmareTeddy.Combat
 
         /// <summary>speedScale·sizeScale은 산탄을 불규칙하게 보이게 하는 탄별 배율 (sizeScale은 보이는 크기만).</summary>
         public void Launch(WeaponSpec spec, int damage, float groundRange, Vector2 origin, Vector2 groundAim, float muzzleDistance,
-            float speedScale = 1f, float sizeScale = 1f)
+            float speedScale = 1f, float sizeScale = 1f, bool tracer = false, Dictionary<IDamageable, int> volley = null)
         {
             Vector2 screenDirection = Direction8.ToScreen(groundAim);
             float screenScale = screenDirection.magnitude;
@@ -60,8 +64,12 @@ namespace NightmareTeddy.Combat
                 Speed = spec.BulletSpeed * speedScale * screenScale,
                 Remaining = groundRange * screenScale,
                 HiddenFor = muzzleDistance,
+                Tracer = tracer,
+                Volley = volley,
+                Glow = spec.BulletShape == BulletShape.Laser
+                    ? effects.AcquireBullet(spec.BulletSize, new Color32(255, 64, 48, 90), laser: true) : null,
                 Renderer = effects.AcquireBullet(spec.BulletSize * sizeScale, spec.BulletColor,
-                    spec.BulletShape == BulletShape.Laser),
+                    spec.BulletShape == BulletShape.Laser || tracer),
             });
             // 쏜 프레임에 총구까지는 바로 훑어 바로 앞 적도 맞힌다.
             int last = bullets.Count - 1;
@@ -99,15 +107,37 @@ namespace NightmareTeddy.Combat
                 if (enemy != null && (enemy.IsDead || enemy.IsSpawning)) continue;
 
                 Vector2 point = bullet.Position + bullet.Direction * hit.distance;
-                if (bullet.Spec.Explodes) Explode(bullet, point);
+                if (bullet.Spec.Explodes)
+                {
+                    TrailRocket(ref bullet, hit.distance);
+                    Explode(bullet, point);
+                }
                 else
                 {
                     target?.TakeDamage(new DamageInfo(bullet.Damage, bullet.GroundAim, 0f, AttackKind.Bullet));
-                    effects.Impact(point, bullet.Direction, wall);
+                    Vector2 surface = hit.distance > 0.0001f ? hit.point : point;
+                    if (wall)
+                    {
+                        effects.WallImpact(surface, hit.distance > 0.0001f ? hit.normal : -bullet.Direction,
+                            bullet.Spec.Kind == WeaponKind.MachineGun);
+                    }
+                    else
+                    {
+                        effects.EnemyImpact(surface, bullet.Direction, enemy != null && enemy.Data != null
+                            ? enemy.Data.impactMaterial : EnemyData.ImpactMaterial.Generic);
+                        if (bullet.Volley != null)
+                        {
+                            bullet.Volley.TryGetValue(target, out int contacts);
+                            bullet.Volley[target] = ++contacts;
+                            if (contacts == 3) effects.ShotgunImpact(surface, bullet.Direction);
+                        }
+                    }
                 }
                 return false;
             }
 
+            if (bullet.Spec.Explodes)
+                TrailRocket(ref bullet, step);
             bullet.Position += bullet.Direction * step;
             bullet.Remaining -= step;
             bullet.HiddenFor -= step;
@@ -118,19 +148,39 @@ namespace NightmareTeddy.Combat
             }
 
             var view = bullet.Renderer.transform;
-            if (bullet.Spec.BulletShape == BulletShape.Laser)
+            if (bullet.Spec.BulletShape == BulletShape.Laser || bullet.Tracer)
             {
                 // 머리는 탄 위치, 꼬리는 진행 반대로. 총구를 지난 만큼만 늘린다.
                 float muzzleOut = Mathf.Max(0f, -bullet.HiddenFor);
-                float length = Mathf.Min(bullet.Spec.LaserLength, muzzleOut);
+                float length = Mathf.Min(bullet.Tracer ? 0.44f : bullet.Spec.LaserLength, muzzleOut);
                 float angle = Mathf.Atan2(bullet.Direction.y, bullet.Direction.x) * Mathf.Rad2Deg;
-                view.SetPositionAndRotation(bullet.Position - bullet.Direction * (length * 0.5f), Quaternion.Euler(0f, 0f, angle));
+                var rotation = Quaternion.Euler(0f, 0f, angle);
+                view.SetPositionAndRotation(bullet.Position - bullet.Direction * (length * 0.5f), rotation);
                 view.localScale = new Vector3(length, bullet.Spec.BulletSize * 0.5f, 1f);
+                if (bullet.Glow != null)
+                {
+                    float tail = Mathf.Min(bullet.Spec.LaserLength * 1.42f, muzzleOut);
+                    bullet.Glow.transform.SetPositionAndRotation(bullet.Position - bullet.Direction * (tail * 0.5f), rotation);
+                    bullet.Glow.transform.localScale = new Vector3(tail, bullet.Spec.BulletSize * 0.9f, 1f);
+                    bullet.Glow.sortingOrder = -1;
+                    bullet.Glow.enabled = tail > 0f;
+                }
             }
             else view.position = bullet.Position;
             bullet.Renderer.enabled = bullet.HiddenFor <= 0f;
             bullets[index] = bullet;
             return true;
+        }
+
+        private void TrailRocket(ref Bullet bullet, float step)
+        {
+            const float smokeSpacing = 0.32f;
+            float visibleFrom = Mathf.Max(0f, bullet.HiddenFor);
+            if (step <= visibleFrom) return;
+            float mark = visibleFrom + bullet.DistanceToSmoke;
+            for (; mark < step; mark += smokeSpacing)
+                effects.RocketSmoke(bullet.Position + bullet.Direction * mark, bullet.Direction);
+            bullet.DistanceToSmoke = mark - step;
         }
 
         private void Explode(Bullet bullet, Vector2 point)
@@ -152,6 +202,7 @@ namespace NightmareTeddy.Combat
         private void Remove(int index)
         {
             effects.ReleaseBullet(bullets[index].Renderer);
+            if (bullets[index].Glow != null) effects.ReleaseBullet(bullets[index].Glow);
             bullets[index] = bullets[bullets.Count - 1];
             bullets.RemoveAt(bullets.Count - 1);
         }

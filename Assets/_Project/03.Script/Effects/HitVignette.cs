@@ -23,15 +23,29 @@ namespace NightmareTeddy.Effects
         private float strength;
         private float duration;
         private double started;
+        private Vector2 hitCenter = Vector2.one * 0.5f;
+        private bool lowHealth;
 
         /// <summary>메인 카메라에 피격 비네트를 건다. 진행 중인 것보다 약하면 무시한다.</summary>
-        public static void Play(float intensity, float seconds)
+        public static void Play(float intensity, float seconds, Vector2 awayFromHit = default)
         {
             if (intensity <= 0f) return;
             var main = Camera.main;
             if (main == null) return;
             if (!main.TryGetComponent(out HitVignette hit)) hit = main.gameObject.AddComponent<HitVignette>();
-            hit.Begin(intensity, seconds);
+            hit.Begin(intensity, seconds, awayFromHit);
+        }
+
+        internal static void SetLowHealth(bool enabled)
+        {
+            var main = Camera.main;
+            if (main == null) return;
+            if (!main.TryGetComponent(out HitVignette hit))
+            {
+                if (!enabled) return;
+                hit = main.gameObject.AddComponent<HitVignette>();
+            }
+            hit.lowHealth = enabled;
         }
 
         private void Awake()
@@ -53,12 +67,13 @@ namespace NightmareTeddy.Effects
             volume.weight = 0f;
         }
 
-        private void Begin(float intensity, float seconds)
+        private void Begin(float intensity, float seconds, Vector2 awayFromHit)
         {
             if (Current() > intensity) return;
             strength = intensity;
             duration = Mathf.Max(0.05f, seconds);
             started = Time.unscaledTimeAsDouble;
+            hitCenter = Vector2.one * 0.5f + awayFromHit.normalized * 0.135f;
         }
 
         private float Current()
@@ -74,7 +89,12 @@ namespace NightmareTeddy.Effects
 
         private void LateUpdate()
         {
-            float value = Current();
+            float hit = Current();
+            float heartbeat = lowHealth && Time.timeScale > 0f
+                ? 0.035f + 0.12f * Mathf.Pow(0.5f + 0.5f * Mathf.Cos(Time.unscaledTime * 2f * Mathf.PI / 0.6f), 3f)
+                : 0f;
+            float value = Mathf.Max(hit, heartbeat);
+            vignette.center.Override(Vector2.Lerp(Vector2.one * 0.5f, hitCenter, Mathf.Clamp01(hit * 3f)));
             vignette.intensity.value = value;
             volume.weight = value > 0f ? 1f : 0f;
         }

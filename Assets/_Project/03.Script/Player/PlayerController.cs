@@ -28,6 +28,7 @@ namespace NightmareTeddy.Player
         public bool IsRunning => Input.SprintHeld && !IsReloading;
 
         private CombatEffects effects;
+        private StageCameraBounds framing;
 
         private void Awake()
         {
@@ -70,6 +71,7 @@ namespace NightmareTeddy.Player
 
         private void OnDisable()
         {
+            framing?.SetAim(Vector2.zero);
             if (Rail != null && Rail.Engaged) Machine.ChangeState(States.Idle);
         }
 
@@ -115,8 +117,29 @@ namespace NightmareTeddy.Player
             // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
             var current = Machine.Current;
             bool sliding = !Rail.Engaged && current != States.Dash && current != States.Hurt && current != States.Dead;
-            effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding);
+            effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding,
+                Gun.Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka);
+            UpdateAimCamera();
             Input.EndFrame();
+        }
+
+        private void UpdateAimCamera()
+        {
+            var camera = Camera.main;
+            var active = StageCameraBounds.ForCamera(camera, transform);
+            if (active != framing) framing?.SetAim(Vector2.zero);
+            framing = active;
+            if (framing == null) return;
+
+            bool shooting = Machine.Current == States.Fire
+                || (Machine.Current == States.Dash && States.Dash.AttackAim.HasValue);
+            if (shooting && WantsToFire && Input.Enabled && !Input.Scripted
+                && Input.TryGetAimPosition(out var cursor) && camera.pixelRect.Contains(cursor))
+            {
+                Vector2 origin = Gun.AimOrigin;
+                framing.SetAim(camera, cursor, new Vector3(origin.x, origin.y, transform.position.z));
+            }
+            else framing.SetAim(Vector2.zero);
         }
 
         private void FixedUpdate() => Machine.Current?.FixedTick(Time.fixedDeltaTime);
@@ -137,6 +160,9 @@ namespace NightmareTeddy.Player
             Machine.ChangeState(States.Fire);
             return true;
         }
+
+        internal void DashWake(Vector2 direction, bool shooting, bool landing) =>
+            effects?.DashWake(transform.position, direction, shooting, landing);
 
         public void ResumeMovement()
         {

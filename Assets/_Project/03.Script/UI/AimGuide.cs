@@ -64,8 +64,16 @@ namespace NightmareTeddy.UI
             var origin = gun.AimOrigin;
             Vector3 screenOrigin = camera.WorldToScreenPoint(new Vector3(origin.x, origin.y, transform.position.z));
             reticle.rectTransform.anchoredPosition = cursorPosition;
+            reticle.color = AmmoWarning(gun.Magazine);
             PositionDots(screenOrigin, cursorPosition);
             SetShowing(true);
+        }
+
+        internal static Color AmmoWarning(WeaponMagazine magazine)
+        {
+            if (magazine.Rounds == 0) return new Color32(255, 103, 110, 255);
+            int cautionRounds = Mathf.Max(1, Mathf.CeilToInt(magazine.Capacity * 0.15f));
+            return magazine.Rounds <= cautionRounds ? new Color32(255, 183, 111, 255) : Color.white;
         }
 
         private void PositionDots(Vector2 origin, Vector2 cursorPosition)

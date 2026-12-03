@@ -9,16 +9,23 @@ namespace NightmareTeddy.Effects
         {
             Shot,
             Hit,
-            Kill
+            Kill,
+            BossEvent
         }
+
+        internal enum Motion { Impact, Tap, Rattle, Kick, HeavyKick }
 
         private Vector2 direction;
         private float strength;
         private float duration;
         private double started;
         private Priority priority;
+        private Motion motion;
 
-        public void Play(Vector2 shotDirection, float distance, float seconds, Priority newPriority)
+        public void Play(Vector2 shotDirection, float distance, float seconds, Priority newPriority) =>
+            Play(shotDirection, distance, seconds, newPriority, Motion.Impact);
+
+        internal void Play(Vector2 shotDirection, float distance, float seconds, Priority newPriority, Motion newMotion)
         {
             double now = Time.unscaledTimeAsDouble;
             if (newPriority < priority && now - started < duration) return;
@@ -28,6 +35,7 @@ namespace NightmareTeddy.Effects
             duration = Mathf.Max(0.01f, seconds);
             started = now;
             priority = newPriority;
+            motion = newMotion;
         }
 
         protected override void PostPipelineStageCallback(
@@ -41,7 +49,14 @@ namespace NightmareTeddy.Effects
             float falloff = (1f - progress) * (1f - progress);
             float phase = progress * 3f * Mathf.PI;
             Vector2 side = new Vector2(-direction.y, direction.x);
-            Vector2 offset = -direction * Mathf.Cos(phase) + side * (Mathf.Sin(phase) * 0.35f);
+            Vector2 offset = motion switch
+            {
+                Motion.Tap => -direction * (1f - progress) + side * (Mathf.Sin(phase) * 0.12f),
+                Motion.Rattle => -direction * 0.25f + side * Mathf.Cos((float)(Time.unscaledTimeAsDouble % 1.0) * Mathf.PI * 36f),
+                Motion.Kick => -direction * Mathf.Cos(progress * Mathf.PI * 1.25f),
+                Motion.HeavyKick => -direction * Mathf.Cos(progress * Mathf.PI * 1.75f) + side * (Mathf.Sin(phase) * 0.22f),
+                _ => -direction * Mathf.Cos(phase) + side * (Mathf.Sin(phase) * 0.35f)
+            };
             state.PositionCorrection += (Vector3)(offset * (strength * falloff));
         }
     }

@@ -84,6 +84,8 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private Color baseColor = new Color(0.85f, 0.85f, 0.85f, 1f);
         [SerializeField] private float hitFlashTime = 0.08f;
         [SerializeField] private float phaseFlashTime = 0.3f;
+        [SerializeField] private Color phase2Color = new Color(0.8f, 0.72f, 1f, 1f);
+        [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
 
         public State Current { get; private set; } = State.Waiting;
         public float Health { get; private set; }
@@ -115,6 +117,7 @@ namespace NightmareTeddy.Enemies
         private PlayerHealth player;
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
+        private bool introFramed, destinationMarked;
         private Vector2 teleportOrigin, teleportDestination;
         private Color flashColor;
         private Vector2 moveDir;
@@ -223,6 +226,13 @@ namespace NightmareTeddy.Enemies
             {
                 case State.Intro:
                     body.linearVelocity = Vector2.zero;
+                    if (!introFramed && playerAlive && StageCameraBounds.ForCamera(Camera.main, player.transform) is { } framing)
+                    {
+                        introFramed = true;
+                        Vector2 frameCenter = Vector2.Lerp(player.transform.position, body.position, 0.5f) + Vector2.up * 0.65f;
+                        framing.Focus(frameCenter, Mathf.Max(0.15f, introTime - stateTime), 1f);
+                        CameraZoomPunch.Play(0.09f, Mathf.Max(0.15f, introTime - stateTime));
+                    }
                     if (stateTime >= introTime)
                     {
                         summonLeft = firstSummonDelay;
@@ -307,7 +317,7 @@ namespace NightmareTeddy.Enemies
                 {
                     if (!arena.TryFind(playerPos, summonPlayerClearance, centerOffset, radius, default, 0f,
                             summonPositions, summonPoints, out Vector2 point)) break;
-                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime);
+                    var enemy = room.SpawnSummon(g.data, point, g.popped, emergenceTime, InPhase2);
                     if (enemy == null) continue;
                     summonPositions.Add(point);
                     minions.Add(enemy);
@@ -324,7 +334,8 @@ namespace NightmareTeddy.Enemies
             body.linearVelocity = Vector2.zero;
             body.simulated = false;
             shadow.Hidden = true;
-            smoke = new BossPatternEffects.Smoke(transform);
+            smoke = new BossPatternEffects.Smoke(transform, InPhase2);
+            destinationMarked = false;
             SetState(State.Teleport);
             UpdateTeleport(0f);
         }
@@ -355,8 +366,12 @@ namespace NightmareTeddy.Enemies
             if (elapsed < teleportTravelTime)
             {
                 // The destination can become occupied during dissolve. Recheck before the smoke departs.
-                if (elapsed <= dt && !arena.HasClearance(teleportDestination, bodyCollider.offset, bodyCollider.radius)
-                    && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
+                if (!destinationMarked)
+                {
+                    if (elapsed <= dt && !arena.HasClearance(teleportDestination, bodyCollider.offset, bodyCollider.radius)
+                        && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
+                    MarkTeleportDestination(teleportTravelTime + teleportReformTime * 0.35f);
+                }
                 float t = elapsed / teleportTravelTime;
                 Vector2 center = Vector2.Lerp(teleportOrigin, teleportDestination, Mathf.SmoothStep(0f, 1f, t));
                 SetVisualAlpha(0f);
@@ -364,6 +379,7 @@ namespace NightmareTeddy.Enemies
                 return;
             }
 
+            if (!destinationMarked) MarkTeleportDestination(teleportReformTime);
             float reform = Mathf.Clamp01((elapsed - teleportTravelTime) / teleportReformTime);
             if (body.position != teleportDestination)
             {
@@ -377,6 +393,12 @@ namespace NightmareTeddy.Enemies
             SetVisualAlpha(fade);
             smoke.Draw(teleportDestination + height, 0.12f + 1.4f * grow, 0.55f + 1.05f * grow, 1f - fade, 2.2f + reform);
             if (reform >= 1f) FinishTeleport();
+        }
+
+        private void MarkTeleportDestination(float seconds)
+        {
+            destinationMarked = true;
+            effects?.BossTeleportWarning(teleportDestination, bodyCollider.radius * 1.65f, seconds);
         }
 
         private void FinishTeleport()
@@ -393,7 +415,7 @@ namespace NightmareTeddy.Enemies
         private void SetVisualAlpha(float fraction)
         {
             if (spriteRenderer == null) return;
-            Color color = baseColor;
+            Color color = InPhase2 ? phase2Color : baseColor;
             color.a *= fraction;
             spriteRenderer.color = color;
         }
@@ -427,8 +449,10 @@ namespace NightmareTeddy.Enemies
             {
                 InPhase2 = true;
                 if (summonLeft > phase2Interval) summonLeft = phase2Interval;
-                Flash(new Color(1f, 0.35f, 0.35f, 1f), phaseFlashTime);
-                effects?.Hit(transform.position, Vector2.up, true); // 강한 흔들림 (Kill 우선순위)
+                Flash(new Color(0.92f, 0.73f, 1f, 1f), phaseFlashTime);
+                effects?.BossPhaseImpact(body.position, phase2WaveRadius);
+                if (spriteRenderer != null)
+                    effects?.BossCrownFlash(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.max.y - 0.26f));
                 OnPhase2?.Invoke();
             }
         }
@@ -525,7 +549,11 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             animTime += dt;
             if (flashLeft > 0f) flashLeft -= dt;
-            if (Current != State.Teleport) spriteRenderer.color = flashLeft > 0f ? flashColor : baseColor;
+            if (Current != State.Teleport)
+            {
+                Color phaseColor = InPhase2 ? phase2Color : baseColor;
+                spriteRenderer.color = flashLeft > 0f ? flashColor : phaseColor;
+            }
 
             var set = data != null ? data.spriteSet : null;
             if (set == null) return;

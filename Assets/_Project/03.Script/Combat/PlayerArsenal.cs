@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
 using UnityEngine;
@@ -44,6 +45,8 @@ namespace NightmareTeddy.Combat
         private float recoil;
         private Vector2 recoilDirection;
         private bool magazineEjected;
+        private bool magazineSeated;
+        private int rifleTracerCount;
 
         public int SlotCount => slots.Length;
         public int CurrentIndex { get; private set; }
@@ -128,7 +131,9 @@ namespace NightmareTeddy.Combat
 
         public void TryStartReload()
         {
-            if (Magazine.TryStartReload()) effects.PlayReload(completed: false);
+            if (!Magazine.TryStartReload()) return;
+            magazineEjected = magazineSeated = false;
+            effects.PlayReload(completed: false);
         }
 
         public void Select(int index)
@@ -230,6 +235,8 @@ namespace NightmareTeddy.Combat
             float muzzleDistance = Mathf.Max(0f, barrelLength - recoilDistance);
             int pellets = spec.Pellets;
             float step = pellets > 1 ? spec.SpreadAngle / pellets : 0f;
+            bool tracer = spec.Kind == WeaponKind.AssaultRifle && ++rifleTracerCount % 4 == 0;
+            var volley = spec.Kind == WeaponKind.Shotgun && pellets >= 3 ? new Dictionary<IDamageable, int>() : null;
             for (int i = 0; i < pellets; i++)
             {
                 float angle = pellets > 1 ? -spec.SpreadAngle * 0.5f + step * (i + 0.5f) : 0f;
@@ -237,10 +244,10 @@ namespace NightmareTeddy.Combat
                 Vector2 pelletAim = Quaternion.Euler(0f, 0f, angle) * groundAim;
                 float speedScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSpeedJitter;
                 float sizeScale = 1f + UnityEngine.Random.Range(-1f, 1f) * spec.PelletSizeJitter;
-                bullets.Launch(spec, damage, range, origin, pelletAim, muzzleDistance, speedScale, sizeScale);
+                bullets.Launch(spec, damage, range, origin, pelletAim, muzzleDistance, speedScale, sizeScale, tracer, volley);
             }
 
-            effects.Shot(origin + direction * muzzleDistance, direction, spec.Kick);
+            effects.Shot(origin + direction * muzzleDistance, direction, spec);
             recoil = 1f;
             recoilDirection = direction;
             Fired?.Invoke(spec, direction);
@@ -251,10 +258,15 @@ namespace NightmareTeddy.Combat
         {
             Vector2 direction = Direction8.ToScreen(groundAim).normalized;
             bool flip = direction.x < 0f;
-            float kick = recoil * recoilDistance * Mathf.Min(Current.Kick, 2f);
+            float kick = recoil * recoilDistance * Mathf.Min(Current.Kick, 2.5f);
             Vector2 point = AimOrigin - recoilDirection * kick;
             bool reloading = Magazine.IsReloading;
-            if (!reloading) magazineEjected = false;
+            if (!reloading) magazineEjected = magazineSeated = false;
+            if (!reloading && recoil > 0f && Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka)
+            {
+                float lift = Current.Kind == WeaponKind.Bazooka ? 12f : 8f;
+                direction = Quaternion.Euler(0f, 0f, (flip ? -1f : 1f) * lift * recoil) * direction;
+            }
             if (reloading)
             {
                 float p = Magazine.ReloadProgress;
@@ -278,6 +290,11 @@ namespace NightmareTeddy.Combat
                 {
                     magazineEjected = true;
                     if (visible) effects.EjectMagazine(well, down, down * 2.2f - direction * 0.6f);
+                }
+                if (p >= 0.65f && !magazineSeated)
+                {
+                    magazineSeated = true;
+                    if (visible) effects.MagazineSeated(well);
                 }
                 // 앞발: 40~62% 아래에서 탄창 구멍으로, 62~74% 쳐 넣기, 74~86% 다시 내려감.
                 float reach = p < 0.62f ? Mathf.SmoothStep(0f, 1f, (p - 0.4f) / 0.22f)

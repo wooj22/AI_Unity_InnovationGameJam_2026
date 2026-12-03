@@ -110,12 +110,16 @@ namespace NightmareTeddy.Effects
             }
 
             float toss = Mathf.Clamp01((progress - BurstAt) / 0.4f);
+            float flightProgress = Mathf.Clamp01(toss / 0.76f);
             float hop = Mathf.Clamp01((toss - 0.76f) / 0.24f);
-            float height = Mathf.Sin(Mathf.PI * toss) * 1.18f + Mathf.Sin(Mathf.PI * hop) * 0.22f;
+            float height = Mathf.Sin(Mathf.PI * flightProgress) * 1.18f + Mathf.Sin(Mathf.PI * hop) * 0.22f;
             Vector2 rest = foot + new Vector2(fallSign * 1.57f, 0.05f);
-            Place(crown, Vector2.Lerp(head, rest, toss) + Vector2.up * height,
+            Vector2 crownPoint = new Vector2(Mathf.Lerp(head.x, rest.x, toss), Mathf.Lerp(head.y, rest.y, flightProgress));
+            Place(crown, crownPoint + Vector2.up * height,
                 new Vector2(0.88f, 0.46f), Color.white, progress >= BurstAt ? 1f : 0f);
             crown.transform.localRotation = Quaternion.Euler(0f, 0f, -fallSign * toss * 385f);
+            if (toss >= 0.76f)
+                Place(glow, rest + Vector2.up * 0.12f, Vector2.one * 0.72f, PaleGold, 0.5f * (1f - hop));
         }
 
         public void Finish(bool leaveCrown)

@@ -276,6 +276,7 @@ namespace NightmareTeddy.UI
             var magazine = arsenal.Magazine;
             ammoIcon.sprite = arsenal.WeaponSprite;
             ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
+            ammo.color = AimGuide.AmmoWarning(magazine);
             cheatLabel.enabled = CheatMode.Enabled;
             if (slotPlates == null) return;
             for (int i = 0; i < slotPlates.Length; i++)

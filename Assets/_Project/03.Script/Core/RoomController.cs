@@ -219,7 +219,7 @@ namespace NightmareTeddy.Core
         /// 보스 소환 부하 (문서 07 §7-1·7-3). 피격·사망 연출은 일반 몬스터와 같고, 남은 적 수에는 넣지 않는다.
         /// 플레이어가 죽었으면 내지 않는다.
         /// </summary>
-        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime)
+        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime, bool enraged = false)
         {
             if (stopped || data == null || data.prefab == null) return null;
             var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
@@ -227,7 +227,7 @@ namespace NightmareTeddy.Core
             enemy.SetTarget(player);
             var dasher = enemy.GetComponent<AmbushDasher>();
             if (dasher != null) dasher.SetStartHidden(!popped);
-            enemy.EmergeFromPit(emergenceTime);
+            enemy.EmergeFromPit(emergenceTime, enraged);
             enemy.Damaged += OnEnemyDamaged;
             enemy.Died += OnSummonDied;
             return enemy;
@@ -246,17 +246,28 @@ namespace NightmareTeddy.Core
             combatEffects?.Hit(enemy.transform.position, direction, enemy.Health <= 0f);
         }
 
+        private Vector2? lastDefeatedPosition;
+
         private void OnEnemyDied(Enemy e)
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnEnemyDied;
             combatEffects?.Death(e.transform.position, false);
-            if (alive.Remove(e)) OnRemainingChanged?.Invoke(alive.Count);
+            if (alive.Remove(e))
+            {
+                lastDefeatedPosition = e.transform.position;
+                OnRemainingChanged?.Invoke(alive.Count);
+            }
         }
 
         private IEnumerator Clear()
         {
             Cleared = true;
+            if (lastDefeatedPosition is Vector2 foot)
+            {
+                combatEffects?.RoomClearWave(foot);
+                StageCameraBounds.ForCamera(Camera.main, player.transform)?.Focus(foot, clearSlowTime, 0.4f);
+            }
             Time.timeScale = clearSlowScale;
             yield return new WaitForSecondsRealtime(clearSlowTime);
             if (stopped) yield break;

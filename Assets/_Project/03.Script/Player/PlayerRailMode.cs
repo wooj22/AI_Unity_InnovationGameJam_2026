@@ -17,6 +17,7 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(0f)] private float knockbackDistance = 0.6f;
         [SerializeField, Min(0.01f)] private float deployTime = 0.35f;
         [SerializeField, Min(0.01f)] private float retractTime = 0.28f;
+        [SerializeField, Min(0.05f)] private float trackSpacing = 0.21f;
 
         [Header("보스 발밑 충돌")]
         [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.05f;
@@ -35,6 +36,7 @@ namespace NightmareTeddy.Player
         private BossController railBoss;
         private double nextBossImpact;
         private Vector2 previousCenter;
+        private float distanceToTrack;
         private float driveLeft;
         private float cooldownLeft;
 
@@ -80,7 +82,9 @@ namespace NightmareTeddy.Player
         public void BeginDrive()
         {
             previousCenter = FootCenter();
+            distanceToTrack = trackSpacing * 0.5f;
             Driving = true;
+            effects?.RailShift(previousCenter, true);
             railBoss = FindAnyObjectByType<BossController>();
             if (railBoss != null) railBoss.SetRailBlocking(true);
         }
@@ -96,7 +100,11 @@ namespace NightmareTeddy.Player
 
         public void Brake()
         {
-            if (Driving) HitAlongTravel(Vector2.zero);
+            if (Driving)
+            {
+                HitAlongTravel(Vector2.zero);
+                effects?.RailShift(previousCenter, false);
+            }
             Driving = false;
             ReleaseBossBlocker();
             motor.MoveRaw(Vector2.zero);
@@ -183,8 +191,14 @@ namespace NightmareTeddy.Player
             float radius = feet.bounds.extents.x;
             if (travel.sqrMagnitude > 0.000001f)
             {
+                float distance = travel.magnitude;
+                Vector2 heading = travel / distance;
+                for (; distanceToTrack <= distance; distanceToTrack += trackSpacing)
+                    effects?.RailTrack(previousCenter + heading * distanceToTrack, heading, trackSpacing);
+                distanceToTrack -= distance;
+
                 // Sweep the distance the rigidbody actually covered, including motion stopped by a wall.
-                Physics2D.CircleCast(previousCenter, radius, travel.normalized, enemyFilter, sweepHits, travel.magnitude);
+                Physics2D.CircleCast(previousCenter, radius, heading, enemyFilter, sweepHits, distance);
                 foreach (var hit in sweepHits) Strike(hit.collider, center, travel);
             }
             Physics2D.OverlapCircle(center, radius, enemyFilter, overlaps);
@@ -204,6 +218,7 @@ namespace NightmareTeddy.Player
             Vector2 away = direction.sqrMagnitude > 0.000001f
                 ? Direction8.ToGround(direction).normalized
                 : HitQuery.GroundDirection(center, hit.bounds.center, Vector2.right);
+            effects?.RailEnemyImpact(enemy != null ? (Vector2)enemy.transform.position : center, Direction8.ToScreen(away).normalized);
             target.TakeDamage(new DamageInfo(contactDamage, away, knockbackDistance, AttackKind.Rail));
         }
     }
