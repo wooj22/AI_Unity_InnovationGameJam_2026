@@ -10,7 +10,7 @@ namespace NightmareTeddy.Core
         private SpriteAnimationSet spriteSet;
         private SpriteAnimationSet.Clip clip;
         private Dir8 facing = Dir8.S;
-        private float startedAt;
+        private float startedAt, playbackSpeed;
 
         internal void Initialize(SpriteAnimationSet set) => spriteSet = set;
 
@@ -20,12 +20,14 @@ namespace NightmareTeddy.Core
             RefreshFrame();
         }
 
-        internal void Play(string clipName, bool paused = false)
+        internal float Play(string clipName, bool paused = false, float speed = 1f)
         {
             clip = spriteSet.Find(clipName);
             startedAt = Time.unscaledTime;
+            playbackSpeed = speed;
             RefreshFrame();
             enabled = !paused;
+            return clip != null ? clip.Duration / playbackSpeed : 0f;
         }
 
         private void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
@@ -36,7 +38,7 @@ namespace NightmareTeddy.Core
         {
             if (clip == null) return;
             Sprite[] frames = clip.Frames(facing);
-            int frame = Mathf.FloorToInt((Time.unscaledTime - startedAt) * clip.fps);
+            int frame = Mathf.FloorToInt((Time.unscaledTime - startedAt) * clip.fps * playbackSpeed);
             spriteRenderer.sprite = frames[clip.loop ? frame % frames.Length : Mathf.Min(frame, frames.Length - 1)];
         }
     }

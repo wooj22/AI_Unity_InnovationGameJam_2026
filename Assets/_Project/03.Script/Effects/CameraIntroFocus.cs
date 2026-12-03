@@ -21,6 +21,12 @@ namespace NightmareTeddy.Effects
         private float weight;
         private float blendFrom, blendTo, blendStart, blendTime;
 
+        internal float ZoomScale
+        {
+            get => zoomScale;
+            set => zoomScale = Mathf.Clamp(value, 0.1f, 1f);
+        }
+
         /// <summary>메인 카메라를 바로(첫 프레임부터) target에 확대한다. zoomScale 0.5 = 2배 확대.</summary>
         public static CameraIntroFocus Hold(Transform target, float zoomScale)
         {
@@ -28,7 +34,7 @@ namespace NightmareTeddy.Effects
             if (main == null || target == null) return null;
             if (!main.TryGetComponent(out CameraIntroFocus focus)) focus = main.gameObject.AddComponent<CameraIntroFocus>();
             focus.target = target;
-            focus.zoomScale = Mathf.Clamp(zoomScale, 0.1f, 1f);
+            focus.ZoomScale = zoomScale;
             focus.weight = 1f;
             focus.blendTime = 0f;
             focus.enabled = true;

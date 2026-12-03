@@ -20,6 +20,9 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0.1f)] private float interactRadius = 1.45f;
         [SerializeField] private Vector2 doorwayOffset = new Vector2(1.6f, -0.65f);
         [SerializeField, Min(0.05f)] private float cameraBlendTime = 0.65f;
+        [SerializeField, Min(0.1f)] private float portalOpenTime = 1.65f;
+        [SerializeField, Min(0.1f)] private float dreamReturnTime = 1.7f;
+        [SerializeField, Min(0.1f)] private float portalCloseTime = 1.3f;
         [SerializeField, Min(0f)] private float wakeHold = 1.55f;
         [SerializeField, Min(0f)] private float monologueHold = 2f;
         [SerializeField, Min(0.1f)] private float farewellFadeOut = 4f;
@@ -27,6 +30,7 @@ namespace NightmareTeddy.Core
         private Sprite closedCage, openCage, doorway, bedroomArt, nightmareStain, joinedHands;
         private SpriteRenderer child;
         private RescueChildAnimation childAnimation;
+        private RescuePortal portal;
         private AudioSource music;
         private bool started;
 
@@ -69,7 +73,9 @@ namespace NightmareTeddy.Core
             var focus = new GameObject("Rescue camera focus").transform;
             focus.SetParent(transform, false);
             focus.position = Vector3.Lerp(player.transform.position, cage + (Vector3)doorwayOffset, 0.5f);
-            CameraIntroFocus.Approach(focus, 0.77f, cameraBlendTime);
+            const float rescueZoom = 0.77f;
+            const float bedsideZoom = 0.60f;
+            var camera = CameraIntroFocus.Approach(focus, rescueZoom, cameraBlendTime);
 
             var cageRenderer = GetComponent<SpriteRenderer>();
             cageRenderer.sprite = openCage;
@@ -93,11 +99,18 @@ namespace NightmareTeddy.Core
 
             Vector3 doorFoot = cage + (Vector3)doorwayOffset;
             Vector3 doorDirection = Direction8.ToVector(Dir8.NE);
-            Vector3 doorInside = doorFoot + doorDirection * 0.45f;
-            var portal = MakeSprite("Door to waking", doorway, doorFoot, "Actors", ActorDepth.OrderAt(doorInside.y) - 1);
-            SetOpacity(portal, 0f);
+            Vector3 doorInside = doorFoot + doorDirection * 0.27f;
+            portal = new RescuePortal(transform, doorFoot, ActorDepth.OrderAt(doorInside.y) - 1, doorway, bedroomArt);
+            var wakingChild = portal.AddSleeper(doorFoot + Vector3.up * (33f / 32f));
+            wakingChild.transform.localScale = Vector3.one * 0.72f;
+            var wakeAnimation = AnimateChild(wakingChild, "wake", paused: true);
+            wakeAnimation.Face(Direction8.ToVector(Dir8.SE));
+            var breathing = StartCoroutine(BreatheInBed(wakingChild.transform));
+
+            StartCoroutine(MoveFocus(camera, focus, doorFoot + Vector3.up * 0.85f, rescueZoom, cameraBlendTime));
             GameAudio.Play(Sfx.PortalOpen);
-            yield return Fade(portal, 0f, 1f, 0.45f);
+            yield return portal.Animate(opening: true, duration: portalOpenTime);
+            yield return new WaitForSecondsRealtime(0.85f);
 
             Vector3 teddyStart = player.transform.position;
             Vector3 besideDoor = doorFoot + new Vector3(-0.65f, -0.32f, 0f);
@@ -105,7 +118,7 @@ namespace NightmareTeddy.Core
             Vector3 childStop = Vector3.Lerp(teddyStop, doorFoot - doorDirection * 0.34f, 0.55f);
             var hands = MakeSprite("Teddy holds the child's hand", joinedHands, HandPosition(teddyStart, child.transform.position),
                 "Effects", 1);
-            yield return WalkTeddy(player, teddyStop, childStop, hands, 0.7f);
+            yield return WalkTeddy(player, teddyStop, childStop, hands, 0.9f);
             var stain = MakeSprite("Nightmare at Teddy's feet", nightmareStain,
                 player.transform.position + Vector3.up * 0.15f, "Decal", 1010);
             stain.transform.localScale = new Vector3(1.1f, 0.58f, 1f);
@@ -115,32 +128,32 @@ namespace NightmareTeddy.Core
             childAnimation.Play("reach");
             yield return dialogue.PlayTimed("눈 떠. 괜찮아.", 0.45f);
             yield return Fade(hands, 1f, 0f, 0.18f);
-            yield return WalkChild(doorFoot, 0.6f);
-            yield return WalkChild(doorInside, 0.32f, fadeOut: true);
-            child.gameObject.SetActive(false);
-            bool railUnlocked = GameSession.RailModeUnlocked;
+            yield return WalkChild(doorInside, 1.0f);
             StartEndingMusic();
-
-            // Keep the view through the door behind Teddy, with the child above the bed.
-            var bedroom = MakeSprite("Bedroom beyond the doorway", bedroomArt, doorFoot,
-                portal.sortingLayerName, portal.sortingOrder + 1);
-            var wakingChild = MakeSprite("Child wakes beyond the doorway", null,
-                doorFoot + Vector3.up * (33f / 32f), bedroom.sortingLayerName, bedroom.sortingOrder + 1);
+            portal.Admit(child);
+            Vector3 bedsideFocus = wakingChild.transform.position + Vector3.up * 0.43f;
+            float bedsideBlend = Mathf.Min(cameraBlendTime, dreamReturnTime * 0.45f);
+            StartCoroutine(MoveFocus(camera, focus, bedsideFocus, bedsideZoom, bedsideBlend));
+            yield return ReturnToBody(wakingChild);
+            yield return new WaitForSecondsRealtime(0.5f);
+            StopCoroutine(breathing);
             wakingChild.transform.localScale = Vector3.one * 0.72f;
-            var wakeAnimation = AnimateChild(wakingChild, "wake", paused: true);
-            wakeAnimation.Face(Direction8.ToVector(Dir8.SE));
-            SetOpacity(bedroom, 0f);
-            yield return Fade(bedroom, 0f, 1f, 0.4f, wakingChild);
-            yield return new WaitForSecondsRealtime(0.35f);
-            wakeAnimation.Play("wake");
-            GameAudio.Play(Sfx.ChildWake);
-            GameSession.CompleteGame();
-            yield return new WaitForSecondsRealtime(wakeHold);
-            yield return Fade(bedroom, 1f, 0f, 0.6f, wakingChild);
 
-            player.Facing.UpdateFrom(new Vector2(0f, -1f));
+            wakingChild.name = "Child wakes beyond the doorway";
+            float wakeDuration = wakeAnimation.Play("wake", speed: 0.52f);
+            GameAudio.Play(Sfx.ChildWake);
+            bool railUnlocked = GameSession.RailModeUnlocked;
+            GameSession.CompleteGame();
+            yield return new WaitForSecondsRealtime(wakeDuration + wakeHold);
+
+            Vector3 farewellFocus = Vector3.Lerp(player.transform.position, doorFoot, 0.22f) + Vector3.up * 0.48f;
+            yield return MoveFocus(camera, focus, farewellFocus, rescueZoom, cameraBlendTime);
             yield return dialogue.PlayTimed("난 돌아갈 수 없구나...", monologueHold);
-            yield return RevealNightmare(player.GetComponent<PlayerVisual>(), portal, stain, railUnlocked);
+            yield return portal.Animate(opening: false, duration: portalCloseTime);
+            portal.Dispose();
+            portal = null;
+            player.Facing.UpdateFrom(new Vector2(0f, -1f));
+            yield return RevealNightmare(player.GetComponent<PlayerVisual>(), stain, railUnlocked);
             yield return dialogue.PlayTimed("널 구하려고 싸울수록… 나도 악몽의 일부가 되어 갔어.", monologueHold);
             yield return dialogue.PlayTimed("주인님.. 그동안 고마웠어...", 1.2f, keepVisible: true);
             SceneFlow.Load(GameSession.TitleScene, SceneFlow.FadeColor.Black, farewellFadeOut, revealTime: endingFade);
@@ -153,7 +166,60 @@ namespace NightmareTeddy.Core
             }
         }
 
-        private IEnumerator RevealNightmare(PlayerVisual visual, SpriteRenderer portal, SpriteRenderer stain, bool railUnlocked)
+        private IEnumerator ReturnToBody(SpriteRenderer sleeper)
+        {
+            Vector3 from = child.transform.position;
+            Vector3 centerOffset = child.bounds.center - from;
+            Vector3 startScale = child.transform.localScale;
+            Vector3 bed = sleeper.bounds.center;
+            childAnimation.Face(bed - child.bounds.center);
+            childAnimation.Play("walk");
+
+            for (float elapsed = 0f;; elapsed += Time.unscaledDeltaTime)
+            {
+                float progress = Mathf.Clamp01(elapsed / dreamReturnTime);
+                float merge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.46f, 0.94f, progress));
+                float scale = Mathf.Lerp(1f, 0.18f, merge);
+                Vector3 target = bed - centerOffset * scale;
+                child.transform.position = Vector3.Lerp(from, target, Mathf.SmoothStep(0f, 1f, progress))
+                    + Vector3.up * (0.24f * Mathf.Sin(progress * Mathf.PI));
+                child.transform.localScale = startScale * scale;
+                child.color = Color.Lerp(Color.white, new Color32(255, 224, 150, 0), merge);
+                portal.DrawReturn(from + centerOffset, bed, progress);
+                if (progress >= 1f) break;
+                yield return null;
+            }
+            child.gameObject.SetActive(false);
+        }
+
+        private static IEnumerator BreatheInBed(Transform body)
+        {
+            Vector3 restScale = body.localScale;
+            float start = Time.unscaledTime;
+            while (true)
+            {
+                float breath = 0.018f * (1f - Mathf.Cos((Time.unscaledTime - start) * Mathf.PI * 1.15f));
+                body.localScale = new Vector3(restScale.x, restScale.y * (1f + breath), restScale.z);
+                yield return null;
+            }
+        }
+
+        private static IEnumerator MoveFocus(CameraIntroFocus camera, Transform focus, Vector3 target, float zoom, float duration)
+        {
+            Vector3 from = focus.position;
+            float startZoom = camera != null ? camera.ZoomScale : zoom;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                focus.position = Vector3.Lerp(from, target, progress);
+                if (camera != null) camera.ZoomScale = Mathf.Lerp(startZoom, zoom, progress);
+                yield return null;
+            }
+            focus.position = target;
+            if (camera != null) camera.ZoomScale = zoom;
+        }
+
+        private IEnumerator RevealNightmare(PlayerVisual visual, SpriteRenderer stain, bool railUnlocked)
         {
             var smoke = new BossPatternEffects.Smoke(transform);
             Vector2 foot = stain.transform.position;
@@ -168,7 +234,6 @@ namespace NightmareTeddy.Core
                 visual.RescueRailDeployment = railUnlocked ? corruption : 0f;
                 stain.transform.localScale = new Vector3(1.1f + corruption, 0.58f + corruption * 0.45f, 1f);
                 SetOpacity(stain, corruption);
-                SetOpacity(portal, 1f - corruption);
                 smoke.Draw(foot + Vector2.up * (0.55f * billow), 0.2f + corruption * 0.52f,
                     0.16f + billow * 0.2f, billow * 0.85f, progress * 5f, 0.5f + billow * 0.6f);
                 if (progress >= 1f) break;
@@ -216,18 +281,15 @@ namespace NightmareTeddy.Core
             return animation;
         }
 
-        private IEnumerator WalkChild(Vector3 target, float duration, bool fadeOut = false)
+        private IEnumerator WalkChild(Vector3 target, float duration)
         {
             Vector3 from = BeginChildWalk(target);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
-                float progress = elapsed / duration;
-                MoveChild(from, target, progress);
-                if (fadeOut) SetOpacity(child, 1f - progress);
+                MoveChild(from, target, elapsed / duration);
                 yield return null;
             }
             EndChildWalk(target);
-            if (fadeOut) SetOpacity(child, 0f);
         }
 
         private Vector3 BeginChildWalk(Vector3 target)
@@ -278,18 +340,15 @@ namespace NightmareTeddy.Core
             hands.transform.position = HandPosition(player.transform.position, child.transform.position);
         }
 
-        private static IEnumerator Fade(SpriteRenderer renderer, float from, float to, float duration,
-            SpriteRenderer companion = null)
+        private static IEnumerator Fade(SpriteRenderer renderer, float from, float to, float duration)
         {
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
                 float opacity = Mathf.Lerp(from, to, elapsed / duration);
                 SetOpacity(renderer, opacity);
-                if (companion != null) SetOpacity(companion, opacity);
                 yield return null;
             }
             SetOpacity(renderer, to);
-            if (companion != null) SetOpacity(companion, to);
         }
 
         private static void SetOpacity(SpriteRenderer renderer, float opacity) =>
@@ -312,6 +371,7 @@ namespace NightmareTeddy.Core
 
         private void OnDestroy()
         {
+            portal?.Dispose();
             foreach (var sprite in new[] { closedCage, openCage, doorway, bedroomArt, nightmareStain, joinedHands })
                 if (sprite != null) Destroy(sprite);
         }

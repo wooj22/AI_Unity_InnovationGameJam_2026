@@ -18,6 +18,8 @@ namespace NightmareTeddy.UI
         private static readonly Color Dark = new Color32(25, 18, 25, 235);
         private static readonly Color Trim = new Color32(174, 137, 98, 255);
         private static readonly Color Light = new Color32(255, 230, 176, 255);
+        private const float DialogueBottomMargin = 14f;
+        private const float WaveCueBottomMargin = 48f;
 
         private static bool done;
 
@@ -145,7 +147,7 @@ namespace NightmareTeddy.UI
         public IEnumerator PlayWaveCue(PlayerInputReader input)
         {
             if (layer == null || cueDone) yield break;
-            yield return PlayLines(input, waveCueLines);
+            yield return PlayLines(input, waveCueLines, bottomMargin: WaveCueBottomMargin);
             cueDone = true;
         }
 
@@ -199,12 +201,13 @@ namespace NightmareTeddy.UI
             rescuePrompt.anchoredPosition = point;
         }
 
-        private IEnumerator PlayLines(PlayerInputReader input, string[] lines, Action<int> beforeLine = null)
+        private IEnumerator PlayLines(PlayerInputReader input, string[] lines, Action<int> beforeLine = null,
+            float bottomMargin = DialogueBottomMargin)
         {
             body.text = string.Empty;
             if (lines.Length > 0) beforeLine?.Invoke(0);
             layer.gameObject.SetActive(true);
-            yield return Fade(0f, 1f);
+            yield return Fade(0f, 1f, bottomMargin);
 
             for (int index = 0; index < lines.Length; index++)
             {
@@ -229,7 +232,7 @@ namespace NightmareTeddy.UI
             }
 
             nextMark.gameObject.SetActive(false);
-            yield return Fade(1f, 0f);
+            yield return Fade(1f, 0f, bottomMargin);
             layer.gameObject.SetActive(false);
             yield return null; // 마지막 Space가 입력이 풀린 프레임에 대시로 나가지 않게
         }
@@ -262,22 +265,22 @@ namespace NightmareTeddy.UI
         /// <summary>일시 정지(Esc) 중에는 독백을 넘기지 않는다.</summary>
         private static bool Paused => Time.timeScale == 0f;
 
-        private IEnumerator Fade(float from, float to)
+        private IEnumerator Fade(float from, float to, float bottomMargin = DialogueBottomMargin)
         {
             for (float t = 0f; t < openTime; t += Time.unscaledDeltaTime)
             {
-                Apply(Mathf.Lerp(from, to, t / openTime));
+                Apply(Mathf.Lerp(from, to, t / openTime), bottomMargin);
                 yield return null;
             }
-            Apply(to);
+            Apply(to, bottomMargin);
         }
 
-        private void Apply(float t)
+        private void Apply(float t, float bottomMargin)
         {
             group.alpha = t;
             dim.color = new Color(0f, 0f, 0f, dimAlpha * t);
             float eased = 1f - Mathf.Pow(1f - t, 3f);
-            box.anchoredPosition = new Vector2(0f, 48f - 10f * (1f - eased));
+            box.anchoredPosition = new Vector2(0f, bottomMargin - 10f * (1f - eased));
         }
 
         // ---------- UI 생성 ----------
@@ -299,7 +302,7 @@ namespace NightmareTeddy.UI
 
             // 하단 중앙 대화창: 테두리 + 어두운 판 + 초상화 + 이름표 + 본문 + 넘김 표시
             var size = new Vector2(300f, 56f);
-            box = Place(layer, "Dialogue box", new Vector2(0.5f, 0f), new Vector2(0f, 48f), size);
+            box = Place(layer, "Dialogue box", new Vector2(0.5f, 0f), new Vector2(0f, DialogueBottomMargin), size);
             var border = Block(box, "Border", Vector2.zero, Trim).rectTransform;
             border.anchorMin = Vector2.zero;
             border.anchorMax = Vector2.one;
