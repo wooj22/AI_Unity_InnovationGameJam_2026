@@ -30,12 +30,12 @@ MonoBehaviour:
   blinkKeepDistance: 1
   detectRadius: 5
   popTime: 0.4
-  aimTime: 0.4
-  dashSpeed: 10
+  aimTime: 0.55
+  dashSpeed: 9
   dashTime: 0.3
   restTime: 1.5
   dashCount: 3
-  chainAimTime: 0.15
+  chainAimTime: 0.25
   impactMaterial: 2
   prefab: {fileID: 3937688888976425352, guid: 50c2a50514fdec847bf5795556002422, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}

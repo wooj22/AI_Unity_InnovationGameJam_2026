@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Boss_ToyKing
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uC545\uBABD\uC758 \uC7A5\uB09C\uAC10 \uC655"
-  maxHealth: 3000
+  maxHealth: 2550
   moveSpeed: 1.2
   contactDamage: 2
   batteryDrop: 0
