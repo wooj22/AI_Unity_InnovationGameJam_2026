@@ -44,7 +44,11 @@ namespace NightmareTeddy.UI
         private void Update()
         {
             if (pauseKey == null || !pauseKey.WasPressedThisFrame() || leaving || resuming) return;
-            if (showingSettings) BackFromSettings();
+            if (showingSettings)
+            {
+                GameAudio.Play(Sfx.UiClick); // 뒤로 버튼과 같은 소리
+                BackFromSettings();
+            }
             else if (paused) Resume();
             else if (!SceneFlow.IsBusy && !player.IsDead && input.Enabled && !input.Scripted
                 && !input.StageEntryMove.HasValue && Time.timeScale > 0f)

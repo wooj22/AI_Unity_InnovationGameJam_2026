@@ -1,6 +1,7 @@
 using NightmareTeddy.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace NightmareTeddy.UI
@@ -31,6 +32,7 @@ namespace NightmareTeddy.UI
         private Image[] embers;
         private float openedAt;
         private float pageOpenedAt;
+        private InputAction backKey;
 
         private void Awake()
         {
@@ -78,6 +80,8 @@ namespace NightmareTeddy.UI
             buttonEffects = BuildButtonEffects();
             openedAt = Time.unscaledTime;
             ShowPage(main, buttons[0]);
+            backKey = new InputAction("Back", InputActionType.Button, "<Keyboard>/escape");
+            backKey.Enable();
         }
 
         private void ShowPage(RectTransform page, Button first)
@@ -87,7 +91,15 @@ namespace NightmareTeddy.UI
             Animate(Time.unscaledTime);
         }
 
-        private void Update() => Animate(Time.unscaledTime);
+        private void Update()
+        {
+            if (backKey.WasPressedThisFrame() && settingsPage.gameObject.activeSelf)
+            {
+                GameAudio.Play(Sfx.UiClick);
+                ShowPage(main, buttons[1]);
+            }
+            Animate(Time.unscaledTime);
+        }
 
         private void Animate(float now)
         {
@@ -234,6 +246,7 @@ namespace NightmareTeddy.UI
 
         private void OnDestroy()
         {
+            backKey?.Dispose();
             menu?.Dispose();
             Destroy(backdropSprite);
             Destroy(glowTexture);
