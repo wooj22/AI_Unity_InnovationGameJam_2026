@@ -93,9 +93,9 @@ namespace NightmareTeddy.Combat
             {
                 label = "SG", kind = WeaponKind.Shotgun, damage = 4, shotInterval = 0.75f, pellets = 8,
                 spreadAngle = 38f, spreadJitter = 1f, pelletSpeedJitter = 0.35f, pelletSizeJitter = 0.45f,
-                groundRange = 6f, bulletSpeed = 26f, bulletSize = 0.14f,
-                bulletColor = new Color32(255, 150, 90, 255), moveMultiplier = 0.75f, kick = 2.2f, playerRecoil = 10f,
-                zoomPunch = 0.06f, zoomPunchDuration = 0.28f,
+                groundRange = 12f, bulletSpeed = 26f, bulletSize = 0.14f,
+                bulletColor = new Color32(255, 150, 90, 255), moveMultiplier = 0.75f, kick = 2.2f, playerRecoil = 13f,
+                zoomPunch = 0.095f, zoomPunchDuration = 0.36f,
                 magazine = new WeaponMagazine(6, 1.8f)
             },
             new WeaponSpec

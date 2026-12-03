@@ -18,6 +18,8 @@ namespace NightmareTeddy.Effects
         [Header("Camera shake")]
         [SerializeField, Min(0f)] private float shotShakeDistance = 0.035f;
         [SerializeField, Min(0.01f)] private float shotShakeDuration = 0.06f;
+        [SerializeField, Min(0f)] private float shotgunShakeMultiplier = 1.65f;
+        [SerializeField, Min(0.01f)] private float shotgunShakeDuration = 0.2f;
         [SerializeField, Min(0f)] private float hitShakeDistance = 0.08f;
         [SerializeField, Min(0.01f)] private float hitShakeDuration = 0.09f;
         [SerializeField, Min(0f)] private float killShakeDistance = 0.18f;
@@ -38,18 +40,19 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.05f)] private float bloodTrailDuration = 1.5f;
         [SerializeField, Min(0.05f)] private float bloodTrailFade = 0.5f;
 
-        [Header("Recoil dust (사격 반동으로 밀릴 때 발밑 흙먼지)")]
-        [Tooltip("반동 속도가 이 값(유닛/초)보다 클 때만 먼지가 난다")]
-        [SerializeField, Min(0f)] private float recoilDustMinSpeed = 1.5f;
-        [Tooltip("밀려난 거리(화면 유닛)마다 먼지 한 무더기")]
-        [SerializeField, Min(0.02f)] private float recoilDustSpacing = 0.12f;
-        [SerializeField, Min(1)] private int recoilDustPerPuff = 2;
-        [SerializeField, Min(0.05f)] private float recoilDustLifetime = 0.55f;
-        [Tooltip("먼지 크기가 초당 커지는 비율")]
-        [SerializeField, Min(0f)] private float recoilDustGrow = 2.2f;
-        [SerializeField] private Color recoilDustColor = new Color32(196, 180, 160, 150);
+        [Header("Heavy muzzle smoke")]
+        [SerializeField, Min(0.05f)] private float heavyMuzzleSmokeLifetime = 0.55f;
+        [SerializeField, Min(0f)] private float heavyMuzzleSmokeGrow = 2.2f;
+
+        [Header("Recoil scuffs")]
+        [SerializeField, Min(0f)] private float recoilScuffMinSpeed = 1.5f;
+        [SerializeField, Min(0.05f)] private float recoilScuffLifetime = 0.42f;
+        [SerializeField, Min(0.01f)] private float recoilScuffHalfStance = 0.16f;
+        [SerializeField, Min(0.01f)] private float recoilScuffWidth = 0.15f;
+        [SerializeField] private Color recoilScuffColor = new Color32(164, 139, 133, 212);
 
         [Header("Explosion and rail effects")]
+        [SerializeField] private Color groundDustColor = new Color32(196, 180, 160, 150);
         [SerializeField, Min(0.05f)] private float blastRingDuration = 0.36f;
         [SerializeField, Min(0.05f)] private float blastSmokeDuration = 0.9f;
         [SerializeField, Min(0.02f)] private float railTrackHalfWidth = 0.29f;
@@ -91,7 +94,7 @@ namespace NightmareTeddy.Effects
         private SpriteRenderer weapon, reloadPaw, reloadMagazine;
         private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, ringSprite, trackSprite, magazineSprite, pawSprite, dustSprite;
         private Sprite woodChip, springChip, clothChip, stuffing, button;
-        private Sprite casingSprite, muzzleGlow, footprintSprite;
+        private Sprite casingSprite, muzzleGlow, footprintSprite, recoilScuffSprite;
         private Material defaultParticleMaterial, rippleMaterial, goreMaterial;
         private MaterialPropertyBlock goreProperties;
         private Vector2 railBlood;
@@ -104,8 +107,7 @@ namespace NightmareTeddy.Effects
         private Vector2 lastMuzzle, lastShotDirection;
         private float lastAutomaticShot = float.NegativeInfinity;
         private bool automaticSmokePending;
-        private Vector2 lastDustPoint;
-        private bool dusting;
+        private Vector2 previousRecoilPoint, previousRecoilVelocity;
         private NightmareTeddy.Player.PlayerHealth playerHealth;
         private Vector2 lastTrailPoint;
         private bool trailing;
@@ -142,6 +144,7 @@ namespace NightmareTeddy.Effects
             casingSprite = MakeSprite(5, 3, CasingPixel, 32f, new Vector2(0.5f, 0.5f));
             muzzleGlow = MakeSprite(32, 32, GlowPixel, 32f, new Vector2(0.5f, 0.5f));
             footprintSprite = MakeSprite(12, 9, FootprintPixel, 12f, new Vector2(0.5f, 0.5f));
+            recoilScuffSprite = MakeSprite(12, 7, RecoilScuffPixel, 12f, new Vector2(0.5f, 0.5f));
             dustSprite = MakeSprite(10, 8, DustPixel, 32f, new Vector2(0.5f, 0.5f));
             weapon = NewRenderer("Player weapon");
             defaultParticleMaterial = weapon.sharedMaterial;
@@ -265,7 +268,7 @@ namespace NightmareTeddy.Effects
                     for (int branch = -1; branch <= 1; branch += 2)
                         Emit(muzzle, muzzlePoint, Vector2.zero, new Vector2(1.14f, 0.67f), angle + branch * 24f,
                             tint, 0.075f, 0.058f, "Effects");
-                    MuzzleSmoke(muzzlePoint, direction, 3, 1.8f);
+                    HeavyMuzzleSmoke(muzzlePoint, direction, 4, 1f);
                     EmitCasing(muzzlePoint, direction, true);
                     break;
                 case WeaponKind.Bazooka:
@@ -273,7 +276,7 @@ namespace NightmareTeddy.Effects
                     tint = new Color32(255, 149, 69, 255);
                     duration = 0.12f;
                     motion = HitCameraShake.Motion.HeavyKick;
-                    MuzzleSmoke(muzzlePoint, direction, 4, 2.05f);
+                    HeavyMuzzleSmoke(muzzlePoint, direction, 6, 1.3f);
                     MuzzleSmoke(muzzlePoint - direction * 0.72f, -direction, 3, 1.85f);
                     break;
                 default:
@@ -289,11 +292,13 @@ namespace NightmareTeddy.Effects
             float shakeDuration = motion switch
             {
                 HitCameraShake.Motion.Rattle => Mathf.Max(shotShakeDuration, spec.ShotInterval * 1.2f),
-                HitCameraShake.Motion.Kick => shotShakeDuration * 2.2f,
+                HitCameraShake.Motion.Kick => shotgunShakeDuration,
                 HitCameraShake.Motion.HeavyKick => shotShakeDuration * 3f,
                 _ => shotShakeDuration
             };
-            PlayCameraShake(direction, shotShakeDistance * kick, shakeDuration, HitCameraShake.Priority.Shot, motion);
+            float shakeDistance = shotShakeDistance * kick;
+            if (spec.Kind == WeaponKind.Shotgun) shakeDistance *= shotgunShakeMultiplier;
+            PlayCameraShake(direction, shakeDistance, shakeDuration, HitCameraShake.Priority.Shot, motion);
             Emit(muzzle, muzzlePoint, Vector2.zero, size, angle, tint, duration, duration * 0.72f, "Effects");
             Emit(muzzle, muzzlePoint, Vector2.zero, size * 0.55f, angle, Color.white, duration * 0.65f, duration * 0.5f, "Effects");
             tint.a = 150;
@@ -330,6 +335,24 @@ namespace NightmareTeddy.Effects
                 Vector2 velocity = direction * 1.55f + side * spread * 0.55f + Vector2.up * 0.42f;
                 Emit(dustSprite, point + side * spread * 0.08f, velocity, Vector2.one * scale,
                     i * 49f, new Color32(130, 111, 126, 148), 0.32f, 0.26f, "Effects", expandTo: 1.7f, delay: 0.065f);
+            }
+        }
+
+        private void HeavyMuzzleSmoke(Vector2 point, Vector2 direction, int count, float scale)
+        {
+            Vector2 side = new Vector2(-direction.y, direction.x);
+            for (int i = 0; i < count; i++)
+            {
+                float spread = 2f * i / (count - 1) - 1f;
+                Vector2 jet = (direction * Random.Range(1.7f, 2.5f) + side * (spread * 1.1f)) * scale;
+                float angle = Rotation(jet).eulerAngles.z;
+                float size = scale * Random.Range(0.8f, 1.1f);
+                Emit(dustSprite, point, jet, new Vector2(1.5f, 0.85f) * size, angle,
+                    new Color32(255, 123, 48, 190), 0.12f, 0.1f, "Effects", expandTo: 1.35f);
+                Emit(dustSprite, point + jet * 0.045f, jet * 0.68f + Vector2.up * 0.25f,
+                    new Vector2(1.35f, 1f) * size, angle, new Color32(142, 122, 127, 172),
+                    heavyMuzzleSmokeLifetime * Random.Range(0.85f, 1.1f), heavyMuzzleSmokeLifetime * 0.8f,
+                    "Effects", grow: heavyMuzzleSmokeGrow, delay: 0.045f);
             }
         }
 
@@ -456,7 +479,7 @@ namespace NightmareTeddy.Effects
                     angle, Color.Lerp(clean, bloody, railBlood[index]), railTrackDuration, railTrackDuration * 0.55f, "Decal");
                 // Keep the transferred tread readable over the pool it drove through.
                 track.sortingOrder = railBlood[index] > 0f ? 2 : 1;
-                Color dust = Color.Lerp(recoilDustColor, new Color32(154, 65, 84, 68), railBlood[index]);
+                Color dust = Color.Lerp(groundDustColor, new Color32(154, 65, 84, 68), railBlood[index]);
                 Emit(dustSprite, contact + normal * (side * 0.06f),
                     normal * side * 0.8f - direction * 0.45f + Vector2.up * 0.25f,
                     new Vector2(0.7f, 0.58f), angle, dust, 0.35f, 0.27f, "Effects", expandTo: 1.8f);
@@ -520,7 +543,7 @@ namespace NightmareTeddy.Effects
             {
                 Vector2 velocity = -direction * (landing ? 1.4f : 2.2f) + side * (i * 1.35f);
                 Emit(dustSprite, foot + side * (i * 0.12f), velocity, Vector2.one * 0.92f,
-                    Rotation(velocity).eulerAngles.z, recoilDustColor, 0.34f, 0.25f, "Effects", expandTo: 1.7f);
+                    Rotation(velocity).eulerAngles.z, groundDustColor, 0.34f, 0.25f, "Effects", expandTo: 1.7f);
             }
             if (landing)
                 Emit(trackSprite, foot - direction * 0.22f, Vector2.zero, new Vector2(0.52f, 0.31f),
@@ -864,45 +887,27 @@ namespace NightmareTeddy.Effects
                 direction == Vector2.zero ? Vector2.right : direction, true, 0f);
         }
 
-        /// <summary>
-        /// 사격 반동으로 밀리는 동안 발밑에 흙먼지를 남긴다. 밀린 거리 recoilDustSpacing마다 한 무더기씩,
-        /// 미끄러지는 반대쪽(앞)과 양옆으로 퍼지며 커졌다가 옅어진다. 매 프레임 PlayerController가 부른다.
-        /// </summary>
-        public void TickRecoilDust(Vector2 foot, Vector2 slideVelocity, bool canSlide, bool scrape = false)
+        /// <summary>이전 물리 스텝에서 반동으로 실제 밀린 구간을 두 발의 바닥 자국으로 남긴다.</summary>
+        internal void TickRecoilScuffs(Vector2 foot, Vector2 recoilVelocity)
         {
-            float speed = slideVelocity.magnitude;
-            if (!canSlide || speed < recoilDustMinSpeed)
-            {
-                dusting = false;
-                return;
-            }
-            if (dusting && (foot - lastDustPoint).sqrMagnitude < recoilDustSpacing * recoilDustSpacing) return;
-            dusting = true;
-            lastDustPoint = foot;
+            Vector2 start = previousRecoilPoint;
+            Vector2 slide = previousRecoilVelocity;
+            previousRecoilPoint = foot;
+            previousRecoilVelocity = recoilVelocity;
+            if (slide.sqrMagnitude <= recoilScuffMinSpeed * recoilScuffMinSpeed) return;
 
-            Vector2 slide = slideVelocity / speed;
-            Vector2 side = new Vector2(-slide.y, slide.x);
-            float strength = Mathf.Clamp01(speed / 12f);
-            if (scrape)
-            {
-                float angle = Rotation(slide).eulerAngles.z;
-                for (int i = -1; i <= 1; i += 2)
-                    Emit(trackSprite, foot + side * (i * 0.18f), Vector2.zero, new Vector2(0.19f, 0.18f),
-                        angle, new Color32(135, 110, 113, 170), 0.48f, 0.31f, "Decal");
-            }
-            for (int i = 0; i < recoilDustPerPuff; i++)
-            {
-                float sign = i % 2 == 0 ? 1f : -1f;
-                Vector2 velocity = -slide * Random.Range(0.3f, 1.1f)
-                    + side * (sign * Random.Range(0.6f, 1.6f) * (0.5f + strength))
-                    + Vector2.up * Random.Range(0.15f, 0.5f);
-                float size = Random.Range(0.7f, 1.1f) * (0.8f + strength * 0.6f);
-                var color = recoilDustColor;
-                color.a *= Random.Range(0.7f, 1f);
-                Emit(dustSprite, foot + Random.insideUnitCircle * 0.06f, velocity, new Vector2(size, size),
-                    0f, color, recoilDustLifetime * Random.Range(0.8f, 1.2f), recoilDustLifetime * 0.7f, "Effects",
-                    recoilDustGrow);
-            }
+            Vector2 segment = foot - start;
+            float length = segment.magnitude;
+            if (length < 0.015f || length > 1.15f || Vector2.Dot(segment, slide) <= 0f) return;
+
+            Vector2 groundHeading = Direction8.ToGround(slide).normalized;
+            Vector2 side = Direction8.ToScreen(new Vector2(-groundHeading.y, groundHeading.x));
+            Vector2 midpoint = (start + foot) * 0.5f;
+            Vector2 size = new Vector2(length + 0.018f, recoilScuffWidth * side.magnitude);
+            float angle = Rotation(segment).eulerAngles.z;
+            for (int i = -1; i <= 1; i += 2)
+                Emit(recoilScuffSprite, midpoint + side * (i * recoilScuffHalfStance), Vector2.zero,
+                    size, angle, recoilScuffColor, recoilScuffLifetime, recoilScuffLifetime * 0.8f, "Decal").flipY = i > 0;
         }
 
         private void Spray(Vector2 point, Vector2 bias, int count, float size, float duration, float spread = 1f)
@@ -955,6 +960,7 @@ namespace NightmareTeddy.Effects
             }
             active.Clear();
             tracingFootprints = rightFoot = false;
+            previousRecoilVelocity = Vector2.zero;
             footprintBlood = Vector2.zero;
             finaleUntil = 0f;
             railBlood = Vector2.zero;
@@ -1220,6 +1226,14 @@ namespace NightmareTeddy.Effects
             return pad || toes ? Color.white : Color.clear;
         }
 
+        private static Color RecoilScuffPixel(int x, int y)
+        {
+            if (y == 3 || y == 4 && x % 5 != 0) return Color.white;
+            if ((y == 1 || y == 5) && x % 4 != 0 || y == 2 && x % 3 != 0)
+                return new Color(1f, 1f, 1f, 0.55f);
+            return Color.clear;
+        }
+
         private static Color CasingPixel(int x, int y) =>
             x == 4 && y == 2 ? Color.clear : new Color(y == 2 || x == 0 ? 1f : 0.62f, y == 2 ? 1f : 0.72f, 0.68f);
 
@@ -1305,6 +1319,7 @@ namespace NightmareTeddy.Effects
             Release(stuffing);
             Release(button);
             Release(footprintSprite);
+            Release(recoilScuffSprite);
             Release(casingSprite);
             Release(muzzleGlow);
             Release(magazineSprite);

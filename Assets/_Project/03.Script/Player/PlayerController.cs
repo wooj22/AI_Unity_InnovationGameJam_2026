@@ -114,11 +114,6 @@ namespace NightmareTeddy.Player
             if (canReload && !dashing && (Gun.Magazine.Rounds == 0 || (Machine.Current != States.Hurt && Input.ReloadPressed)))
                 Gun.TryStartReload();
             if (!enteringRail) Machine.Current?.Tick(dt);
-            // 반동은 대시·피격 넉백·사망 중에는 적용되지 않으므로 그때는 먼지도 내지 않는다.
-            var current = Machine.Current;
-            bool sliding = !Rail.Engaged && current != States.Dash && current != States.Hurt && current != States.Dead;
-            effects?.TickRecoilDust(transform.position, Motor.RecoilVelocity, sliding,
-                Gun.Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka);
             UpdateAimCamera();
             Input.EndFrame();
         }
@@ -145,8 +140,11 @@ namespace NightmareTeddy.Player
         private void FixedUpdate()
         {
             var current = Machine.Current;
+            Vector2 recoil = Motor.RecoilVelocity;
+            bool canSlide = current == States.Idle || current == States.Move || current == States.Fire;
+            effects?.TickRecoilScuffs(Motor.Position, canSlide ? recoil : Vector2.zero);
             bool walking = (current == States.Move || current == States.Fire)
-                && Input.Move.sqrMagnitude > 0.0001f && Motor.RecoilVelocity.sqrMagnitude < 2.25f;
+                && Input.Move.sqrMagnitude > 0.0001f && recoil.sqrMagnitude < 2.25f;
             effects?.TickFootprints(Motor.Position, walking);
             current?.FixedTick(Time.fixedDeltaTime);
         }

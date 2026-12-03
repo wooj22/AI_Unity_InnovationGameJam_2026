@@ -247,7 +247,9 @@ namespace NightmareTeddy.Combat
                 bullets.Launch(spec, damage, range, origin, pelletAim, muzzleDistance, speedScale, sizeScale, tracer, volley);
             }
 
-            effects.Shot(origin + direction * muzzleDistance, direction, spec);
+            float flashDistance = spec.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka
+                ? effects.GetWeaponSprite(spec.Kind).bounds.max.x : muzzleDistance;
+            effects.Shot(origin + direction * flashDistance, direction, spec);
             recoil = 1f;
             recoilDirection = direction;
             Fired?.Invoke(spec, direction);
