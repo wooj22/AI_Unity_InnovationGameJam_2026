@@ -268,7 +268,7 @@ namespace NightmareTeddy.Combat
             if (Current == spec && !spec.Magazine.IsReloading && spec.Magazine.Rounds > 0) GameAudio.Play(Sfx.ShotgunPump);
         }
 
-        public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor)
+        public void ShowWeapon(Vector2 groundAim, bool visible, bool behindActor, bool hasSupportArm = true)
         {
             Vector2 direction = Direction8.ToScreen(groundAim).normalized;
             bool flip = direction.x < 0f;
@@ -314,7 +314,7 @@ namespace NightmareTeddy.Combat
                 // 앞발: 40~62% 아래에서 탄창 구멍으로, 62~74% 쳐 넣기, 74~86% 다시 내려감.
                 float reach = p < 0.62f ? Mathf.SmoothStep(0f, 1f, (p - 0.4f) / 0.22f)
                     : p < 0.74f ? 1f : Mathf.SmoothStep(1f, 0f, (p - 0.74f) / 0.12f);
-                bool pawVisible = visible && p > 0.38f && p < 0.86f;
+                bool pawVisible = visible && hasSupportArm && p > 0.38f && p < 0.86f;
                 Vector2 paw = well + down * (Mathf.Lerp(pawReach, 0.04f, reach) - 0.05f * slap);
                 effects.ShowReloadPaw(pawVisible, paw, direction, carryingMagazine: p < 0.66f, behindActor, flip);
             }

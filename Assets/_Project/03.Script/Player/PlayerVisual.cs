@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NightmareTeddy.Core;
 using NightmareTeddy.Effects;
 using NightmareTeddy.Player.States;
@@ -37,6 +38,8 @@ namespace NightmareTeddy.Player
         private Dir8 rollFacing;
         private RailModeVisual railVisual;
         private SortingGroup actorGroup;
+        private Texture2D oneArmAtlas;
+        private readonly Dictionary<Sprite, Sprite> oneArmFrames = new Dictionary<Sprite, Sprite>();
 
         private void Awake()
         {
@@ -49,6 +52,7 @@ namespace NightmareTeddy.Player
             actorGroup.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             DropShadow.Ensure(gameObject, spriteRenderer);
             restingSprite = spriteRenderer.sprite;
+            oneArmAtlas = Resources.Load<Texture2D>("TeddyDeath/OneArm");
             facing.EightDirectional = animations != null && animations.EightDirectional;
             runClip = animations?.Find("run");
             hasFirePose = animations != null && animations.Find("fire") != null;
@@ -112,7 +116,9 @@ namespace NightmareTeddy.Player
 
             var frames = currentClip?.Frames(spriteDirection);
             var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, rolling, frames.Length)] : null;
-            spriteRenderer.sprite = frame != null ? frame : restingSprite;
+            frame = frame != null ? frame : restingSprite;
+            bool lostArm = health != null && health.HasLostArm;
+            spriteRenderer.sprite = lostArm ? WithOneArm(frame) : frame;
             spriteRenderer.flipX = flipX;
             var rail = controller.Rail;
             if (rail.Engaged && spriteRenderer.sprite != null)
@@ -129,7 +135,22 @@ namespace NightmareTeddy.Player
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
                     spriteRenderer.enabled && !rolling && !rail.Engaged && !controller.Input.MovementOnly && state is not DeadState,
-                    visualFacing is Dir8.NE or Dir8.N or Dir8.NW);
+                    visualFacing is Dir8.NE or Dir8.N or Dir8.NW, !lostArm);
+        }
+
+        private Sprite WithOneArm(Sprite frame)
+        {
+            if (frame == null || oneArmAtlas == null || frame.texture.name != "stage1_teddy_model") return frame;
+            if (!oneArmFrames.TryGetValue(frame, out var wounded))
+            {
+                // The wounded atlas is baked from the same rig with the same cells and foot pivots.
+                Rect rect = frame.rect;
+                wounded = Sprite.Create(oneArmAtlas, rect, frame.pivot / rect.size, frame.pixelsPerUnit,
+                    0, SpriteMeshType.FullRect);
+                wounded.name = frame.name + "_OneArm";
+                oneArmFrames.Add(frame, wounded);
+            }
+            return wounded;
         }
 
         private void OnDisable() => railVisual?.Hide();
@@ -142,7 +163,11 @@ namespace NightmareTeddy.Player
             if (TryGetComponent(out DropShadow shadow)) shadow.Hidden = true;
         }
 
-        private void OnDestroy() => railVisual?.Dispose();
+        private void OnDestroy()
+        {
+            railVisual?.Dispose();
+            foreach (var sprite in oneArmFrames.Values) Destroy(sprite);
+        }
 
         private int SelectFrame(IPlayerState state, bool rolling, int length)
         {

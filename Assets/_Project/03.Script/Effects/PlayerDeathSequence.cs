@@ -11,7 +11,7 @@ namespace NightmareTeddy.Effects
     /// <summary>사망한 테디를 솜과 여섯 파츠로 흩뜨리고, 살아 있는 적이 하나씩 운반한다.</summary>
     internal sealed class PlayerDeathSequence : MonoBehaviour
     {
-        private const int MaxCarriers = 5;
+        private const int LeftArmIndex = 2;
         private const float BurstTime = 0.55f;
         private const float DoorApproach = 0.85f;
         private const float DoorDepth = 1.25f;
@@ -52,7 +52,7 @@ namespace NightmareTeddy.Effects
         private struct Carrier
         {
             public Enemy Enemy;
-            public Part Part;
+            public Part[] Parts;
             public Vector2 Start, Pickup, DoorFront, DoorInside;
             public float CollectTime, CarryTime, EnterTime;
         }
@@ -62,6 +62,44 @@ namespace NightmareTeddy.Effects
         private readonly List<Part> parts = new List<Part>(Layout.Length);
         private Transform group;
         private Transform playerRoot;
+        private Part? detachedArm;
+        private Coroutine armFall;
+
+        internal void DropArm(PlayerHealth player, LayerMask walls, bool animate)
+        {
+            if (detachedArm.HasValue) return;
+            var source = player.GetComponentInChildren<PlayerVisual>()?.Renderer;
+            var facing = player.GetComponent<PlayerFacing>();
+            Vector2 forward = Direction8.ToGroundVector(facing != null ? facing.Current : Dir8.SE);
+            Vector2 left = Direction8.ToScreen(Vector2.Perpendicular(forward));
+            Vector2 foot = player.transform.position;
+            Vector2 joint = left * 0.24f + Vector2.up * 0.92f;
+            detachedArm = CreatePart(LeftArmIndex, foot, joint, left * 1.04f, walls, source, transform);
+            if (!detachedArm.HasValue) return;
+            if (animate) armFall = StartCoroutine(Fall(detachedArm.Value));
+            else DrawPart(detachedArm.Value, 1f);
+        }
+
+        internal void RemoveDetachedArm()
+        {
+            if (armFall != null) StopCoroutine(armFall);
+            armFall = null;
+            if (detachedArm.HasValue)
+                Destroy(detachedArm.Value.Renderer.gameObject);
+            detachedArm = null;
+        }
+
+        private IEnumerator Fall(Part arm)
+        {
+            const float duration = 0.4f;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+            {
+                DrawPart(arm, Mathf.Clamp01(elapsed / duration));
+                yield return null;
+            }
+            DrawPart(arm, 1f);
+            armFall = null;
+        }
 
         internal IEnumerator Burst(PlayerHealth player, LayerMask walls, float holdTime)
         {
@@ -73,31 +111,31 @@ namespace NightmareTeddy.Effects
             group = new GameObject("Teddy death parts").transform;
             group.SetParent(transform, false);
 
+            if (player.HasLostArm)
+            {
+                DropArm(player, walls, animate: false);
+                if (armFall != null) StopCoroutine(armFall);
+                armFall = null;
+            }
+            else RemoveDetachedArm();
+
             for (int i = 0; i < Layout.Length; i++)
             {
+                if (i == LeftArmIndex && detachedArm.HasValue) continue;
                 var slot = Layout[i];
-                var sprite = Resources.Load<Sprite>(ResourcePath + slot.Name);
-                if (sprite == null) continue;
-
-                var renderer = new GameObject(slot.Name).AddComponent<SpriteRenderer>();
-                renderer.transform.SetParent(group, false);
-                renderer.sprite = sprite;
-                renderer.sortingLayerName = "Actors";
-                if (material != null) renderer.sharedMaterial = material;
-                var wall = Physics2D.Raycast(foot, slot.Scatter.normalized, slot.Scatter.magnitude, walls);
-                Vector2 floor = wall.collider == null ? foot + slot.Scatter
-                    : foot + slot.Scatter.normalized * Mathf.Max(0f, wall.distance - 0.12f);
-                parts.Add(new Part
-                {
-                    Renderer = renderer, Joint = foot + slot.Joint, Floor = floor,
-                    Angle = (i % 2 == 0 ? 1f : -1f) * (57f + i * 19f)
-                });
+                var part = CreatePart(i, foot, slot.Joint, slot.Scatter, walls, source, group);
+                if (part.HasValue) parts.Add(part.Value);
             }
 
-            if (parts.Count == Layout.Length) visual?.HideForDeathSequence();
+            if (parts.Count + (detachedArm.HasValue ? 1 : 0) == Layout.Length) visual?.HideForDeathSequence();
             else group.gameObject.SetActive(false);
             gameObject.AddComponent<DeathCottonBurst>().Emit(foot + Vector2.up * 0.2f, material);
 
+            if (detachedArm is Part arm)
+            {
+                DrawPart(arm, 1f);
+                arm.Renderer.transform.SetParent(group, true);
+            }
             float duration = Mathf.Max(BurstTime, holdTime);
             for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
             {
@@ -105,19 +143,42 @@ namespace NightmareTeddy.Effects
                 yield return null;
             }
             DrawBurst(1f);
+            if (detachedArm.HasValue) parts.Add(detachedArm.Value);
         }
 
         private void DrawBurst(float progress)
         {
+            foreach (var part in parts) DrawPart(part, progress);
+        }
+
+        private static Part? CreatePart(int index, Vector2 foot, Vector2 joint, Vector2 scatter, LayerMask walls,
+            SpriteRenderer source, Transform parent)
+        {
+            var sprite = Resources.Load<Sprite>(ResourcePath + Layout[index].Name);
+            if (sprite == null) return null;
+            var renderer = new GameObject(Layout[index].Name).AddComponent<SpriteRenderer>();
+            renderer.transform.SetParent(parent, false);
+            renderer.sprite = sprite;
+            renderer.sortingLayerName = "Actors";
+            if (source != null) renderer.sharedMaterial = source.sharedMaterial;
+            var wall = Physics2D.Raycast(foot, scatter.normalized, scatter.magnitude, walls);
+            Vector2 floor = wall.collider == null ? foot + scatter
+                : foot + scatter.normalized * Mathf.Max(0f, wall.distance - 0.12f);
+            return new Part
+            {
+                Renderer = renderer, Joint = foot + joint, Floor = floor,
+                Angle = (index % 2 == 0 ? 1f : -1f) * (57f + index * 19f)
+            };
+        }
+
+        private static void DrawPart(Part part, float progress)
+        {
             float travel = Mathf.Sin(progress * Mathf.PI * 0.5f);
             float lift = Mathf.Sin(progress * Mathf.PI) * 0.55f;
-            foreach (var part in parts)
-            {
-                Vector2 position = Vector2.Lerp(part.Joint, part.Floor + Vector2.up * 0.12f, travel);
-                part.Renderer.transform.SetPositionAndRotation(position + Vector2.up * lift,
-                    Quaternion.Euler(0f, 0f, part.Angle * travel));
-                part.Renderer.sortingOrder = ActorDepth.OrderAt(part.Floor.y);
-            }
+            Vector2 position = Vector2.Lerp(part.Joint, part.Floor + Vector2.up * 0.12f, travel);
+            part.Renderer.transform.SetPositionAndRotation(position + Vector2.up * lift,
+                Quaternion.Euler(0f, 0f, part.Angle * travel));
+            part.Renderer.sortingOrder = ActorDepth.OrderAt(part.Floor.y);
         }
 
         internal IEnumerator Carry(Enemy[] enemies, Exit exit, float collectSpeed, float carrySpeed)
@@ -127,23 +188,33 @@ namespace NightmareTeddy.Effects
             Array.Sort(enemies, (first, second) => Distance(first.transform.position, origin)
                 .CompareTo(Distance(second.transform.position, origin)));
 
-            var available = new List<Part>(parts);
-            var carriers = new List<Carrier>(MaxCarriers);
+            var eligible = new List<Enemy>(Layout.Length);
             foreach (var enemy in enemies)
             {
                 if (enemy.IsDead || enemy.Data == null || enemy.Renderer == null) continue;
-                Vector2 start = enemy.transform.position;
-                int nearest = 0;
-                for (int i = 1; i < available.Count; i++)
-                    if (Distance(start, available[i].Floor) < Distance(start, available[nearest].Floor))
-                        nearest = i;
-                var part = available[nearest];
-                available.RemoveAt(nearest);
-                enemy.BeginDeathCarry();
-                carriers.Add(new Carrier { Enemy = enemy, Part = part, Start = start, Pickup = part.Floor });
-                if (carriers.Count == MaxCarriers) break;
+                eligible.Add(enemy);
+                if (eligible.Count == parts.Count) break;
             }
-            if (carriers.Count == 0) yield break;
+            if (eligible.Count == 0) yield break;
+
+            bool bundled = eligible.Count < parts.Count;
+            int carrierCount = bundled ? 1 : eligible.Count;
+            var available = new List<Part>(parts);
+            var carriers = new List<Carrier>(carrierCount);
+            for (int i = 0; i < carrierCount; i++)
+            {
+                Enemy enemy = eligible[i];
+                Vector2 start = enemy.transform.position;
+                var load = new Part[bundled ? parts.Count : 1];
+                Vector2 pickup = start;
+                for (int j = 0; j < load.Length; j++)
+                {
+                    load[j] = TakeNearest(available, pickup);
+                    pickup = load[j].Floor;
+                }
+                enemy.BeginDeathCarry();
+                carriers.Add(new Carrier { Enemy = enemy, Parts = load, Start = start, Pickup = pickup });
+            }
 
             Vector2 lane = Vector2.Perpendicular(exit.Outward);
             float spacing = Mathf.Min(0.3f, Mathf.Max(0f, exit.HalfWidth - 0.22f) * 2f / Mathf.Max(1, carriers.Count - 1));
@@ -159,18 +230,60 @@ namespace NightmareTeddy.Effects
                 carriers[i] = carrier;
             }
 
-            yield return MoveCarriers(carriers, MovePhase.Collect);
-            yield return new WaitForSeconds(0.16f);
-
             var cameraTarget = new GameObject("Teddy part carriers camera target").transform;
             cameraTarget.SetParent(group, false);
             cameraTarget.position = origin;
-            StageCameraBounds.ForCamera(Camera.main, playerRoot)?.TrackDeathCarry(cameraTarget);
+            var camera = StageCameraBounds.ForCamera(Camera.main, playerRoot);
+            if (bundled)
+            {
+                camera?.TrackDeathCarry(cameraTarget);
+                yield return GatherBundle(carriers[0], collectSpeed, cameraTarget);
+            }
+            else
+            {
+                yield return MoveCarriers(carriers, MovePhase.Collect);
+                yield return new WaitForSeconds(0.16f);
+                camera?.TrackDeathCarry(cameraTarget);
+            }
             yield return MoveCarriers(carriers, MovePhase.Approach, cameraTarget);
             // The focus stays at its final approach position while the gate opens and the carriers enter.
             yield return exit.Open();
             yield return MoveCarriers(carriers, MovePhase.Enter);
             yield return new WaitForSeconds(0.25f);
+        }
+
+        private static Part TakeNearest(List<Part> available, Vector2 position)
+        {
+            int nearest = 0;
+            for (int i = 1; i < available.Count; i++)
+                if (Distance(position, available[i].Floor) < Distance(position, available[nearest].Floor))
+                    nearest = i;
+            var part = available[nearest];
+            available.RemoveAt(nearest);
+            return part;
+        }
+
+        private static IEnumerator GatherBundle(Carrier carrier, float speed, Transform cameraTarget)
+        {
+            Vector2 start = carrier.Start;
+            for (int i = 0; i < carrier.Parts.Length; i++)
+            {
+                Vector2 pickup = carrier.Parts[i].Floor;
+                float time = TravelTime(start, pickup, speed * 1.4f, 1.5f);
+                for (float elapsed = 0f; ; elapsed += Time.deltaTime)
+                {
+                    float progress = Mathf.Clamp01(elapsed / time);
+                    Vector2 position = Vector2.Lerp(start, pickup, progress);
+                    carrier.Enemy.MoveDeathCarry(position);
+                    DrawLoad(carrier, i, position, progress, 1f);
+                    cameraTarget.position = position + Vector2.up * 0.9f;
+                    if (elapsed >= time) break;
+                    yield return null;
+                }
+                DrawLoad(carrier, i + 1, pickup, 1f, 1f);
+                start = pickup;
+            }
+            yield return new WaitForSeconds(0.16f);
         }
 
         private static IEnumerator MoveCarriers(List<Carrier> carriers, MovePhase phase,
@@ -193,22 +306,15 @@ namespace NightmareTeddy.Effects
                     center += position;
                     if (phase == MovePhase.Collect) continue;
 
-                    var renderer = carrier.Part.Renderer;
-                    Vector2 facing = Direction8.ToVector(enemy.Facing);
-                    float lift = Mathf.Min(0.52f, enemy.Renderer.bounds.size.y * 0.46f);
-                    float bob = Mathf.Sin(progress * Mathf.PI * 8f) * 0.075f;
-                    renderer.transform.SetPositionAndRotation(position + facing * 0.25f + Vector2.up * (lift + bob),
-                        Quaternion.Euler(0f, 0f, carrier.Part.Angle * 0.45f + bob * 90f));
-                    renderer.sortingLayerID = enemy.Renderer.sortingLayerID;
-                    renderer.sortingOrder = ActorDepth.OrderAt(position.y) + 1;
+                    float opacity = 1f;
                     if (phase == MovePhase.Enter)
                     {
                         // Start disappearing only after the carrier is past the threshold.
-                        float opacity = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 1f, progress));
+                        opacity = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 1f, progress));
                         SetOpacity(enemy.Renderer, opacity);
-                        SetOpacity(renderer, opacity);
                         if (progress >= 1f) enemy.Renderer.enabled = false;
                     }
+                    DrawLoad(carrier, carrier.Parts.Length, position, progress, opacity);
                 }
                 if (cameraTarget != null)
                     cameraTarget.position = center / carriers.Count + Vector2.up * 0.9f;
@@ -218,6 +324,28 @@ namespace NightmareTeddy.Effects
 
             foreach (var carrier in carriers)
                 carrier.Enemy.MoveDeathCarry(Leg(carrier, phase).To);
+        }
+
+        private static void DrawLoad(Carrier carrier, int count, Vector2 position, float progress, float opacity)
+        {
+            var enemy = carrier.Enemy;
+            Vector2 facing = Direction8.ToVector(enemy.Facing);
+            float lift = Mathf.Min(0.52f, enemy.Renderer.bounds.size.y * 0.46f);
+            float bob = Mathf.Sin(progress * Mathf.PI * 8f) * 0.075f;
+            Vector2 hand = position + facing * 0.25f + Vector2.up * (lift + bob);
+            bool bundled = carrier.Parts.Length > 1;
+            for (int i = 0; i < count; i++)
+            {
+                var part = carrier.Parts[i];
+                Vector2 offset = bundled ? new Vector2((i % 3 - 1) * 0.17f, (i / 3) * 0.17f) : Vector2.zero;
+                var renderer = part.Renderer;
+                renderer.transform.SetPositionAndRotation(hand + offset,
+                    Quaternion.Euler(0f, 0f, part.Angle * 0.45f + bob * 90f));
+                renderer.transform.localScale = Vector3.one * (bundled ? 0.82f : 1f);
+                renderer.sortingLayerID = enemy.Renderer.sortingLayerID;
+                renderer.sortingOrder = ActorDepth.OrderAt(position.y) + i + 1;
+                SetOpacity(renderer, opacity);
+            }
         }
 
         private static (Vector2 From, Vector2 To, float Duration) Leg(Carrier carrier, MovePhase phase) => phase switch

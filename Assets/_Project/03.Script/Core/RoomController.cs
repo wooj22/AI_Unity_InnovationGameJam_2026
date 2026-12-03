@@ -95,6 +95,7 @@ namespace NightmareTeddy.Core
         private LayerMask spawnBlockers;
         private LayerMask wallMask;
         private Coroutine deathRoutine;
+        private PlayerDeathSequence deathSequence;
         private bool stopped;
         private bool leaving;
         private bool continuesWithPlayer;
@@ -117,6 +118,7 @@ namespace NightmareTeddy.Core
         {
             player.Died += OnPlayerDied;
             player.Damaged += OnPlayerDamaged;
+            player.OnChanged += OnPlayerHealthChanged;
             if (exitDoor != null) exitDoor.Passed += OnDoorPassed;
         }
 
@@ -125,6 +127,7 @@ namespace NightmareTeddy.Core
             RestoreClearTimeScale();
             player.Died -= OnPlayerDied;
             player.Damaged -= OnPlayerDamaged;
+            player.OnChanged -= OnPlayerHealthChanged;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
             if (deathRoutine != null)
             {
@@ -144,8 +147,12 @@ namespace NightmareTeddy.Core
                 gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
                     GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
             }
+            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: false);
             StartCoroutine(Run());
         }
+
+        private PlayerDeathSequence DeathSequence => deathSequence != null
+            ? deathSequence : deathSequence = gameObject.AddComponent<PlayerDeathSequence>();
 
         internal void EnterWithCurrentPlayer()
         {
@@ -411,6 +418,12 @@ namespace NightmareTeddy.Core
         {
             Vector2 position = player.transform.position;
             combatEffects?.PlayerHit(position, position - from);
+            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: true);
+        }
+
+        private void OnPlayerHealthChanged(int current, int max)
+        {
+            if (current > max / 2 && deathSequence != null) deathSequence.RemoveDetachedArm();
         }
 
         private void OnPlayerDied()
@@ -426,7 +439,7 @@ namespace NightmareTeddy.Core
         private IEnumerator RestartAfterDeath()
         {
             while (SceneFlow.IsBusy) yield return null;
-            var sequence = gameObject.AddComponent<PlayerDeathSequence>();
+            var sequence = DeathSequence;
             var deathExit = DeathExit;
             if (!deathExit.HasValue && exitDoor != null && exitDoor.isActiveAndEnabled)
             {

@@ -24,6 +24,7 @@ namespace NightmareTeddy.Player
         public int Current { get; private set; }
         public int Max => maxHealth + GameSession.MaxHealthUpgrades;
         public bool IsDead => Current <= 0;
+        internal bool HasLostArm { get; private set; }
         public bool IsInvulnerable => invulnerableLeft > 0f || (rail != null && rail.Engaged);
         /// <summary>피격 무적 중 (깜빡임 표시용. 대시 무적은 깜빡이지 않는다).</summary>
         public bool IsBlinking => blinkLeft > 0f && !IsDead;
@@ -54,7 +55,7 @@ namespace NightmareTeddy.Player
         public bool TakeDamage(int amount, Vector2 from)
         {
             if (amount <= 0 || IsDead || IsInvulnerable || CheatMode.Enabled) return false;
-            Current = Mathf.Max(0, Current - amount);
+            UpdateCurrent(Current - amount);
             invulnerableLeft = hurtInvulnerability;
             blinkLeft = hurtInvulnerability;
             OnChanged?.Invoke(Current, Max);
@@ -66,8 +67,15 @@ namespace NightmareTeddy.Player
         /// <summary>씬 시작 시 GameSession 값으로 맞춘다 (방 진행 작업).</summary>
         public void Set(int value)
         {
-            Current = Mathf.Clamp(value, 0, Max);
+            UpdateCurrent(value);
             OnChanged?.Invoke(Current, Max);
+        }
+
+        private void UpdateCurrent(int value)
+        {
+            Current = Mathf.Clamp(value, 0, Max);
+            // A lethal hit preserves which parts were attached immediately before the hit.
+            if (Current > 0) HasLostArm = Current <= Max / 2;
         }
 
         public void UpgradeMaxHealth()
