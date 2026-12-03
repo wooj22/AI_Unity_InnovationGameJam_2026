@@ -281,6 +281,7 @@ namespace NightmareTeddy.UI
             UpdateAmmo();
 
             health.OnChanged += SetHealth;
+            health.Damaged += OnPlayerDamaged;
             for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
             arsenal.WeaponChanged += UpdateAmmo;
 
@@ -320,7 +321,11 @@ namespace NightmareTeddy.UI
 
         private void OnDestroy()
         {
-            if (health != null) health.OnChanged -= SetHealth;
+            if (health != null)
+            {
+                health.OnChanged -= SetHealth;
+                health.Damaged -= OnPlayerDamaged;
+            }
             if (arsenal != null)
             {
                 for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed -= UpdateAmmo;
@@ -425,9 +430,13 @@ namespace NightmareTeddy.UI
         private void SetHealth(int current, int max)
         {
             healthFill.fillAmount = max > 0 ? (float)current / max : 0f;
-            if (current < lastHealth) damageFlashUntil = Time.unscaledTime + 0.2f;
+            if (current < lastHealth) FlashHealth();
             lastHealth = current;
         }
+
+        private void OnPlayerDamaged(Vector2 _) => FlashHealth();
+
+        private void FlashHealth() => damageFlashUntil = Time.unscaledTime + 0.2f;
 
         private void UpdateHealthColor(float time)
         {

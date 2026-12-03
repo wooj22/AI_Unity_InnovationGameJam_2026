@@ -12,3 +12,8 @@ Claude 이외의 AI 코딩 도구(Codex, Gemini CLI, Cursor 등)를 위한 입�
 **혜빈(아트)의 AI라면** 역할을 맡지 않고 [harness/hyebin-guide.md](harness/hyebin-guide.md)만 따른다.
 
 AI 활용 이력은 자동 기록 훅이 없는 도구에서 [docs/ai-usage-log.md](docs/ai-usage-log.md)에 직접 남긴다.
+
+## 최종 Windows 빌드
+
+- 2026-12-04 기준 [NightmareTeddy Windows x64 빌드](releases/NightmareTeddy-Windows-x64.zip)의 압축을 풀고 `NightmareTeddy/NightmareTeddy.exe`를 실행한다. `NightmareTeddy_Data`와 동봉된 런타임 파일은 실행 파일과 함께 둔다.
+- Unity 6000.6.11f1로 `Title`과 `Castle`을 빌드했다. [P] 치트 모드에서 피격 반응과 피격 후 무적이 적용되며 HP는 유지된다.

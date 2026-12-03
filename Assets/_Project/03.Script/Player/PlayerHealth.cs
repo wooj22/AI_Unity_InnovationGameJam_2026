@@ -54,8 +54,8 @@ namespace NightmareTeddy.Player
         /// <summary>몸통 데미지. 무적·사망 중이면 무시하고 false.</summary>
         public bool TakeDamage(int amount, Vector2 from)
         {
-            if (amount <= 0 || IsDead || IsInvulnerable || CheatMode.Enabled) return false;
-            UpdateCurrent(Current - amount);
+            if (amount <= 0 || IsDead || IsInvulnerable) return false;
+            if (!CheatMode.Enabled) UpdateCurrent(Current - amount);
             invulnerableLeft = hurtInvulnerability;
             blinkLeft = hurtInvulnerability;
             OnChanged?.Invoke(Current, Max);
