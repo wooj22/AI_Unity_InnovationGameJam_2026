@@ -313,7 +313,7 @@ MonoBehaviour:
   slots:
   - label: AR
     kind: 0
-    damage: 3
+    damage: 4
     shotInterval: 0.1
     pellets: 1
     spreadAngle: 0
@@ -358,15 +358,15 @@ MonoBehaviour:
     zoomPunchDuration: 0.3
     explosionRadius: 0
     explosionKnockback: 0
-    moveMultiplier: 0.65
+    moveMultiplier: 0.72
     kick: 1.15
     magazine:
       capacity: 100
-      reloadDuration: 1.536
+      reloadDuration: 1.28
   - label: SG
     kind: 2
     damage: 4
-    shotInterval: 0.75
+    shotInterval: 0.65
     pellets: 12
     spreadAngle: 38
     spreadJitter: 1
@@ -388,10 +388,10 @@ MonoBehaviour:
     kick: 2.5
     magazine:
       capacity: 6
-      reloadDuration: 1.152
+      reloadDuration: 0.95
   - label: BZ
     kind: 3
-    damage: 14
+    damage: 15
     shotInterval: 1
     pellets: 1
     spreadAngle: 0
@@ -408,13 +408,13 @@ MonoBehaviour:
     playerRecoil: 14
     zoomPunch: 0.1
     zoomPunchDuration: 0.4
-    explosionRadius: 2.4
+    explosionRadius: 2.6
     explosionKnockback: 0.8
     moveMultiplier: 0.6
     kick: 3
     magazine:
       capacity: 3
-      reloadDuration: 1.408
+      reloadDuration: 1.2
   shotgunPumpDelay: 0.32
   magazineBonusPerPick: 0.3
   reloadScalePerPick: 0.8

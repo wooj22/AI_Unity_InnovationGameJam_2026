@@ -79,7 +79,7 @@ namespace NightmareTeddy.Combat
         {
             new WeaponSpec
             {
-                label = "AR", kind = WeaponKind.AssaultRifle, damage = 3, shotInterval = 0.1f, pellets = 1,
+                label = "AR", kind = WeaponKind.AssaultRifle, damage = 4, shotInterval = 0.1f, pellets = 1,
                 spreadAngle = 0f, spreadJitter = 0f, groundRange = 18f, bulletSpeed = 32f, bulletSize = 0.16f,
                 bulletColor = new Color32(255, 236, 175, 255), moveMultiplier = 0.8f, kick = 1f,
                 magazine = new WeaponMagazine(50, 0.96f)
@@ -89,24 +89,24 @@ namespace NightmareTeddy.Combat
                 label = "SMG", kind = WeaponKind.MachineGun, damage = 2, shotInterval = 0.09f, pellets = 3,
                 spreadAngle = 16f, spreadJitter = 0.6f, groundRange = 16f, bulletSpeed = 28f, bulletSize = 0.13f,
                 bulletColor = new Color32(255, 120, 70, 255), bulletShape = BulletShape.Laser, laserLength = 0.9f,
-                moveMultiplier = 0.65f, kick = 1.15f,
-                magazine = new WeaponMagazine(100, 1.536f)
+                moveMultiplier = 0.72f, kick = 1.15f,
+                magazine = new WeaponMagazine(100, 1.28f)
             },
             new WeaponSpec
             {
-                label = "SG", kind = WeaponKind.Shotgun, damage = 4, shotInterval = 0.75f, pellets = 12,
+                label = "SG", kind = WeaponKind.Shotgun, damage = 4, shotInterval = 0.65f, pellets = 12,
                 spreadAngle = 38f, spreadJitter = 1f, pelletSpeedJitter = 0.35f, pelletSizeJitter = 0.45f,
                 groundRange = 15f, bulletSpeed = 26f, bulletSize = 0.14f,
                 bulletColor = new Color32(255, 150, 90, 255), trailLength = 1.1f, moveMultiplier = 0.75f, kick = 2.5f, playerRecoil = 14.5f,
                 zoomPunch = 0.105f, zoomPunchDuration = 0.4f,
-                magazine = new WeaponMagazine(6, 1.152f)
+                magazine = new WeaponMagazine(6, 0.95f)
             },
             new WeaponSpec
             {
-                label = "BZ", kind = WeaponKind.Bazooka, damage = 14, shotInterval = 1f, pellets = 1,
+                label = "BZ", kind = WeaponKind.Bazooka, damage = 15, shotInterval = 1f, pellets = 1,
                 spreadAngle = 0f, spreadJitter = 0f, groundRange = 18f, bulletSpeed = 13f, bulletSize = 0.42f,
-                bulletColor = new Color32(140, 255, 120, 255), explosionRadius = 2.4f, explosionKnockback = 0.8f,
-                moveMultiplier = 0.6f, kick = 3f, playerRecoil = 14f, zoomPunch = 0.1f, zoomPunchDuration = 0.4f, magazine = new WeaponMagazine(3, 1.408f)
+                bulletColor = new Color32(140, 255, 120, 255), explosionRadius = 2.6f, explosionKnockback = 0.8f,
+                moveMultiplier = 0.6f, kick = 3f, playerRecoil = 14f, zoomPunch = 0.1f, zoomPunchDuration = 0.4f, magazine = new WeaponMagazine(3, 1.2f)
             },
         };
     }
