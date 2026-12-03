@@ -15,27 +15,45 @@ namespace NightmareTeddy.Player.States
 
         public void Enter()
         {
-            var input = ctx.Input.Move;
-            ctx.Facing.UpdateFrom(input);
-            direction = input.sqrMagnitude > 0.0001f
-                ? Direction8.SnapInput(input)
-                : AttackAim.HasValue ? Direction8.ToScreen(AttackAim.Value).normalized : Direction8.ToVector(ctx.Facing.Current);
+            if (AttackAim is Vector2 aim)
+            {
+                direction = -Direction8.ToScreen(aim).normalized;
+            }
+            else
+            {
+                var input = ctx.Input.Move;
+                ctx.Facing.UpdateFrom(input);
+                direction = input.sqrMagnitude > 0.0001f
+                    ? Direction8.SnapInput(input)
+                    : Direction8.ToVector(ctx.Facing.Current);
+            }
             timer = ctx.Motor.DashDuration;
             ctx.Health.GrantInvulnerability(ctx.Motor.DashInvulnerability);
         }
 
         public void Tick(float dt)
         {
-            timer -= dt;
             if (timer <= 0f)
             {
                 ctx.ResumeMovement();
                 return;
             }
-            if (AttackAim.HasValue && ctx.Input.FireHeld) ctx.Gun.TryFire(AttackAim.Value);
+            if (AttackAim.HasValue && ctx.WantsToFire) ctx.Gun.TryFire(AttackAim.Value);
         }
 
-        public void FixedTick(float dt) => ctx.Motor.Dash(direction);
+        public void FixedTick(float dt)
+        {
+            if (timer <= 0f)
+            {
+                ctx.Motor.Stop();
+                return;
+            }
+
+            // Consume movement time where the rigidbody advances, including during render hitches.
+            float duration = Mathf.Min(timer, dt);
+            ctx.Motor.Dash(direction * (duration / dt), AttackAim.HasValue);
+            timer -= duration;
+        }
         public void Exit() => ctx.Motor.EndDash();
     }
 }

@@ -1,3 +1,5 @@
+using System;
+using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
@@ -9,15 +11,34 @@ namespace NightmareTeddy.UI
     [RequireComponent(typeof(RoomController))]
     public sealed class RoomHud : MonoBehaviour
     {
-        private const float HintDuration = 4f;
+        private const int DashDialSize = 32;
+        // 하단 중앙 배치: [무기 슬롯 1~4] | 중앙 | [현재 무기·탄창] [대시 쿨타임]
+        private const float CenterGap = 4f;
+        private const float MagazineWidth = 88f;
+        private static readonly Vector2 SlotSize = new Vector2(30, 15);
 
+        private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
         private static readonly Vector2 TopCenter = new Vector2(0.5f, 1f);
+        private static readonly Vector2 TopRight = new Vector2(1f, 1f);
         private static readonly Vector2 BottomCenter = new Vector2(0.5f, 0f);
         private static readonly Color Dark = new Color32(25, 18, 25, 255);
         private static readonly Color Trim = new Color32(174, 137, 98, 255);
         private static readonly Color Light = new Color32(255, 230, 176, 255);
         private static readonly Color HealthRed = new Color32(193, 41, 58, 255);
+        private static readonly Color Locked = new Color32(25, 18, 25, 140);
+        private static readonly Color LockedText = new Color32(104, 76, 65, 255);
+        internal static readonly Color RailAccent = new Color32(114, 231, 207, 255);
+        internal static readonly string[] RailIconRows =
+        {
+            ".....######.....",
+            "....########....",
+            "..############..",
+            ".##.##.##.##.##.",
+            "##.##.##.##.####",
+            ".##############.",
+            "..############..",
+        };
 
         [SerializeField] private Sprite portrait;
         [SerializeField] private Sprite healthFrame;
@@ -26,37 +47,96 @@ namespace NightmareTeddy.UI
         [SerializeField] private Sprite bossFill;
         [SerializeField] private Sprite bossNameplate;
         [SerializeField] private Font hudFont;
+        [Header("'장전중' 머리 위 알림 (장전 중 사격 입력 시)")]
+        [Tooltip("플레이어 스프라이트 윗변에서 띄우는 간격 (UI 픽셀). 떠오르기 시작하는 위치도 이 간격 위라 플레이어를 가리지 않는다.")]
+        [SerializeField, Min(0f)] private float reloadPopupGap = 4f;
+        [SerializeField, Min(1)] private int reloadPopupFontSize = 6;
+        [SerializeField, Min(0.1f)] private float reloadPopupDuration = 0.7f;
+        [Tooltip("아래에서 떠오르는 거리 (UI 픽셀)")]
+        [SerializeField, Min(0f)] private float reloadPopupRise = 6f;
+        [Tooltip("남은 탄이 0일 때 색 (진한 적붉은색).")]
+        [SerializeField] private Color reloadPopupEmpty = new Color32(196, 18, 32, 255);
+        [Tooltip("탄이 가득할 때 색 (밝은 적붉은색). 탄이 줄수록 위의 진한 색으로 바뀐다.")]
+        [SerializeField] private Color reloadPopupFull = new Color32(232, 92, 82, 255);
 
         private RoomController room;
         private PlayerHealth health;
+        private PlayerController player;
+        private PlayerArsenal arsenal;
+        private Image[] slotPlates;
+        private Text[] slotLabels;
+        private Image[] slotAmmo;
         private Canvas canvas;
         private CanvasScaler scaler;
         private Sprite solid;
         private Font fallbackFont;
         private Image healthFill;
+        private Image dashFill;
+        private Image dashIcon;
+        private Image railFill;
+        private Image railIcon;
+        private Text railKey;
+        private RectTransform railPlate;
+        private Sprite dashPlateSprite;
+        private Sprite dashRingSprite;
+        private Sprite dashIconSprite;
+        private Sprite railIconSprite;
         private CanvasGroup banner;
-        private Text hint;
+        private RectTransform magazinePanel;
+        private RectTransform dashPlate;
+        private Text ammo;
+        private Text reloadStatus;
+        private Text cheatLabel;
+        private Image ammoIcon;
+        private RectTransform reloadPopup;
+        private CanvasGroup reloadPopupGroup;
+        private Text reloadPopupText;
+        private float reloadPopupStart = float.NegativeInfinity;
+        private bool fireBlocked;
+        private SpriteRenderer playerSprite;
+        private float playerTop = 1f;
         private int lastHealth;
         private float damageFlashUntil;
         private float bannerUntil;
-        private float hintUntil;
+        private float controlsBottom;
 
         public BossHealthBar BossBar { get; private set; }
+        internal Font MenuFont => hudFont != null ? hudFont : fallbackFont;
 
         private void Awake()
         {
             room = GetComponent<RoomController>();
             Build();
+            // 스테이지 클리어 보상 카드. 씬을 고치지 않도록 HUD가 붙인다.
+            var picker = GetComponent<AugmentPicker>();
+            if (picker == null) picker = gameObject.AddComponent<AugmentPicker>();
+            picker.Font = hudFont != null ? hudFont : fallbackFont;
         }
 
         private void Start()
         {
             health = room.Player;
+            player = health.GetComponent<PlayerController>();
             lastHealth = health.Current;
             SetHealth(health.Current, health.Max);
+            arsenal = player.Gun;
+            var visual = player.GetComponentInChildren<PlayerVisual>();
+            playerSprite = visual != null ? visual.Renderer : null;
+            BuildWeaponSlots((RectTransform)canvas.transform);
+            UpdateAmmo();
 
             health.OnChanged += SetHealth;
-            room.OnWaveStarted += OnWaveStarted;
+            for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed += UpdateAmmo;
+            arsenal.WeaponChanged += UpdateAmmo;
+
+            // Stage 1 조작 튜토리얼: 팝업을 하나씩 띄우고 관련 HUD 요소까지 선을 잇는다.
+            if (room.RoomIndex == 1 && ControlsTutorial.Pending)
+            {
+                var tutorial = gameObject.AddComponent<ControlsTutorial>();
+                tutorial.Setup(hudFont != null ? hudFont : fallbackFont, (RectTransform)canvas.transform, scaler, player,
+                    dashPlate, magazinePanel);
+                tutorial.Begin();
+            }
         }
 
         private void OnEnable()
@@ -74,9 +154,17 @@ namespace NightmareTeddy.UI
         private void OnDestroy()
         {
             if (health != null) health.OnChanged -= SetHealth;
-            room.OnWaveStarted -= OnWaveStarted;
+            if (arsenal != null)
+            {
+                for (int i = 0; i < arsenal.SlotCount; i++) arsenal.GetSlot(i).Magazine.Changed -= UpdateAmmo;
+                arsenal.WeaponChanged -= UpdateAmmo;
+            }
             if (canvas != null) Destroy(canvas.gameObject);
             Destroy(solid);
+            DestroyGeneratedSprite(dashPlateSprite);
+            DestroyGeneratedSprite(dashRingSprite);
+            DestroyGeneratedSprite(dashIconSprite);
+            DestroyGeneratedSprite(railIconSprite);
             if (fallbackFont != null) Destroy(fallbackFont);
         }
 
@@ -95,6 +183,53 @@ namespace NightmareTeddy.UI
             if (scaler.scaleFactor != scale) scaler.scaleFactor = scale;
         }
 
+        private void LateUpdate()
+        {
+            float progress = player.Machine.Current == player.States.Dash ? 0f : player.Motor.DashCooldownProgress;
+            dashFill.fillAmount = progress;
+            dashFill.color = progress >= 1f ? Light : Trim;
+            dashIcon.color = progress >= 1f ? Light : Trim;
+            var rail = player.Rail;
+            bool showRail = rail.Available || rail.Engaged;
+            railPlate.gameObject.SetActive(showRail);
+            if (showRail)
+            {
+                railFill.fillAmount = rail.Engaged ? rail.DriveProgress * rail.Deployment : rail.CooldownProgress;
+                Color color = rail.Engaged || rail.CanStart ? RailAccent : Trim;
+                railFill.color = railIcon.color = railKey.color = color;
+            }
+            UpdateReloadPopup(Time.unscaledTime);
+        }
+
+        /// <summary>
+        /// 장전 중에 사격을 누르면(또는 누른 채 장전이 시작되면) 머리 위에 '장전중'이 아래에서 떠올랐다가 사라진다.
+        /// 남은 탄이 적을수록 빨갛다.
+        /// </summary>
+        private void UpdateReloadPopup(float time)
+        {
+            var magazine = arsenal.Magazine;
+            bool blocked = player.Input.FireHeld && magazine.IsReloading && !health.IsDead;
+            if (blocked && !fireBlocked) reloadPopupStart = time;
+            fireBlocked = blocked;
+
+            float t = (time - reloadPopupStart) / reloadPopupDuration;
+            var camera = Camera.main;
+            bool show = t >= 0f && t < 1f && camera != null;
+            reloadPopup.gameObject.SetActive(show);
+            if (!show) return;
+
+            // 플레이어 그림의 윗변(애니메이션 중 가장 높았던 값) 위에 띄운다.
+            if (playerSprite != null)
+                playerTop = Mathf.Max(playerTop, playerSprite.bounds.max.y - player.transform.position.y);
+            Vector3 screen = camera.WorldToScreenPoint(player.transform.position + Vector3.up * playerTop);
+            float rise = 1f - Mathf.Pow(1f - Mathf.Clamp01(t / 0.25f), 3f); // 처음 25% 빠르게 떠오름
+            reloadPopup.anchoredPosition = (Vector2)screen / scaler.scaleFactor
+                + Vector2.up * (reloadPopupGap + reloadPopupRise * rise);
+            reloadPopupGroup.alpha = Mathf.Clamp01(t / 0.12f) * Mathf.Clamp01((1f - t) / 0.3f);
+            float left = magazine.Capacity > 0 ? (float)magazine.Rounds / magazine.Capacity : 0f;
+            reloadPopupText.color = Color.Lerp(reloadPopupEmpty, reloadPopupFull, left);
+        }
+
         private void SetHealth(int current, int max)
         {
             healthFill.fillAmount = max > 0 ? (float)current / max : 0f;
@@ -111,19 +246,30 @@ namespace NightmareTeddy.UI
         private void OnEntered()
         {
             if (banner != null) bannerUntil = Time.unscaledTime + 2.8f;
-            if (room.RoomIndex == 1) ShowHint("WASD 이동 / Shift 달리기 / Space 대시");
         }
 
-        private void OnWaveStarted(int wave)
+        private void UpdateAmmo()
         {
-            if (room.RoomIndex == 1 && wave == 0) ShowHint("마우스 조준 / 좌클릭 홀드 사격");
-        }
-
-        private void ShowHint(string text)
-        {
-            hint.text = text;
-            hintUntil = Time.unscaledTime + HintDuration;
-            hint.transform.parent.gameObject.SetActive(true);
+            var magazine = arsenal.Magazine;
+            bool reloading = magazine.IsReloading;
+            ammoIcon.sprite = arsenal.WeaponSprite;
+            ammo.text = $"{magazine.Rounds} / {magazine.Capacity}";
+            ammo.rectTransform.anchoredPosition = new Vector2(17f, reloading ? 5f : 0f);
+            reloadStatus.enabled = reloading;
+            cheatLabel.enabled = CheatMode.Enabled;
+            if (slotPlates == null) return;
+            for (int i = 0; i < slotPlates.Length; i++)
+            {
+                bool owned = arsenal.CanUse(i);
+                bool selected = i == arsenal.CurrentIndex;
+                var slot = arsenal.GetSlot(i).Magazine;
+                // 아직 없는 무기(증강 카드로 얻음): 어둡게, 이름 대신 잠금 표시.
+                slotPlates[i].color = selected ? Trim : owned ? Dark : Locked;
+                slotLabels[i].text = owned ? $"{i + 1} {arsenal.GetSlot(i).Label}" : $"{i + 1} --";
+                slotLabels[i].color = selected ? Light : owned ? Trim : LockedText;
+                slotAmmo[i].fillAmount = owned && slot.Capacity > 0 ? (float)slot.Rounds / slot.Capacity : 0f;
+                slotAmmo[i].color = slot.Rounds == 0 ? HealthRed : Light;
+            }
         }
 
         private void UpdateMessages(float time)
@@ -133,7 +279,6 @@ namespace NightmareTeddy.UI
                 float left = bannerUntil - time;
                 banner.alpha = Mathf.Clamp01(Mathf.Min((2.8f - left) / 0.3f, left / 0.5f));
             }
-            if (hint != null && time >= hintUntil) hint.transform.parent.gameObject.SetActive(false);
         }
 
         private void Build()
@@ -154,12 +299,18 @@ namespace NightmareTeddy.UI
             BuildPlayer(host);
             if (room.RoomIndex == 4) BuildBoss(host);
             else BuildBanner(host);
-            if (room.RoomIndex == 1)
-            {
-                var panel = Picture(host, "Tutorial", BottomCenter, new Vector2(0, 24), new Vector2(240, 19), Dark);
-                hint = Label(panel.rectTransform, string.Empty, Light, 12, true);
-                panel.gameObject.SetActive(false);
-            }
+            controlsBottom = room.RoomIndex == 4 ? 42f : 6f;
+            BuildMagazine(host);
+            BuildDashGauge(host);
+            var cheatRect = Place(host, "Cheat mode", TopRight, new Vector2(-6f, -6f), new Vector2(90f, 12f));
+            cheatLabel = Label(cheatRect, "CHEAT MODE (P)", new Color32(255, 214, 64, 255), 10, true);
+            cheatLabel.alignment = TextAnchor.UpperRight;
+            cheatLabel.enabled = CheatMode.Enabled;
+            reloadPopup = Place(host, "Reload popup", Vector2.zero, Vector2.zero, new Vector2(30f, 7f));
+            reloadPopup.pivot = new Vector2(0.5f, 0f);
+            reloadPopupGroup = reloadPopup.gameObject.AddComponent<CanvasGroup>();
+            reloadPopupText = Label(reloadPopup, "장전중", reloadPopupFull, reloadPopupFontSize, true);
+            reloadPopup.gameObject.SetActive(false);
         }
 
         private void BuildPlayer(RectTransform host)
@@ -174,6 +325,132 @@ namespace NightmareTeddy.UI
             Picture(bar, "Empty health", TopLeft, insidePosition, insideSize, Dark);
             healthFill = Fill(Picture(bar, "Current health", TopLeft, insidePosition, insideSize, HealthRed));
             if (healthFrame != null) Picture(bar, "Frame", TopLeft, Vector2.zero, bar.sizeDelta, Color.white, healthFrame);
+        }
+
+        /// <summary>무기 슬롯 4칸: 하단 중앙의 왼쪽에 가로로, 오른쪽 끝이 중앙에 붙는다. 고른 칸은 밝게, 칸 아래 줄은 남은 탄 비율.</summary>
+        private void BuildWeaponSlots(RectTransform host)
+        {
+            int count = arsenal.SlotCount;
+            slotPlates = new Image[count];
+            slotLabels = new Text[count];
+            slotAmmo = new Image[count];
+            var size = SlotSize;
+            float step = size.x + 2f;
+            float rowWidth = count * size.x + (count - 1) * 2f;
+            float firstCenter = -CenterGap - rowWidth + size.x * 0.5f;
+            // 탄창 패널(높이 28, 바닥 +2)과 세로 중앙을 맞춘다: 칸 15 + 간격 1 + 탄 줄 2 = 18.
+            float barBottom = controlsBottom + 7f;
+            for (int i = 0; i < count; i++)
+            {
+                float x = firstCenter + i * step;
+                slotPlates[i] = Picture(host, $"Weapon slot {i + 1}", BottomCenter, new Vector2(x, barBottom + 3f), size, Dark);
+                slotLabels[i] = Label(slotPlates[i].rectTransform, $"{i + 1} {arsenal.GetSlot(i).Label}", Trim, 10, true);
+                Picture(host, "Slot ammo track", BottomCenter, new Vector2(x, barBottom), new Vector2(size.x, 2), Dark);
+                slotAmmo[i] = Fill(Picture(host, "Slot ammo", BottomCenter, new Vector2(x, barBottom),
+                    new Vector2(size.x, 2), Light));
+            }
+        }
+
+        /// <summary>현재 무기 아이콘과 탄창: 하단 중앙의 오른쪽, 왼쪽 끝이 중앙에 붙는다.</summary>
+        private void BuildMagazine(RectTransform host)
+        {
+            var panel = Picture(host, "Magazine", BottomCenter, new Vector2(CenterGap + MagazineWidth * 0.5f, controlsBottom + 2f),
+                new Vector2(MagazineWidth, 28f), Dark).rectTransform;
+            magazinePanel = panel;
+            var iconPlate = Picture(panel, "Weapon icon background", Center, new Vector2(-25f, 0f),
+                new Vector2(30f, 18f), Trim).rectTransform;
+            ammoIcon = Picture(iconPlate, "Weapon icon", Center, Vector2.zero, new Vector2(23f, 10f), Color.white);
+            ammoIcon.preserveAspect = true;
+
+            ammo = Label(panel, string.Empty, Light, 12, true);
+            ammo.rectTransform.sizeDelta = new Vector2(48f, 14f);
+            reloadStatus = Label(panel, "장전 중", Trim, 9, true);
+            reloadStatus.rectTransform.sizeDelta = new Vector2(48f, 10f);
+            reloadStatus.rectTransform.anchoredPosition = new Vector2(17f, -7f);
+            reloadStatus.enabled = false;
+        }
+
+        /// <summary>대시 쿨타임 다이얼: 탄창 패널 바로 오른쪽.</summary>
+        private void BuildDashGauge(RectTransform host)
+        {
+            float bottom = controlsBottom;
+            float x = CenterGap + MagazineWidth + CenterGap + DashDialSize * 0.5f;
+            var size = Vector2.one * DashDialSize;
+            dashPlateSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) => DialRadius(x, y) < 15.8f);
+            dashRingSprite = CreateDashSprite(DashDialSize, DashDialSize, (x, y) =>
+            {
+                float radius = DialRadius(x, y);
+                return radius >= 12f && radius < 15f;
+            });
+
+            string[] icon =
+            {
+                "......##...##...",
+                ".......##...##..",
+                ".####...##...##.",
+                ".........##...##",
+                "####.....##...##",
+                "........##...##.",
+                "..###..##...##..",
+                "......##...##..."
+            };
+            int width = icon[0].Length;
+            dashIconSprite = CreateDashSprite(width, icon.Length, (x, y) => icon[icon.Length - 1 - y][x] == '#');
+
+            dashPlate = BuildCooldownDial(host, "Dash cooldown", new Vector2(x, bottom), size, out dashFill);
+            dashIcon = Picture(dashPlate, "Dash icon", Center, Vector2.zero, dashIconSprite.rect.size, Light, dashIconSprite);
+
+            railPlate = BuildCooldownDial(host, "Rail mode cooldown",
+                new Vector2(x + DashDialSize + CenterGap, bottom), size, out railFill);
+            railIconSprite = CreateDashSprite(RailIconRows[0].Length, RailIconRows.Length,
+                (px, py) => RailIconRows[RailIconRows.Length - 1 - py][px] == '#');
+            railIcon = Picture(railPlate, "Rail icon", Center, new Vector2(0f, 3f), railIconSprite.rect.size, RailAccent, railIconSprite);
+            var key = Place(railPlate, "Rail toggle", Center, new Vector2(0f, -6f), new Vector2(20f, 8f));
+            railKey = Label(key, "Ctrl", RailAccent, 7, false);
+            railPlate.gameObject.SetActive(false);
+        }
+
+        private RectTransform BuildCooldownDial(RectTransform host, string title, Vector2 position, Vector2 size, out Image fill)
+        {
+            var dial = Picture(host, title, BottomCenter, position, size, Dark, dashPlateSprite).rectTransform;
+            Picture(dial, "Ring track", Center, Vector2.zero, size, LockedText, dashRingSprite);
+            fill = Picture(dial, "Ring fill", Center, Vector2.zero, size, Light, dashRingSprite);
+            fill.type = Image.Type.Filled;
+            fill.fillMethod = Image.FillMethod.Radial360;
+            fill.fillOrigin = (int)Image.Origin360.Top;
+            fill.fillClockwise = true;
+            return dial;
+        }
+
+        private static float DialRadius(int x, int y)
+        {
+            var offset = new Vector2(x + 0.5f, y + 0.5f) - Vector2.one * (DashDialSize * 0.5f);
+            return offset.magnitude;
+        }
+
+        private static Sprite CreateDashSprite(int width, int height, Func<int, int, bool> isOpaque)
+        {
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            {
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                    pixels[y * width + x] = new Color32(255, 255, 255, isOpaque(x, y) ? (byte)255 : (byte)0);
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return Sprite.Create(texture, new Rect(0, 0, width, height), Center, 32f, 0, SpriteMeshType.FullRect);
+        }
+
+        private static void DestroyGeneratedSprite(Sprite sprite)
+        {
+            if (sprite == null) return;
+            Destroy(sprite.texture);
+            Destroy(sprite);
         }
 
         private void BuildBanner(RectTransform host)
@@ -206,7 +483,7 @@ namespace NightmareTeddy.UI
 
         private Text Label(RectTransform parent, string value, Color color, int size, bool outline)
         {
-            var rect = Place(parent, "Text", new Vector2(0.5f, 0.5f), Vector2.zero, parent.sizeDelta);
+            var rect = Place(parent, "Text", Center, Vector2.zero, parent.sizeDelta);
             var label = rect.gameObject.AddComponent<Text>();
             label.font = hudFont != null ? hudFont : fallbackFont;
             label.fontSize = size;

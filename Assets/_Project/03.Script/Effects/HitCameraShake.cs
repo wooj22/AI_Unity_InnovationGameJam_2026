@@ -5,21 +5,29 @@ namespace NightmareTeddy.Effects
 {
     public sealed class HitCameraShake : CinemachineExtension
     {
+        public enum Priority
+        {
+            Shot,
+            Hit,
+            Kill
+        }
+
         private Vector2 direction;
         private float strength;
         private float duration;
         private double started;
-        private bool killImpulse;
+        private Priority priority;
 
-        public void Play(Vector2 shotDirection, float distance, float seconds, bool lethal)
+        public void Play(Vector2 shotDirection, float distance, float seconds, Priority newPriority)
         {
-            if (!lethal && killImpulse && Time.unscaledTimeAsDouble - started < duration) return;
+            double now = Time.unscaledTimeAsDouble;
+            if (newPriority < priority && now - started < duration) return;
 
             direction = shotDirection.sqrMagnitude > 0.001f ? shotDirection.normalized : Vector2.right;
             strength = distance;
             duration = Mathf.Max(0.01f, seconds);
-            started = Time.unscaledTimeAsDouble;
-            killImpulse = lethal;
+            started = now;
+            priority = newPriority;
         }
 
         protected override void PostPipelineStageCallback(

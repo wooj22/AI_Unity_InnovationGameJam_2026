@@ -12,7 +12,8 @@ namespace NightmareTeddy.Player
         [SerializeField] private InputActionAsset actions;
 
         private InputActionMap map;
-        private InputAction move, sprint, dash, fire, aimPosition;
+        private InputAction move, sprint, dash, fire, reload, aimPosition, weaponScroll, cheat, rail;
+        private readonly InputAction[] weaponSlots = new InputAction[4];
         private InputControl<Vector2> lastAimControl;
 
         /// <summary>false면 모든 값이 0/false (문서 09 §7-3: 씬 전환, 사망 이후 등).</summary>
@@ -21,7 +22,38 @@ namespace NightmareTeddy.Player
         public Vector2 Move => !Enabled ? Vector2.zero : Scripted ? ScriptMove : move.ReadValue<Vector2>();
         public bool SprintHeld => Enabled && (Scripted ? ScriptSprint : sprint.IsPressed());
         public bool DashPressed => Enabled && (Scripted ? scriptDashPressed : dash.WasPressedThisFrame());
+        /// <summary>Space(대시 키)를 이번 프레임 눌렀는가. 입력이 막혀 있어도 읽는다 (튜토리얼 팝업 건너뛰기).</summary>
+        public bool SkipPressed => !Scripted && dash.WasPressedThisFrame();
         public bool FireHeld => Enabled && (Scripted ? ScriptFire : fire.IsPressed());
+        public bool ReloadPressed => Enabled && (Scripted ? scriptReloadPressed : reload.WasPressedThisFrame());
+        public bool RailPressed => Enabled && (Scripted ? scriptRailPressed : rail.WasPressedThisFrame());
+
+        /// <summary>이번 프레임에 누른 무기 슬롯 키(1~4)의 인덱스(0~3). 없으면 -1.</summary>
+        public int WeaponSlotPressed
+        {
+            get
+            {
+                if (!Enabled) return -1;
+                if (Scripted) return scriptWeaponSlot;
+                for (int i = 0; i < weaponSlots.Length; i++)
+                    if (weaponSlots[i].WasPressedThisFrame()) return i;
+                return -1;
+            }
+        }
+
+        /// <summary>이번 프레임 마우스 휠: 올리면 -1(낮은 번호 슬롯), 내리면 +1(높은 번호 슬롯), 없으면 0.</summary>
+        public int WeaponScroll
+        {
+            get
+            {
+                if (!Enabled || Scripted) return 0;
+                float value = weaponScroll.ReadValue<float>();
+                return value > 0.01f ? -1 : value < -0.01f ? 1 : 0;
+            }
+        }
+
+        /// <summary>P: 치트 모드 켜기/끄기 (테스트용).</summary>
+        public bool CheatPressed => Enabled && !Scripted && cheat.WasPressedThisFrame();
 
         /// <summary>최근 조준 장치의 현재 화면 픽셀 좌표. (0, 0)도 유효하다.</summary>
         public bool TryGetAimPosition(out Vector2 screenPosition)
@@ -49,7 +81,7 @@ namespace NightmareTeddy.Player
         {
             Enabled = enabled;
             if (enabled) return;
-            scriptDashPressed = false;
+            EndFrame();
         }
 
         // ---- 스크립트 입력 (테스트용) ----
@@ -59,14 +91,26 @@ namespace NightmareTeddy.Player
         public bool ScriptFire { get; set; }
         public Vector2? ScriptAimPosition { get; set; }
         private bool scriptDashPressed;
+        private bool scriptReloadPressed;
+        private bool scriptRailPressed;
+        private int scriptWeaponSlot = -1;
 
         /// <summary>다음 한 프레임 동안 Space 눌림.</summary>
         public void ScriptPressDash() => scriptDashPressed = true;
+
+        public void ScriptPressReload() => scriptReloadPressed = true;
+
+        public void ScriptPressRail() => scriptRailPressed = true;
+
+        public void ScriptPressWeaponSlot(int slot) => scriptWeaponSlot = slot;
 
         /// <summary>PlayerController.Tick 끝에 호출: 한 프레임짜리 눌림을 지운다.</summary>
         public void EndFrame()
         {
             scriptDashPressed = false;
+            scriptReloadPressed = false;
+            scriptRailPressed = false;
+            scriptWeaponSlot = -1;
         }
 
         private void Awake()
@@ -78,6 +122,12 @@ namespace NightmareTeddy.Player
             sprint = map.FindAction("Sprint", true);
             dash = map.FindAction("Dash", true);
             fire = map.FindAction("Fire", true);
+            reload = map.FindAction("Reload", true);
+            for (int i = 0; i < weaponSlots.Length; i++)
+                weaponSlots[i] = map.FindAction($"Weapon{i + 1}", true);
+            weaponScroll = map.FindAction("WeaponScroll", true);
+            cheat = map.FindAction("Cheat", true);
+            rail = map.FindAction("RailMode", true);
             aimPosition = map.FindAction("AimPosition", true);
             aimPosition.performed += OnAimPosition;
         }

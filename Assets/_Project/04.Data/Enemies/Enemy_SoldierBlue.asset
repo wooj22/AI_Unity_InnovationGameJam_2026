@@ -14,18 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Enemies.EnemyData
   displayName: "\uD30C\uB791 \uAC74\uC804\uC9C0 \uBCD1\uC815"
   maxHealth: 6
-  moveSpeed: 2
+  moveSpeed: 1.6
   contactDamage: 1
   batteryDrop: 10
   knockbackResist: 0
   bodyRadius: 0.25
   mass: 1
+  movePattern: 1
+  patternInterval: 2.5
+  windUpTime: 0.5
+  sprintTime: 1
+  sprintMultiplier: 2.2
+  blinkWarnTime: 0.4
+  blinkDistance: 2
+  blinkKeepDistance: 1
   detectRadius: 4
   popTime: 0.5
   aimTime: 0.4
   dashSpeed: 8
   dashTime: 0.5
   restTime: 1
+  dashCount: 1
+  chainAimTime: 0.15
   prefab: {fileID: 1856838465397318727, guid: b0e25db91dc562d4b8664ed0e80ccb16, type: 3}
   tint: {r: 1, g: 1, b: 1, a: 1}
-  spriteSet: {fileID: 0}
+  spriteSet: {fileID: 11400000, guid: 13a16dea7df2c7141a3c6d26c24cd76e, type: 2}

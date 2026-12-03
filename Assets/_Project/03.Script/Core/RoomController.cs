@@ -66,9 +66,14 @@ namespace NightmareTeddy.Core
         public event Action<int> OnWaveStarted;
         public event Action OnEntered;
         public event Action OnRoomCleared;
+        /// <summary>문을 지난 뒤 페이드 아웃 전에 끼워 넣는 연출 (증강 카드 선택). 일반 Stage에서만 쓴다.</summary>
+        public Func<IEnumerator> ExitInterlude { get; set; }
+        /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
+        public Action StageExit { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
+        private PlayerArsenal gun;
         private CombatEffects combatEffects;
         private LayerMask spawnBlockers;
         private Coroutine deathRoutine;
@@ -79,6 +84,7 @@ namespace NightmareTeddy.Core
         {
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
+            gun = player.GetComponent<PlayerArsenal>();
             combatEffects = player.GetComponent<CombatEffects>();
             spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
         }
@@ -86,12 +92,14 @@ namespace NightmareTeddy.Core
         private void OnEnable()
         {
             player.Died += OnPlayerDied;
+            player.Damaged += OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed += OnDoorPassed;
         }
 
         private void OnDisable()
         {
             player.Died -= OnPlayerDied;
+            player.Damaged -= OnPlayerDamaged;
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
             if (deathRoutine != null)
             {
@@ -106,6 +114,8 @@ namespace NightmareTeddy.Core
             GameSession.EnsureStarted(roomIndex);
             GameSession.RoomIndex = roomIndex;
             player.Set(GameSession.Health);
+            gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
+                GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
             StartCoroutine(Run());
         }
 
@@ -204,6 +214,31 @@ namespace NightmareTeddy.Core
             OnRemainingChanged?.Invoke(alive.Count);
         }
 
+        /// <summary>
+        /// 보스 소환 부하 (문서 07 §7-1·7-3). 피격·사망 연출은 일반 몬스터와 같고, 남은 적 수에는 넣지 않는다.
+        /// 플레이어가 죽었으면 내지 않는다.
+        /// </summary>
+        public Enemy SpawnSummon(EnemyData data, Vector2 position, bool popped, float emergenceTime)
+        {
+            if (stopped || data == null || data.prefab == null) return null;
+            var enemy = Instantiate(data.prefab, position, Quaternion.identity, transform);
+            enemy.Init(data);
+            enemy.SetTarget(player);
+            var dasher = enemy.GetComponent<AmbushDasher>();
+            if (dasher != null) dasher.SetStartHidden(!popped);
+            enemy.EmergeFromPit(emergenceTime);
+            enemy.Damaged += OnEnemyDamaged;
+            enemy.Died += OnSummonDied;
+            return enemy;
+        }
+
+        private void OnSummonDied(Enemy e)
+        {
+            e.Damaged -= OnEnemyDamaged;
+            e.Died -= OnSummonDied;
+            combatEffects?.Death(e.transform.position, false);
+        }
+
         private void OnEnemyDamaged(Enemy enemy, DamageInfo damage)
         {
             Vector2 direction = Direction8.ToScreen(damage.KnockbackDirection).normalized;
@@ -226,7 +261,22 @@ namespace NightmareTeddy.Core
             if (stopped) yield break;
             Time.timeScale = 1f;
             OnRoomCleared?.Invoke();
-            if (exitDoor != null) exitDoor.Open();
+            if (StageExit != null)
+            {
+                // Castle: 플레이어 위치와 상관없이 바로 증강 카드 → StageSequence가 대문을 열어 보여 준다
+                if (leaving || player.IsDead) yield break;
+                leaving = true;
+                input.SetEnabled(false);
+                yield return Leave();
+            }
+            else if (exitDoor != null) exitDoor.Open();
+        }
+
+        /// <summary>피격 연출: 적→플레이어 방향으로 피·솜 분출, 화면 비네트.</summary>
+        private void OnPlayerDamaged(Vector2 from)
+        {
+            Vector2 position = player.transform.position;
+            combatEffects?.PlayerHit(position, position - from);
         }
 
         private void OnPlayerDied()
@@ -242,6 +292,7 @@ namespace NightmareTeddy.Core
             while (SceneFlow.IsBusy) yield return null;
             Time.timeScale = deathSlowScale;
             combatEffects?.Death(player.transform.position, true);
+            combatEffects?.PlayerDeathVignette();
             yield return new WaitForSecondsRealtime(deathSlowTime);
             Time.timeScale = 1f;
             deathRoutine = null;
@@ -255,9 +306,22 @@ namespace NightmareTeddy.Core
             if (leaving || player.IsDead) return;
             leaving = true;
             input.SetEnabled(false);
+            StartCoroutine(Leave());
+        }
+
+        /// <summary>일반 Stage는 증강 카드를 고르고(ExitInterlude), 결과까지 저장한 뒤 다음 Stage로 (StageExit 또는 씬 로드).</summary>
+        private IEnumerator Leave()
+        {
+            if (waves.Length > 0 && ExitInterlude != null) yield return ExitInterlude();
             GameSession.Health = player.Current;
+            GameSession.MagazineRounds = gun.SaveRounds();
+            GameSession.WeaponSlot = gun.CurrentIndex;
+            GameSession.OwnedWeapons = gun.SaveOwned();
+            GameSession.MagazineUpgrades = gun.MagazineUpgrades;
+            GameSession.ReloadUpgrades = gun.ReloadUpgrades;
             GameSession.RoomIndex = roomIndex + 1;
-            SceneFlow.Load(GameSession.CurrentRoomScene);
+            if (StageExit != null) StageExit();
+            else SceneFlow.Load(GameSession.CurrentRoomScene);
         }
     }
 }

@@ -8,6 +8,7 @@ namespace NightmareTeddy.Player
         public readonly IdleState Idle;
         public readonly MoveState Move;
         public readonly DashState Dash;
+        public readonly RailModeState Rail;
         public readonly FireState Fire;
         public readonly HurtState Hurt;
         public readonly DeadState Dead;
@@ -17,6 +18,7 @@ namespace NightmareTeddy.Player
             Idle = new IdleState(ctx);
             Move = new MoveState(ctx);
             Dash = new DashState(ctx);
+            Rail = new RailModeState(ctx);
             Fire = new FireState(ctx);
             Hurt = new HurtState(ctx);
             Dead = new DeadState(ctx);

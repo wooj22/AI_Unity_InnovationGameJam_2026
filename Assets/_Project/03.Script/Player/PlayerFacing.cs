@@ -3,17 +3,18 @@ using UnityEngine;
 
 namespace NightmareTeddy.Player
 {
-    /// <summary>대각선 4방향 Facing (문서 13). 한 축 입력은 직전 축 유지.</summary>
+    /// <summary>이동 방향을 기억한다. 기존 스프라이트는 한 축 입력 시 직전 대각선의 다른 축을 유지한다.</summary>
     public class PlayerFacing : MonoBehaviour
     {
         [SerializeField] private Dir8 current = Dir8.SE;
 
         public Dir8 Current => current;
+        public bool EightDirectional { get; set; }
 
         public void UpdateFrom(Vector2 input)
         {
             if (input.sqrMagnitude < 0.0001f) return;
-            current = Direction8.ToFacing(input, current);
+            current = EightDirectional ? Direction8.FromInput(input, current) : Direction8.ToFacing(input, current);
         }
 
         private void OnDrawGizmosSelected()

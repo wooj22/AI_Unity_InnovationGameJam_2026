@@ -1,6 +1,7 @@
 using System;
 using NightmareTeddy.Combat;
 using NightmareTeddy.Core;
+using NightmareTeddy.Effects;
 using NightmareTeddy.Player;
 using UnityEngine;
 
@@ -25,13 +26,41 @@ namespace NightmareTeddy.Enemies
         [Tooltip("넉백 이동에 걸리는 시간")]
         [SerializeField] private float knockbackTime = 0.12f;
 
+        [Header("총알 피격 반응 (죽지 않았을 때)")]
+        [Tooltip("총알 한 발에 맞았을 때 탄 방향으로 밀리는 초기 속도 (유닛/초). 이동 AI는 멈추지 않고 그 위에 더해진다.")]
+        [SerializeField, Min(0f)] private float bulletNudgeSpeed = 4f;
+        [Tooltip("밀림이 줄어드는 비율 (초당). 클수록 짧게 밀린다. 한 발당 거리 ≈ 속도 / 이 값.")]
+        [SerializeField, Min(1f)] private float bulletNudgeDamping = 12f;
+        [Tooltip("여러 발이 겹쳐도 이 속도 이상으로는 밀지 않는다")]
+        [SerializeField, Min(0f)] private float bulletNudgeMax = 7f;
+        [Tooltip("피격 시 잠깐 물드는 색 (곱하기 색이라 흰색은 안 보여서 붉게)")]
+        [SerializeField] private Color hitFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
+        [SerializeField, Min(0.01f)] private float hitFlashTime = 0.1f;
+
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
+        private DropShadow shadow;
+        private BossPatternEffects.Emergence emergence;
+        private float emergenceDuration;
         private float spawnLeft;
         private float stunLeft;
         private float releaseStunLeft;
         private float knockbackLeft;
         private Vector2 knockbackVelocity;
+        private Vector2 nudgeVelocity;
+        private float flashLeft;
+        private bool flashing;
+        private readonly RaycastHit2D[] nudgeHits = new RaycastHit2D[4];
+        private AmbushDasher ambush;
+        [Header("스프라이트 애니메이션")]
+        [Tooltip("이 속도(유닛/초)보다 빠르게 움직이면 walk 클립을 재생한다")]
+        [SerializeField] private float walkSpeedThreshold = 0.1f;
+
+        private SpriteAnimationSet.Clip directionalSprite;
+        private SpriteAnimationSet.Clip walkSprite;
+        private SpriteAnimationSet.Clip hiddenSprite;
+        private SpriteAnimationSet.Clip playingClip;
+        private float clipTime;
 
         public EnemyData Data => data;
         public float Health { get; private set; }
@@ -40,6 +69,8 @@ namespace NightmareTeddy.Enemies
         public bool IsSpawning => spawnLeft > 0f;
         public Dir8 Facing { get; set; } = Dir8.SE;
         public Rigidbody2D Body => body;
+        /// <summary>이동 패턴의 예고 연출(떨림·깜빡임)용.</summary>
+        public SpriteRenderer Renderer => spriteRenderer;
         /// <summary>쫓을 대상. 없거나 죽었으면 AI는 멈춘다.</summary>
         public PlayerHealth Target { get; private set; }
         public bool TargetAlive => Target != null && !Target.IsDead;
@@ -70,6 +101,8 @@ namespace NightmareTeddy.Enemies
         {
             body = GetComponent<Rigidbody2D>();
             bodyCollider = GetComponent<CircleCollider2D>();
+            TryGetComponent(out ambush);
+            shadow = DropShadow.Ensure(gameObject, spriteRenderer);
             body.gravityScale = 0f;
             body.constraints = RigidbodyConstraints2D.FreezeRotation;
             if (data != null) ApplyData();
@@ -99,17 +132,27 @@ namespace NightmareTeddy.Enemies
                 contactTrigger.radius = data.bodyRadius + 0.05f;
                 contactTrigger.offset = offset;
             }
+            directionalSprite = data.spriteSet != null && data.spriteSet.EightDirectional
+                ? data.spriteSet.Find("idle") : null;
+            walkSprite = directionalSprite != null ? data.spriteSet.Find("walk") : null;
+            hiddenSprite = directionalSprite != null ? data.spriteSet.Find("hidden") : null;
+            playingClip = null;
             if (spriteRenderer != null) spriteRenderer.color = data.tint;
         }
 
         private void ResetRuntime()
         {
             if (data == null) return;
+            FinishEmergence();
             Health = data.maxHealth;
             IsDead = false;
             IsCaptured = false;
             spawnLeft = spawnTime;
             stunLeft = releaseStunLeft = knockbackLeft = 0f;
+            nudgeVelocity = Vector2.zero;
+            flashLeft = 0f;
+            if (flashing && spriteRenderer != null) spriteRenderer.color = data.tint;
+            flashing = false;
             ContactSuppressed = false;
             KnockbackAllowed = true;
             if (Target == null) Target = FindAnyObjectByType<PlayerHealth>();
@@ -119,7 +162,29 @@ namespace NightmareTeddy.Enemies
         public void SetTarget(PlayerHealth target) => Target = target;
 
         /// <summary>등장 연출을 건너뛴다 (테스트, 미리 배치된 숨은 상자).</summary>
-        public void SkipSpawn() => spawnLeft = 0f;
+        public void SkipSpawn()
+        {
+            spawnLeft = 0f;
+            FinishEmergence();
+        }
+
+        internal void EmergeFromPit(float duration)
+        {
+            if (spriteRenderer == null) return;
+            emergenceDuration = spawnLeft = duration;
+            body.simulated = false;
+            shadow.Hidden = true;
+            emergence = new BossPatternEffects.Emergence(transform, spriteRenderer, data.bodyRadius * 3.2f);
+        }
+
+        private void FinishEmergence()
+        {
+            if (emergence == null) return;
+            emergence.Finish();
+            emergence = null;
+            body.simulated = true;
+            shadow.Hidden = false;
+        }
 
         private void FixedUpdate() => Step(Time.fixedDeltaTime);
 
@@ -133,9 +198,11 @@ namespace NightmareTeddy.Enemies
                 return;
             }
             if (spawnLeft > 0f) spawnLeft -= dt;
+            if (!IsSpawning) FinishEmergence();
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;
             if (IsCaptured) return; // 위치는 ChainsawWing이 SetCapturedPosition으로 정한다
+            StepNudge(dt);
             if (knockbackLeft > 0f)
             {
                 knockbackLeft -= dt;
@@ -146,11 +213,100 @@ namespace NightmareTeddy.Enemies
             if (!CanAct) body.linearVelocity = Vector2.zero;
         }
 
+        /// <summary>
+        /// 총알 피격 밀림: 이동 AI의 속도와 별개로 위치를 조금씩 옮긴다 (AI가 linearVelocity를 덮어써도 남도록).
+        /// 벽(콜라이더)에 막히면 그만큼만 옮긴다.
+        /// </summary>
+        private void StepNudge(float dt)
+        {
+            if (nudgeVelocity.sqrMagnitude < 0.0001f)
+            {
+                nudgeVelocity = Vector2.zero;
+                return;
+            }
+            Vector2 step = nudgeVelocity * dt;
+            float distance = step.magnitude;
+            int count = body.Cast(step / distance, nudgeHits, distance);
+            for (int i = 0; i < count; i++)
+            {
+                if (nudgeHits[i].collider.isTrigger) continue;
+                distance = Mathf.Min(distance, Mathf.Max(0f, nudgeHits[i].distance - 0.01f));
+            }
+            if (distance > 0f) body.position += step.normalized * distance;
+            nudgeVelocity *= Mathf.Exp(-bulletNudgeDamping * dt);
+        }
+
         private void LateUpdate()
         {
             if (spriteRenderer == null) return;
+            UpdateHitFlash();
+            if (directionalSprite != null)
+            {
+                var clip = SelectClip();
+                if (clip != playingClip)
+                {
+                    // 떼가 같은 박자로 움직이지 않게 idle은 무작위 지점에서 시작한다
+                    clipTime = clip == directionalSprite ? UnityEngine.Random.value * 10f : 0f;
+                    playingClip = clip;
+                }
+                else if (!IsDead && !IsSpawning)
+                {
+                    clipTime += Time.deltaTime;
+                }
+                var frames = clip.Frames(Facing);
+                if (frames != null && frames.Length > 0)
+                {
+                    int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
+                    if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
+                    spriteRenderer.flipX = false;
+                    emergence?.Draw(1f - spawnLeft / emergenceDuration);
+                    return;
+                }
+            }
             Direction8.ToSpriteDir(Facing, out bool flipX);
             spriteRenderer.flipX = flipX;
+            emergence?.Draw(1f - spawnLeft / emergenceDuration);
+        }
+
+        /// <summary>
+        /// 피격 직후 hitFlashTime 동안 붉게 물들었다가 원래 색(tint)으로 돌아온다.
+        /// 다른 연출(순간이동 예고 깜빡임)이 바꾼 투명도는 그대로 둔다.
+        /// </summary>
+        private void UpdateHitFlash()
+        {
+            if (data == null) return;
+            if (flashLeft > 0f && !IsDead)
+            {
+                flashLeft -= Time.deltaTime;
+                float t = Mathf.Clamp01(flashLeft / hitFlashTime);
+                var color = Color.Lerp(data.tint, data.tint * hitFlashColor, t);
+                color.a = spriteRenderer.color.a;
+                spriteRenderer.color = color;
+                flashing = true;
+            }
+            else if (flashing)
+            {
+                var color = data.tint;
+                color.a = spriteRenderer.color.a;
+                spriteRenderer.color = color;
+                flashing = false;
+            }
+        }
+
+        /// <summary>숨은 상자 → hidden, 움직이는 중 → walk, 그 외 → idle.</summary>
+        private SpriteAnimationSet.Clip SelectClip()
+        {
+            if (hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden) return hiddenSprite;
+            bool moving = !IsDead && body != null
+                          && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
+            return moving && walkSprite != null ? walkSprite : directionalSprite;
+        }
+
+        public void FaceMovement(Vector2 direction)
+        {
+            Facing = directionalSprite != null
+                ? Direction8.FromWorld(direction, Facing)
+                : Direction8.ToFacing(direction, Facing);
         }
 
         // ---- IDamageable ----
@@ -160,7 +316,17 @@ namespace NightmareTeddy.Enemies
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
-            if (info.Kind == AttackKind.Bullet || IsCaptured || !KnockbackAllowed) return;
+            flashLeft = hitFlashTime;
+            if (info.Kind == AttackKind.Bullet)
+            {
+                // 총알은 경직 없이 탄 방향으로 살짝 밀기만 한다 (연사에 묶이지 않게).
+                if (IsCaptured || data == null) return;
+                Vector2 push = Direction8.ToScreen(info.KnockbackDirection).normalized
+                               * (bulletNudgeSpeed * (1f - data.knockbackResist));
+                nudgeVelocity = Vector2.ClampMagnitude(nudgeVelocity + push, bulletNudgeMax);
+                return;
+            }
+            if (IsCaptured || !KnockbackAllowed) return;
             stunLeft = hitStun;
             StartKnockback(info.KnockbackDirection, info.KnockbackDistance);
         }

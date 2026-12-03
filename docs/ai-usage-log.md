@@ -143,6 +143,156 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-02 19:11 | Codex (에셋) | 기존 생성기로 총기 스프라이트와 합성하는 플레이어 4방향 동작용 임시 스프라이트 갱신 |
 | 2026-12-02 19:24 | Codex (구현) | Cinemachine 총탄 적중·처치 카메라 쉐이크 |
 | 2026-12-02 19:36 | Codex (구현) | 일반 몬스터 HP 하향, 1~3방 웨이브 몬스터 수 3배, 사망 혈액 분출·혈흔 3배 |
+| 2026-12-02 20:02 | Codex (에셋·구현) | 사용자 FBX 리그에 절차 포즈를 적용해 90프레임 정사영 스프라이트 생성, Stage 1 전용 세트 연결 |
+| 2026-12-02 20:03 | Claude Code (Edit) | `harness/agents/operations/STATUS.md` |
+| 2026-12-02 20:08 | Codex (아트 개선) | 발 고정·무릎 굽힘을 추가해 Stage 1 3D 기반 Idle·Walk·Run·이동 사격 보행 재렌더링 |
+| 2026-12-02 20:12 | Codex (에셋·구현) | Stage 1 플레이어 8방향 원본 360프레임 렌더링 및 이동·조준·대시 표시 연결 |
+| 2026-12-02 20:17 | Codex (구현) | URP 2D 대시 잔상 셰이더·프리팹 연결 및 대시 속도·지속 시간 조정 |
+| 2026-12-02 20:22 | Codex (튜닝) | 사격 중 시작한 대시의 속도와 이동 거리 50% 적용 |
+| 2026-12-02 20:27 | Codex (에셋·구현) | Stage 1 일반 대시용 8방향 구르기 64프레임 및 분기 연결 |
+| 2026-12-02 20:32 | Codex (튜닝) | Stage 1 구르기 마지막 프레임 자세와 회복 애니메이션 타이밍 조정 |
+| 2026-12-02 20:37 | Codex (아트 개선) | Stage 1 사격 대시 8방향에 웅크리기·상체 반동 자세 32프레임 재렌더링 |
+| 2026-12-02 20:42 | Codex (튜닝) | 사격 대시 이동을 시작 조준 방향의 반대로 고정 |
+| 2026-12-02 20:45 | Codex (구현) | `AimGuide.cs`와 공용 플레이어 프리팹에 원형 커서 및 총의 조준 기준점부터 커서까지 이어지는 희미한 흰색 점선 추가 |
+| 2026-12-02 20:49 | Codex (구현) | 기관총 기본 발사 카메라 쉐이크 추가. 명중·처치 우선순위 유지. Unity 배치 컴파일 통과 |
+| 2026-12-02 21:03 | Claude Code (Edit) | `harness/agents/operations/STATUS.md` |
+| 2026-12-02 21:04 | Codex (구현) | `RoomHud.cs`에 속도선 아이콘을 넣은 하단 중앙 원형 대시 게이지 추가, `PlayerMotor.cs`의 실제 대시 쿨타임과 연동 |
+| 2026-12-02 21:14 | Codex (구현·검증) | 기관총 50발 탄창, R 수동 재장전, HUD 탄수·장전 상태, 방 이동 시 탄수 보존. Unity Play Mode 16개 검증 통과 |
+| 2026-12-02 21:14 | Codex (버그 수정) | `Player.prefab`에 1스테이지의 8방향 애니메이션 세트와 기본 스프라이트를 연결하고 `Room1_Entrance.unity`의 중복 오버라이드를 제거해 모든 스테이지에서 공유 |
+| 2026-12-02 21:35 | Codex (구현·검증) | 하단 중앙 대시 게이지 오른쪽에 기관총 아이콘·잔탄 HUD 배치. 자동·수동 재장전에 임시 합성음을 적용하고 Unity Play Mode에서 50발 소진, 사격 재개, 보스 방 빈 탄창 복구를 검증. 우정의 직접 요청으로 작업하는 규칙을 문서에 반영 |
+| 2026-12-02 21:39 | Codex (구현·검증) | 기관총 재장전 시작과 완료에 서로 다른 임시 합성음을 적용. Unity Play Mode에서 시작·완료 시점의 오디오 재생, 중복 재생 방지, 재장전 취소를 검증 |
+| 2026-12-02 23:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-02 23:10 | Claude Code (Write) | `harness/agents/development/STATUS.md` |
+| 2026-12-02 23:58 | Codex (렌더링·구현·검증) | 우정이 추가한 Enemy_1~3 FBX에서 Stage 1 병정, Stage 2 깜짝 상자, Stage 3 인형의 8방향 스프라이트를 렌더링. 깜짝 상자의 닫힌 모습도 8방향으로 추가. 각 스테이지 Play Mode에서 스폰·방향 선택·상자 드러남 검증 |
+| 2026-12-03 00:11 | Claude Code (Edit) | `AGENTS.md` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponMagazine.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/States/MoveState.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:20 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:32 | Claude Code (Write) | `Assets/_Project/03.Script/Combat/WeaponMagazine.cs` |
+| 2026-12-03 00:32 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:32 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:32 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:33 | Claude Code (Write) | `Assets/_Project/03.Script/Combat/Augments.cs` |
+| 2026-12-03 00:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-03 00:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-03 00:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 00:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 00:33 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 00:33 | Claude Code (Write) | `Assets/_Project/03.Script/Editor/EnemySpriteAnimBaker.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:36 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:37 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:37 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/EnemySpriteAnimBaker.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:39 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:40 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:40 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 00:40 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:40 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 00:40 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 00:45 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/WeaponSpec.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
+| 2026-12-03 00:51 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 00:51 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/CameraZoomPunch.cs` |
+| 2026-12-03 00:52 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:52 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 00:54 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/EnemySpriteAnimBaker.cs` |
+| 2026-12-03 01:00 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/EnemySpriteAnimBaker.cs` |
+| 2026-12-03 01:01 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 01:01 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 01:06 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:06 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:12 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/HitVignette.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:13 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:16 | Claude Code (Write) | `Assets/_Project/03.Script/Core/CheatMode.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/Settings/InputSystem_Actions.inputactions` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/Settings/InputSystem_Actions.inputactions` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerHealth.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerHealth.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 01:16 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/PlayerArsenal.cs` |
+| 2026-12-03 01:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:18 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CombatEffects.cs` |
+| 2026-12-03 01:39 | Claude Code (Write) | `docs/superpowers/specs/2026-12-03-continuous-stage-transition-design.md` |
+| 2026-12-03 01:39 | Claude Code (Write) | `docs/superpowers/plans/2026-12-03-continuous-stage-transition.md` |
+| 2026-12-03 01:39 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/StageCameraBounds.cs` |
+| 2026-12-03 01:40 | Claude Code (Write) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
+| 2026-12-03 01:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/RoomController.cs` |
+| 2026-12-03 01:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/GameSession.cs` |
+| 2026-12-03 01:41 | Claude Code (Write) | `Assets/_Project/03.Script/Editor/CastleSceneBuilder.cs` |
+| 2026-12-03 01:43 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:43 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:43 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:44 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/AmbushDasher.cs` |
+| 2026-12-03 01:44 | Claude Code (Write) | `Assets/_Project/03.Script/Editor/EnemyColorVariantBaker.cs` |
+| 2026-12-03 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
+| 2026-12-03 01:49 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/EnemyColorVariantBaker.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 02:02 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
+| 2026-12-03 02:04 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
+| 2026-12-03 02:05 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-03 02:11 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/DropShadow.cs` |
+| 2026-12-03 02:11 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-03 02:19 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/CastleGate.cs` |
+| 2026-12-03 02:22 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CastleGate.cs` |
+| 2026-12-03 02:22 | Claude Code (Write) | `Assets/_Project/03.Script/Effects/WallOverlay.cs` |
+| 2026-12-03 02:24 | Claude Code (Edit) | `Assets/_Project/03.Script/Core/StageSequence.cs` |
+| 2026-12-03 02:58 | Claude Code (Write) | `docs/art-requests/stage1-floor-fix.md` |
+| 2026-12-03 03:03 | Claude Code (Edit) | `docs/art-requests/stage1-floor-fix.md` |
+| 2026-12-03 03:19 | Codex (Write/Edit) | 레일 모드 이동기 추가. Ctrl 입력, 7초 무한궤도 주행·접촉 피해·무적, 진입/복원 연출, 증강 카드와 HUD 쿨타임, 치트 연동, 플레이어 프리팹과 게임 사양 갱신. |
+| 2026-12-03 03:22 | Codex (Edit) | 클리어 보상에서 증강 카드 4장을 중복 없이 표시. 무기 피해·발사 간격·사거리, 이동 속도·대시 쿨타임·최대 체력 강화와 카드 UI, 게임 사양을 업데이트. |
+| 2026-12-03 03:24 | Codex (검증) | Unity 6000.6.11f1 Castle 헤드리스 플레이 테스트 통과. 증강 카드 잠금/습득, HUD, 변형 전환, 치트, 7초 주행, 다중 접촉 및 중복 방지, 무적, 사격·대시 제한, 쿨타임, 새 게임 초기화 확인. |
+| 2026-12-03 03:27 | Codex (Edit) | 레일 모드 주행 속도를 플레이어 달리기 속도의 1.15배로 조정. 이동 속도 증강과 연동하고 플레이어 프리팹 및 게임 사양에 반영. |
+| 2026-12-03 03:39 | Codex (Write/Edit) | 보스 몸통 피해를 Contact 트리거에 연결하고 방 바닥 무작위 구덩이 동시 소환, 몬스터 상승 연출, 연기 순간이동과 충돌·피격 차단을 구현. |
+| 2026-12-03 03:45 | Codex (검증) | Unity 6000.6.11f1에서 Castle 4단계와 Room4_Boss 플레이 검증 통과. 몸통 피해 2, 3마리 동시 소환, 등장 완료 시 물리 복원, 연기 중 충돌·피격 차단, 다른 방향으로 이동 후 피격 복원을 확인하고 구덩이와 연기 렌더링을 확인. |
+| 2026-12-03 04:02 | Codex (Write/Edit/검증) | 기존 타이틀 로고와 성 입구 아트로 Title 씬 제작. 시작·종료 UI, 마우스·키보드 선택, 새 게임과 Castle 진입, 빌드 첫 씬 등록 및 Castle 재생성 시 씬 목록 보존. Unity 6000.6.11f1에서 화면 렌더링과 UI 이벤트, 빌드 순서를 확인. |
+| 2026-12-03 04:35 | Codex·ImageGen (Write/Edit) | 내장 이미지 생성으로 정면에서 장난감 총을 든 곰인형과 어두운 태엽 성을 16:9 픽셀 아트로 제작. 타이틀 중앙 메뉴, 방향키·Space 선택, 볼륨·화면 모드, ESC 일시 정지 패널을 연결.<br>생성 프롬프트: Use case: stylized-concept. Asset type: background for the title screen of the original indie game Nightmare Teddy. Create a full-bleed 16:9 landscape pixel-art illustration. One worn caramel-brown patchwork plush teddy bear, seen from directly in front, grips a clearly readable fictional chunky toy rifle with both plush paws, held horizontally across its chest at a low-ready angle. Frame the bear's face and torso large enough to dominate the whole frame, looking straight forward, rounded ears visible, tan muzzle, simple black button eyes and stitched patches. No people. Behind it is a very dark gothic clockwork toy castle with a few dim amber lights. Style: richly detailed hand-pixelled dark-fantasy game key art, visible crisp pixel clusters, deep purple and charcoal shadows, amber rim lighting. Face near the upper center; set the muzzle and hands into shadow enough that separately overlaid UI can be legible. No text, logos, lettering, watermark, borders, blood, or UI. Render the environment to the very edges. |
+| 2026-12-03 04:39 | Codex (검증) | NIGHTMENU 검증 통과. Unity 6000.6.11f1에서 전체 화면 타이틀 렌더링, 방향키와 Space 입력, 볼륨 저장, 새 게임 진입, Esc 시간·오디오 정지, Space로 대시 없이 재개 및 타이틀 복귀를 확인. |
+| 2026-12-03 04:47 | Codex (검증) | 재장전 대시와 일반 몬스터 피격 밀림 검증 통과. Unity 6000.6.11f1에서 대시가 재장전을 취소하고 빈 탄창은 대시 종료 후 자동 재장전하는지, 일반 몬스터의 한 발 피격 속도 4와 중첩 상한 7을 확인. |
 | 2026-12-02 20:26 | Codex 아트 어시스트 | Stage1.png 병정 테마 배경 갱신: 1040×854 투명 PNG, 32×16 바닥, PPU 32·Point·중앙 피벗·배치 Y 유지, 기존 .meta GUID 보존. Unity 재임포트·씬 시각 검증은 미실행 |
-
 | 2026-12-02 20:33 | Codex 아트 어시스트 | Stage1.png 내부 병정·수납 상자·북·무기 소품을 48×48 플레이어 스프라이트 기준으로 확대. 캔버스 1040×854, 바닥 32×16, 투명도, 임포트 설정, 기존 GUID 유지. Unity 재임포트·씬 시각 검증은 미실행 |

@@ -1,6 +1,28 @@
 # development 인수인계
 
-마지막 갱신: 12-02 18:07 (Codex 개발 팀장)
+마지막 갱신: 12-02 23:15 (Claude 개발 팀장, D-09)
+
+## D-09 보스 (187808f, local/woo-editor, 푸시 안 함)
+
+- `Enemies/BossController.cs` (새 파일, Enemy 미사용 — Enemy/ChaseMover/AmbushDasher는 우정 미커밋 변경 때문에 손대지 않음): IDamageable. 상태 Waiting → Intro(1.5초, 무적·정지) → Chase(0.25초마다 8방향 스냅, 속도 1.2, 몸통 데미지 2) ↔ Summon(1.0초 정지 후 소환) → Dying → Dead. 문서 07 §7.
+  - 소환: Intro 끝 3초 뒤 첫 소환, 이후 8초. 회차 ① R×3 ② R×2+B ③ Y×2(튀어나옴) ④ R×2+B 반복(인스펙터 `rounds`). 부하 8 이상이면 회차 유지한 채 건너뜀. 지점 6곳을 플레이어와 바닥 거리 먼 순.
+  - 후반: 체력 ≤ 50% 순간 한 번, 속도 1.5·간격 5초(남은 타이머도 5초로), 빨간 번쩍 + 강한 흔들림(`CombatEffects.Hit(lethal:true)`), `OnPhase2` → `BossBar.FlashPhase`.
+  - 처치: 플레이어 무적·입력 막기, timeScale 0.3 실시간 1.5초, 부하 동시 처치(배터리 드랍 끔), 큰 분출(`CombatEffects.Death(player:true)`), `OnDefeated` → `BossBar.Hide`, 2초 뒤 `SceneFlow.Load("Ending", 하양 1초)` — Ending 씬은 아직 없어 경고만 뜬다(종료 화면 기획 중).
+  - 몸통 데미지: 자식 `Contact` 트리거 콜백이 Rigidbody 루트로 전달되는 걸 BossController가 받는다.
+  - HUD: 인트로 순간 `RoomHud.BossBar`에 `OnIntroStart/OnHealthChanged/OnPhase2/OnDefeated`를 묶는다. `room.OnEntered`는 RoomController.Start에서 바로 올 수 있어 **Awake에서 구독**(Start 구독 시 인트로가 안 시작되는 버그 있었음).
+  - 표시: Anim_Boss walk/summon/dead 프레임 재생, SE·NE+반전. 피격 하양·후반 빨강 틴트(기본 0.85 회색).
+- `RoomController.SpawnSummon(data, pos, popped)` 추가: 피격·사망 연출은 일반과 같고 남은 적 수엔 안 들어감, 플레이어 사망 후엔 안 냄.
+- `04.Data/Enemies/Boss_ToyKing.asset` (체력 1200, 속도 1.2, 몸통 2, 반지름 0.8, 질량 50, Anim_Boss), `02.Prefab/Boss/Boss.prefab` (Enemy 레이어, RB 50, 몸 원 0.8, Contact 0.85), Room4_Boss `SP_Boss`에 배치·소환 지점 6개·RoomController·RoomHud 연결.
+- **검증 (Room4_Boss Play Mode, MCP)**: 인트로→추적·보스 바 표시, 플레이어→보스 레이캐스트(Enemy+Wall)가 BossController(IDamageable)에 맞음, 3초 뒤 1회차 3마리(남은 적 0 유지), 몸통 데미지로 플레이어 체력 감소 → 사망 시 Stage 1로 재시작, 600 데미지에서 후반 전환·타이머 7.36→5.00, 바 채움 0.4975(597/1200), 처치 시 Dying·timeScale 0.3·부하 8마리 동시 처치·입력 꺼짐, 코루틴 끝까지 진행(Ending 경고). 실제 마우스 사격으로 잡는 플레이는 안 해 봄.
+- 확인 필요(운영/우정): **보스 체력 1200은 체인톱 시절 값**. 기관총 3뎀×10발/초·50발+1.5초 장전이면 순수 사격 약 52초. 문서 07의 2~3분 전투엔 맞지만 건슈팅 일반 몹 체력(3~12)과 비교해 조정할지 결정 필요 → `Boss_ToyKing.maxHealth`만 바꾸면 됨.
+- MCP 팁: 에디터가 백그라운드면 Play Mode 시간이 멈춘다 → Play 진입 후 첫 명령에서 `Application.runInBackground = true`(런타임만, PlayerSettings 안 바꿈).
+
+## 건슈팅 기관총 재장전
+
+- `coho` 워크스페이스에 50발 탄창과 R 재장전을 적용했다. 기본 장전 시간은 1.5초다. `WeaponMagazine`을 다른 무기에서도 사용할 수 있고, HUD에 잔탄과 장전 상태가 표시된다.
+- 방 이동은 잔탄을 보존하고 새 게임은 탄창을 채운다. 장전 중 방 전환이 시작되면 잔탄만 이어받는다.
+- Unity 6000.6.11f1 Play Mode 검증 16개를 통과했다. Input System 키보드·마우스 이벤트, 50발 소진, 중복 재장전 입력, 클릭 유지 시 사격 재개, 실제 Stage 2 전환 및 새 게임 탄창 초기화를 확인했다.
+- [Notion 개발 테스크](https://app.notion.com/p/42a6c921e70a817385d1eb16014594e3). `coho`의 재장전 커밋에 코드와 검증 기록을 함께 남겼다.
 
 ## 맵 배경과 방 씬
 
