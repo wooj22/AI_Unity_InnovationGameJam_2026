@@ -266,6 +266,7 @@ namespace NightmareTeddy.Effects
         public void EjectMagazine(Vector2 point, Vector2 gunDown, Vector2 velocity)
         {
             float angle = Rotation(gunDown).eulerAngles.z + 90f + Random.Range(-25f, 25f);
+            GameAudio.Play(Sfx.Casing);
             Emit(magazineSprite, point, velocity, Vector2.one, angle, Color.white, 0.85f, 0.25f, "Effects",
                 floorY: transform.position.y - 0.07f, lift: 0.35f, spin: 360f);
         }
@@ -365,6 +366,7 @@ namespace NightmareTeddy.Effects
         {
             if (!shell && Time.time < nextCasing) return;
             nextCasing = Time.time + 0.1f;
+            GameAudio.Play(Sfx.Casing);
             Vector2 side = new Vector2(-direction.y, direction.x) * (direction.x < 0f ? -1f : 1f);
             Vector2 velocity = side * 1.55f - direction * 0.85f;
             Emit(casingSprite, point - direction * 0.24f, velocity, Vector2.one * (shell ? 1.55f : 1f),
@@ -625,6 +627,7 @@ namespace NightmareTeddy.Effects
             for (; distanceToFootprint <= distance; distanceToFootprint += footprintSpacing)
             {
                 rightFoot = !rightFoot;
+                GameAudio.Play(Sfx.Footstep);
                 Vector2 step = start + Direction8.ToScreen(heading * distanceToFootprint);
                 Vector2 contact = step + (rightFoot ? -offset : offset);
                 int side = rightFoot ? 1 : 0;

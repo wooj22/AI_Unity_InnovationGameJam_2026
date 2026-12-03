@@ -41,16 +41,16 @@
 | sfx_bazooka_fire | 1 | 1.0 | 바주카 발사 | Rocket launcher firing, heavy thump with roaring launch whoosh |
 | sfx_explosion | 1 | 1.5 | 바주카 폭발 (blastClip) | Big heavy explosion with debris and deep rumble, punchy retro action game explosion |
 | sfx_reload_start | 1 | 0.6 | 재장전 시작 — 빈 탄창 빠짐 | Heavy gun magazine release and empty magazine hitting the floor, solid metallic clack |
-| sfx_reload_insert | 2 | 0.4 | 재장전 중간 — 새 탄창 삽입 | Slamming a magazine into a rifle, firm heavy metallic click |
+| sfx_reload_insert | 2 | 0.5 | 재장전 중간 — 새 탄창 삽입 | Heavy rifle magazine slammed into the gun well, single firm dull metallic clack with a dark low thud, retro gritty, short (적용) |
 | sfx_reload_complete | 1 | 0.5 | 재장전 완료 — 노리쇠 | Gun bolt charging handle rack, crisp heavy metallic slide |
-| sfx_shotgun_pump | 2 | 0.5 | 샷건 발사 뒤 | Heavy shotgun pump action rack |
+| sfx_shotgun_pump | 2 | 0.7 | 샷건 발사 뒤 | Heavy pump-action shotgun rack, slide back and forward, deep worn metallic clunk-chak, gritty dark retro, no reverb (적용) |
 | sfx_dry_fire | 2 | 0.3 | 장전 중 사격 시도 ('장전중' 팝업) | Empty gun trigger dry fire click, dull metallic, short (적용) |
 | sfx_weapon_switch | 2 | 0.4 | 무기 교체 [1~4]·휠 | Switching weapons, heavy metal gun handling and a solid lock click, short (적용) |
-| sfx_casing | 3 | 0.4 | AR 탄피 | Brass bullet casings bouncing on stone floor |
+| sfx_casing | 3 | 0.5 | AR 탄피 | Single small brass bullet casing dropping on dark stone floor, two dull short metallic ticks, quiet, gritty (적용) |
 | sfx_bullet_wall | 2 | 0.4 | 탄이 벽에 맞음 | Bullet impact on stone wall with a short ricochet and small debris, punchy and short (적용) |
-| sfx_footstep | 3 | 0.3 | 플레이어 발걸음 | Muffled heavy footstep on stone floor, soft fabric thud |
+| sfx_footstep | 3 | 0.5 | 플레이어 발걸음 | One soft muffled footstep of a heavy plush stuffed bear on stone, low padded fabric thump, very short, dark and quiet (적용) |
 | sfx_dash_roll | 1 | 0.5 | Space 구르기 | Fast heavy body roll on stone floor, cloth whoosh and thud |
-| sfx_dash_shoot | 2 | 0.5 | 사격 중 대시 (보라 잔상) | Fast dark energy whoosh, retro synth swoosh |
+| sfx_dash_shoot | 2 | 0.6 | 사격 중 대시 (보라 잔상) | Quick dark backward whoosh of shadow energy, low distorted retro synth swoosh with a gritty tail, ominous, short (적용) |
 | sfx_player_hurt | 1 | 0.5 | 플레이어 피격 | Heavy body hit, thick fabric tearing with a dull punch |
 | sfx_player_die | 1 | 1.5 | 플레이어 사망 | Body torn apart, fabric ripping and stuffing bursting, heavy final thud |
 | sfx_low_health | 3 | 1.0 L | 체력 1 화면 박동 | Slow heavy heartbeat, muffled, loopable |
