@@ -10,8 +10,8 @@ namespace NightmareTeddy.Player
     [RequireComponent(typeof(PlayerMotor), typeof(CircleCollider2D))]
     public sealed class PlayerRailMode : MonoBehaviour
     {
-        [SerializeField, Min(0.02f)] private float driveDuration = 7f;
-        [SerializeField, Min(0.01f)] private float cooldown = 12f;
+        [SerializeField, Min(0.02f)] private float driveDuration = 9f;
+        [SerializeField, Min(0.01f)] private float cooldown = 9f;
         [SerializeField, Min(1f)] private float runSpeedMultiplier = 1.15f;
         [SerializeField, Min(1)] private int contactDamage = 2;
         [SerializeField, Min(0.02f)] private float contactDamageInterval = 0.03f;

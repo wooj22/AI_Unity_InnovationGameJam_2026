@@ -18,7 +18,7 @@ namespace NightmareTeddy.Player
         [SerializeField, Range(0.1f, 1f)] private float attackDashSpeedMultiplier = 0.5f;
         [SerializeField] private float dashDuration = 0.22f;
         [SerializeField] private float dashInvulnerability = 0.26f;
-        [SerializeField] private float dashCooldown = 0.5f;
+        [SerializeField] private float dashCooldown = 0.35f;
 
         [Header("증강 카드")]
         [SerializeField, Min(0.01f)] private float movementBonusPerPick = 0.15f;
