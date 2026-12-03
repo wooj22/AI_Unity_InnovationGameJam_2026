@@ -37,7 +37,8 @@
 |---|---|---|---|---|
 | sfx_ar_fire | 1 | 0.4 | AR 발사 (`CombatEffects` fireClip) | Single punchy assault rifle shot, heavy low punch, retro arcade gun texture, tight short tail |
 | sfx_mg_fire | 1 | 0.3 | 기관총 발사 | Single heavy energy machine gun shot, gritty laser crack with bass punch, retro arcade, very short |
-| sfx_shotgun_fire | 1 | 0.8 | 샷건 발사 | Brutal pump shotgun blast, massive low boom with short echo, heavy retro action game |
+| sfx_shotgun_fire | 1 | 0.56 | 샷건 발사 | 짧고 굵은 폭음과 낮은 잔향을 합성한 WAV |
+| sfx_shotgun_hit | 1 | 0.33 | 샷건 산탄의 첫 적 명중 | 둔탁한 충격음과 짧게 터지는 파편음을 합성한 WAV |
 | sfx_bazooka_fire | 1 | 0.92 | 바주카 발사 | 짧은 격발음, 낮은 대포 울림과 돌벽 잔향을 합성한 WAV |
 | sfx_explosion | 1 | 1.24 | 바주카 착탄 폭발 | 낮은 충격음에 돌 파편과 잔향을 합성한 WAV |
 | sfx_reload_start | 1 | 0.6 | 재장전 시작 — 빈 탄창 빠짐 | Heavy gun magazine release and empty magazine hitting the floor, solid metallic clack |

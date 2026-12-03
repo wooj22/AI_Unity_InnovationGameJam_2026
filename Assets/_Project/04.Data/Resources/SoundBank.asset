@@ -419,7 +419,7 @@ MonoBehaviour:
     trimLength: 0
   - id: 57
     clip: {fileID: 8300000, guid: cb48160f4c05a374084a3d79b394bd29, type: 3}
-    volume: 0.35
+    volume: 0.15
     minInterval: 0.15
     pitch: {x: 0.88, y: 1.1}
     trimStart: 0.06
@@ -471,6 +471,13 @@ MonoBehaviour:
     volume: 0.9
     minInterval: 0.5
     pitch: {x: 1, y: 1}
+    trimStart: 0
+    trimLength: 0
+  - id: 65
+    clip: {fileID: 8300000, guid: b58d6ca299a94ab8adea664e4732bed5, type: 3}
+    volume: 0.8
+    minInterval: 0.075
+    pitch: {x: 0.95, y: 1.05}
     trimStart: 0
     trimLength: 0
   bgm:

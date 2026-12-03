@@ -22,14 +22,14 @@ namespace NightmareTeddy.Core
         StageBanner, WaveStart, GameOver, UiMove, UiPause, TutorialPop, LastKill, LowHealth,
         ReloadInsert, ShotgunPump, Casing, Footstep, DashShoot,
         SoldierWindup, BoxDash, DollBlink, BossShadow, AmbCastle,
-        GameStart,
+        GameStart, ShotgunHit,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>
     public enum Bgm { None, Title, Area1, Area2, Area3, Boss, Ending }
 
     /// <summary>
-    /// ElevenLabs로 만든 사운드 목록. Resources/SoundBank 에셋 하나를 GameAudio가 읽는다.
+    /// Resources/SoundBank 에셋 하나를 GameAudio가 읽는다.
     /// 메뉴 Nightmare Teddy/Audio/Build Sound Bank가 08.Audio의 파일을 이름으로 채운다 (볼륨 값은 유지).
     /// </summary>
     [CreateAssetMenu(menuName = "Nightmare Teddy/Sound Bank", fileName = "SoundBank")]

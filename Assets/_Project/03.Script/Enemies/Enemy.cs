@@ -415,7 +415,7 @@ namespace NightmareTeddy.Enemies
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }
             if (info.SuppressImpactEffects) return;
-            GameAudio.Play(Sfx.EnemyHit);
+            if (info.Kind != AttackKind.Bullet || info.Weapon != WeaponKind.Shotgun) GameAudio.Play(Sfx.EnemyHit);
             flashLeft = hitFlashTime;
             hitSide = -Direction8.ToScreen(info.KnockbackDirection).normalized;
             if (hitSide == Vector2.zero) hitSide = Vector2.up;

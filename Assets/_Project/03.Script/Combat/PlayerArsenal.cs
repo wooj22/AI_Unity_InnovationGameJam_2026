@@ -241,7 +241,7 @@ namespace NightmareTeddy.Combat
             int pellets = spec.Pellets;
             float step = pellets > 1 ? spec.SpreadAngle / pellets : 0f;
             bool tracer = spec.Kind == WeaponKind.AssaultRifle && ++rifleTracerCount % 4 == 0;
-            var volley = spec.Kind == WeaponKind.Shotgun && pellets >= 3 ? new Dictionary<IDamageable, int>() : null;
+            var volley = spec.Kind == WeaponKind.Shotgun ? new Dictionary<IDamageable, int>() : null;
             for (int i = 0; i < pellets; i++)
             {
                 float angle = pellets > 1 ? -spec.SpreadAngle * 0.5f + step * (i + 0.5f) : 0f;

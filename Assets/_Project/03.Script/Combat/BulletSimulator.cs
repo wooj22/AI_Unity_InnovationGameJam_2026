@@ -130,6 +130,7 @@ namespace NightmareTeddy.Combat
                         {
                             bullet.Volley.TryGetValue(target, out int contacts);
                             bullet.Volley[target] = ++contacts;
+                            if (contacts == 1 && !GameAudio.Play(Sfx.ShotgunHit)) GameAudio.Play(Sfx.EnemyHit);
                             if (contacts == 3) effects.ShotgunImpact(surface, bullet.Direction);
                         }
                     }
