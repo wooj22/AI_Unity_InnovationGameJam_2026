@@ -28,6 +28,7 @@ namespace NightmareTeddy.Editor
         private static float debugPpuScale = 1f;
         private const int SS = 4; // 슈퍼샘플 배율
         private const float Elevation = 30f;
+        private const float DefaultPixelsPerUnit = 32f;
 
         private static readonly Dir8[] Columns = { Dir8.E, Dir8.NE, Dir8.N, Dir8.NW, Dir8.W, Dir8.SW, Dir8.S, Dir8.SE };
 
@@ -53,6 +54,7 @@ namespace NightmareTeddy.Editor
             public string SpriteSetPath;
             public bool TrimFrames;
             public float TargetHeightPx; // 쉬는 자세 S 방향 화면 높이(px). 기존 스프라이트 크기에 맞춘다.
+            public float SpritePixelsPerUnit = DefaultPixelsPerUnit;
             public Func<Color32, Color32> GradePixel;
             public Action<Rig> Setup;
             public ClipDef[] Clips;
@@ -162,7 +164,7 @@ namespace NightmareTeddy.Editor
             AssetDatabase.Refresh();
             var clipSprites = new Dictionary<string, Sprite[][]>();
             for (int i = 0; i < def.Clips.Length; i++)
-                clipSprites[def.Clips[i].Name] = Slice(paths[i], def.Clips[i], frameRects[i]);
+                clipSprites[def.Clips[i].Name] = Slice(paths[i], def.Clips[i], frameRects[i], def.SpritePixelsPerUnit);
             UpdateSpriteSet(def, clipSprites);
             return paths;
         }
@@ -210,13 +212,13 @@ namespace NightmareTeddy.Editor
             return new RectInt(columnX + left, rowY + bottom, right - left + 1, top - bottom + 1);
         }
 
-        private static Sprite[][] Slice(string path, ClipDef clip, RectInt[,] frameRects)
+        private static Sprite[][] Slice(string path, ClipDef clip, RectInt[,] frameRects, float pixelsPerUnit)
         {
             string prefix = Path.GetFileNameWithoutExtension(path);
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = 32f;
+            importer.spritePixelsPerUnit = pixelsPerUnit;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;

@@ -9,8 +9,9 @@ namespace NightmareTeddy.Editor
     public static partial class EnemySpriteAnimBaker
     {
         private const string BossPrefabPath = "Assets/_Project/02.Prefab/Boss/Boss.prefab";
-        private const int BossCell = 96;
-        private const int BossPivot = 20;
+        private const int BossDensityScale = 2;
+        private const int BossCell = 160;
+        private const int BossPivot = 20 * BossDensityScale;
 
         private static EnemyDef Boss => new EnemyDef
         {
@@ -18,7 +19,8 @@ namespace NightmareTeddy.Editor
             TexturePath = ModelDir + "/tripo_image_e5c941e1-97b7-44d8-990b-6d6562cd71db_0_0.jpg",
             OutputPrefix = "Assets/_Project/05.Art/Boss/ToyKing",
             SpriteSetPath = SetDir + "/Anim_Boss.asset",
-            TargetHeightPx = 56f,
+            TargetHeightPx = 56f * BossDensityScale,
+            SpritePixelsPerUnit = DefaultPixelsPerUnit * BossDensityScale,
             TrimFrames = true,
             GradePixel = GradeBossPixel,
             Clips = new[]

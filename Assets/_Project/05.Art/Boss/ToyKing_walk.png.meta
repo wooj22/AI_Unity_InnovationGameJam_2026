@@ -288,7 +288,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -355,12 +355,12 @@ TextureImporter:
       name: ToyKing_walk_E_0
       rect:
         serializedVersion: 2
-        x: 32
-        y: 686
-        width: 35
-        height: 57
+        x: 48
+        y: 1147
+        width: 70
+        height: 114
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.10526316}
+      pivot: {x: 0.45714286, y: 0.114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -377,12 +377,12 @@ TextureImporter:
       name: ToyKing_walk_NE_0
       rect:
         serializedVersion: 2
-        x: 125
-        y: 685
-        width: 47
-        height: 58
+        x: 202
+        y: 1147
+        width: 95
+        height: 115
       alignment: 9
-      pivot: {x: 0.40425533, y: 0.12068965}
+      pivot: {x: 0.4, y: 0.11304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -399,10 +399,10 @@ TextureImporter:
       name: ToyKing_walk_N_0
       rect:
         serializedVersion: 2
-        x: 220
-        y: 687
-        width: 44
-        height: 56
+        x: 360
+        y: 1150
+        width: 88
+        height: 112
       alignment: 9
       pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -421,12 +421,12 @@ TextureImporter:
       name: ToyKing_walk_NW_0
       rect:
         serializedVersion: 2
-        x: 320
-        y: 686
-        width: 35
-        height: 56
+        x: 528
+        y: 1147
+        width: 70
+        height: 113
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.10714286}
+      pivot: {x: 0.45714286, y: 0.11504425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -443,12 +443,12 @@ TextureImporter:
       name: ToyKing_walk_W_0
       rect:
         serializedVersion: 2
-        x: 413
-        y: 686
-        width: 35
-        height: 56
+        x: 682
+        y: 1147
+        width: 70
+        height: 112
       alignment: 9
-      pivot: {x: 0.54285717, y: 0.10714286}
+      pivot: {x: 0.54285717, y: 0.116071425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -465,12 +465,12 @@ TextureImporter:
       name: ToyKing_walk_SW_0
       rect:
         serializedVersion: 2
-        x: 500
-        y: 684
-        width: 47
-        height: 57
+        x: 823
+        y: 1144
+        width: 95
+        height: 114
       alignment: 9
-      pivot: {x: 0.59574467, y: 0.14035088}
+      pivot: {x: 0.6, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -487,12 +487,12 @@ TextureImporter:
       name: ToyKing_walk_S_0
       rect:
         serializedVersion: 2
-        x: 600
-        y: 686
-        width: 44
-        height: 55
+        x: 992
+        y: 1148
+        width: 88
+        height: 111
       alignment: 9
-      pivot: {x: 0.54545456, y: 0.10909091}
+      pivot: {x: 0.54545456, y: 0.10810811}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -509,10 +509,10 @@ TextureImporter:
       name: ToyKing_walk_SE_0
       rect:
         serializedVersion: 2
-        x: 701
-        y: 685
-        width: 35
-        height: 57
+        x: 1162
+        y: 1146
+        width: 70
+        height: 114
       alignment: 9
       pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -531,12 +531,12 @@ TextureImporter:
       name: ToyKing_walk_E_1
       rect:
         serializedVersion: 2
-        x: 32
-        y: 592
-        width: 37
-        height: 57
+        x: 48
+        y: 991
+        width: 75
+        height: 114
       alignment: 9
-      pivot: {x: 0.43243244, y: 0.07017544}
+      pivot: {x: 0.42666668, y: 0.078947365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -553,12 +553,12 @@ TextureImporter:
       name: ToyKing_walk_NE_1
       rect:
         serializedVersion: 2
-        x: 125
-        y: 592
-        width: 48
-        height: 57
+        x: 203
+        y: 992
+        width: 96
+        height: 114
       alignment: 9
-      pivot: {x: 0.39583334, y: 0.07017544}
+      pivot: {x: 0.38541666, y: 0.07017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -575,12 +575,12 @@ TextureImporter:
       name: ToyKing_walk_N_1
       rect:
         serializedVersion: 2
-        x: 220
-        y: 593
-        width: 43
-        height: 56
+        x: 361
+        y: 994
+        width: 85
+        height: 112
       alignment: 9
-      pivot: {x: 0.4651163, y: 0.05357143}
+      pivot: {x: 0.45882353, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -597,12 +597,12 @@ TextureImporter:
       name: ToyKing_walk_NW_1
       rect:
         serializedVersion: 2
-        x: 318
-        y: 591
-        width: 37
-        height: 57
+        x: 524
+        y: 991
+        width: 75
+        height: 113
       alignment: 9
-      pivot: {x: 0.4864865, y: 0.0877193}
+      pivot: {x: 0.48, y: 0.07964602}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -619,12 +619,12 @@ TextureImporter:
       name: ToyKing_walk_W_1
       rect:
         serializedVersion: 2
-        x: 411
-        y: 591
-        width: 37
-        height: 56
+        x: 677
+        y: 990
+        width: 75
+        height: 112
       alignment: 9
-      pivot: {x: 0.5675676, y: 0.08928572}
+      pivot: {x: 0.5733333, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -641,12 +641,12 @@ TextureImporter:
       name: ToyKing_walk_SW_1
       rect:
         serializedVersion: 2
-        x: 499
-        y: 590
-        width: 48
-        height: 57
+        x: 821
+        y: 989
+        width: 96
+        height: 112
       alignment: 9
-      pivot: {x: 0.6041667, y: 0.10526316}
+      pivot: {x: 0.6145833, y: 0.09821428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -663,12 +663,12 @@ TextureImporter:
       name: ToyKing_walk_S_1
       rect:
         serializedVersion: 2
-        x: 601
-        y: 592
-        width: 43
-        height: 55
+        x: 994
+        y: 992
+        width: 85
+        height: 110
       alignment: 9
-      pivot: {x: 0.53488374, y: 0.07272727}
+      pivot: {x: 0.5411765, y: 0.07272727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -685,12 +685,12 @@ TextureImporter:
       name: ToyKing_walk_SE_1
       rect:
         serializedVersion: 2
-        x: 701
-        y: 591
-        width: 37
-        height: 57
+        x: 1161
+        y: 990
+        width: 75
+        height: 113
       alignment: 9
-      pivot: {x: 0.5135135, y: 0.0877193}
+      pivot: {x: 0.52, y: 0.088495575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -707,12 +707,12 @@ TextureImporter:
       name: ToyKing_walk_E_2
       rect:
         serializedVersion: 2
-        x: 32
-        y: 496
-        width: 38
-        height: 57
+        x: 47
+        y: 831
+        width: 77
+        height: 114
       alignment: 9
-      pivot: {x: 0.42105263, y: 0.07017544}
+      pivot: {x: 0.42857143, y: 0.078947365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -729,12 +729,12 @@ TextureImporter:
       name: ToyKing_walk_NE_2
       rect:
         serializedVersion: 2
-        x: 126
-        y: 496
-        width: 48
-        height: 57
+        x: 203
+        y: 833
+        width: 97
+        height: 113
       alignment: 9
-      pivot: {x: 0.375, y: 0.07017544}
+      pivot: {x: 0.3814433, y: 0.061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -751,12 +751,12 @@ TextureImporter:
       name: ToyKing_walk_N_2
       rect:
         serializedVersion: 2
-        x: 220
-        y: 497
-        width: 43
-        height: 56
+        x: 361
+        y: 835
+        width: 84
+        height: 111
       alignment: 9
-      pivot: {x: 0.4651163, y: 0.05357143}
+      pivot: {x: 0.4642857, y: 0.045045044}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -773,12 +773,12 @@ TextureImporter:
       name: ToyKing_walk_NW_2
       rect:
         serializedVersion: 2
-        x: 317
-        y: 496
-        width: 38
-        height: 56
+        x: 522
+        y: 831
+        width: 77
+        height: 113
       alignment: 9
-      pivot: {x: 0.5, y: 0.071428575}
+      pivot: {x: 0.4935065, y: 0.07964602}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -795,12 +795,12 @@ TextureImporter:
       name: ToyKing_walk_W_2
       rect:
         serializedVersion: 2
-        x: 410
-        y: 495
-        width: 38
-        height: 56
+        x: 675
+        y: 831
+        width: 78
+        height: 112
       alignment: 9
-      pivot: {x: 0.57894737, y: 0.08928572}
+      pivot: {x: 0.5769231, y: 0.08035714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -817,12 +817,12 @@ TextureImporter:
       name: ToyKing_walk_SW_2
       rect:
         serializedVersion: 2
-        x: 498
-        y: 495
-        width: 48
-        height: 56
+        x: 820
+        y: 830
+        width: 97
+        height: 111
       alignment: 9
-      pivot: {x: 0.625, y: 0.08928572}
+      pivot: {x: 0.6185567, y: 0.09009009}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -839,12 +839,12 @@ TextureImporter:
       name: ToyKing_walk_S_2
       rect:
         serializedVersion: 2
-        x: 601
-        y: 496
-        width: 43
-        height: 55
+        x: 995
+        y: 833
+        width: 84
+        height: 109
       alignment: 9
-      pivot: {x: 0.53488374, y: 0.07272727}
+      pivot: {x: 0.53571427, y: 0.06422018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -861,12 +861,12 @@ TextureImporter:
       name: ToyKing_walk_SE_2
       rect:
         serializedVersion: 2
-        x: 701
-        y: 496
-        width: 38
-        height: 56
+        x: 1161
+        y: 832
+        width: 77
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.071428575}
+      pivot: {x: 0.5064935, y: 0.071428575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -883,12 +883,12 @@ TextureImporter:
       name: ToyKing_walk_E_3
       rect:
         serializedVersion: 2
-        x: 32
-        y: 400
-        width: 37
-        height: 57
+        x: 48
+        y: 671
+        width: 75
+        height: 114
       alignment: 9
-      pivot: {x: 0.43243244, y: 0.07017544}
+      pivot: {x: 0.42666668, y: 0.078947365}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -905,12 +905,12 @@ TextureImporter:
       name: ToyKing_walk_NE_3
       rect:
         serializedVersion: 2
-        x: 125
-        y: 400
-        width: 48
-        height: 57
+        x: 203
+        y: 672
+        width: 96
+        height: 114
       alignment: 9
-      pivot: {x: 0.39583334, y: 0.07017544}
+      pivot: {x: 0.38541666, y: 0.07017544}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -927,12 +927,12 @@ TextureImporter:
       name: ToyKing_walk_N_3
       rect:
         serializedVersion: 2
-        x: 220
-        y: 401
-        width: 43
-        height: 56
+        x: 361
+        y: 674
+        width: 85
+        height: 112
       alignment: 9
-      pivot: {x: 0.4651163, y: 0.05357143}
+      pivot: {x: 0.45882353, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -949,12 +949,12 @@ TextureImporter:
       name: ToyKing_walk_NW_3
       rect:
         serializedVersion: 2
-        x: 318
-        y: 399
-        width: 37
-        height: 57
+        x: 524
+        y: 671
+        width: 75
+        height: 113
       alignment: 9
-      pivot: {x: 0.4864865, y: 0.0877193}
+      pivot: {x: 0.48, y: 0.07964602}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -971,12 +971,12 @@ TextureImporter:
       name: ToyKing_walk_W_3
       rect:
         serializedVersion: 2
-        x: 411
-        y: 399
-        width: 37
-        height: 56
+        x: 677
+        y: 670
+        width: 75
+        height: 112
       alignment: 9
-      pivot: {x: 0.5675676, y: 0.08928572}
+      pivot: {x: 0.5733333, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -993,12 +993,12 @@ TextureImporter:
       name: ToyKing_walk_SW_3
       rect:
         serializedVersion: 2
-        x: 499
-        y: 398
-        width: 48
-        height: 57
+        x: 821
+        y: 669
+        width: 96
+        height: 112
       alignment: 9
-      pivot: {x: 0.6041667, y: 0.10526316}
+      pivot: {x: 0.6145833, y: 0.09821428}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1015,12 +1015,12 @@ TextureImporter:
       name: ToyKing_walk_S_3
       rect:
         serializedVersion: 2
-        x: 601
-        y: 400
-        width: 43
-        height: 55
+        x: 994
+        y: 672
+        width: 85
+        height: 110
       alignment: 9
-      pivot: {x: 0.53488374, y: 0.07272727}
+      pivot: {x: 0.5411765, y: 0.07272727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1037,12 +1037,12 @@ TextureImporter:
       name: ToyKing_walk_SE_3
       rect:
         serializedVersion: 2
-        x: 701
-        y: 399
-        width: 37
-        height: 57
+        x: 1161
+        y: 670
+        width: 75
+        height: 113
       alignment: 9
-      pivot: {x: 0.5135135, y: 0.0877193}
+      pivot: {x: 0.52, y: 0.088495575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1059,12 +1059,12 @@ TextureImporter:
       name: ToyKing_walk_E_4
       rect:
         serializedVersion: 2
-        x: 32
-        y: 302
-        width: 35
-        height: 57
+        x: 48
+        y: 507
+        width: 70
+        height: 114
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.10526316}
+      pivot: {x: 0.45714286, y: 0.114035085}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1081,12 +1081,12 @@ TextureImporter:
       name: ToyKing_walk_NE_4
       rect:
         serializedVersion: 2
-        x: 125
-        y: 301
-        width: 47
-        height: 58
+        x: 202
+        y: 507
+        width: 95
+        height: 115
       alignment: 9
-      pivot: {x: 0.40425533, y: 0.12068965}
+      pivot: {x: 0.4, y: 0.11304348}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1103,10 +1103,10 @@ TextureImporter:
       name: ToyKing_walk_N_4
       rect:
         serializedVersion: 2
-        x: 220
-        y: 303
-        width: 44
-        height: 56
+        x: 360
+        y: 510
+        width: 88
+        height: 112
       alignment: 9
       pivot: {x: 0.45454547, y: 0.08928572}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1125,12 +1125,12 @@ TextureImporter:
       name: ToyKing_walk_NW_4
       rect:
         serializedVersion: 2
-        x: 320
-        y: 302
-        width: 35
-        height: 56
+        x: 528
+        y: 507
+        width: 70
+        height: 113
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.10714286}
+      pivot: {x: 0.45714286, y: 0.11504425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1147,12 +1147,12 @@ TextureImporter:
       name: ToyKing_walk_W_4
       rect:
         serializedVersion: 2
-        x: 413
-        y: 302
-        width: 35
-        height: 56
+        x: 682
+        y: 507
+        width: 70
+        height: 112
       alignment: 9
-      pivot: {x: 0.54285717, y: 0.10714286}
+      pivot: {x: 0.54285717, y: 0.116071425}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1169,12 +1169,12 @@ TextureImporter:
       name: ToyKing_walk_SW_4
       rect:
         serializedVersion: 2
-        x: 500
-        y: 300
-        width: 47
-        height: 57
+        x: 823
+        y: 504
+        width: 95
+        height: 114
       alignment: 9
-      pivot: {x: 0.59574467, y: 0.14035088}
+      pivot: {x: 0.6, y: 0.14035088}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1191,12 +1191,12 @@ TextureImporter:
       name: ToyKing_walk_S_4
       rect:
         serializedVersion: 2
-        x: 600
-        y: 302
-        width: 44
-        height: 55
+        x: 992
+        y: 508
+        width: 88
+        height: 111
       alignment: 9
-      pivot: {x: 0.54545456, y: 0.10909091}
+      pivot: {x: 0.54545456, y: 0.10810811}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1213,10 +1213,10 @@ TextureImporter:
       name: ToyKing_walk_SE_4
       rect:
         serializedVersion: 2
-        x: 701
-        y: 301
-        width: 35
-        height: 57
+        x: 1162
+        y: 506
+        width: 70
+        height: 114
       alignment: 9
       pivot: {x: 0.54285717, y: 0.12280702}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1235,12 +1235,12 @@ TextureImporter:
       name: ToyKing_walk_E_5
       rect:
         serializedVersion: 2
-        x: 33
-        y: 207
-        width: 31
-        height: 57
+        x: 49
+        y: 350
+        width: 64
+        height: 115
       alignment: 9
-      pivot: {x: 0.48387095, y: 0.0877193}
+      pivot: {x: 0.484375, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1257,12 +1257,12 @@ TextureImporter:
       name: ToyKing_walk_NE_5
       rect:
         serializedVersion: 2
-        x: 125
-        y: 207
-        width: 46
-        height: 58
+        x: 202
+        y: 350
+        width: 92
+        height: 115
       alignment: 9
-      pivot: {x: 0.41304347, y: 0.0862069}
+      pivot: {x: 0.41304347, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1279,12 +1279,12 @@ TextureImporter:
       name: ToyKing_walk_N_5
       rect:
         serializedVersion: 2
-        x: 220
-        y: 208
-        width: 45
-        height: 57
+        x: 360
+        y: 353
+        width: 89
+        height: 113
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.07017544}
+      pivot: {x: 0.4494382, y: 0.061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1301,12 +1301,12 @@ TextureImporter:
       name: ToyKing_walk_NW_5
       rect:
         serializedVersion: 2
-        x: 320
-        y: 208
-        width: 35
-        height: 56
+        x: 528
+        y: 352
+        width: 69
+        height: 112
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.071428575}
+      pivot: {x: 0.46376812, y: 0.071428575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1323,12 +1323,12 @@ TextureImporter:
       name: ToyKing_walk_W_5
       rect:
         serializedVersion: 2
-        x: 415
-        y: 206
-        width: 32
-        height: 57
+        x: 687
+        y: 349
+        width: 64
+        height: 114
       alignment: 9
-      pivot: {x: 0.53125, y: 0.10526316}
+      pivot: {x: 0.515625, y: 0.096491225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1345,12 +1345,12 @@ TextureImporter:
       name: ToyKing_walk_SW_5
       rect:
         serializedVersion: 2
-        x: 501
-        y: 206
-        width: 46
-        height: 57
+        x: 826
+        y: 349
+        width: 92
+        height: 113
       alignment: 9
-      pivot: {x: 0.5869565, y: 0.10526316}
+      pivot: {x: 0.5869565, y: 0.097345136}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1367,12 +1367,12 @@ TextureImporter:
       name: ToyKing_walk_S_5
       rect:
         serializedVersion: 2
-        x: 599
-        y: 208
-        width: 45
-        height: 55
+        x: 991
+        y: 352
+        width: 89
+        height: 110
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.07272727}
+      pivot: {x: 0.5505618, y: 0.07272727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1389,12 +1389,12 @@ TextureImporter:
       name: ToyKing_walk_SE_5
       rect:
         serializedVersion: 2
-        x: 702
-        y: 207
-        width: 34
-        height: 57
+        x: 1163
+        y: 350
+        width: 69
+        height: 113
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.0877193}
+      pivot: {x: 0.5362319, y: 0.088495575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1411,12 +1411,12 @@ TextureImporter:
       name: ToyKing_walk_E_6
       rect:
         serializedVersion: 2
-        x: 33
-        y: 111
-        width: 32
-        height: 57
+        x: 50
+        y: 190
+        width: 64
+        height: 115
       alignment: 9
-      pivot: {x: 0.46875, y: 0.0877193}
+      pivot: {x: 0.46875, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1433,12 +1433,12 @@ TextureImporter:
       name: ToyKing_walk_NE_6
       rect:
         serializedVersion: 2
-        x: 125
-        y: 111
-        width: 46
-        height: 58
+        x: 202
+        y: 190
+        width: 91
+        height: 115
       alignment: 9
-      pivot: {x: 0.41304347, y: 0.0862069}
+      pivot: {x: 0.41758242, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1455,12 +1455,12 @@ TextureImporter:
       name: ToyKing_walk_N_6
       rect:
         serializedVersion: 2
-        x: 220
-        y: 112
-        width: 45
-        height: 57
+        x: 359
+        y: 193
+        width: 91
+        height: 113
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.07017544}
+      pivot: {x: 0.45054945, y: 0.061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1477,12 +1477,12 @@ TextureImporter:
       name: ToyKing_walk_NW_6
       rect:
         serializedVersion: 2
-        x: 320
-        y: 112
-        width: 34
-        height: 56
+        x: 528
+        y: 193
+        width: 69
+        height: 111
       alignment: 9
-      pivot: {x: 0.47058824, y: 0.071428575}
+      pivot: {x: 0.46376812, y: 0.06306306}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1499,12 +1499,12 @@ TextureImporter:
       name: ToyKing_walk_W_6
       rect:
         serializedVersion: 2
-        x: 415
-        y: 111
-        width: 32
-        height: 57
+        x: 686
+        y: 189
+        width: 64
+        height: 114
       alignment: 9
-      pivot: {x: 0.53125, y: 0.0877193}
+      pivot: {x: 0.53125, y: 0.096491225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1521,12 +1521,12 @@ TextureImporter:
       name: ToyKing_walk_SW_6
       rect:
         serializedVersion: 2
-        x: 502
-        y: 111
-        width: 45
-        height: 56
+        x: 827
+        y: 191
+        width: 91
+        height: 111
       alignment: 9
-      pivot: {x: 0.5777778, y: 0.08928572}
+      pivot: {x: 0.5824176, y: 0.08108108}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1543,12 +1543,12 @@ TextureImporter:
       name: ToyKing_walk_S_6
       rect:
         serializedVersion: 2
-        x: 599
-        y: 112
-        width: 45
-        height: 55
+        x: 990
+        y: 193
+        width: 91
+        height: 109
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.07272727}
+      pivot: {x: 0.5494506, y: 0.06422018}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1565,12 +1565,12 @@ TextureImporter:
       name: ToyKing_walk_SE_6
       rect:
         serializedVersion: 2
-        x: 702
-        y: 112
-        width: 34
-        height: 56
+        x: 1163
+        y: 191
+        width: 69
+        height: 112
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.071428575}
+      pivot: {x: 0.5362319, y: 0.08035714}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1587,12 +1587,12 @@ TextureImporter:
       name: ToyKing_walk_E_7
       rect:
         serializedVersion: 2
-        x: 33
-        y: 15
-        width: 31
-        height: 57
+        x: 49
+        y: 30
+        width: 64
+        height: 115
       alignment: 9
-      pivot: {x: 0.48387095, y: 0.0877193}
+      pivot: {x: 0.484375, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1609,12 +1609,12 @@ TextureImporter:
       name: ToyKing_walk_NE_7
       rect:
         serializedVersion: 2
-        x: 125
-        y: 15
-        width: 46
-        height: 58
+        x: 202
+        y: 30
+        width: 92
+        height: 115
       alignment: 9
-      pivot: {x: 0.41304347, y: 0.0862069}
+      pivot: {x: 0.41304347, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1631,12 +1631,12 @@ TextureImporter:
       name: ToyKing_walk_N_7
       rect:
         serializedVersion: 2
-        x: 220
-        y: 16
-        width: 45
-        height: 57
+        x: 360
+        y: 33
+        width: 89
+        height: 113
       alignment: 9
-      pivot: {x: 0.44444445, y: 0.07017544}
+      pivot: {x: 0.4494382, y: 0.061946902}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1653,12 +1653,12 @@ TextureImporter:
       name: ToyKing_walk_NW_7
       rect:
         serializedVersion: 2
-        x: 320
-        y: 16
-        width: 35
-        height: 56
+        x: 528
+        y: 32
+        width: 69
+        height: 112
       alignment: 9
-      pivot: {x: 0.45714286, y: 0.071428575}
+      pivot: {x: 0.46376812, y: 0.071428575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1675,12 +1675,12 @@ TextureImporter:
       name: ToyKing_walk_W_7
       rect:
         serializedVersion: 2
-        x: 415
-        y: 14
-        width: 32
-        height: 57
+        x: 687
+        y: 29
+        width: 64
+        height: 114
       alignment: 9
-      pivot: {x: 0.53125, y: 0.10526316}
+      pivot: {x: 0.515625, y: 0.096491225}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1697,12 +1697,12 @@ TextureImporter:
       name: ToyKing_walk_SW_7
       rect:
         serializedVersion: 2
-        x: 501
-        y: 14
-        width: 46
-        height: 57
+        x: 826
+        y: 29
+        width: 92
+        height: 113
       alignment: 9
-      pivot: {x: 0.5869565, y: 0.10526316}
+      pivot: {x: 0.5869565, y: 0.097345136}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1719,12 +1719,12 @@ TextureImporter:
       name: ToyKing_walk_S_7
       rect:
         serializedVersion: 2
-        x: 599
-        y: 16
-        width: 45
-        height: 55
+        x: 991
+        y: 32
+        width: 89
+        height: 110
       alignment: 9
-      pivot: {x: 0.5555556, y: 0.07272727}
+      pivot: {x: 0.5505618, y: 0.07272727}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1741,12 +1741,12 @@ TextureImporter:
       name: ToyKing_walk_SE_7
       rect:
         serializedVersion: 2
-        x: 702
-        y: 15
-        width: 34
-        height: 57
+        x: 1163
+        y: 30
+        width: 69
+        height: 113
       alignment: 9
-      pivot: {x: 0.5294118, y: 0.0877193}
+      pivot: {x: 0.5362319, y: 0.088495575}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
