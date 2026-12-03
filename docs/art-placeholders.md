@@ -1,9 +1,29 @@
-# 임시 리소스(플레이스홀더) 관리표
+# 임시 아트·사운드 관리표
 
-아트 리소스가 아직 없을 때 Claude가 임시 리소스를 만들어 넣고, 실제 리소스가 올라오면 교체한다.
-이 표가 "무엇이 임시이고 무엇이 교체됐는지"의 원본이다. AI 활용 내역서 근거로도 쓴다.
+## 현재 빌드의 아트 참조
 
-## 규칙
+경로는 `Assets/_Project/` 기준이다. 아래 표는 `Title`, `Castle`, 플레이어 프리팹, 몬스터 데이터가 사용하는 리소스를 기준으로 한다.
+
+| 리소스 | 현재 참조 | 상태 |
+|---|---|---|
+| 플레이어 | `05.Art/Player/stage1_teddy_model.png`, `04.Data/SpriteSets/Anim_TeddyModelStage1.asset` | 8방향 세트 적용. 이동·달리기·사격·구르기·피격·사망에 사용한다. |
+| 일반 몬스터 | `05.Art/Enemies/stage1_enemy_*`, `stage2_enemy_*`, `stage3_enemy_*`, `04.Data/SpriteSets/Anim_EnemyModelStage1~3.asset` | 각각 병정(Stage 1~2), 깜짝 상자(Stage 3~4), 인형(Stage 5~6). 파랑·보라·금색은 `05.Art/Enemies/Variants/`와 각 변형 애니메이션 세트를 사용한다. |
+| 보스 | `05.Art/Boss/ToyKingDirectional.png`, `04.Data/SpriteSets/Anim_Boss.asset` | 걷기·소환에 8방향 그림을 사용한다. 처치는 전용 파열·왕관 효과를 사용한다. |
+| 방 배경 | `05.Art/Tiles/RoomBackgrounds/Stage1.png`, `Stage2.png`, `Stage3.png`, `Boss.png` | 바닥·뒷벽이 한 장에 들어 있다. 순서대로 Stage 1~2, 3~4, 5~6, 7에 적용된다. Stage 1 바닥은 [2:1 격자 임시 수정본](art-requests/stage1-floor-fix.md)을 쓴다. |
+| 대문 | `03.Script/Effects/CastleGate.cs`, `WallOverlay.cs` | 런타임 임시 대문과 배경 뒷벽 오버레이를 사용한다. |
+| 타이틀 | `05.Art/UI/ui_title_teddy.png`, `ui_title_logo.png` | 두 텍스처를 `Title` 씬에서 참조한다. |
+| HUD | `05.Art/UI/ui_hud_*.png`, `ui_bossbar_frame.png`, `ui_bossbar_fill.png` | 초상화, 체력 프레임, 지역 문패, 보스 체력바와 이름판에 기존 임시 리소스를 계속 사용한다. 탄창·무기 슬롯·대시·레일 UI는 `RoomHud`가 구성한다. |
+| 전투·보상 효과 | `CombatEffects`, `AugmentPicker` | 총구 섬광, 탄피, 혈흔, 발자국, 카드 효과 등을 런타임에 생성한다. |
+
+아트 임포트 기본값은 `PixelArtImporter`의 PPU 32, Point, 압축 없음, 밉맵 끔이다. 몬스터 애니메이션은 `Nightmare Teddy/Art/Bake Enemy Animations`, 변형 색은 `Nightmare Teddy/Bake Enemy Color Variants`, 보스 방향 세트는 `Nightmare Teddy/Art/Build Boss Directional Set`에서 관리한다.
+
+현재 총성·재장전·폭발 및 증강 카드 효과음은 코드에서 합성한다. 보스 처치음은 프리팹에 연결된 `08.Audio/SFX/sfx_boss_die.wav`를 사용한다. 아래에 기록한 프로토타입 BGM 파일들은 프로젝트에 남아 있다.
+
+## 2026-12-02 전기톱 프로토타입 제작 기록
+
+아래의 경로, 규격, 상태는 당시 제작 이력이다. 예전 전기톱·배터리 리소스와 2방향 스트립 규격을 확인할 때 참고한다. 현재 빌드의 참조는 위 표에 정리한다.
+
+### 당시 교체 규칙
 
 - 위치: 실제 리소스가 들어갈 자리와 같은 `Assets/_Project/05.Art/<분류>/`. 파일 이름도 최종 이름으로 만든다.
 - 모양: 한눈에 임시인 게 보이게 단색 실루엣 + 테두리 + 약자 표기. 크기·프레임 수·방향 수는 기획서(문서 14 아트 리소스) 규격을 맞춘다.
@@ -11,7 +31,7 @@
   같은 경로에 덮어쓰는 경우 `.meta`(GUID)는 유지해 참조가 끊기지 않게 하고, 슬라이스(스프라이트 영역)만 다시 맞춘다.
 - 교체 후 이 표의 상태를 `교체 완료`로 바꾸고 실제 리소스 경로와 날짜를 적는다.
 
-## 상태
+### 당시 아트 상태
 
 | 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
 |---|---|---|---|---|---|---|
@@ -41,17 +61,17 @@
 
 애니메이션 세트(`04.Data/SpriteSets/Anim_*.asset` 8개, A-01)는 `SpriteAnimationSetBuilder.cs`(메뉴 Nightmare Teddy > Art > Build Animation Sets)가 파일 이름으로 만든다. 실제 아트로 교체하고 슬라이스한 뒤 **이 메뉴를 다시 실행**한다 (GUID·fps·loop 유지, 프레임 수가 바뀌어도 반영).
 
-## 임시 사운드
+### 당시 임시 사운드
 
 노션 개발 기획서 문서 12 기준. AI(Claude)가 `tools/placeholder-art/gen_audio.ps1`(C# 합성기)로 만든 16-bit mono 22050 Hz WAV. 파일 이름 = 문서 12의 id.
 
 | 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
 |---|---|---|---|---|---|---|
-| BGM 4곡 | `08.Audio/BGM/bgm_<title\|stage\|boss\|ending>.wav` | 12~24초 루프 (ending은 1회) | 운영 팀장 (12-02) | 임시 | - | 문서 12는 .ogg인데 이 PC에 인코더가 없어 .wav. 실제 .ogg가 오면 파일이 달라지므로 SoundLibrary 연결을 새 파일로 바꾼다 |
+| BGM 4곡 | `08.Audio/BGM/bgm_<title\|stage\|boss\|ending>.wav` | 12~24초 루프 (ending은 1회) | 운영 팀장 (12-02) | 임시 | - | 문서 12는 .ogg인데 이 PC에 인코더가 없어 .wav. 당시 .ogg로 교체할 계획이 있었다 |
 | SFX 우선 1 (11개) | `08.Audio/SFX/sfx_slash_1`, `sfx_slash_2`, `sfx_slash_3`, `sfx_hit`, `sfx_wing`, `sfx_charge`(1초 루프), `sfx_charge_done`, `sfx_enemy_die_clockwork`, `sfx_enemy_die_box`, `sfx_enemy_die_porcelain`, `sfx_player_hurt` | 짧은 합성음 .wav | 〃 | 임시 | - | |
 | SFX 우선 2·3 (11개) | `08.Audio/SFX/sfx_dash`, `sfx_box_pop`, `sfx_battery_pickup`, `sfx_battery_empty`, `sfx_door_open`, `sfx_enemy_spawn`, `sfx_boss_summon`, `sfx_boss_die`, `sfx_player_die`, `sfx_gameover`, `sfx_ui_click` | 〃 | 〃 | 임시 | - | |
 
-## 중단 지점 (12-02, 사용 한도로 정리)
+### 당시 작업 정리 (12-02)
 
 - 만든 것: 문서 14 임시 리소스 전부(장식 제외, 05.Art, 슬라이스 완료 ae4b621), 문서 12 임시 사운드 26개(BGM 4 + SFX 22, 목록 전부)를 08.Audio에 넣음.
 - 남은 것:
@@ -59,7 +79,7 @@
   - 장식 소품: 완료 (아래 "장식 소품" 표).
   - 애니메이션 클립은 만들지 않는다 (개발이 DirectionalSpriteAnimator로 스프라이트 이름 순서대로 재생).
 
-## 장식 소품 (12-02 추가)
+### 장식 소품 (12-02 추가)
 
 | 리소스 | 경로 | 규격 | 요청자 | 상태 | 실제 리소스 | 비고 |
 |---|---|---|---|---|---|---|
