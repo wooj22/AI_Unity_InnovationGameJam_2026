@@ -111,8 +111,8 @@ MonoBehaviour:
     trimLength: 0
   - id: 13
     clip: {fileID: 8300000, guid: 30a2b569ef69ee24a9d0cf653ee244a1, type: 3}
-    volume: 1
-    minInterval: 0.03
+    volume: 0.5
+    minInterval: 0.12
     pitch: {x: 0.95, y: 1.05}
     trimStart: 0
     trimLength: 0
@@ -205,15 +205,15 @@ MonoBehaviour:
     volume: 1
     minInterval: 0.03
     pitch: {x: 0.95, y: 1.05}
-    trimStart: 0
+    trimStart: 0.205
     trimLength: 0
   - id: 27
     clip: {fileID: 8300000, guid: 6c0fc7eba900a974b9ccebc4d460547a, type: 3}
     volume: 0.4
     minInterval: 0.03
     pitch: {x: 0.9, y: 1.1}
-    trimStart: 0.05
-    trimLength: 0.08
+    trimStart: 0.046405897
+    trimLength: 0.060170066
   - id: 28
     clip: {fileID: 8300000, guid: 0592c33786e94cf449ded6c5855912a9, type: 3}
     volume: 0.6

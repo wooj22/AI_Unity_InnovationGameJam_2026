@@ -145,3 +145,44 @@ UI는 레트로 신스 질감으로 짧고 단단하게. 반짝이·뿅 소리�
 ## 합계
 
 BGM 5, SFX 60, 앰비언스 1, 대사 6. 우선 1만 하면 BGM 3 + SFX 24.
+
+## 2026-12-04 효과음 교체 (우정 청취 검토)
+
+우정이 SFX 목록 페이지에서 바꿀 소리를 골라 방향을 정했고, Claude가 ElevenLabs `text_to_sound_effects`로 다시 만들어 같은 파일명으로 덮어썼다. 아래 프롬프트가 위 표의 프롬프트를 대신한다. 이전 파일은 `Logs/elevenlabs/v1_backup`(최초본), `v2_backup`(1차 교체본)에 있다.
+
+- 공통 방향: 장난감 성·악몽 톤, 귀에 거슬리는 고음 줄이기. UI는 장난감·태엽, 대화는 타자기, 전투·연출은 묵직한 저음. 발레리나 인형(Stage 5·6)은 Area3 BGM처럼 셀레스타·성가대의 성스러운 톤.
+- SoundBank 조정: `sfx_dialogue_blip` trimStart 0.046 / trimLength 0.06 (새 소리의 타격 위치에 맞춤), `sfx_card_hover` trimStart 0.205 (앞쪽 무음 제거), `sfx_box_open` volume 0.5 / minInterval 0.12 (동시 다발 방지).
+- 프롬프트에 quiet를 넣으면 ElevenLabs가 거의 무음(최대 1% 미만)을 만들 때가 있다. 조용한 소리는 프롬프트 대신 SoundBank volume으로 줄인다.
+
+| 파일 | 길이(초) | 프롬프트 |
+|---|---|---|
+| sfx_dash_roll | 0.6 | teddy bear tumbling and rolling fast across a wooden floor, plush body thudding and fabric brushing as it rolls over, quick dodge roll |
+| sfx_player_hurt | 0.7 | wet gory blood splatter with a heavy dull thud into a stuffed plush body, short squelch and blood spray, game player hurt, low and meaty, no high pitched tones |
+| sfx_boss_phase | 2.5 | deep heavy low boom with a dark rumbling power surge, evil nightmare toy king growing stronger, distorted warped music box groan underneath, horror, no harsh highs |
+| sfx_stage_clear | 2.5 | heavy low drum hit and deep bass swell resolving, a dark detuned music box phrase slowly winding down, room cleared in a nightmare toy castle, ominous victory, not cheerful |
+| sfx_card_pick | 0.6 | picking up a single paper playing card from a table, quick card slide and a crisp soft paper snap as it is lifted into the hand, short, natural, close-up (3차 확정. 도장 버전은 저음이라 게임에서 안 들려 폐기) |
+| sfx_ui_click | 0.5 | small soft wooden toy block click, dull and warm, very short menu button press, quiet |
+| sfx_card_appear | 1.0 | old wooden toy chest creaking open slowly with a low eerie whoosh, cards rising out of darkness, nightmare toy box, soft and dark |
+| sfx_card_flip | 0.5 | single thick paper card flipping over with a soft dull flap, short, quiet |
+| sfx_card_hover | 0.5 | very short soft paper card edge brushing against another card, tiny dry swish, quiet, starts immediately (2차) |
+| sfx_dialogue_blip | 0.5 | single old mechanical typewriter key strike, one crisp short clack, dry close-up, no bell, no carriage return, starts immediately (2차) |
+| sfx_dialogue_next | 0.5 | soft low cushioned thump of a hand pressing a plush pillow, slightly firmer than a tap, short dialogue advance sound, muffled |
+| sfx_boss_smoke_out | 1.2 | dark magical body dissolving into thick black smoke, deep whoosh bursting outward with a low rumble, evil sorcerer vanishing, heavy |
+| sfx_boss_smoke_in | 1.2 | thick black smoke swirling and sucking inward then a deep heavy thump as an evil king reforms, low dark whoosh, ominous reappearance |
+| sfx_crown_drop | 1.5 | heavy wooden royal staff dropping onto a stone floor, deep dull clunk, one bounce, then rolling to rest, low and weighty |
+| sfx_rail_loop | 2.0 (loop) | heavy toy tank treads rolling continuously, deep mechanical rumble with grinding metal gears, steady low engine drone, seamless loop |
+| sfx_stage_banner | 2.0 | a low dark drum hit with a slow eerie detuned music box phrase rising, entering a new room in a nightmare toy castle, ominous title reveal |
+| sfx_wave_start | 1.5 | deep ominous war drum double hit with a low rumble swell, enemies coming, dark heavy horror game wave start, no high tones |
+| sfx_game_over | 3.0 | a music box winding down and slowing to a dying stop, then a deep heavy low boom fading into darkness, tragic nightmare game over |
+| sfx_ui_move | 0.5 | tiny soft wooden tick, very quiet and very short menu cursor move, muted, no ringing |
+| sfx_ui_pause | 0.7 | a wind-up music box abruptly stopping with a soft mechanical clunk, game paused, quiet and short, slightly eerie |
+| sfx_tutorial_pop | 0.6 | a small toy jack in the box spring popping up softly with a dull wooden knock, short and muffled, popup notification, not shrill |
+| sfx_low_health | 0.6 | single deep muffled heartbeat thump, heavy low bass, close and tense, low health warning, no high frequencies |
+| sfx_shotgun_pump | 0.6 | heavy pump action shotgun racking, solid deep metal chunk chunk, weighty and mechanical, short, low end |
+| sfx_dash_shoot | 0.6 | fast heavy backward leap and slide, strong low whoosh with a dull plush body landing thud on wood, quick evasive dash |
+| sfx_box_dash | 0.6 | wooden toy box lunging forward fast, deep heavy whoosh with a creaking spring launch and low rattle, aggressive charge, low end |
+| sfx_game_start | 2.0 | deep heavy low boom with a creepy detuned music box note and a slamming heavy castle door, beginning a nightmare, dark and weighty game start |
+| sfx_box_open | 0.8 | jack in the box opening, wooden lid snaps open and a metal coil spring shoots up with a short vibrating spring rattle, realistic toy foley sound effect (3차 확정. 여러 개가 한꺼번에 열려 SoundBank volume 0.5, minInterval 0.12) |
+| sfx_doll_spawn | 1.2 | porcelain music box ballerina slowly rising, a soft ethereal celesta arpeggio with a distant wordless choir breath, delicate porcelain creak, sacred and eerie |
+| sfx_doll_blink | 0.8 | ballerina doll pirouette vanishing, a quick airy swirl with a shimmering descending celesta glissando and a faint choir whisper, short teleport, ethereal and holy |
+| sfx_doll_die | 1.2 | porcelain ballerina doll shattering, sharp but low ceramic break with soft stuffing burst, followed by a single sad celesta note and a fading distant choir breath, sacred and tragic |
