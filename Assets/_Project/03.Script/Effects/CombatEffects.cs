@@ -633,7 +633,7 @@ namespace NightmareTeddy.Effects
                 0f, new Color32(170, 96, 255, 150), travelTime, travelTime, "Decal", expandTo: 1.6f);
         }
 
-        internal void TickFootprints(Vector2 position, bool walking, bool sound)
+        internal void TickFootprints(Vector2 position, bool walking)
         {
             Vector2 start = previousFootprintPoint;
             previousFootprintPoint = position;
@@ -653,7 +653,6 @@ namespace NightmareTeddy.Effects
             for (; distanceToFootprint <= distance; distanceToFootprint += footprintSpacing)
             {
                 rightFoot = !rightFoot;
-                if (sound) GameAudio.Play(Sfx.Footstep);
                 Vector2 step = start + Direction8.ToScreen(heading * distanceToFootprint);
                 Vector2 contact = step + (rightFoot ? -offset : offset);
                 int side = rightFoot ? 1 : 0;

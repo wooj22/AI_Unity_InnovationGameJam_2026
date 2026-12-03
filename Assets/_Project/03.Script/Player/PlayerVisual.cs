@@ -20,6 +20,9 @@ namespace NightmareTeddy.Player
         [SerializeField] private SpriteAnimationSet animations;
         [Tooltip("피격 무적 깜빡임 주기(초)")]
         [SerializeField] private float blinkInterval = 0.08f;
+        [Tooltip("걷기·달리기 클립에서 발이 바닥에 닿는 첫 프레임. 반 주기 뒤 프레임에도 발소리가 난다")]
+        [SerializeField, Min(0)] private int footstepFrame;
+        private int footstepStep = int.MinValue;
 
         /// <summary>플레이어 본체 그림 (HUD가 머리 위 위치를 잡을 때 쓴다).</summary>
         public SpriteRenderer Renderer => spriteRenderer;
@@ -119,6 +122,13 @@ namespace NightmareTeddy.Player
 
             var frames = currentClip?.Frames(spriteDirection);
             var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, rolling, frames.Length)] : null;
+            if (state is MoveState && !reloadPose && clipName is "walk" or "run" && frames != null && frames.Length > 1)
+            {
+                // 걷기·달리기 한 루프에 두 걸음: footstepFrame과 그 반 주기 뒤 프레임에 발소리를 낸다.
+                int step = Mathf.FloorToInt((clipFrame - footstepFrame) * 2f / frames.Length + 1f);
+                if (step != footstepStep) { footstepStep = step; GameAudio.Play(Sfx.Footstep); }
+            }
+            else footstepStep = int.MinValue;
             frame = frame != null ? frame : restingSprite;
             bool lostArm = HoldArmRestoration || (health != null && health.HasLostArm);
             spriteRenderer.sprite = lostArm ? WithOneArm(frame) : frame;

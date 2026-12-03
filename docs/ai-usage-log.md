@@ -520,3 +520,7 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-04 | Codex (보스 전환 길이·합성 사운드) | 우정 후속 요청에 따라 페이즈 전환을 3.45초로 늘리고, 지팡이를 들기 전 몸을 낮추는 동작과 충격 뒤 자세 복귀를 추가했다. 충전·잔향용 WAV 두 개를 합성하고 SoundBank와 보스 프리팹에 연결했다. |
 | 2026-12-04 | Codex (ImageGen · UI 마우스 커서 · Unity 검증) | 우정 요청으로 금빛 화살표를 생성하고 32×32 투명 PNG로 가공해 기본 커서에 적용했다. Unity 6 격리 프로젝트에서 Cursor 타입, RGBA32, 클릭 기준점 (1, 1)을 확인하고 실제 프로젝트의 에셋 및 설정과 비교했다. |
 | 2026-12-04 | Codex (조준점 명중·처치 표시 구현) | 우정 요청으로 흰색 명중 표시와 금빛 처치 표시를 구현했다. 샷건 산탄과 바주카 폭발은 한 발에 한 번 표시하고 처치를 우선한다. Unity 프로젝트 C# 컴파일과 실제 피해 판정·산탄 묶음 검증을 통과했다. |
+| 2026-12-04 02:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-04 02:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerVisual.cs` |
+| 2026-12-04 | Codex (노션 개발 테스크 정리) | 우정 승인 후 조준점 명중·처치 표시 구현 및 검증 결과를 기존 개발 테스크에 기록하고 완료 처리했다. |
+| 2026-12-04 02:41 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
