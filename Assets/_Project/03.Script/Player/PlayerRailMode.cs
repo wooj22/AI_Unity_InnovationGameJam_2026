@@ -15,6 +15,9 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(1f)] private float runSpeedMultiplier = 1.15f;
         [SerializeField, Min(1)] private int contactDamage = 2;
         [SerializeField, Min(0.02f)] private float contactDamageInterval = 0.03f;
+        [SerializeField, Min(0.02f)] private float bossContactDamageInterval = 0.02f;
+        [SerializeField, Min(0.02f)] private float bossImpactEffectsInterval = 0.08f;
+        [SerializeField, Range(0f, 1f)] private float bossImpactVolumeScale = 0.5f;
         [SerializeField, Min(0.01f)] private float deployTime = 0.35f;
         [SerializeField, Min(0.01f)] private float retractTime = 0.28f;
         [SerializeField, Min(0.05f)] private float trackSpacing = 0.21f;
@@ -240,9 +243,9 @@ namespace NightmareTeddy.Player
 
             // Carry fractional physics steps forward while contact holds to preserve the configured DPS.
             double anchor = !first && timing.DamageAt >= now - dt - tolerance ? timing.DamageAt : now;
-            timing.DamageAt = anchor + contactDamageInterval;
+            timing.DamageAt = anchor + (boss ? bossContactDamageInterval : contactDamageInterval);
             bool showImpact = first || now + tolerance >= timing.EffectsAt;
-            if (showImpact) timing.EffectsAt = now + ImpactEffectsInterval;
+            if (showImpact) timing.EffectsAt = now + (boss ? bossImpactEffectsInterval : ImpactEffectsInterval);
             hitTimings[target] = timing;
 
             target.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail,
@@ -250,7 +253,7 @@ namespace NightmareTeddy.Player
             if (!showImpact) return;
             if (!boss && first) effects?.RailEnemyImpact(targetCenter, -away);
             else effects?.RailBossImpact(point + Vector2.up * 0.12f, away);
-            GameAudio.Play(Sfx.RailRam);
+            GameAudio.Play(Sfx.RailRam, boss ? bossImpactVolumeScale : 1f);
         }
 
         private struct HitTiming

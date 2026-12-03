@@ -200,6 +200,9 @@ MonoBehaviour:
   runSpeedMultiplier: 1.15
   contactDamage: 2
   contactDamageInterval: 0.03
+  bossContactDamageInterval: 0.02
+  bossImpactEffectsInterval: 0.08
+  bossImpactVolumeScale: 0.5
   deployTime: 0.35
   retractTime: 0.28
 --- !u!114 &4207341501748337315
