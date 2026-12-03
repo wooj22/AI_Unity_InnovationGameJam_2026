@@ -231,6 +231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ae4e42c48be41d5903becda6ffbe6ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.Effects.CombatEffects
+  boxPopClip: {fileID: 8300000, guid: 463674b0767c8044eb22d33f08232df9, type: 3}
 --- !u!114 &1358623600293231815
 MonoBehaviour:
   m_ObjectHideFlags: 0

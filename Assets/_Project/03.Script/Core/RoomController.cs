@@ -47,6 +47,8 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0f)] private float laterStageFirstWaveAdvance = 2f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
+        [Tooltip("같은 지점에서 나오는 몬스터의 등장 연출 간격")]
+        [SerializeField, Min(0f)] private float entranceStagger = 0.1f;
         [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
         [SerializeField, Min(0.1f)] private float formationSpacing = 0.9f;
         [Tooltip("이 바닥 거리 안에 플레이어가 있으면 반대편 지점에 낸다")]
@@ -153,7 +155,7 @@ namespace NightmareTeddy.Core
             // The boss encounter starts independently of the ordinary waves.
             if (IsBossRoom) yield break;
 
-            // 웨이브 1의 숨은 상자는 등장 연출 없이 미리 배치
+            // 웨이브 1의 선발 상자는 배너 이후의 웨이브 대기 없이 입장과 함께 나온다.
             foreach (var e in waves[0].entries)
                 if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
@@ -201,11 +203,11 @@ namespace NightmareTeddy.Core
             Vector2 center = transform.position;
             Vector2 pos = SafeAnchor(entry.point.position, entry.data.bodyRadius);
 
-            Spawn(entry, pos);
+            Spawn(entry, pos, 0);
             Vector2 inward = (center - pos).normalized;
             if (inward == Vector2.zero) inward = Vector2.up;
             for (int i = 1; i < enemiesPerSpawn; i++)
-                Spawn(entry, FindFormationPosition(pos, inward, entry.data.bodyRadius, i));
+                Spawn(entry, FindFormationPosition(pos, inward, entry.data.bodyRadius, i), i);
         }
 
         private Vector2 FindFormationPosition(Vector2 anchor, Vector2 inward, float radius, int index)
@@ -254,22 +256,38 @@ namespace NightmareTeddy.Core
         private bool IsSafeFromPlayer(Vector2 position) =>
             Direction8.ToGround(position - (Vector2)player.transform.position).sqrMagnitude >= safeSpawnDistance * safeSpawnDistance;
 
-        private bool IsOpen(Vector2 foot, float radius) =>
-            Physics2D.OverlapCircle(foot + Vector2.up * (radius - 0.1f), radius + 0.04f, spawnBlockers) == null;
+        private bool IsOpen(Vector2 foot, float radius)
+        {
+            Vector2 center = foot + Vector2.up * (radius - 0.1f);
+            if (Physics2D.OverlapCircle(center, radius + 0.04f, spawnBlockers) != null) return false;
+
+            // 등장 중에는 충돌체가 꺼져 있으므로 편대의 자리를 따로 확인한다.
+            foreach (var enemy in alive)
+            {
+                if (!enemy.IsSpawning || enemy.Body.simulated) continue;
+                float otherRadius = enemy.Data.bodyRadius;
+                Vector2 otherCenter = enemy.Body.position + Vector2.up * (otherRadius - 0.1f);
+                float separation = radius + otherRadius + 0.04f;
+                if ((center - otherCenter).sqrMagnitude < separation * separation) return false;
+            }
+            return true;
+        }
 
         /// <summary>방 중심에서 그 지점까지 벽을 지나지 않으면 방 안이다.</summary>
         private bool IsInsideRoom(Vector2 position) =>
             Physics2D.Linecast(transform.position, position, wallMask).collider == null;
 
-        private void Spawn(SpawnEntry entry, Vector2 pos)
+        private void Spawn(SpawnEntry entry, Vector2 pos, int formationIndex)
         {
-            var enemy = Instantiate(entry.data.prefab, pos, Quaternion.identity);
+            var enemy = Instantiate(entry.data.prefab, pos, Quaternion.identity, transform);
             enemy.Init(entry.data);
             enemy.SetTarget(player);
 
+            bool animated = roomIndex >= 1 && roomIndex <= 6 &&
+                enemy.PlayWaveEntrance(formationIndex * entranceStagger, combatEffects, Camera.main);
             var dasher = enemy.GetComponent<AmbushDasher>();
-            if (dasher != null) dasher.SetStartHidden(entry.mode != SpawnMode.Popped);
-            if (entry.mode == SpawnMode.Hidden) enemy.SkipSpawn();
+            if (dasher != null) dasher.SetStartHidden(!animated && entry.mode != SpawnMode.Popped);
+            if (!animated && entry.mode == SpawnMode.Hidden) enemy.SkipSpawn();
 
             alive.Add(enemy);
             enemy.Damaged += OnEnemyDamaged;

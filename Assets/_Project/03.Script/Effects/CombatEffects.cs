@@ -14,6 +14,7 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float stainFade = 1f;
         [SerializeField, Range(0f, 1f)] private float soundVolume = 0.45f;
         [SerializeField, Min(1)] private int deathBurstMultiplier = 3;
+        [SerializeField] private AudioClip boxPopClip;
 
         [Header("Camera shake")]
         [SerializeField, Min(0f)] private float shotShakeDistance = 0.035f;
@@ -116,6 +117,7 @@ namespace NightmareTeddy.Effects
         private readonly Stack<SpriteRenderer> bulletPool = new Stack<SpriteRenderer>();
         private AudioSource audioSource;
         private AudioClip fireClip, reloadStartClip, reloadCompleteClip, deathClip, blastClip;
+        private AudioClip soldierStepClip, boxLandClip, dollLandClip;
         private HitCameraShake cameraShake;
 
         /// <summary>무기별 총 그림 (HUD 탄창 아이콘).</summary>
@@ -185,12 +187,40 @@ namespace NightmareTeddy.Effects
             reloadCompleteClip = MakeReloadSound("Reload complete", 83, 0.10f, 940f, 65f, 0.76f);
             deathClip = MakeSound("Death impact", 0.2f, 42, 58f, 20f);
             blastClip = MakeSound("Explosion", 0.45f, 17, 46f, 9f);
+            soldierStepClip = MakeReloadSound("Clockwork step", 39, 0.1f, 510f, 52f, 0.55f);
+            boxLandClip = MakeSound("Box landing", 0.13f, 37, 82f, 36f);
+            dollLandClip = MakeReloadSound("Porcelain step", 31, 0.09f, 1120f, 64f, 0.83f);
         }
 
         public void PlayReload(bool completed)
         {
             audioSource.pitch = 1f;
             audioSource.PlayOneShot(completed ? reloadCompleteClip : reloadStartClip, soundVolume);
+        }
+
+        internal void EnemyEntranceImpact(Vector2 foot, EnemyData.ImpactMaterial material)
+        {
+            var clip = material switch
+            {
+                EnemyData.ImpactMaterial.Wood => soldierStepClip,
+                EnemyData.ImpactMaterial.Spring => boxLandClip,
+                _ => dollLandClip
+            };
+            audioSource.PlayOneShot(clip, soundVolume * 0.34f);
+            if (material == EnemyData.ImpactMaterial.Cloth) return;
+
+            float spread = material == EnemyData.ImpactMaterial.Spring ? 1.15f : 0.6f;
+            for (int side = -1; side <= 1; side++)
+            {
+                Vector2 velocity = new Vector2(side * spread, 0.3f + (1 - Mathf.Abs(side)) * 0.25f);
+                Emit(dustSprite, foot + Vector2.right * (side * 0.12f), velocity, Vector2.one * 0.72f,
+                    0f, groundDustColor, 0.26f, 0.2f, "Effects", expandTo: 1.45f);
+            }
+        }
+
+        internal void PlayBoxOpening()
+        {
+            if (boxPopClip != null) audioSource.PlayOneShot(boxPopClip, soundVolume * 0.38f);
         }
 
         /// <summary>flip은 조준 방향 기준으로 정한다 (재장전으로 총이 돌아가도 뒤집히지 않게).</summary>
@@ -1330,6 +1360,9 @@ namespace NightmareTeddy.Effects
             Destroy(reloadStartClip);
             Destroy(reloadCompleteClip);
             Destroy(deathClip);
+            Destroy(soldierStepClip);
+            Destroy(boxLandClip);
+            Destroy(dollLandClip);
         }
 
         private static void Release(Sprite sprite)

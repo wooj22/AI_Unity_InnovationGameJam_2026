@@ -40,6 +40,8 @@ namespace NightmareTeddy.Enemies
         private Rigidbody2D body;
         private CircleCollider2D bodyCollider;
         private DropShadow shadow;
+        private WaveEntrance waveEntrance;
+        private float waveEntranceDuration;
         private BossPatternEffects.Emergence emergence;
         private float emergenceDuration;
         private float spawnLeft;
@@ -157,6 +159,7 @@ namespace NightmareTeddy.Enemies
         private void ResetRuntime()
         {
             if (data == null) return;
+            FinishWaveEntrance();
             FinishEmergence();
             Health = data.maxHealth;
             LastHit = default;
@@ -177,11 +180,33 @@ namespace NightmareTeddy.Enemies
         /// <summary>테스트·스포너용: 대상 지정.</summary>
         public void SetTarget(PlayerHealth target) => Target = target;
 
-        /// <summary>등장 연출을 건너뛴다 (테스트, 미리 배치된 숨은 상자).</summary>
+        /// <summary>등장 연출을 건너뛴다 (테스트용).</summary>
         public void SkipSpawn()
         {
             spawnLeft = 0f;
+            FinishWaveEntrance();
             FinishEmergence();
+        }
+
+        internal bool PlayWaveEntrance(float delay, CombatEffects effects, Camera camera)
+        {
+            if (spriteRenderer == null || spriteRenderer.transform == transform ||
+                data.impactMaterial == EnemyData.ImpactMaterial.Generic) return false;
+
+            if (Target != null) FaceMovement(Target.transform.position - transform.position);
+            waveEntrance = new WaveEntrance(transform, spriteRenderer, shadow, data.impactMaterial,
+                delay, effects, camera);
+            waveEntranceDuration = spawnLeft = waveEntrance.Duration;
+            body.simulated = false;
+            return true;
+        }
+
+        private void FinishWaveEntrance()
+        {
+            if (waveEntrance == null) return;
+            waveEntrance.Finish();
+            waveEntrance = null;
+            body.simulated = true;
         }
 
         internal void EmergeFromPit(float duration, bool enraged)
@@ -214,6 +239,11 @@ namespace NightmareTeddy.Enemies
                 return;
             }
             if (spawnLeft > 0f) spawnLeft -= dt;
+            if (waveEntrance != null)
+            {
+                waveEntrance.Step(waveEntranceDuration - spawnLeft);
+                if (!IsSpawning) FinishWaveEntrance();
+            }
             if (!IsSpawning) FinishEmergence();
             if (stunLeft > 0f) stunLeft -= dt;
             if (releaseStunLeft > 0f) releaseStunLeft -= dt;
@@ -257,6 +287,7 @@ namespace NightmareTeddy.Enemies
             if (spriteRenderer == null) return;
             spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             UpdateSprite();
+            waveEntrance?.Draw();
             UpdateHitFlash();
         }
 
@@ -268,7 +299,7 @@ namespace NightmareTeddy.Enemies
                 if (clip != playingClip)
                 {
                     // 떼가 같은 박자로 움직이지 않게 idle은 무작위 지점에서 시작한다
-                    clipTime = clip == directionalSprite ? UnityEngine.Random.value * 10f : 0f;
+                    clipTime = clip == directionalSprite && waveEntrance == null ? UnityEngine.Random.value * 10f : 0f;
                     playingClip = clip;
                 }
                 else if (!IsDead && !IsSpawning)
@@ -360,7 +391,9 @@ namespace NightmareTeddy.Enemies
         /// <summary>숨은 상자 → hidden, 움직이는 중 → walk, 그 외 → idle.</summary>
         private SpriteAnimationSet.Clip SelectClip()
         {
-            if (hiddenSprite != null && ambush != null && ambush.Current == AmbushDasher.Phase.Hidden) return hiddenSprite;
+            if (hiddenSprite != null &&
+                (waveEntrance?.ShowClosedBox == true || (ambush != null && ambush.Current == AmbushDasher.Phase.Hidden)))
+                return hiddenSprite;
             bool moving = !IsDead && body != null
                           && body.linearVelocity.sqrMagnitude > walkSpeedThreshold * walkSpeedThreshold;
             return moving && walkSprite != null ? walkSprite : directionalSprite;
