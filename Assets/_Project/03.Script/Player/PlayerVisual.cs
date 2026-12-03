@@ -39,6 +39,7 @@ namespace NightmareTeddy.Player
         private RailModeVisual railVisual;
         private SortingGroup actorGroup;
         private Texture2D oneArmAtlas;
+        internal bool HoldArmRestoration { private get; set; }
         private readonly Dictionary<Sprite, Sprite> oneArmFrames = new Dictionary<Sprite, Sprite>();
 
         private void Awake()
@@ -117,7 +118,7 @@ namespace NightmareTeddy.Player
             var frames = currentClip?.Frames(spriteDirection);
             var frame = frames != null && frames.Length > 0 ? frames[SelectFrame(state, rolling, frames.Length)] : null;
             frame = frame != null ? frame : restingSprite;
-            bool lostArm = health != null && health.HasLostArm;
+            bool lostArm = HoldArmRestoration || (health != null && health.HasLostArm);
             spriteRenderer.sprite = lostArm ? WithOneArm(frame) : frame;
             spriteRenderer.flipX = flipX;
             var rail = controller.Rail;

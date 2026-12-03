@@ -12,6 +12,7 @@ namespace NightmareTeddy.Effects
     internal sealed class PlayerDeathSequence : MonoBehaviour
     {
         private const int LeftArmIndex = 2;
+        private const float LeftShoulderHeight = 0.92f;
         private const float BurstTime = 0.55f;
         private const float DoorApproach = 0.85f;
         private const float DoorDepth = 1.25f;
@@ -69,12 +70,10 @@ namespace NightmareTeddy.Effects
         {
             if (detachedArm.HasValue) return;
             var source = player.GetComponentInChildren<PlayerVisual>()?.Renderer;
-            var facing = player.GetComponent<PlayerFacing>();
-            Vector2 forward = Direction8.ToGroundVector(facing != null ? facing.Current : Dir8.SE);
-            Vector2 leftOnGround = Vector2.Perpendicular(forward);
+            Vector2 leftOnGround = LeftOnGround(player);
             Vector2 left = Direction8.ToScreen(leftOnGround);
             Vector2 foot = player.transform.position;
-            Vector2 joint = left * 0.24f + Vector2.up * 0.92f;
+            Vector2 joint = ShoulderOffset(left);
             Vector2 launch = animate
                 ? Direction8.ToScreen((leftOnGround + Direction8.ToGround(impactDirection).normalized * 0.48f).normalized * 3.8f)
                 : left * 1.04f;
@@ -91,13 +90,25 @@ namespace NightmareTeddy.Effects
             armFall = StartCoroutine(Fall(detachedArm.Value, effects, launch.normalized));
         }
 
-        internal void RemoveDetachedArm()
+        internal static Vector2 LeftShoulder(PlayerHealth player) =>
+            (Vector2)player.transform.position + ShoulderOffset(Direction8.ToScreen(LeftOnGround(player)));
+
+        private static Vector2 LeftOnGround(PlayerHealth player)
         {
+            var facing = player.GetComponent<PlayerFacing>();
+            return Vector2.Perpendicular(Direction8.ToGroundVector(facing != null ? facing.Current : Dir8.SE));
+        }
+
+        private static Vector2 ShoulderOffset(Vector2 left) => left * 0.24f + Vector2.up * LeftShoulderHeight;
+
+        internal bool RemoveDetachedArm()
+        {
+            if (!detachedArm.HasValue) return false;
             if (armFall != null) StopCoroutine(armFall);
             armFall = null;
-            if (detachedArm.HasValue)
-                Destroy(detachedArm.Value.Renderer.gameObject);
+            Destroy(detachedArm.Value.Renderer.gameObject);
             detachedArm = null;
+            return true;
         }
 
         private IEnumerator Fall(Part arm, CombatEffects effects, Vector2 direction)
@@ -105,7 +116,7 @@ namespace NightmareTeddy.Effects
             const float flightTime = 0.48f;
             const float bounceTime = 0.18f;
             Vector2 rest = arm.Floor + Vector2.up * 0.12f;
-            Vector2 impact = Vector2.Lerp(rest, arm.Joint - Vector2.up * 0.92f, 0.09f);
+            Vector2 impact = Vector2.Lerp(rest, arm.Joint - Vector2.up * LeftShoulderHeight, 0.09f);
             float spin = direction.x >= 0f ? -1f : 1f;
             float impactAngle = arm.Angle + 600f * spin;
             arm.Renderer.sortingOrder = ActorDepth.OrderAt(arm.Floor.y);

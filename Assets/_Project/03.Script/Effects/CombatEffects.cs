@@ -748,6 +748,30 @@ namespace NightmareTeddy.Effects
             Spray(point, direction * 1.35f, 8, 0.085f, 0.22f, 0.65f);
         }
 
+        internal const float ArmRestorationDuration = 0.55f;
+
+        internal void PlayerArmRestored(Vector2 shoulder)
+        {
+            var cream = new Color32(255, 240, 205, 255);
+            var mint = new Color32(152, 245, 206, 235);
+            Emit(muzzleGlow, shoulder, Vector2.zero, new Vector2(0.83f, 0.94f), 0f,
+                mint, 0.4f, 0.32f, "Effects", expandTo: 1.35f);
+            Emit(muzzle, shoulder, Vector2.up * 0.35f, new Vector2(0.39f, 0.54f), 0f,
+                cream, 0.2f, 0.14f, "Effects", expandTo: 1.45f, delay: 0.045f);
+
+            for (int i = 0; i < 12; i++)
+            {
+                float angle = i * Mathf.PI * 2f / 12f;
+                Vector2 outward = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                Vector2 drift = outward * 0.9f + Vector2.up * 0.9f;
+                bool cotton = i % 3 == 0;
+                Vector2 size = cotton ? new Vector2(0.17f, 0.12f) : new Vector2(0.13f, 0.04f);
+                Emit(cotton ? stuffing : pixel, shoulder + outward * 0.09f, drift, size,
+                    Rotation(outward).eulerAngles.z, cotton ? cream : mint, 0.45f, 0.26f,
+                    "Effects", delay: i % 4 * 0.02f);
+            }
+        }
+
         /// <summary>피격 깜빡임 동안 일정 거리마다 발밑에 짧게 남는 혈흔.</summary>
         private void TickBloodTrail()
         {

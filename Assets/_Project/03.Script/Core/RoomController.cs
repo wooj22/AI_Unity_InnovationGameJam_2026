@@ -91,6 +91,7 @@ namespace NightmareTeddy.Core
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
         private PlayerArsenal gun;
+        private PlayerVisual playerVisual;
         private CombatEffects combatEffects;
         private LayerMask spawnBlockers;
         private LayerMask wallMask;
@@ -99,6 +100,8 @@ namespace NightmareTeddy.Core
         private bool stopped;
         private bool leaving;
         private bool continuesWithPlayer;
+        private bool showingExitInterlude;
+        private bool armRestorePending;
         private bool finalWaveSpawned;
         private bool ownsClearSlow;
         private float timeScaleBeforeClear;
@@ -109,6 +112,7 @@ namespace NightmareTeddy.Core
             if (player == null) player = FindAnyObjectByType<PlayerHealth>();
             input = player.GetComponent<PlayerInputReader>();
             gun = player.GetComponent<PlayerArsenal>();
+            playerVisual = player.GetComponentInChildren<PlayerVisual>();
             combatEffects = player.GetComponent<CombatEffects>();
             spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
             wallMask = LayerMask.GetMask("Wall");
@@ -128,6 +132,7 @@ namespace NightmareTeddy.Core
             player.Died -= OnPlayerDied;
             player.Damaged -= OnPlayerDamaged;
             player.OnChanged -= OnPlayerHealthChanged;
+            if (armRestorePending) ReleaseArmRestoration();
             if (exitDoor != null) exitDoor.Passed -= OnDoorPassed;
             if (deathRoutine != null)
             {
@@ -423,13 +428,32 @@ namespace NightmareTeddy.Core
 
         private void OnPlayerHealthChanged(int current, int max)
         {
-            if (current > max / 2 && deathSequence != null) deathSequence.RemoveDetachedArm();
+            if (current <= max / 2 || deathSequence == null || !deathSequence.RemoveDetachedArm()) return;
+            if (showingExitInterlude)
+            {
+                armRestorePending = true;
+                if (playerVisual != null) playerVisual.HoldArmRestoration = true;
+            }
+            else PlayArmRestoration();
+        }
+
+        private void ReleaseArmRestoration()
+        {
+            armRestorePending = false;
+            if (playerVisual != null) playerVisual.HoldArmRestoration = false;
+        }
+
+        private void PlayArmRestoration()
+        {
+            ReleaseArmRestoration();
+            combatEffects?.PlayerArmRestored(PlayerDeathSequence.LeftShoulder(player));
         }
 
         private void OnPlayerDied()
         {
             if (stopped) return;
             stopped = true;
+            if (armRestorePending) ReleaseArmRestoration();
             RestoreClearTimeScale();
             input.SetEnabled(false);
             gun.ClearProjectiles();
@@ -477,7 +501,23 @@ namespace NightmareTeddy.Core
         /// <summary>증강 카드 선택 뒤 다음 Stage로 넘어간다. 새 씬을 로드할 때만 플레이어 상태를 저장한다.</summary>
         private IEnumerator Leave()
         {
-            if (!IsBossRoom && ExitInterlude != null) yield return ExitInterlude();
+            if (!IsBossRoom && ExitInterlude != null)
+            {
+                showingExitInterlude = true;
+                yield return ExitInterlude();
+                showingExitInterlude = false;
+            }
+            if (player.IsDead) yield break;
+            if (armRestorePending)
+            {
+                if (player.HasLostArm) ReleaseArmRestoration();
+                else
+                {
+                    PlayArmRestoration();
+                    if (combatEffects != null)
+                        yield return new WaitForSeconds(CombatEffects.ArmRestorationDuration);
+                }
+            }
             if (StageExit != null)
             {
                 StageExit();
