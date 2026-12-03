@@ -501,14 +501,13 @@ namespace NightmareTeddy.Enemies
 
         private void UpdateTeleport(float dt)
         {
-            Vector2 height = bodyCollider.offset + Vector2.up * 0.35f;
+            // Smoke covers the full sprite height (feet to crown), not just the collider.
+            float height = spriteRenderer != null ? Mathf.Max(1f, (spriteRenderer.bounds.max.y - transform.position.y) * 0.85f) : 2.5f;
             if (stateTime < teleportDissolveTime)
             {
                 float t = stateTime / teleportDissolveTime;
-                float billow = Mathf.Sin(t * Mathf.PI);
-                SetVisualAlpha(1f - Mathf.SmoothStep(0f, 1f, t * 1.9f));
-                smoke.Draw(teleportOrigin + height, 0.12f + 1.1f * billow, 0.55f + 0.7f * billow,
-                    Mathf.SmoothStep(0f, 1f, t * 4f), t * 1.2f);
+                SetVisualAlpha(1f - Mathf.SmoothStep(0f, 1f, (t - 0.12f) / 0.45f));
+                smoke.Dissolve(teleportOrigin, height, t);
                 return;
             }
 
@@ -522,10 +521,8 @@ namespace NightmareTeddy.Enemies
                         && FindTeleportDestination(out Vector2 clear)) teleportDestination = clear;
                     MarkTeleportDestination(teleportTravelTime + teleportReformTime * 0.35f);
                 }
-                float t = elapsed / teleportTravelTime;
-                Vector2 center = Vector2.Lerp(teleportOrigin, teleportDestination, Mathf.SmoothStep(0f, 1f, t));
                 SetVisualAlpha(0f);
-                smoke.Draw(center + height + Vector2.up * (Mathf.Sin(t * Mathf.PI) * 0.65f), 0.12f, 0.55f, 0.9f, 1.2f + t);
+                smoke.Travel(teleportOrigin, teleportDestination, height, elapsed / teleportTravelTime);
                 return;
             }
 
@@ -539,10 +536,8 @@ namespace NightmareTeddy.Enemies
                 FaceMovement((Vector2)player.transform.position - teleportDestination);
                 UpdateVisual(0f);
             }
-            float grow = Mathf.SmoothStep(0f, 1f, reform / 0.65f);
-            float fade = Mathf.SmoothStep(0f, 1f, (reform - 0.48f) / 0.52f);
-            SetVisualAlpha(fade);
-            smoke.Draw(teleportDestination + height, 0.12f + 1.4f * grow, 0.55f + 1.05f * grow, 1f - fade, 2.2f + reform);
+            SetVisualAlpha(Mathf.SmoothStep(0f, 1f, (reform - 0.3f) / 0.5f));
+            smoke.Reform(teleportDestination, height, reform);
             if (reform >= 1f) FinishTeleport();
         }
 
