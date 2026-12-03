@@ -114,8 +114,9 @@ namespace NightmareTeddy.Combat
                 }
                 else
                 {
-                    target?.TakeDamage(new DamageInfo(bullet.Damage, bullet.GroundAim, 0f, AttackKind.Bullet));
                     Vector2 surface = hit.distance > 0.0001f ? hit.point : point;
+                    target?.TakeDamage(new DamageInfo(bullet.Damage, bullet.GroundAim, 0f, AttackKind.Bullet,
+                        bullet.Spec.Kind, surface));
                     if (wall)
                     {
                         effects.WallImpact(surface, hit.distance > 0.0001f ? hit.normal : -bullet.Direction,
@@ -194,7 +195,7 @@ namespace NightmareTeddy.Combat
                 if (target == null || !blasted.Add(target)) continue;
                 Vector2 away = HitQuery.GroundDirection(foot, c.transform.position, bullet.GroundAim);
                 target.TakeDamage(new DamageInfo(bullet.Damage, away, bullet.Spec.ExplosionKnockback,
-                    AttackKind.Explosion));
+                    AttackKind.Explosion, bullet.Spec.Kind));
             }
             effects.Explosion(point, foot, bullet.Spec.ExplosionRadius);
         }

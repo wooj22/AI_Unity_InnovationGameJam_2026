@@ -69,6 +69,8 @@ namespace NightmareTeddy.Enemies
         private float clipTime;
 
         public EnemyData Data => data;
+        internal SpriteRenderer GoreSprite => spriteRenderer;
+        internal DamageInfo LastHit { get; private set; }
         public float Health { get; private set; }
         public bool IsDead { get; private set; }
         public bool IsCaptured { get; private set; }
@@ -157,6 +159,7 @@ namespace NightmareTeddy.Enemies
             if (data == null) return;
             FinishEmergence();
             Health = data.maxHealth;
+            LastHit = default;
             IsDead = false;
             IsCaptured = false;
             spawnLeft = spawnTime;
@@ -374,6 +377,7 @@ namespace NightmareTeddy.Enemies
         public void TakeDamage(DamageInfo info)
         {
             if (IsDead || IsSpawning) return;
+            LastHit = info;
             Health -= info.Amount;
             Damaged?.Invoke(this, info);
             if (Health <= 0f) { Die(); return; }

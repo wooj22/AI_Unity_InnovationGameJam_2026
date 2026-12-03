@@ -86,6 +86,7 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private float phaseFlashTime = 0.3f;
         [SerializeField] private Color phase2Color = new Color(0.8f, 0.72f, 1f, 1f);
         [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
+        [SerializeField, Min(0.05f)] private float phaseSeepInterval = 0.24f;
 
         public State Current { get; private set; } = State.Waiting;
         public float Health { get; private set; }
@@ -118,6 +119,9 @@ namespace NightmareTeddy.Enemies
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
         private bool introFramed, destinationMarked;
+        private SpriteRenderer crackOverlay;
+        private MaterialPropertyBlock crackProperties;
+        private float phaseCrackOpenedAt, seepAt;
         private Vector2 teleportOrigin, teleportDestination;
         private Color flashColor;
         private Vector2 moveDir;
@@ -167,6 +171,7 @@ namespace NightmareTeddy.Enemies
 
         private void OnDisable()
         {
+            if (crackOverlay != null) crackOverlay.enabled = false;
             if (smoke != null) FinishTeleport();
             if (deathRoutine != null) StopCoroutine(deathRoutine);
             deathRoutine = null;
@@ -212,6 +217,36 @@ namespace NightmareTeddy.Enemies
         private void LateUpdate()
         {
             if (spriteRenderer != null) spriteRenderer.sortingOrder = ActorDepth.OrderAt(transform.position.y);
+            if (!InPhase2 || Current is State.Dying or State.Dead) return;
+            float opening = Mathf.Clamp01((Time.time - phaseCrackOpenedAt) / 0.42f);
+            float pulse = 0.22f + 0.70f * Mathf.Pow(0.5f + 0.5f * Mathf.Sin(Time.time * 12f), 2f);
+            DrawCrack(opening * 0.36f, pulse);
+            if (effects == null || spriteRenderer == null || Current != State.Chase ||
+                body.linearVelocity.sqrMagnitude < 0.1f || Time.time < seepAt) return;
+            seepAt = Time.time + phaseSeepInterval;
+            effects.BossSeep(new Vector2(spriteRenderer.bounds.center.x, spriteRenderer.bounds.center.y), body.position);
+        }
+
+        private void DrawCrack(float length, float pulse)
+        {
+            if (spriteRenderer == null || spriteRenderer.sprite == null) return;
+            if (crackOverlay == null)
+            {
+                var material = Resources.Load<Material>("CombatGore");
+                if (material == null) return;
+                crackOverlay = new GameObject("Boss exposed seam").AddComponent<SpriteRenderer>();
+                crackOverlay.transform.SetParent(spriteRenderer.transform, false);
+                crackOverlay.sharedMaterial = material;
+                crackProperties = new MaterialPropertyBlock();
+            }
+            crackOverlay.enabled = spriteRenderer.enabled && spriteRenderer.color.a > 0.01f;
+            crackOverlay.sprite = spriteRenderer.sprite;
+            crackOverlay.flipX = spriteRenderer.flipX;
+            crackOverlay.flipY = spriteRenderer.flipY;
+            crackOverlay.sortingLayerID = spriteRenderer.sortingLayerID;
+            crackOverlay.sortingOrder = spriteRenderer.sortingOrder + 1;
+            crackOverlay.color = new Color(1f, 1f, 1f, spriteRenderer.color.a);
+            GoreSurface.Draw(crackOverlay, crackProperties, GoreVisual.BossCrack, length, default, pulse: pulse);
         }
 
         /// <summary>테스트에서 직접 부를 수 있게 분리.</summary>
@@ -448,6 +483,8 @@ namespace NightmareTeddy.Enemies
             if (!InPhase2 && Health <= MaxHealth * phase2Ratio)
             {
                 InPhase2 = true;
+                phaseCrackOpenedAt = Time.time;
+                seepAt = Time.time + 0.15f;
                 if (summonLeft > phase2Interval) summonLeft = phase2Interval;
                 Flash(new Color(0.92f, 0.73f, 1f, 1f), phaseFlashTime);
                 effects?.BossPhaseImpact(body.position, phase2WaveRadius);
@@ -493,10 +530,17 @@ namespace NightmareTeddy.Enemies
                 float progress = Mathf.Clamp01(elapsed / duration);
                 if (elapsed >= deathSlowTime) RestoreDeathTimeScale();
                 deathEffects?.Draw(progress);
+                if (progress < BossDefeatEffects.BurstAt)
+                {
+                    float open = progress / BossDefeatEffects.BurstAt;
+                    DrawCrack(Mathf.Lerp(0.28f, 1f, open), (0.52f + Mathf.Sin(progress * 65f) * 0.4f) * (1f - open * 0.86f));
+                }
                 if (!burst && progress >= BossDefeatEffects.BurstAt)
                 {
                     burst = true;
                     shadow.Hidden = true;
+                    if (crackOverlay != null) crackOverlay.enabled = false;
+                    effects?.BossGoreBurst(body.position, hitDirection);
                     effects?.BossDefeatImpact();
                     if (deathSound != null) gameObject.AddComponent<AudioSource>().PlayOneShot(deathSound);
                 }

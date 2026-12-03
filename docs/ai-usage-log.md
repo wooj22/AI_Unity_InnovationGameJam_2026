@@ -328,3 +328,5 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
 | 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/CameraIntroFocus.cs` |
 | 2026-12-03 09:12 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/StageCameraBounds.cs` |
+| 2026-12-03 09:22 | Codex (Edit) | 소재·무기별 피격 파열과 처치 파편, 파열·피웅덩이 셰이더, 보스 균열·솜·최종 파열, 양쪽 독립 레일 혈흔 전이와 거리 기반 감쇠를 구현. |
+| 2026-12-03 09:26 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11 보스 방에서 소재별 파편, 무기 네 종류의 파열 프로필, 피웅덩이 변화, 보스 균열·처치, 레일 실제 주행의 한쪽 혈흔 전이와 거리 감쇠를 확인. 파열·혈흔·레일·보스 프레임을 캡처해 읽히는지 확인. |

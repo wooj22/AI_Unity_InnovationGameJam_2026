@@ -278,7 +278,7 @@ namespace NightmareTeddy.Core
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnSummonDied;
-            combatEffects?.Death(e.transform.position, false);
+            combatEffects?.EnemyDeath(e);
         }
 
         private void OnEnemyDamaged(Enemy enemy, DamageInfo damage)
@@ -293,7 +293,7 @@ namespace NightmareTeddy.Core
         {
             e.Damaged -= OnEnemyDamaged;
             e.Died -= OnEnemyDied;
-            combatEffects?.Death(e.transform.position, false);
+            combatEffects?.EnemyDeath(e);
             if (alive.Remove(e))
             {
                 lastDefeatedPosition = e.transform.position;

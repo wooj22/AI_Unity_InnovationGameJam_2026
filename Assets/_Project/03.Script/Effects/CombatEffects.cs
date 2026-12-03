@@ -54,6 +54,7 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.05f)] private float blastSmokeDuration = 0.9f;
         [SerializeField, Min(0.02f)] private float railTrackHalfWidth = 0.29f;
         [SerializeField, Min(0.05f)] private float railTrackDuration = 1.45f;
+        [SerializeField, Min(0.1f)] private float bloodyTrackCarryDistance = 1.5f;
 
         private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
         private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
@@ -73,6 +74,9 @@ namespace NightmareTeddy.Effects
             public float FloorY, Spin;
             public bool Bounced;
             public Color Color;
+            public GoreVisual Gore;
+            public Vector4 Wound;
+            public float GoreStyle;
         }
 
         private readonly List<Particle> active = new List<Particle>(240);
@@ -80,9 +84,11 @@ namespace NightmareTeddy.Effects
         private Transform effectRoot;
         private SpriteRenderer weapon, reloadPaw, reloadMagazine;
         private Sprite pixel, splatter, muzzle, bulletSprite, blastSprite, ringSprite, trackSprite, magazineSprite, pawSprite, dustSprite;
-        private Sprite woodChip, springChip, clothChip;
+        private Sprite woodChip, springChip, clothChip, stuffing, button;
         private Sprite casingSprite, muzzleGlow;
-        private Material defaultParticleMaterial, rippleMaterial;
+        private Material defaultParticleMaterial, rippleMaterial, goreMaterial;
+        private MaterialPropertyBlock goreProperties;
+        private Vector2 railBlood;
         private float barrelHeat, nextCasing;
         private Vector2 lastMuzzle, lastShotDirection;
         private float lastAutomaticShot = float.NegativeInfinity;
@@ -120,12 +126,16 @@ namespace NightmareTeddy.Effects
             woodChip = MakeSprite(6, 3, WoodPixel, 6f, new Vector2(0.5f, 0.5f));
             springChip = MakeSprite(7, 5, SpringPixel, 7f, new Vector2(0.5f, 0.5f));
             clothChip = MakeSprite(6, 5, ClothPixel, 6f, new Vector2(0.5f, 0.5f));
+            stuffing = MakeSprite(10, 8, DustPixel, 10f, new Vector2(0.5f, 0.5f));
+            button = MakeSprite(7, 7, ButtonPixel, 7f, new Vector2(0.5f, 0.5f));
             casingSprite = MakeSprite(5, 3, CasingPixel, 32f, new Vector2(0.5f, 0.5f));
             muzzleGlow = MakeSprite(32, 32, GlowPixel, 32f, new Vector2(0.5f, 0.5f));
             dustSprite = MakeSprite(10, 8, DustPixel, 32f, new Vector2(0.5f, 0.5f));
             weapon = NewRenderer("Player weapon");
             defaultParticleMaterial = weapon.sharedMaterial;
             rippleMaterial = Resources.Load<Material>("CombatGroundRipple");
+            goreMaterial = Resources.Load<Material>("CombatGore");
+            goreProperties = new MaterialPropertyBlock();
             weaponSprites = new[]
             {
                 MakeSprite(23, 10, RiflePixel, 32f, new Vector2(0.25f, 0.55f)),
@@ -424,15 +434,41 @@ namespace NightmareTeddy.Effects
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 contact = foot + normal * (side * railTrackHalfWidth);
-                Emit(trackSprite, contact, Vector2.zero, new Vector2(spacing * 1.03f, 0.22f),
-                    angle, new Color32(116, 88, 93, 215), railTrackDuration, railTrackDuration * 0.55f, "Decal");
-                Emit(dustSprite, contact, normal * side * 0.8f - direction * 0.45f + Vector2.up * 0.25f,
-                    new Vector2(0.7f, 0.58f), angle, recoilDustColor, 0.35f, 0.27f, "Effects", expandTo: 1.8f);
+                int index = (side + 1) / 2;
+                railBlood[index] = StainAt(contact) ? 1f
+                    : Mathf.MoveTowards(railBlood[index], 0f, spacing / bloodyTrackCarryDistance);
+                Color clean = new Color32(116, 88, 93, 215);
+                Color bloody = new Color32(205, 36, 62, 247);
+                float treadWidth = Mathf.Lerp(0.22f, 0.30f, railBlood[index]);
+                var track = Emit(trackSprite, contact, Vector2.zero, new Vector2(spacing * 1.03f, treadWidth),
+                    angle, Color.Lerp(clean, bloody, railBlood[index]), railTrackDuration, railTrackDuration * 0.55f, "Decal");
+                // Keep the transferred tread readable over the pool it drove through.
+                track.sortingOrder = railBlood[index] > 0f ? 2 : 1;
+                Color dust = Color.Lerp(recoilDustColor, new Color32(154, 65, 84, 68), railBlood[index]);
+                Emit(dustSprite, contact + normal * (side * 0.06f),
+                    normal * side * 0.8f - direction * 0.45f + Vector2.up * 0.25f,
+                    new Vector2(0.7f, 0.58f), angle, dust, 0.35f, 0.27f, "Effects", expandTo: 1.8f);
             }
+        }
+
+        private bool StainAt(Vector2 contact)
+        {
+            foreach (var particle in active)
+            {
+                if (particle.Gore != GoreVisual.WetBlood || !particle.Renderer.enabled || particle.Renderer.color.a < 0.2f) continue;
+                Vector2 local = particle.Renderer.transform.InverseTransformPoint(contact);
+                var bounds = particle.Renderer.sprite.bounds;
+                Vector2 pad = particle.Renderer.transform.InverseTransformVector(new Vector2(0.035f, 0.014f));
+                var normalized = new Vector2(local.x / (bounds.extents.x + Mathf.Abs(pad.x)),
+                    local.y / (bounds.extents.y + Mathf.Abs(pad.y)));
+                if (normalized.sqrMagnitude <= 0.85f) return true;
+            }
+            return false;
         }
 
         internal void RailShift(Vector2 foot, bool opening)
         {
+            if (opening) railBlood = Vector2.zero;
             for (int side = -1; side <= 1; side += 2)
             {
                 Vector2 edge = foot + Vector2.right * (side * railTrackHalfWidth);
@@ -599,8 +635,8 @@ namespace NightmareTeddy.Effects
             Vector2 offset = Random.insideUnitCircle * 0.12f;
             offset.y *= 0.5f;
             float size = Random.Range(0.35f, 0.6f);
-            Emit(splatter, foot + offset, Vector2.zero, new Vector2(size, size * 0.7f), Random.Range(-30f, 30f),
-                Random.value < 0.35f ? BloodDark : BloodRed, bloodTrailDuration + bloodTrailFade, bloodTrailFade, "Decal");
+            EmitBloodPool(foot + offset, new Vector2(size, size * 0.7f), Random.Range(-30f, 30f),
+                bloodTrailDuration + bloodTrailFade, bloodTrailFade);
         }
 
         /// <summary>플레이어 사망 때 피격보다 진하고 긴 비네트.</summary>
@@ -631,15 +667,13 @@ namespace NightmareTeddy.Effects
         public void Death(Vector2 foot, bool player)
         {
             float size = player ? 2.8f : 2.15f;
-            Emit(splatter, foot, Vector2.zero, new Vector2(size, size * 0.8f), Random.Range(-18f, 18f),
-                BloodRed, stainDuration + stainFade, stainFade, "Decal");
+            EmitBloodPool(foot, new Vector2(size, size * 0.8f), Random.Range(-18f, 18f), stainDuration + stainFade, stainFade);
             for (int i = 1; i < 4 * deathBurstMultiplier; i++)
             {
                 Vector2 offset = Random.insideUnitCircle * 1.05f;
                 offset.y *= 0.5f;
-                Emit(splatter, foot + offset, Vector2.zero, Vector2.one * Random.Range(0.35f, 0.95f),
-                    Random.Range(-30f, 30f), i % 3 == 0 ? BloodRed : BloodDark,
-                    stainDuration + stainFade, stainFade, "Decal");
+                EmitBloodPool(foot + offset, Vector2.one * Random.Range(0.35f, 0.95f),
+                    Random.Range(-30f, 30f), stainDuration + stainFade, stainFade);
             }
 
             int particles = (player ? 36 : 25) * deathBurstMultiplier;
@@ -649,6 +683,133 @@ namespace NightmareTeddy.Effects
             Spray(burstOrigin, Vector2.up * 0.65f, heavyParticles, 0.25f, 0.58f, 1.15f);
             audioSource.pitch = player ? 0.75f : 1f;
             audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
+        }
+
+        private void EmitBloodPool(Vector2 point, Vector2 size, float angle, float lifetime, float fade, float delay = 0f)
+        {
+            Emit(splatter, point, Vector2.zero, size, angle, BloodRed, lifetime, fade, "Decal",
+                expandTo: 1.85f, delay: delay, material: goreMaterial, gore: GoreVisual.WetBlood);
+        }
+
+        internal void EnemyDeath(Enemy enemy)
+        {
+            var source = enemy.GoreSprite;
+            if (source == null || source.sprite == null)
+            {
+                Death(enemy.transform.position, false);
+                return;
+            }
+
+            DamageInfo hit = enemy.LastHit;
+            Vector2 foot = enemy.transform.position;
+            Vector2 direction = Direction8.ToScreen(hit.KnockbackDirection).normalized;
+            if (direction == Vector2.zero) direction = Vector2.right;
+            Vector2 wound = hit.ImpactPoint ?? (Vector2)source.bounds.center - direction * source.bounds.extents.x * 0.48f;
+            Vector2 local = GoreSurface.ToSpritePoint(source, wound);
+            Vector2 localDirection = (GoreSurface.ToSpritePoint(source, wound + direction * 0.18f) - local).normalized;
+            if (localDirection == Vector2.zero) localDirection = Vector2.right;
+            var material = enemy.Data != null ? enemy.Data.impactMaterial : EnemyData.ImpactMaterial.Generic;
+            bool shotgun = hit.Weapon == WeaponKind.Shotgun;
+            bool blast = hit.Kind == AttackKind.Explosion;
+            bool machineGun = hit.Weapon == WeaponKind.MachineGun;
+            bool heavy = shotgun || blast || hit.Kind == AttackKind.Rail;
+            float hold = heavy ? 0.05f : 0f;
+            float style = (blast ? 3f : shotgun ? 2f : machineGun ? 1f : 0f) + 4f * (int)material;
+
+            if (goreMaterial != null)
+            {
+                Vector3 scale = source.transform.lossyScale;
+                float angle = source.transform.eulerAngles.z;
+                var cut = Emit(source.sprite, source.transform.position, Vector2.zero, scale, angle, source.color,
+                    0.22f + hold, 0.06f, "Actors", material: goreMaterial, gore: GoreVisual.Rupture,
+                    wound: new Vector4(local.x, local.y, localDirection.x, localDirection.y), goreStyle: style);
+                cut.flipX = source.flipX;
+                cut.flipY = source.flipY;
+                cut.sortingOrder = source.sortingOrder;
+
+                if (heavy || material == EnemyData.ImpactMaterial.Spring)
+                {
+                    float split = material == EnemyData.ImpactMaterial.Spring ? 0.65f : 0.51f;
+                    var fragment = Emit(source.sprite, source.transform.position, direction * (blast ? 4.7f : 3f), scale,
+                        angle, Color.white, 1.9f, 0.65f, "Effects", delay: hold + 0.045f,
+                        floorY: foot.y - source.bounds.extents.y * 0.75f, lift: 3.6f, spin: 120f * (direction.x < 0f ? -1f : 1f),
+                        material: goreMaterial, gore: GoreVisual.Fragment,
+                        wound: new Vector4(0f, split, localDirection.x * 0.28f, 0f));
+                    fragment.flipX = source.flipX;
+                    fragment.flipY = source.flipY;
+                }
+            }
+
+            EmitBloodPool(foot, new Vector2(1.8f, 1.35f), Rotation(direction).eulerAngles.z,
+                stainDuration + stainFade, stainFade, hold + 0.055f);
+            Vector2 seam = Direction8.ToScreen(new Vector2(direction.x < 0f ? -1f : 1f, direction.y < 0f ? -1f : 1f)).normalized;
+            EmitBloodPool(foot + seam * 0.53f, new Vector2(1.46f, 0.42f), Rotation(seam).eulerAngles.z,
+                stainDuration + stainFade, stainFade, hold + 0.13f);
+            int droplets = blast ? 31 : shotgun ? 25 : machineGun ? 17 : 13;
+            Vector2 side = new Vector2(-direction.y, direction.x);
+            for (int i = 0; i < droplets; i++)
+            {
+                float width = shotgun ? 3.8f : machineGun ? 0.9f : 2.3f;
+                Vector2 velocity = direction * Random.Range(0.7f, blast ? 7.6f : 5f) + side * Random.Range(-width, width);
+                float size = Random.Range(0.065f, heavy ? 0.22f : 0.15f);
+                Emit(pixel, wound, velocity, new Vector2(size, size * 0.64f), Rotation(velocity).eulerAngles.z,
+                    i % 5 == 0 ? BloodBright : BloodRed, 0.44f, 0.32f, "Effects", delay: hold + i % 3 * 0.016f);
+                if (i % 3 == 0)
+                {
+                    Vector2 landing = foot + velocity * 0.17f;
+                    EmitBloodPool(landing, new Vector2(size * 4f, size * 2.6f), Rotation(direction).eulerAngles.z,
+                        stainDuration + stainFade, stainFade, hold + 0.12f + i * 0.006f);
+                }
+            }
+            ThrowDebris(material, wound, foot, direction, heavy, hold);
+            audioSource.pitch = heavy ? 0.88f : 1f;
+            audioSource.PlayOneShot(deathClip, soundVolume * 0.85f);
+        }
+
+        private void ThrowDebris(EnemyData.ImpactMaterial material, Vector2 wound, Vector2 foot, Vector2 direction, bool heavy, float delay)
+        {
+            if (material == EnemyData.ImpactMaterial.Spring)
+                Emit(springChip, wound, direction * 2.2f, new Vector2(0.48f, 0.24f), Rotation(direction).eulerAngles.z,
+                    new Color32(213, 129, 145, 255), 1.18f, 0.35f, "Effects", expandTo: 1.5f, delay: delay,
+                    floorY: foot.y, lift: 2.9f, spin: 220f);
+            for (int i = 0; i < (heavy ? 11 : 7); i++)
+            {
+                Sprite sprite;
+                Color color;
+                switch (material)
+                {
+                    case EnemyData.ImpactMaterial.Wood:
+                        sprite = i % 3 == 0 ? splatter : woodChip;
+                        color = i % 3 == 0 ? BloodRed : new Color32(192, 119, 74, 255);
+                        break;
+                    case EnemyData.ImpactMaterial.Spring:
+                        sprite = i % 3 == 0 ? springChip : woodChip;
+                        color = i % 3 == 0 ? new Color32(185, 199, 196, 255) : BloodDark;
+                        break;
+                    default:
+                        sprite = i % 5 == 0 ? button : i % 3 == 0 ? clothChip : stuffing;
+                        color = i % 3 == 0 ? new Color32(211, 150, 142, 255) : new Color32(181, 53, 76, 255);
+                        break;
+                }
+                Vector2 flight = direction * Random.Range(0.4f, heavy ? 4.5f : 2.7f) + Random.insideUnitCircle * 1.35f;
+                float size = Random.Range(0.12f, heavy ? 0.32f : 0.25f);
+                Emit(sprite, wound, flight, Vector2.one * size, Random.Range(-180f, 180f), color, 3.1f, 0.7f,
+                    "Effects", delay: delay + 0.035f, floorY: foot.y + Random.Range(-0.15f, 0.16f),
+                    lift: Random.Range(1.6f, 3.2f), spin: Random.Range(-470f, 470f));
+            }
+        }
+
+        internal void BossSeep(Vector2 wound, Vector2 foot)
+        {
+            Emit(stuffing, wound, Random.insideUnitCircle * 0.55f, Vector2.one * 0.15f, 0f,
+                new Color32(182, 77, 133, 235), 0.95f, 0.44f, "Effects", floorY: foot.y, lift: 0.35f, spin: 170f);
+        }
+
+        internal void BossGoreBurst(Vector2 foot, Vector2 direction)
+        {
+            EmitBloodPool(foot, new Vector2(4f, 2.6f), 20f, stainDuration + stainFade, stainFade);
+            ThrowDebris(EnemyData.ImpactMaterial.Cloth, foot + Vector2.up * 1.1f, foot,
+                direction == Vector2.zero ? Vector2.right : direction, true, 0f);
         }
 
         /// <summary>
@@ -705,24 +866,31 @@ namespace NightmareTeddy.Effects
             }
         }
 
-        private void Emit(Sprite sprite, Vector2 point, Vector2 velocity, Vector2 size,
+        private SpriteRenderer Emit(Sprite sprite, Vector2 point, Vector2 velocity, Vector2 size,
             float angle, Color color, float lifetime, float fade, string layer, float grow = 0f,
             float expandTo = 0f, float delay = 0f, float floorY = float.NegativeInfinity, float lift = 0f, float spin = 0f,
-            Material material = null)
+            Material material = null, GoreVisual gore = GoreVisual.None, Vector4 wound = default, float goreStyle = 0f)
         {
             var renderer = available.Count > 0 ? available.Pop() : NewRenderer("Combat particle");
             renderer.transform.SetPositionAndRotation(point, Quaternion.Euler(0f, 0f, angle));
             renderer.transform.localScale = new Vector3(size.x, size.y, 1f);
             renderer.sortingLayerName = layer;
+            renderer.sortingOrder = 0;
+            renderer.flipX = renderer.flipY = false;
+            renderer.SetPropertyBlock(null);
             renderer.sharedMaterial = material != null ? material : defaultParticleMaterial;
             renderer.sprite = sprite;
             renderer.color = color;
             renderer.enabled = delay <= 0f;
+            if (material != null && gore != GoreVisual.None)
+                GoreSurface.Draw(renderer, goreProperties, gore, 0f, wound, goreStyle);
             active.Add(new Particle
             {
                 Renderer = renderer, Velocity = velocity + Vector2.up * lift, Lifetime = lifetime, Fade = fade, Color = color, Grow = grow,
-                Age = -delay, ExpandTo = expandTo, InitialScale = renderer.transform.localScale, FloorY = floorY, Spin = spin
+                Age = -delay, ExpandTo = expandTo, InitialScale = renderer.transform.localScale, FloorY = floorY, Spin = spin,
+                Gore = gore, Wound = wound, GoreStyle = goreStyle
             });
+            return renderer;
         }
 
         /// <summary>남은 피·혈흔을 모두 지운다 (이어진 맵에서 다음 Stage로 넘어갈 때).</summary>
@@ -734,6 +902,7 @@ namespace NightmareTeddy.Effects
                 available.Push(particle.Renderer);
             }
             active.Clear();
+            railBlood = Vector2.zero;
             barrelHeat = 0f;
             automaticSmokePending = false;
         }
@@ -779,12 +948,20 @@ namespace NightmareTeddy.Effects
                 if (particle.Grow > 0f) particle.Renderer.transform.localScale *= 1f + particle.Grow * dt;
                 if (particle.ExpandTo > 0f)
                 {
-                    float t = particle.Age / particle.Lifetime;
+                    float t = particle.Gore == GoreVisual.WetBlood
+                        ? Mathf.Clamp01(particle.Age / 0.55f) : particle.Age / particle.Lifetime;
                     particle.Renderer.transform.localScale = particle.InitialScale * Mathf.Lerp(1f, particle.ExpandTo, 1f - (1f - t) * (1f - t));
                 }
                 var color = particle.Color;
                 color.a *= Mathf.Clamp01(remaining / particle.Fade);
                 particle.Renderer.color = color;
+                if (particle.Gore is GoreVisual.Rupture or GoreVisual.WetBlood && goreMaterial != null)
+                {
+                    float phase = particle.Gore == GoreVisual.Rupture
+                        ? Mathf.Clamp01((particle.Age - (particle.Lifetime - 0.22f)) / 0.22f)
+                        : Mathf.Clamp01(particle.Age / 2.4f);
+                    GoreSurface.Draw(particle.Renderer, goreProperties, particle.Gore, phase, particle.Wound, particle.GoreStyle);
+                }
                 active[i] = particle;
             }
         }
@@ -967,6 +1144,14 @@ namespace NightmareTeddy.Effects
         private static Color ClothPixel(int x, int y) =>
             (x > 0 && x < 5 && y > 0 && y < 4 || x == 0 && y == 1 || x == 5 && y == 3) ? Color.white : Color.clear;
 
+        private static Color ButtonPixel(int x, int y)
+        {
+            float distance = new Vector2(x - 3, y - 3).sqrMagnitude;
+            if (distance > 11f) return Color.clear;
+            return y == 3 && (x == 2 || x == 4) ? new Color(0.18f, 0.12f, 0.14f)
+                : distance > 6f ? new Color(0.58f, 0.49f, 0.51f) : Color.white;
+        }
+
         private static Color CasingPixel(int x, int y) =>
             x == 4 && y == 2 ? Color.clear : new Color(y == 2 || x == 0 ? 1f : 0.62f, y == 2 ? 1f : 0.72f, 0.68f);
 
@@ -1049,6 +1234,8 @@ namespace NightmareTeddy.Effects
             Release(woodChip);
             Release(springChip);
             Release(clothChip);
+            Release(stuffing);
+            Release(button);
             Release(casingSprite);
             Release(muzzleGlow);
             Release(magazineSprite);
