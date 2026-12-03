@@ -84,8 +84,6 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0f)] private float tutorialStartDelay = 2f;
         [Tooltip("Stage 1 조작 튜토리얼이 끝나고 '온다...' 대사가 뜨기까지 (실시간 초)")]
         [SerializeField, Min(0f)] private float waveCueLead = 0.4f;
-        [Tooltip("'온다...' 대사를 Space로 닫은 뒤 첫 웨이브가 나오기까지 (초)")]
-        [SerializeField, Min(0f)] private float waveCueSpawnDelay = 1f;
 
         private RoomController room;
         private PlayerHealth health;
@@ -170,7 +168,7 @@ namespace NightmareTeddy.UI
                 introFocus = CameraIntroFocus.Hold(target != null ? target.transform : null, introZoomScale);
                 room.EntryInterlude = () => PlayIntro(monologue);
             }
-            // 조작 튜토리얼이 모두 끝나면 '온다...' 대사 → Space로 닫고 waveCueSpawnDelay 뒤 첫 웨이브.
+            // 조작 튜토리얼이 모두 끝나면 '온다...' 대사 → Space로 닫으면 바로 첫 웨이브.
             if (IntroMonologue.CuePending) room.PreWaveInterlude = () => PlayWaveCue(monologue);
         }
 
@@ -185,7 +183,6 @@ namespace NightmareTeddy.UI
             input.SetEnabled(false);
             yield return monologue.PlayWaveCue(input);
             input.SetEnabled(wasEnabled);
-            yield return new WaitForSeconds(waveCueSpawnDelay);
         }
 
         private IEnumerator PlayIntro(IntroMonologue monologue)

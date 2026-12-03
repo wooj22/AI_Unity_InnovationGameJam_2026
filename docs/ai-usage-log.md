@@ -486,3 +486,4 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 20:00 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
 | 2026-12-03 20:00 | Claude Code (Edit) | `Assets/_Project/03.Script/Combat/BulletSimulator.cs` |
 | 2026-12-03 20:01 | Claude Code (Edit) | `Assets/_Project/03.Script/Editor/BossDirectionalSpriteBuilder.cs` |
+| 2026-12-03 20:10 | Claude Code (Edit) | `Assets/_Project/03.Script/Effects/BossPatternEffects.cs` |
