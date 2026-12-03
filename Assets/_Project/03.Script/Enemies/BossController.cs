@@ -576,7 +576,7 @@ namespace NightmareTeddy.Enemies
             if (!ContactActive) return;
             Health = Mathf.Max(0f, Health - info.Amount);
             bool railHit = info.Kind == AttackKind.Rail;
-            Flash(hitFlashColor, hitFlashTime);
+            if (!info.SuppressImpactEffects) Flash(hitFlashColor, hitFlashTime);
             OnHealthChanged?.Invoke(Health, MaxHealth);
 
             Vector2 dir = Direction8.ToScreen(info.KnockbackDirection).normalized;

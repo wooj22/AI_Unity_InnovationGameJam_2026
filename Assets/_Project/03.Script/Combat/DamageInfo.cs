@@ -17,9 +17,10 @@ namespace NightmareTeddy.Combat
         public readonly AttackKind Kind;
         public readonly WeaponKind? Weapon;
         public readonly Vector2? ImpactPoint;
+        public readonly bool SuppressImpactEffects;
 
         public DamageInfo(int amount, Vector2 knockbackDirection, float knockbackDistance, AttackKind kind,
-            WeaponKind? weapon = null, Vector2? impactPoint = null)
+            WeaponKind? weapon = null, Vector2? impactPoint = null, bool suppressImpactEffects = false)
         {
             Amount = amount;
             KnockbackDirection = knockbackDirection;
@@ -27,6 +28,7 @@ namespace NightmareTeddy.Combat
             Kind = kind;
             Weapon = weapon;
             ImpactPoint = impactPoint;
+            SuppressImpactEffects = suppressImpactEffects;
         }
 
         /// <summary>화면(월드) 좌표에서의 넉백 변위.</summary>

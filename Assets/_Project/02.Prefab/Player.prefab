@@ -198,9 +198,8 @@ MonoBehaviour:
   driveDuration: 7
   cooldown: 12
   runSpeedMultiplier: 1.15
-  contactDamage: 12
-  grindDamage: 4
-  grindInterval: 0.2
+  contactDamage: 2
+  contactDamageInterval: 0.03
   deployTime: 0.35
   retractTime: 0.28
 --- !u!114 &4207341501748337315

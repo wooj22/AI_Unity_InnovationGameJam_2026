@@ -13,19 +13,16 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(0.02f)] private float driveDuration = 7f;
         [SerializeField, Min(0.01f)] private float cooldown = 12f;
         [SerializeField, Min(1f)] private float runSpeedMultiplier = 1.15f;
-        [SerializeField, Min(1)] private int contactDamage = 12;
-        [SerializeField, Min(1)] private int grindDamage = 4;
-        [SerializeField, Min(0.02f)] private float grindInterval = 0.20f;
+        [SerializeField, Min(1)] private int contactDamage = 2;
+        [SerializeField, Min(0.02f)] private float contactDamageInterval = 0.03f;
         [SerializeField, Min(0.01f)] private float deployTime = 0.35f;
         [SerializeField, Min(0.01f)] private float retractTime = 0.28f;
         [SerializeField, Min(0.05f)] private float trackSpacing = 0.21f;
 
-        [Header("보스 발밑 충돌")]
-        [SerializeField, Min(1)] private int bossImpactDamage = 8;
-        [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.75f;
         private const float ContactSkin = 0.025f;
+        private const float ImpactEffectsInterval = 0.15f;
 
-        private readonly Dictionary<IDamageable, double> nextHitAt = new Dictionary<IDamageable, double>();
+        private readonly Dictionary<IDamageable, HitTiming> hitTimings = new Dictionary<IDamageable, HitTiming>();
         private readonly List<Collider2D> overlaps = new List<Collider2D>(16);
         private ContactFilter2D enemyFilter;
         private Rigidbody2D body;
@@ -72,7 +69,7 @@ namespace NightmareTeddy.Player
             Engaged = true;
             GameAudio.Play(Sfx.RailDeploy);
             driveLeft = driveDuration;
-            nextHitAt.Clear();
+            hitTimings.Clear();
             motor.MoveRaw(Vector2.zero);
         }
 
@@ -125,7 +122,7 @@ namespace NightmareTeddy.Player
             ReleaseBossBlocker();
             Deployment = 0f;
             cooldownLeft = cooldown;
-            nextHitAt.Clear();
+            hitTimings.Clear();
             motor.MoveRaw(Vector2.zero);
         }
 
@@ -238,17 +235,28 @@ namespace NightmareTeddy.Player
         {
             double now = Time.fixedTimeAsDouble;
             const double tolerance = 0.0001;
-            bool first = !nextHitAt.TryGetValue(target, out double due);
-            if (!first && now + tolerance < due) return;
-            double anchor = !first && due >= now - dt - tolerance ? due : now;
-            nextHitAt[target] = anchor + (boss ? bossImpactInterval : grindInterval);
+            bool first = !hitTimings.TryGetValue(target, out HitTiming timing);
+            if (!first && now + tolerance < timing.DamageAt) return;
 
-            int damage = boss ? bossImpactDamage : first ? contactDamage : grindDamage;
-            target.TakeDamage(new DamageInfo(damage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail,
-                impactPoint: point));
+            // Carry fractional physics steps forward while contact holds to preserve the configured DPS.
+            double anchor = !first && timing.DamageAt >= now - dt - tolerance ? timing.DamageAt : now;
+            timing.DamageAt = anchor + contactDamageInterval;
+            bool showImpact = first || now + tolerance >= timing.EffectsAt;
+            if (showImpact) timing.EffectsAt = now + ImpactEffectsInterval;
+            hitTimings[target] = timing;
+
+            target.TakeDamage(new DamageInfo(contactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail,
+                impactPoint: point, suppressImpactEffects: !showImpact));
+            if (!showImpact) return;
             if (!boss && first) effects?.RailEnemyImpact(targetCenter, -away);
             else effects?.RailBossImpact(point + Vector2.up * 0.12f, away);
             GameAudio.Play(Sfx.RailRam);
+        }
+
+        private struct HitTiming
+        {
+            public double DamageAt;
+            public double EffectsAt;
         }
 
         private void LeaveTrackMarks()

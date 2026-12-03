@@ -162,7 +162,7 @@ namespace NightmareTeddy.Player
             new Vector2(6.5f, 1.2f), new Vector2(4.5f, 3.2f), new Vector2(-4.5f, 3.2f), new Vector2(-6.5f, 1.2f),
         };
 
-        private static readonly Color32 Outline = new Color32(34, 25, 34, 255);
+        private static readonly Color32 HubRecess = new Color32(73, 60, 69, 255);
         private static readonly Color32 Rubber = new Color32(70, 55, 65, 255);
         private static readonly Color32 Tread = new Color32(133, 110, 114, 255);
         private static readonly Color32 Steel = new Color32(151, 126, 130, 255);
@@ -174,8 +174,10 @@ namespace NightmareTeddy.Player
 
         private const int PixelDensity = 2;
         private const int Size = 36 * PixelDensity;
+        private const int SampleScale = 2;
+        private const int RasterSize = Size * SampleScale;
         private const float PixelsPerUnit = 32f * PixelDensity;
-        private readonly Color32[] pixels = new Color32[Size * Size];
+        private readonly Color32[] samples = new Color32[RasterSize * RasterSize];
         private readonly Vector2 forward, side, screenForward, screenSide;
         private readonly Vector3 view;
         private readonly float verticalScale;
@@ -315,8 +317,8 @@ namespace NightmareTeddy.Player
             return new Color32((byte)(color.r * brightness), (byte)(color.g * brightness), (byte)(color.b * brightness), 255);
         }
 
-        private Vector2 Project(Vector2 profile, float width) => Vector2.one * (Size * 0.5f)
-            + (screenForward * profile.x + screenSide * width + Vector2.up * (profile.y * verticalScale)) * PixelDensity;
+        private Vector2 Project(Vector2 profile, float width) => Vector2.one * (RasterSize * 0.5f)
+            + (screenForward * profile.x + screenSide * width + Vector2.up * (profile.y * verticalScale)) * (PixelDensity * SampleScale);
 
         private void Band(Vector2 a, Vector2 b, float width, Color32 color) =>
             Fill(color, Project(a, -width), Project(b, -width), Project(b, width), Project(a, width));
@@ -352,7 +354,7 @@ namespace NightmareTeddy.Player
                 rim[i] = new Vector2(center, 0f) + radial * radius;
                 inset[i] = new Vector2(center - 0.15f, 0.25f) + radial * (radius * 0.51f);
             }
-            SidePlate(rim, width, Outline);
+            SidePlate(rim, width, HubRecess);
             SidePlate(inset, width, cap);
         }
 
@@ -364,8 +366,8 @@ namespace NightmareTeddy.Player
                 min = Vector2.Min(min, point);
                 max = Vector2.Max(max, point);
             }
-            int endY = Mathf.Min(Size - 1, Mathf.FloorToInt(max.y));
-            int endX = Mathf.Min(Size - 1, Mathf.FloorToInt(max.x));
+            int endY = Mathf.Min(RasterSize - 1, Mathf.FloorToInt(max.y));
+            int endX = Mathf.Min(RasterSize - 1, Mathf.FloorToInt(max.x));
             for (int y = Mathf.Max(0, Mathf.FloorToInt(min.y)); y <= endY; y++)
             for (int x = Mathf.Max(0, Mathf.FloorToInt(min.x)); x <= endX; x++)
             {
@@ -379,19 +381,31 @@ namespace NightmareTeddy.Player
                     negative |= cross < -0.001f;
                     if (positive && negative) break;
                 }
-                if (!(positive && negative)) pixels[y * Size + x] = color;
+                if (!(positive && negative)) samples[y * RasterSize + x] = color;
             }
         }
 
         private Sprite CreateSprite(string name)
         {
-            var outlined = (Color32[])pixels.Clone();
-            for (int y = 1; y < Size - 1; y++)
-            for (int x = 1; x < Size - 1; x++)
+            var pixels = new Color32[Size * Size];
+            for (int y = 0; y < Size; y++)
+            for (int x = 0; x < Size; x++)
             {
-                int i = y * Size + x;
-                if (pixels[i].a == 0 && (pixels[i - 1].a != 0 || pixels[i + 1].a != 0
-                    || pixels[i - Size].a != 0 || pixels[i + Size].a != 0)) outlined[i] = Outline;
+                int red = 0, green = 0, blue = 0, covered = 0;
+                for (int sy = 0; sy < SampleScale; sy++)
+                for (int sx = 0; sx < SampleScale; sx++)
+                {
+                    Color32 sample = samples[(y * SampleScale + sy) * RasterSize + x * SampleScale + sx];
+                    if (sample.a == 0) continue;
+                    red += sample.r;
+                    green += sample.g;
+                    blue += sample.b;
+                    covered++;
+                }
+                if (covered == 0) continue;
+                // Average only covered samples for RGB so transparent pixels do not darken the edge.
+                pixels[y * Size + x] = new Color32((byte)(red / covered), (byte)(green / covered), (byte)(blue / covered),
+                    (byte)(covered * 255 / (SampleScale * SampleScale)));
             }
             var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
             {
@@ -399,7 +413,7 @@ namespace NightmareTeddy.Player
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
             };
-            texture.SetPixels32(outlined);
+            texture.SetPixels32(pixels);
             texture.Apply(false, true);
             var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), Vector2.one * 0.5f, PixelsPerUnit, 0, SpriteMeshType.FullRect);
             sprite.name = name;

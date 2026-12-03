@@ -359,6 +359,7 @@ namespace NightmareTeddy.Core
 
         private void OnEnemyDamaged(Enemy enemy, DamageInfo damage)
         {
+            if (damage.SuppressImpactEffects && enemy.Health > 0f) return;
             Vector2 direction = Direction8.ToScreen(damage.KnockbackDirection).normalized;
             combatEffects?.Hit(enemy.transform.position, direction, enemy.Health <= 0f);
         }
