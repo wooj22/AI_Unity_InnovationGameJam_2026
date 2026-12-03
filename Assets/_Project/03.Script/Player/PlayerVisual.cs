@@ -57,19 +57,20 @@ namespace NightmareTeddy.Player
         {
             actorGroup.sortingOrder = ActorDepth.OrderAt(transform.position.y);
             var state = controller?.Machine?.Current;
-            Vector2? attackAim = state switch
+            var recoilAim = controller.RecoilAim;
+            Vector2? attackAim = recoilAim ?? (state switch
             {
                 FireState fire => fire.Aim,
                 DashState dash => dash.AttackAim,
                 _ => null
-            };
+            });
             var visualFacing = facing.Current;
             if (attackAim.HasValue)
                 visualFacing = facing.EightDirectional
                     ? Direction8.FromInput(attackAim.Value, visualFacing)
                     : Direction8.ClosestDiagonal(attackAim.Value, visualFacing);
             // Finish the visual recovery after movement ends, unless another action takes over.
-            bool rolling = hasRollPose && (state is DashState { AttackAim: null }
+            bool rolling = !recoilAim.HasValue && hasRollPose && (state is DashState { AttackAim: null }
                 || ((state is IdleState or MoveState) && currentClipName == "roll"
                     && Time.time - clipStart < currentClip.Duration));
             if (rolling && currentClipName != "roll") rollFacing = visualFacing;
@@ -81,7 +82,7 @@ namespace NightmareTeddy.Player
             bool reloadPose = controller.IsReloading && state is IdleState or MoveState;
             var clipName = rolling ? "roll" : state switch
             {
-                _ when state is FireState || reloadPose => controller.Input.Move.sqrMagnitude > 0.0001f
+                _ when recoilAim.HasValue || state is FireState || reloadPose => controller.MoveInput.sqrMagnitude > 0.0001f
                     ? (hasMovingFirePose ? "fire_walk" : "walk")
                     : (hasFirePose ? "fire" : "idle"),
                 MoveState => controller.IsRunning ? "run" : "walk",
@@ -126,6 +127,8 @@ namespace NightmareTeddy.Player
         private int SelectFrame(IPlayerState state, bool rolling, int length)
         {
             var elapsed = Time.time - clipStart;
+            if (hasFirePose && controller.Motor.IsRecoiling)
+                return FrameIn(controller.Motor.RecoilProgress, 1f, 0, length);
             if (rolling) return FrameIn(elapsed, currentClip.Duration, 0, length);
             switch (state)
             {

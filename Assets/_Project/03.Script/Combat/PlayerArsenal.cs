@@ -266,7 +266,7 @@ namespace NightmareTeddy.Combat
             Vector2 point = AimOrigin - recoilDirection * kick;
             bool reloading = Magazine.IsReloading;
             if (!reloading) magazineEjected = magazineSeated = false;
-            if (!reloading && recoil > 0f && Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka)
+            if (recoil > 0f && Current.Kind is WeaponKind.Shotgun or WeaponKind.Bazooka)
             {
                 float lift = Current.Kind == WeaponKind.Bazooka ? 12f : 8f;
                 direction = Quaternion.Euler(0f, 0f, (flip ? -1f : 1f) * lift * recoil) * direction;

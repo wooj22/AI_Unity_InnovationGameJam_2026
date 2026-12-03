@@ -84,7 +84,7 @@ Shader "Nightmare Teddy/Combat Gore"
                     float distance = length(float2(along * (weapon > 2.5 ? 0.92 : 0.67), across * narrow));
                     float edge = distance + (noise - 0.5) * 0.115 - lerp(-0.14, 1.62, phase);
                     clip(edge + 0.045);
-                    half3 bloody = lerp(half3(0.18, 0.008, 0.041), half3(0.82, 0.035, 0.16), step(0.0, edge));
+                    half3 bloody = lerp(half3(0.18, 0.008, 0.009), half3(0.82, 0.035, 0.031), step(0.0, edge));
                     half frayed = step(0.7, noise) * step(0.023, edge);
                     half3 fiber = style > 11.5 ? half3(0.93, 0.68, 0.58) : half3(0.88, 0.49, 0.35);
                     return half4(lerp(lerp(bloody, fiber, frayed), sprite.rgb, step(0.083, edge)), sprite.a);
@@ -93,7 +93,7 @@ Shader "Nightmare Teddy/Combat Gore"
                 {
                     float tearLine = p.y - _Wound.y - (p.x - 0.5) * _Wound.z + (noise - 0.5) * 0.056;
                     clip(tearLine);
-                    half3 torn = lerp(half3(0.48, 0.012, 0.07), half3(0.87, 0.16, 0.24), step(0.022, tearLine));
+                    half3 torn = lerp(half3(0.48, 0.012, 0.013), half3(0.87, 0.08, 0.065), step(0.022, tearLine));
                     return half4(lerp(torn, sprite.rgb, smoothstep(0.04, 0.11, tearLine) * 0.92), sprite.a);
                 }
                 if (mode < 3.5)
@@ -102,9 +102,9 @@ Shader "Nightmare Teddy/Combat Gore"
                     half wet = (1.0 - smoothstep(0.06, 0.55, phase));
                     half glint = saturate(1.0 - abs(direction - lerp(0.08, 0.92, phase * 3.8)) * 14.0);
                     glint *= wet * step(0.42, noise) * sampleColor.r;
-                    half3 baseColor = lerp(half3(0.16, 0.009, 0.039), half3(0.55, 0.016, 0.095), wet * sampleColor.r);
+                    half3 baseColor = lerp(half3(0.16, 0.009, 0.01), half3(0.55, 0.016, 0.018), wet * sampleColor.r);
                     half coverage = smoothstep(0.12, 0.31, sampleColor.a + noise * 0.11);
-                    return half4(lerp(baseColor, half3(0.98, 0.26, 0.34), glint * 0.6), coverage * input.color.a);
+                    return half4(lerp(baseColor, half3(0.98, 0.13, 0.09), glint * 0.6), coverage * input.color.a);
                 }
 
                 float run = p.y - 0.36;

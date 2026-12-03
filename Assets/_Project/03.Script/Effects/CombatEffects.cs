@@ -63,11 +63,11 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
         [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
         [SerializeField] private Color footprintColor = new Color32(154, 131, 130, 152);
-        [SerializeField] private Color bloodyFootprintColor = new Color32(207, 48, 76, 228);
+        [SerializeField] private Color bloodyFootprintColor = new Color32(207, 30, 29, 228);
 
-        private static readonly Color32 BloodDark = new Color32(89, 8, 24, 255);
-        private static readonly Color32 BloodRed = new Color32(185, 12, 42, 255);
-        private static readonly Color32 BloodBright = new Color32(255, 61, 67, 255);
+        private static readonly Color32 BloodDark = new Color32(89, 7, 8, 255);
+        private static readonly Color32 BloodRed = new Color32(185, 12, 13, 255);
+        private static readonly Color32 BloodBright = new Color32(245, 37, 33, 255);
         private static readonly Color32 Flash = new Color32(255, 206, 93, 255);
 
         private struct Particle
@@ -514,13 +514,13 @@ namespace NightmareTeddy.Effects
                 railBlood[index] = StainAt(contact) ? 1f
                     : Mathf.MoveTowards(railBlood[index], 0f, spacing / bloodyTrackCarryDistance);
                 Color clean = new Color32(116, 88, 93, 215);
-                Color bloody = new Color32(205, 36, 62, 247);
+                Color bloody = new Color32(205, 25, 24, 247);
                 float treadWidth = Mathf.Lerp(0.22f, 0.30f, railBlood[index]);
                 var track = Emit(trackSprite, contact, Vector2.zero, new Vector2(spacing * 1.03f, treadWidth),
                     angle, Color.Lerp(clean, bloody, railBlood[index]), railTrackDuration, railTrackDuration * 0.55f, "Decal");
                 // Keep the transferred tread readable over the pool it drove through.
                 track.sortingOrder = railBlood[index] > 0f ? 2 : 1;
-                Color dust = Color.Lerp(groundDustColor, new Color32(154, 65, 84, 68), railBlood[index]);
+                Color dust = Color.Lerp(groundDustColor, new Color32(154, 49, 45, 68), railBlood[index]);
                 Emit(dustSprite, contact + normal * (side * 0.06f),
                     normal * side * 0.8f - direction * 0.45f + Vector2.up * 0.25f,
                     new Vector2(0.7f, 0.58f), angle, dust, 0.35f, 0.27f, "Effects", expandTo: 1.8f);
@@ -829,7 +829,7 @@ namespace NightmareTeddy.Effects
                 finaleUntil = Time.unscaledTimeAsDouble + finaleDuration;
                 PlayCameraShake(direction, killShakeDistance * 1.35f, killShakeDuration * 1.8f, HitCameraShake.Priority.Finisher);
                 Emit(muzzleGlow, wound, Vector2.zero, new Vector2(1.35f, 0.82f), 0f,
-                    new Color32(255, 128, 137, 210), 0.13f, 0.13f, "Effects", expandTo: 1.35f, delay: hold, finale: true);
+                    new Color32(255, 67, 52, 210), 0.13f, 0.13f, "Effects", expandTo: 1.35f, delay: hold, finale: true);
             }
 
             if (goreMaterial != null)
@@ -913,7 +913,7 @@ namespace NightmareTeddy.Effects
                         break;
                     default:
                         sprite = i % 5 == 0 ? button : i % 3 == 0 ? clothChip : stuffing;
-                        color = i % 3 == 0 ? new Color32(211, 150, 142, 255) : new Color32(181, 53, 76, 255);
+                        color = i % 3 == 0 ? new Color32(211, 150, 142, 255) : new Color32(181, 38, 37, 255);
                         break;
                 }
                 Vector2 flight = direction * Random.Range(0.4f, heavy ? 4.5f : 2.7f) + Random.insideUnitCircle * 1.35f;

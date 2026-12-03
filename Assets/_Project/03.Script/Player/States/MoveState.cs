@@ -9,12 +9,12 @@ namespace NightmareTeddy.Player.States
 
         public MoveState(PlayerController ctx) => this.ctx = ctx;
 
-        public void Enter() => ctx.Facing.UpdateFrom(ctx.Input.Move);
+        public void Enter() => ctx.Facing.UpdateFrom(ctx.MoveInput);
 
         public void Tick(float dt)
         {
             if (ctx.TryStartDash() || ctx.TryStartFire()) return;
-            var input = ctx.Input.Move;
+            var input = ctx.MoveInput;
             if (input.sqrMagnitude <= 0.0001f)
             {
                 ctx.Machine.ChangeState(ctx.States.Idle);
@@ -25,7 +25,7 @@ namespace NightmareTeddy.Player.States
 
         public void FixedTick(float dt)
         {
-            var direction = Direction8.SnapInput(ctx.Input.Move);
+            var direction = Direction8.SnapInput(ctx.MoveInput);
             if (ctx.IsReloading) ctx.Motor.MoveReloading(direction);
             else ctx.Motor.Move(direction, ctx.IsRunning);
         }

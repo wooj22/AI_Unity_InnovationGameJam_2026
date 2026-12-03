@@ -45,7 +45,7 @@ namespace NightmareTeddy.Combat
         [SerializeField, Min(0.1f)] private float kick;
         [SerializeField] private WeaponMagazine magazine;
 
-        public string Label => label;
+        public string Label => kind == WeaponKind.MachineGun && label == "MG" ? "SMG" : label;
         public WeaponKind Kind => kind;
         public int Damage => damage;
         public float ShotInterval => shotInterval;
@@ -83,7 +83,7 @@ namespace NightmareTeddy.Combat
             },
             new WeaponSpec
             {
-                label = "MG", kind = WeaponKind.MachineGun, damage = 2, shotInterval = 0.09f, pellets = 3,
+                label = "SMG", kind = WeaponKind.MachineGun, damage = 2, shotInterval = 0.09f, pellets = 3,
                 spreadAngle = 16f, spreadJitter = 0.6f, groundRange = 16f, bulletSpeed = 28f, bulletSize = 0.13f,
                 bulletColor = new Color32(255, 120, 70, 255), bulletShape = BulletShape.Laser, laserLength = 0.9f,
                 moveMultiplier = 0.65f, kick = 1.15f,

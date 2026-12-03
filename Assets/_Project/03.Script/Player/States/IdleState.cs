@@ -7,12 +7,15 @@ namespace NightmareTeddy.Player.States
 
         public IdleState(PlayerController ctx) => this.ctx = ctx;
 
-        public void Enter() => ctx.Motor.Stop();
+        public void Enter()
+        {
+            if (!ctx.Motor.IsRecoiling) ctx.Motor.Stop();
+        }
 
         public void Tick(float dt)
         {
             if (ctx.TryStartDash() || ctx.TryStartFire()) return;
-            if (ctx.Input.Move.sqrMagnitude > 0.0001f) ctx.Machine.ChangeState(ctx.States.Move);
+            if (ctx.MoveInput.sqrMagnitude > 0.0001f) ctx.Machine.ChangeState(ctx.States.Move);
         }
 
         public void FixedTick(float dt) => ctx.Motor.Stop();

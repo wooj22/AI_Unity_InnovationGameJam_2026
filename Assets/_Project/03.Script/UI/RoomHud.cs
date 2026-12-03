@@ -17,7 +17,7 @@ namespace NightmareTeddy.UI
         // 하단 중앙 배치: [무기 슬롯 1~4] | 중앙 | [현재 무기·탄창] [대시 쿨타임]
         private const float CenterGap = 4f;
         private const float MagazineWidth = 88f;
-        private static readonly Vector2 SlotSize = new Vector2(30, 15);
+        private static readonly Vector2 SlotSize = new Vector2(40, 15);
 
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 TopLeft = new Vector2(0f, 1f);
