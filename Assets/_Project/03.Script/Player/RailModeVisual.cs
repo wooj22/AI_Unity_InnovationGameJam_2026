@@ -35,7 +35,7 @@ namespace NightmareTeddy.Player
                 Sprite.Create(source.texture, rect, Vector2.one * 0.5f, source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
         }
 
-        private const int BeltFrames = 6;
+        private const int BeltFrames = 8;
 
         private readonly Dictionary<Sprite, BodyParts> parts = new Dictionary<Sprite, BodyParts>();
         private readonly SpriteRenderer source;
@@ -91,7 +91,7 @@ namespace NightmareTeddy.Player
 
             Vector2 forward = Direction8.ToGroundVector(direction);
             Vector2 side = Direction8.ToScreen(new Vector2(-forward.y, forward.x));
-            if (moving) beltPhase = Mathf.Repeat(beltPhase + Time.deltaTime * 24f, BeltFrames);
+            if (moving) beltPhase = Mathf.Repeat(beltPhase + Time.deltaTime * 100f, BeltFrames);
             int frame = Mathf.FloorToInt(beltPhase);
             Sprite belt = tracks[heading, frame] ??= RailSpriteBaker.DrawTrack(direction, frame / (float)BeltFrames);
             bool firstIsNear = side.y < -0.0001f;
@@ -167,10 +167,14 @@ namespace NightmareTeddy.Player
         private static readonly Color32 Tread = new Color32(133, 110, 114, 255);
         private static readonly Color32 Steel = new Color32(151, 126, 130, 255);
         private static readonly Color32 Brass = new Color32(219, 151, 96, 255);
+        private static readonly Color32 Blade = new Color32(222, 215, 209, 255);
+        private static readonly Color32 BladeBevel = new Color32(140, 143, 150, 255);
         private static readonly Color32 Light = new Color32(114, 231, 207, 255);
         private static readonly Vector3 LightDirection = new Vector3(-0.65f, -0.55f, 1f).normalized;
 
-        private const int Size = 36;
+        private const int PixelDensity = 2;
+        private const int Size = 36 * PixelDensity;
+        private const float PixelsPerUnit = 32f * PixelDensity;
         private readonly Color32[] pixels = new Color32[Size * Size];
         private readonly Vector2 forward, side, screenForward, screenSide;
         private readonly Vector3 view;
@@ -196,7 +200,8 @@ namespace NightmareTeddy.Player
             for (int i = 0; i < BeltProfile.Length; i++)
                 perimeter += Vector2.Distance(BeltProfile[i], BeltProfile[(i + 1) % BeltProfile.Length]);
 
-            float pitch = perimeter / 14f;
+            float pitch = perimeter / 20f;
+            canvas.DrawSawTeeth(pitch, phase, front: false);
             float distance = 0f;
             for (int i = 0; i < BeltProfile.Length; i++)
             {
@@ -237,7 +242,41 @@ namespace NightmareTeddy.Player
                 canvas.Hub(0f, 2.0f, edge, canvas.Shade(Steel, normal));
                 canvas.Hub(7f, 2.7f, edge, canvas.Shade(Brass, normal));
             }
+            canvas.DrawSawTeeth(pitch, phase, front: true);
             return canvas.CreateSprite($"Rail track {direction}");
+        }
+
+        private void DrawSawTeeth(float pitch, float phase, bool front)
+        {
+            const float width = 1.45f;
+            float distance = 0f;
+            for (int i = 0; i < BeltProfile.Length; i++)
+            {
+                Vector2 a = BeltProfile[i];
+                Vector2 b = BeltProfile[(i + 1) % BeltProfile.Length];
+                float length = Vector2.Distance(a, b);
+                Vector2 along = (b - a) / length;
+                Vector3 normal = EdgeNormal(a, b);
+                Vector2 outward = new Vector2(normal.x, normal.z);
+                if (FacesCamera(normal) == front)
+                {
+                    float first = (Mathf.Ceil(distance / pitch - phase) + phase) * pitch;
+                    Color32 toothColor = Shade(Blade, normal);
+                    Color32 bevelColor = Shade(BladeBevel, normal);
+                    for (float tooth = first; tooth < distance + length; tooth += pitch)
+                    {
+                        Vector2 root = a + along * (tooth - distance) - outward * 0.3f;
+                        Vector2 heel = root - along * 0.75f;
+                        Vector2 edge = root + along * 0.76f;
+                        Vector2 tip = edge + along * 0.20f + outward * 1.9f;
+                        Band(heel, tip, width, toothColor);
+                        Band(tip, edge, width, bevelColor);
+                        float sideWidth = view.y < 0f ? -width : width;
+                        Fill(bevelColor, Project(heel, sideWidth), Project(tip, sideWidth), Project(edge, sideWidth));
+                    }
+                }
+                distance += length;
+            }
         }
 
         public static Sprite DrawHousing(Dir8 direction)
@@ -277,7 +316,7 @@ namespace NightmareTeddy.Player
         }
 
         private Vector2 Project(Vector2 profile, float width) => Vector2.one * (Size * 0.5f)
-            + screenForward * profile.x + screenSide * width + Vector2.up * (profile.y * verticalScale);
+            + (screenForward * profile.x + screenSide * width + Vector2.up * (profile.y * verticalScale)) * PixelDensity;
 
         private void Band(Vector2 a, Vector2 b, float width, Color32 color) =>
             Fill(color, Project(a, -width), Project(b, -width), Project(b, width), Project(a, width));
@@ -362,7 +401,7 @@ namespace NightmareTeddy.Player
             };
             texture.SetPixels32(outlined);
             texture.Apply(false, true);
-            var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), Vector2.one * 0.5f, 32f, 0, SpriteMeshType.FullRect);
+            var sprite = Sprite.Create(texture, new Rect(0f, 0f, Size, Size), Vector2.one * 0.5f, PixelsPerUnit, 0, SpriteMeshType.FullRect);
             sprite.name = name;
             return sprite;
         }

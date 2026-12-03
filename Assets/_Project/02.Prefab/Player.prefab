@@ -199,7 +199,8 @@ MonoBehaviour:
   cooldown: 12
   runSpeedMultiplier: 1.15
   contactDamage: 12
-  knockbackDistance: 0.6
+  grindDamage: 4
+  grindInterval: 0.2
   deployTime: 0.35
   retractTime: 0.28
 --- !u!114 &4207341501748337315

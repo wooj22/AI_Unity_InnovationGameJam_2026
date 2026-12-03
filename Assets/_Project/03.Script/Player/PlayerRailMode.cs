@@ -14,7 +14,8 @@ namespace NightmareTeddy.Player
         [SerializeField, Min(0.01f)] private float cooldown = 12f;
         [SerializeField, Min(1f)] private float runSpeedMultiplier = 1.15f;
         [SerializeField, Min(1)] private int contactDamage = 12;
-        [SerializeField, Min(0f)] private float knockbackDistance = 0.6f;
+        [SerializeField, Min(1)] private int grindDamage = 4;
+        [SerializeField, Min(0.02f)] private float grindInterval = 0.20f;
         [SerializeField, Min(0.01f)] private float deployTime = 0.35f;
         [SerializeField, Min(0.01f)] private float retractTime = 0.28f;
         [SerializeField, Min(0.05f)] private float trackSpacing = 0.21f;
@@ -22,20 +23,18 @@ namespace NightmareTeddy.Player
         [Header("보스 발밑 충돌")]
         [SerializeField, Min(1)] private int bossImpactDamage = 8;
         [SerializeField, Min(0.01f)] private float bossImpactInterval = 0.75f;
-        [SerializeField, Min(0f)] private float bossRecoilSpeed = 4.5f;
-        private const float BossContactSkin = 0.015f;
+        private const float ContactSkin = 0.025f;
 
-        private readonly HashSet<IDamageable> struck = new HashSet<IDamageable>();
-        private readonly List<RaycastHit2D> sweepHits = new List<RaycastHit2D>(16);
+        private readonly Dictionary<IDamageable, double> nextHitAt = new Dictionary<IDamageable, double>();
         private readonly List<Collider2D> overlaps = new List<Collider2D>(16);
         private ContactFilter2D enemyFilter;
-        private ContactFilter2D bossFeetFilter;
         private Rigidbody2D body;
         private CircleCollider2D feet;
         private PlayerMotor motor;
         private CombatEffects effects;
         private BossController railBoss;
-        private double nextBossImpact;
+        private CircleCollider2D grindingCollider;
+        private Vector2 grindNormal;
         private Vector2 previousCenter;
         private float distanceToTrack;
         private float driveLeft;
@@ -59,8 +58,6 @@ namespace NightmareTeddy.Player
             effects = GetComponent<CombatEffects>();
             enemyFilter = new ContactFilter2D { useTriggers = false };
             enemyFilter.SetLayerMask(LayerMask.GetMask("Enemy"));
-            bossFeetFilter = new ContactFilter2D { useTriggers = false };
-            bossFeetFilter.SetLayerMask(LayerMask.GetMask("BossRailFeet"));
         }
 
         public void TickCooldown(float dt)
@@ -75,7 +72,7 @@ namespace NightmareTeddy.Player
             Engaged = true;
             GameAudio.Play(Sfx.RailDeploy);
             driveLeft = driveDuration;
-            struck.Clear();
+            nextHitAt.Clear();
             motor.MoveRaw(Vector2.zero);
         }
 
@@ -99,10 +96,10 @@ namespace NightmareTeddy.Player
 
         public void FixedDrive(Vector2 direction, float dt)
         {
-            HitAlongTravel(direction);
+            LeaveTrackMarks();
             float time = Mathf.Min(driveLeft, dt);
             Vector2 velocity = direction * (motor.RunSpeed * runSpeedMultiplier * time / dt);
-            motor.MoveRaw(ResolveBossContact(velocity, dt));
+            motor.MoveRaw(ResolveContacts(FootCenter(), velocity, dt));
             driveLeft -= time;
         }
 
@@ -110,7 +107,7 @@ namespace NightmareTeddy.Player
         {
             if (Driving)
             {
-                HitAlongTravel(Vector2.zero);
+                LeaveTrackMarks();
                 effects?.RailShift(previousCenter, false);
             }
             GameAudio.StopLoop(Sfx.RailLoop);
@@ -128,7 +125,7 @@ namespace NightmareTeddy.Player
             ReleaseBossBlocker();
             Deployment = 0f;
             cooldownLeft = cooldown;
-            struck.Clear();
+            nextHitAt.Clear();
             motor.MoveRaw(Vector2.zero);
         }
 
@@ -144,67 +141,120 @@ namespace NightmareTeddy.Player
         {
             if (railBoss != null) railBoss.SetRailBlocking(false);
             railBoss = null;
-            nextBossImpact = 0;
+            grindingCollider = null;
         }
 
-        private Vector2 ResolveBossContact(Vector2 velocity, float dt)
+        private Vector2 ResolveContacts(Vector2 center, Vector2 velocity, float dt)
         {
-            if (railBoss == null || !railBoss.RailFeet.isActiveAndEnabled) return velocity;
-
-            var blocker = railBoss.RailFeet;
-            Vector2 center = FootCenter();
-            Vector2 bossCenter = railBoss.RailFootCenter;
-            Vector2 offset = center - bossCenter;
-            float radius = feet.bounds.extents.x;
-            float bossRadius = blocker.bounds.extents.x;
-            float gap = offset.magnitude - radius - bossRadius;
-            Vector2 away = offset.sqrMagnitude > 0.000001f ? offset.normalized
-                : velocity.sqrMagnitude > 0.000001f ? -velocity.normalized : Vector2.down;
-            float stopDistance = 0f;
-
-            if (gap > BossContactSkin)
+            float speed = velocity.magnitude;
+            if (speed <= 0.0001f)
             {
-                float travel = velocity.magnitude * dt;
-                if (gap > travel + BossContactSkin) return velocity;
-                Physics2D.CircleCast(center, radius, velocity.normalized, bossFeetFilter, sweepHits, travel + BossContactSkin);
-                RaycastHit2D hit = default;
-                foreach (var result in sweepHits)
-                {
-                    if (result.collider != blocker) continue;
-                    hit = result;
-                    break;
-                }
-                if (hit.collider == null) return velocity;
-                away = hit.normal;
-                stopDistance = Mathf.Max(0f, hit.distance - BossContactSkin);
-            }
-            else if (gap >= -BossContactSkin && Vector2.Dot(velocity - blocker.attachedRigidbody.linearVelocity, away) >= 0f)
-            {
+                grindingCollider = null;
                 return velocity;
             }
 
-            double now = Time.fixedTimeAsDouble;
-            const double fixedTimeTolerance = 0.0001;
-            if (now + fixedTimeTolerance >= nextBossImpact)
-            {
-                // Keep the impact interval on sustained contact when it falls between physics steps.
-                double due = nextBossImpact > now - dt - fixedTimeTolerance ? nextBossImpact : now;
-                nextBossImpact = due + bossImpactInterval;
-                railBoss.TakeDamage(new DamageInfo(bossImpactDamage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail));
-                effects?.RailBossImpact(bossCenter + away * bossRadius, away);
-                GameAudio.Play(Sfx.RailRam);
-                return away * bossRecoilSpeed;
-            }
+            var contact = new DriveContact(center, feet.bounds.extents.x, velocity, dt);
+            if (railBoss != null && railBoss.RailFeet.isActiveAndEnabled)
+                ResolveContact(railBoss.RailFeet, railBoss, true, ref contact);
 
-            if (stopDistance > 0f) return Vector2.ClampMagnitude(velocity, stopDistance / dt);
-            return velocity - away * Mathf.Min(0f, Vector2.Dot(velocity, away));
+            Physics2D.OverlapCircle(center, contact.Radius + speed * dt + ContactSkin, enemyFilter, overlaps);
+            foreach (var overlap in overlaps)
+            {
+                if (overlap is not CircleCollider2D circle || !circle.isActiveAndEnabled
+                    || !circle.TryGetComponent(out Enemy enemy) || enemy.IsDead || enemy.IsSpawning || enemy.IsCaptured) continue;
+                ResolveContact(circle, enemy, false, ref contact);
+            }
+            grindingCollider = contact.Collider;
+            grindNormal = contact.Normal;
+            return contact.Result;
         }
 
-        private void HitAlongTravel(Vector2 direction)
+        private struct DriveContact
+        {
+            public readonly Vector2 Center, Velocity;
+            public readonly float Radius, DeltaTime, Speed;
+            public float Earliest;
+            public Vector2 Result;
+            public CircleCollider2D Collider;
+            public Vector2 Normal;
+
+            public DriveContact(Vector2 center, float radius, Vector2 velocity, float dt)
+            {
+                Center = center;
+                Radius = radius;
+                Velocity = velocity;
+                DeltaTime = dt;
+                Speed = velocity.magnitude;
+                Earliest = 1f;
+                Result = velocity;
+                Collider = null;
+                Normal = Vector2.zero;
+            }
+        }
+
+        private void ResolveContact(CircleCollider2D circle, IDamageable target, bool boss, ref DriveContact drive)
+        {
+            float targetRadius = circle.bounds.extents.x;
+            var body = circle.attachedRigidbody;
+            Vector2 targetCenter = boss ? railBoss.RailFootCenter
+                : body.position + (Vector2)circle.transform.TransformVector(circle.offset);
+            Vector2 offset = drive.Center - targetCenter;
+            float distance = offset.magnitude;
+            Vector2 away = distance > 0.001f ? offset / distance : -drive.Velocity / drive.Speed;
+            float radius = drive.Radius + targetRadius;
+            bool held = grindingCollider == circle && distance <= radius + ContactSkin + drive.Speed * drive.DeltaTime;
+            Vector2 normal = held ? grindNormal : away;
+            if (Vector2.Dot(drive.Velocity, normal) >= -drive.Speed * 0.05f) return;
+
+            if (held || distance <= radius + ContactSkin)
+            {
+                if (drive.Earliest > 0f)
+                {
+                    drive.Earliest = 0f;
+                    drive.Collider = circle;
+                    drive.Normal = normal;
+                    // Follow the contact point's measured position. Collision constraints can stop a moving body's requested velocity.
+                    Vector2 anchor = targetCenter + normal * (radius + ContactSkin * 0.5f);
+                    drive.Result = Vector2.ClampMagnitude((anchor - drive.Center) / drive.DeltaTime, drive.Speed);
+                }
+                Strike(target, boss, targetCenter, targetCenter + normal * targetRadius, normal, drive.DeltaTime);
+                return;
+            }
+
+            // Approach the contact point before applying damage.
+            float length = drive.Speed * drive.DeltaTime;
+            Vector2 heading = drive.Velocity / drive.Speed;
+            float along = -Vector2.Dot(offset, heading);
+            float shell = radius + ContactSkin * 0.5f;
+            float chord = shell * shell - (offset + heading * along).sqrMagnitude;
+            if (along <= 0f || chord < 0f) return;
+            float fraction = (along - Mathf.Sqrt(chord)) / length;
+            if (fraction >= drive.Earliest) return;
+            drive.Earliest = Mathf.Max(0f, fraction);
+            drive.Result = drive.Velocity * drive.Earliest;
+        }
+
+        private void Strike(IDamageable target, bool boss, Vector2 targetCenter, Vector2 point, Vector2 away, float dt)
+        {
+            double now = Time.fixedTimeAsDouble;
+            const double tolerance = 0.0001;
+            bool first = !nextHitAt.TryGetValue(target, out double due);
+            if (!first && now + tolerance < due) return;
+            double anchor = !first && due >= now - dt - tolerance ? due : now;
+            nextHitAt[target] = anchor + (boss ? bossImpactInterval : grindInterval);
+
+            int damage = boss ? bossImpactDamage : first ? contactDamage : grindDamage;
+            target.TakeDamage(new DamageInfo(damage, Direction8.ToGround(-away).normalized, 0f, AttackKind.Rail,
+                impactPoint: point));
+            if (!boss && first) effects?.RailEnemyImpact(targetCenter, -away);
+            else effects?.RailBossImpact(point + Vector2.up * 0.12f, away);
+            GameAudio.Play(Sfx.RailRam);
+        }
+
+        private void LeaveTrackMarks()
         {
             Vector2 center = FootCenter();
             Vector2 travel = center - previousCenter;
-            float radius = feet.bounds.extents.x;
             if (travel.sqrMagnitude > 0.000001f)
             {
                 float distance = travel.magnitude;
@@ -212,31 +262,8 @@ namespace NightmareTeddy.Player
                 for (; distanceToTrack <= distance; distanceToTrack += trackSpacing)
                     effects?.RailTrack(previousCenter + heading * distanceToTrack, heading, trackSpacing);
                 distanceToTrack -= distance;
-
-                // Sweep the distance the rigidbody actually covered, including motion stopped by a wall.
-                Physics2D.CircleCast(previousCenter, radius, heading, enemyFilter, sweepHits, distance);
-                foreach (var hit in sweepHits) Strike(hit.collider, center, travel);
             }
-            Physics2D.OverlapCircle(center, radius, enemyFilter, overlaps);
-            foreach (var overlap in overlaps) Strike(overlap, center, direction);
             previousCenter = center;
-        }
-
-        private void Strike(Collider2D hit, Vector2 center, Vector2 direction)
-        {
-            if (hit == null || !hit.isActiveAndEnabled) return;
-            var enemy = hit.GetComponentInParent<Enemy>();
-            if (enemy != null && (enemy.IsDead || enemy.IsSpawning || enemy.IsCaptured)) return;
-            if (hit.GetComponentInParent<BossController>() != null) return;
-            var target = hit.GetComponentInParent<IDamageable>();
-            if (target == null || !struck.Add(target)) return;
-
-            Vector2 away = direction.sqrMagnitude > 0.000001f
-                ? Direction8.ToGround(direction).normalized
-                : HitQuery.GroundDirection(center, hit.bounds.center, Vector2.right);
-            effects?.RailEnemyImpact(enemy != null ? (Vector2)enemy.transform.position : center, Direction8.ToScreen(away).normalized);
-            GameAudio.Play(Sfx.RailRam);
-            target.TakeDamage(new DamageInfo(contactDamage, away, knockbackDistance, AttackKind.Rail));
         }
     }
 }
