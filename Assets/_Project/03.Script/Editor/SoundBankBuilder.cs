@@ -34,7 +34,7 @@ namespace NightmareTeddy.Editor
             {
                 var entry = bank.Find(id) ?? new SoundBank.SfxEntry { id = id };
                 bool usesWav = id is Sfx.BazookaFire or Sfx.Explosion or Sfx.ShotgunFire or Sfx.ShotgunHit
-                    or Sfx.TutorialPop or Sfx.BossPhaseCharge or Sfx.BossPhaseAftershock;
+                    or Sfx.TutorialPop or Sfx.BossPhase or Sfx.BossPhaseCharge or Sfx.BossPhaseAftershock;
                 string extension = usesWav ? ".wav" : ".mp3";
                 entry.clip = Load(SfxDir + "sfx_" + Snake(id.ToString()) + extension, false) ?? entry.clip;
                 return entry;

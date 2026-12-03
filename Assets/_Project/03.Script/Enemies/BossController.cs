@@ -100,7 +100,6 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private Color hitFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
         [SerializeField] private float hitFlashTime = 0.08f;
         [SerializeField, Min(0f)] private float hitBloodInterval = 0.075f;
-        [SerializeField] private float phaseFlashTime = 0.3f;
 
         [Header("페이즈 전환 연출")]
         [SerializeField, Min(0.1f)] private float phaseCameraIn = 0.55f;
@@ -109,6 +108,9 @@ namespace NightmareTeddy.Enemies
         [SerializeField, Min(0.1f)] private float phaseImpactHold = 1.35f;
         [SerializeField, Min(0.1f)] private float phaseCameraOut = 0.65f;
         [SerializeField, Min(0.1f)] private float phase2WaveRadius = 5f;
+        [Tooltip("포효 때 몸이 떨리는 최대 폭(유닛)")]
+        [SerializeField, Min(0f)] private float phaseRoarTremble = 0.07f;
+        [SerializeField] private Color phaseRageColor = new Color(1f, 0.42f, 0.36f, 1f);
 
         [Header("레일 밀림")]
         [SerializeField, Min(0f)] private float railPushSpeed = 1.4f;
@@ -152,13 +154,12 @@ namespace NightmareTeddy.Enemies
         private float timeScaleBeforeDeath;
         private bool ownsSlowMotion;
         private Coroutine phaseRoutine;
-        private BossPatternEffects.Smoke phaseCharge;
         private CameraIntroFocus phaseCamera;
         private PlayerInputReader phaseInput;
         private bool phaseInputWasEnabled;
         private float timeScaleBeforePhase;
         private Transform phaseSprite;
-        private Vector3 phaseSpriteScale;
+        private Vector3 phaseSpriteScale, phaseSpritePos;
         private PlayerHealth player;
         private CombatEffects effects;
         private float stateTime, repathLeft, summonLeft, teleportLeft, flashLeft;
@@ -664,33 +665,29 @@ namespace NightmareTeddy.Enemies
 
             float height = spriteRenderer != null ? spriteRenderer.bounds.center.y - transform.position.y : 1f;
             phaseCamera = CameraIntroFocus.Approach(transform, phaseCameraZoom, phaseCameraIn, height, whilePaused: true);
-            phaseCharge = new BossPatternEffects.Smoke(transform, summoning: true);
             phaseSprite = spriteRenderer != null && spriteRenderer.transform != transform ? spriteRenderer.transform : null;
-            if (phaseSprite != null) phaseSpriteScale = phaseSprite.localScale;
+            if (phaseSprite != null)
+            {
+                phaseSpriteScale = phaseSprite.localScale;
+                phaseSpritePos = phaseSprite.localPosition;
+            }
+            ApplySpriteFrame("idle", 0f);
             GameAudio.Play(Sfx.BossPhaseCharge);
 
+            // Enraged roar, not a spell: crouch and tremble while the growl swells, then rear up and roar.
             float chargeTime = Mathf.Max(phaseCameraIn, phaseChargeTime);
             double started = Time.unscaledTimeAsDouble;
             float elapsed = 0f;
             while (elapsed < chargeTime)
             {
                 float charge = Mathf.Clamp01(elapsed / chargeTime);
-                float brace = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.02f, 0.27f, charge));
-                float raise = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.27f, 0.72f, charge));
-                float pose = Mathf.Lerp(0f, SummonRelease - 0.035f, raise);
-                ApplySpriteFrame("summon", pose, normalized: true);
-                ShapePhaseSprite(brace * (1f - raise) - raise * 0.42f);
-                float gather = Mathf.SmoothStep(0f, 1f, charge);
-                phaseCharge.Draw(StaffTip(pose), Mathf.Lerp(0.65f, 0.3f, gather),
-                    Mathf.Lerp(0.28f, 0.85f, gather), gather, elapsed * 12f);
+                ShapePhaseSprite(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.6f, charge)));
+                TremblePhaseSprite(phaseRoarTremble * Mathf.Lerp(0.15f, 0.8f, charge * charge), elapsed);
+                SetPhaseColor(Mathf.SmoothStep(0f, 0.75f, charge));
                 yield return null;
                 elapsed = (float)(Time.unscaledTimeAsDouble - started);
             }
 
-            phaseCharge.Finish();
-            phaseCharge = null;
-            ApplySpriteFrame("summon", SummonRelease, normalized: true);
-            ShapePhaseSprite(1f);
             GameAudio.Play(Sfx.BossPhase);
             effects?.BossPhaseImpact(body.position, phase2WaveRadius);
             if (spriteRenderer != null)
@@ -703,23 +700,23 @@ namespace NightmareTeddy.Enemies
             while (elapsed < phaseImpactHold)
             {
                 float recovery = Mathf.Clamp01(elapsed / phaseImpactHold);
-                float settle = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.1f, 0.78f, recovery));
-                float pose = Mathf.Lerp(SummonRelease, 0.999f, settle);
-                ApplySpriteFrame("summon", pose, normalized: true);
-                ShapePhaseSprite(1f - Mathf.SmoothStep(0f, 1f, recovery / 0.28f));
+                float rear = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.06f, recovery))
+                    * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.55f, 0.9f, recovery)));
+                ShapePhaseSprite(-0.9f * rear);
+                TremblePhaseSprite(phaseRoarTremble * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 0.95f, recovery))), elapsed);
+                SetPhaseColor(1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, recovery)));
                 if (!aftershockPlayed && recovery >= 0.48f)
                 {
                     aftershockPlayed = true;
                     GameAudio.Play(Sfx.BossPhaseAftershock);
                     effects?.BossPhaseAftershock(body.position, phase2WaveRadius);
                 }
-                if (spriteRenderer != null)
-                    spriteRenderer.color = Color.Lerp(baseColor, new Color(1f, 0.72f, 1f, baseColor.a),
-                        1f - Mathf.Clamp01(elapsed / Mathf.Max(0.01f, phaseFlashTime)));
                 yield return null;
                 elapsed = (float)(Time.unscaledTimeAsDouble - started);
             }
 
+            ShapePhaseSprite(0f);
+            TremblePhaseSprite(0f, 0f);
             SetVisualAlpha(1f);
             phaseCamera?.Release(phaseCameraOut);
             yield return new WaitForSecondsRealtime(phaseCameraOut);
@@ -732,11 +729,25 @@ namespace NightmareTeddy.Enemies
                 phaseSprite.localScale = Vector3.Scale(phaseSpriteScale, new Vector3(1f + squash * 0.09f, 1f - squash * 0.13f, 1f));
         }
 
+        private void TremblePhaseSprite(float amplitude, float t)
+        {
+            if (phaseSprite != null)
+                phaseSprite.localPosition = phaseSpritePos + new Vector3(
+                    (Mathf.Sin(t * 71f) + Mathf.Sin(t * 113f) * 0.5f) * amplitude * 0.67f,
+                    Mathf.Sin(t * 89f) * amplitude * 0.3f, 0f);
+        }
+
+        private void SetPhaseColor(float rage)
+        {
+            if (spriteRenderer != null)
+                spriteRenderer.color = Color.Lerp(baseColor, new Color(phaseRageColor.r, phaseRageColor.g, phaseRageColor.b, baseColor.a), rage);
+        }
+
         private void FinishPhaseTransition()
         {
-            phaseCharge?.Finish();
-            phaseCharge = null;
             ShapePhaseSprite(0f);
+            TremblePhaseSprite(0f, 0f);
+            SetPhaseColor(0f);
             phaseSprite = null;
             if (phaseCamera != null) phaseCamera.Release(0f);
             phaseCamera = null;

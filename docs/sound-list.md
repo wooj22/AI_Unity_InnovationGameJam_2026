@@ -93,9 +93,9 @@
 | sfx_boss_shadow | 3 | 0.8 | 부하 바닥 그림자 예고 | Dark shadow spreading on a stone floor, low ominous rumble swelling with a soft dark whoosh, retro game sound effect, subtle (적용) |
 | sfx_boss_smoke_out | 2 | 1.0 | 연기로 사라짐 | Thick smoke dispersing, heavy dark whoosh |
 | sfx_boss_smoke_in | 2 | 1.0 | 연기에서 다시 나타남 | Smoke swirling together and bursting outward, heavy reappear impact |
-| sfx_boss_phase | 1 | 1.5 | 2·3페이즈 전환 | Monstrous roar with energy shockwave and ground rumble |
-| sfx_boss_phase_charge.wav | 1 | 1.45 | 2·3페이즈 전환 시작 | 합성 WAV. 지팡이를 들어 올리는 동안 금속 공명과 저음이 상승한다. |
-| sfx_boss_phase_aftershock.wav | 1 | 1.11 | 전환 충격 약 0.65초 뒤 | 합성 WAV. 낮은 진동과 돌 조각 소리가 두 번째 바닥 고리와 함께 사라진다. |
+| sfx_boss_phase.wav | 1 | 2.56 | 2·3페이즈 전환 | ElevenLabs. 분노한 거대 왕의 웅장한 포효(우아아앙). |
+| sfx_boss_phase_charge.wav | 1 | 1.6 | 2·3페이즈 전환 시작 | ElevenLabs. 낮은 으르렁거림이 커지며 포효로 차오른다. |
+| sfx_boss_phase_aftershock.wav | 1 | 1.76 | 전환 충격 약 0.65초 뒤 | ElevenLabs. 포효가 석조 왕좌방에 울리는 낮은 잔향과 돌 떨림. |
 | sfx_boss_die | 1 | 3.0 | 처치 연출 (deathSound, 기존 wav 교체) | Giant monster dying, distorted scream, body bursting with gore and heavy implosion |
 | sfx_crown_drop | 2 | 1.0 | 왕관 떨어짐 | Heavy metal crown falling and bouncing on stone floor |
 | sfx_cage_open | 1 | 1.5 | 구출 엔딩 새장 열림 (`BossRescue`) | Heavy rusty iron cage door unlocking with a clank and creaking slowly open, dark and heavy |
@@ -160,7 +160,9 @@ BGM 5, SFX 60, 앰비언스 1, 대사 6. 우선 1만 하면 BGM 3 + SFX 24.
 |---|---|---|
 | sfx_dash_roll | 0.6 | teddy bear tumbling and rolling fast across a wooden floor, plush body thudding and fabric brushing as it rolls over, quick dodge roll |
 | sfx_player_hurt | 0.7 | wet gory blood splatter with a heavy dull thud into a stuffed plush body, short squelch and blood spray, game player hurt, low and meaty, no high pitched tones |
-| sfx_boss_phase | 2.5 | deep heavy low boom with a dark rumbling power surge, evil nightmare toy king growing stronger, distorted warped music box groan underneath, horror, no harsh highs |
+| sfx_boss_phase | 2.6 | Colossal furious monster king full-throated roar of rage, massive booming wooaaaaaah bellow, epic and grand, ground-shaking low end, cinematic boss enrage roar, no music, no magic |
+| sfx_boss_phase_charge | 1.6 | Giant enraged monster king starting to roar, deep furious guttural growl swelling louder and higher, breath building into a scream of rage, huge chest, cinematic, no music, no magic sparkle |
+| sfx_boss_phase_aftershock | 1.8 | Deep rumbling echo tail of a giant monster roar fading in a vast stone throne hall, low ground tremor, stones rattling, ominous, no music |
 | sfx_stage_clear | 2.5 | heavy low drum hit and deep bass swell resolving, a dark detuned music box phrase slowly winding down, room cleared in a nightmare toy castle, ominous victory, not cheerful |
 | sfx_card_pick | 0.6 | picking up a single paper playing card from a table, quick card slide and a crisp soft paper snap as it is lifted into the hand, short, natural, close-up (3차 확정. 도장 버전은 저음이라 게임에서 안 들려 폐기) |
 | sfx_ui_click | 0.5 | small soft wooden toy block click, dull and warm, very short menu button press, quiet |
