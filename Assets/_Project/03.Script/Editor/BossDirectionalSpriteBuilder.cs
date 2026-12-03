@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using NightmareTeddy.Core;
 using UnityEditor;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace NightmareTeddy.Editor
 {
@@ -13,6 +15,7 @@ namespace NightmareTeddy.Editor
         private const int BossCell = 160;
         private const int BossPivot = (int)(20 * BossDensityScale);
         private const string StaffTipsPath = "Assets/_Project/04.Data/Resources/ToyKingStaffTips.json";
+        private const string FallenStaffPath = "Assets/_Project/05.Art/Boss/Resources/ToyKingStaff.png";
 
         [Serializable]
         private sealed class BossStaffTips
@@ -48,6 +51,26 @@ namespace NightmareTeddy.Editor
             var boss = Boss;
             boss.Clips = Array.FindAll(boss.Clips, clip => clip.Name == "summon");
             BakeBossClips(boss, updatePreview: false);
+        }
+
+        [MenuItem("Nightmare Teddy/Art/Bake Fallen Boss Staff")]
+        public static void BakeFallenBossStaff()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(FallenStaffPath));
+            const int width = 112, height = 16;
+            var pixels = Rig.FallenStaffPixels(width, height);
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            File.WriteAllBytes(FallenStaffPath, texture.EncodeToPNG());
+            Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(FallenStaffPath, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(FallenStaffPath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = Boss.SpritePixelsPerUnit;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.SaveAndReimport();
         }
 
         private static void BakeBossClips(EnemyDef def, bool updatePreview)
@@ -173,29 +196,57 @@ namespace NightmareTeddy.Editor
             private void DrawStaff(Quaternion view, Vector3 lift, float scale, float ox, float oy, int size,
                 float[] red, float[] green, float[] blue, float[] depth)
             {
-                Vector3 lower = Project(staffBase);
-                Vector3 upper = Project(staffCrown);
-                float width = modelHeight * 0.033f;
-                Stroke(lower, upper, width, new Color32(93, 53, 49, 255));
-                Stroke(lower, Vector3.Lerp(lower, upper, 0.095f), width * 1.45f, new Color32(191, 132, 54, 255));
-                Stroke(Vector3.Lerp(lower, upper, 0.83f), upper, width * 1.55f, new Color32(219, 163, 70, 255));
-                Stroke(upper, upper, width * 3.25f, new Color32(222, 171, 79, 255));
-                Vector3 gem = upper + new Vector3(0f, width * scale * 0.48f, -width * 1.3f);
-                Stroke(gem, gem, width * 2.2f, new Color32(119, 49, 141, 255));
+                DrawStaffShape(Project(staffBase), Project(staffCrown), modelHeight * 0.033f * scale, 1f / scale,
+                    size, size, red, green, blue, depth);
 
                 Vector3 Project(Vector3 world)
                 {
                     Vector3 point = view * (world + lift);
                     return new Vector3(point.x * scale + ox, point.y * scale + oy, point.z);
                 }
+            }
+
+            public static Color32[] FallenStaffPixels(int width, int height)
+            {
+                int length = width * height;
+                var red = new float[length];
+                var green = new float[length];
+                var blue = new float[length];
+                var depth = new float[length];
+                Array.Fill(depth, float.MaxValue);
+                var lower = new Vector3(4f, height * 0.5f, 0f);
+                var upper = new Vector3(width - 8f, height * 0.5f, 0f);
+                float shaftWidth = (upper.x - lower.x) * (0.033f / 0.86f);
+                DrawStaffShape(lower, upper, shaftWidth, 1f, width, height, red, green, blue, depth);
+
+                var pixels = new Color32[length];
+                for (int i = 0; i < length; i++)
+                {
+                    if (depth[i] == float.MaxValue) continue;
+                    pixels[i] = GradeBossPixel(new Color32(ToByte(red[i]), ToByte(green[i]), ToByte(blue[i]), 255));
+                }
+                return pixels;
+
+                static byte ToByte(float channel) => (byte)Mathf.Clamp(Mathf.RoundToInt(channel), 0, 255);
+            }
+
+            private static void DrawStaffShape(Vector3 lower, Vector3 upper, float width, float worldUnitsPerPixel,
+                int canvasWidth, int canvasHeight, float[] red, float[] green, float[] blue, float[] depth)
+            {
+                Stroke(lower, upper, width, new Color32(93, 53, 49, 255));
+                Stroke(lower, Vector3.Lerp(lower, upper, 0.095f), width * 1.45f, new Color32(191, 132, 54, 255));
+                Stroke(Vector3.Lerp(lower, upper, 0.83f), upper, width * 1.55f, new Color32(219, 163, 70, 255));
+                Stroke(upper, upper, width * 3.25f, new Color32(222, 171, 79, 255));
+                Vector3 gem = upper + new Vector3(0f, width * 0.48f, -width * worldUnitsPerPixel * 1.3f);
+                Stroke(gem, gem, width * 2.2f, new Color32(119, 49, 141, 255));
 
                 void Stroke(Vector3 start, Vector3 end, float thickness, Color32 color)
                 {
-                    float radius = thickness * 0.5f * scale;
+                    float radius = thickness * 0.5f;
                     int x0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(start.x, end.x) - radius));
                     int y0 = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(start.y, end.y) - radius));
-                    int x1 = Mathf.Min(size - 1, Mathf.CeilToInt(Mathf.Max(start.x, end.x) + radius));
-                    int y1 = Mathf.Min(size - 1, Mathf.CeilToInt(Mathf.Max(start.y, end.y) + radius));
+                    int x1 = Mathf.Min(canvasWidth - 1, Mathf.CeilToInt(Mathf.Max(start.x, end.x) + radius));
+                    int y1 = Mathf.Min(canvasHeight - 1, Mathf.CeilToInt(Mathf.Max(start.y, end.y) + radius));
                     Vector2 delta = (Vector2)(end - start);
                     float lengthSquared = Mathf.Max(0.001f, delta.sqrMagnitude);
                     for (int y = y0; y <= y1; y++)
@@ -207,8 +258,8 @@ namespace NightmareTeddy.Editor
                         Vector2 offset = sample - (Vector2)center;
                         float normal = 1f - offset.sqrMagnitude / (radius * radius);
                         if (normal <= 0f) continue;
-                        float z = center.z - Mathf.Sqrt(normal) * thickness * 0.5f;
-                        int index = y * size + x;
+                        float z = center.z - Mathf.Sqrt(normal) * radius * worldUnitsPerPixel;
+                        int index = y * canvasWidth + x;
                         if (z >= depth[index]) continue;
                         depth[index] = z;
                         float shade = Mathf.Clamp(0.64f + 0.42f * normal - 0.22f * offset.x / radius, 0.48f, 1.15f);

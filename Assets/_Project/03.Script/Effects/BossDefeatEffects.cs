@@ -11,15 +11,15 @@ namespace NightmareTeddy.Effects
         private static readonly Color Gold = new Color32(255, 189, 91, 255);
         private static readonly Color PaleGold = new Color32(255, 239, 189, 255);
         private static readonly Color Purple = new Color32(163, 83, 223, 255);
-        private static Sprite ringSprite, glowSprite, shardSprite, crownSprite;
+        private static Sprite ringSprite, glowSprite, shardSprite, staffSprite;
 
         private readonly Transform owner;
         private readonly GameObject root;
-        private readonly SpriteRenderer actor, crown, glow;
+        private readonly SpriteRenderer actor, staff, glow;
         private readonly SpriteRenderer[] rings = new SpriteRenderer[2];
         private readonly SpriteRenderer[] shards = new SpriteRenderer[ShardCount];
         private readonly BossPatternEffects.Smoke smoke;
-        private bool crownLanded;
+        private bool staffLanded;
         private readonly Vector3 actorPosition, actorScale;
         private readonly Quaternion actorRotation;
         private readonly Vector2 foot, head;
@@ -48,7 +48,8 @@ namespace NightmareTeddy.Effects
             rings[1] = Make("Violet shockwave", RingSprite(), "Decal", 1011);
             for (int i = 0; i < shards.Length; i++)
                 shards[i] = Make("Nightmare shard", ShardSprite(), "Effects", i % 8 + 20);
-            crown = Make("Fallen crown", CrownSprite(), "Effects", 32);
+            if (staffSprite == null) staffSprite = Resources.Load<Sprite>("ToyKingStaff");
+            staff = Make("Fallen staff", staffSprite, "Effects", 32);
             smoke = new BossPatternEffects.Smoke(root.transform);
 
             var main = Camera.main;
@@ -116,32 +117,33 @@ namespace NightmareTeddy.Effects
             float hop = Mathf.Clamp01((toss - 0.76f) / 0.24f);
             float height = Mathf.Sin(Mathf.PI * flightProgress) * 1.18f + Mathf.Sin(Mathf.PI * hop) * 0.22f;
             Vector2 rest = foot + new Vector2(fallSign * 1.57f, 0.05f);
-            Vector2 crownPoint = new Vector2(Mathf.Lerp(head.x, rest.x, toss), Mathf.Lerp(head.y, rest.y, flightProgress));
-            Place(crown, crownPoint + Vector2.up * height,
-                new Vector2(0.88f, 0.46f), Color.white, progress >= BurstAt ? 1f : 0f);
-            crown.transform.localRotation = Quaternion.Euler(0f, 0f, -fallSign * toss * 385f);
-            if (toss >= 0.76f && !crownLanded)
+            Vector2 release = Vector2.Lerp(foot, head, 0.5f);
+            Vector2 staffPoint = Vector2.Lerp(release, rest, flightProgress);
+            Place(staff, staffPoint + Vector2.up * height, Vector2.one * 1.2f, Color.white, progress >= BurstAt ? 1f : 0f);
+            float floorAngle = fallSign * Direction8.DiagonalAngle;
+            float rotation = Mathf.Lerp(90f, floorAngle - 360f * fallSign, flightProgress);
+            staff.transform.localRotation = Quaternion.Euler(0f, 0f, rotation + height * hop * 25f);
+            if (toss >= 0.76f && !staffLanded)
             {
-                // 왕관이 바닥에 처음 닿는 순간.
-                crownLanded = true;
+                staffLanded = true;
                 GameAudio.Play(Sfx.CrownDrop);
             }
             if (toss >= 0.76f)
                 Place(glow, rest + Vector2.up * 0.12f, Vector2.one * 0.72f, PaleGold, 0.5f * (1f - hop));
         }
 
-        public void Finish(bool leaveCrown)
+        public void Finish(bool leaveStaff)
         {
             if (camera != null && camera.Follow == focus) camera.Follow = formerTarget;
             if (root == null) return;
             actor.transform.SetLocalPositionAndRotation(actorPosition, actorRotation);
             actor.transform.localScale = actorScale;
             actor.color = actorColor;
-            if (leaveCrown)
+            if (leaveStaff)
             {
-                crown.transform.SetParent(owner, true);
-                crown.sortingLayerName = "Decal";
-                crown.sortingOrder = 1005;
+                staff.transform.SetParent(owner, true);
+                staff.sortingLayerName = "Decal";
+                staff.sortingOrder = 1005;
             }
             smoke.Finish();
             root.SetActive(false);
@@ -191,17 +193,6 @@ namespace NightmareTeddy.Effects
         {
             float d = Mathf.Abs(x - 7.5f) + Mathf.Abs(y - 7.5f) * 1.45f;
             return new Color(1f, 1f, 1f, d < 6f ? 1f : d < 8f ? 0.52f : 0f);
-        });
-
-        private static Sprite CrownSprite() => crownSprite != null ? crownSprite : crownSprite = Paint("Toy king crown", 28, (x, y) =>
-        {
-            int tooth = x % 6;
-            bool band = y is >= 8 and <= 14;
-            bool spike = y >= 15 && y <= 23 - 2 * Mathf.Abs(tooth - 2);
-            if (x < 1 || x > 26 || (!band && !spike)) return Color.clear;
-            if (x is >= 12 and <= 15 && y is >= 9 and <= 12) return new Color32(195, 49, 74, 255);
-            if (y < 10 || x is 1 or 26) return new Color32(139, 74, 36, 255);
-            return y > 14 ? PaleGold : Gold;
         });
 
         private static Sprite Paint(string name, int size, System.Func<int, int, Color> pixel)
