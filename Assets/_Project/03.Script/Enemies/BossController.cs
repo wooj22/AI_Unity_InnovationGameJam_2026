@@ -91,6 +91,10 @@ namespace NightmareTeddy.Enemies
         [SerializeField] private float clearDelay = 2f;
         [SerializeField] private float endingFade = 1f;
 
+        [Header("받는 피해")]
+        [Tooltip("보스가 바주카(폭발)에 받는 피해 배율. 일반 몬스터에는 적용하지 않는다")]
+        [SerializeField, Min(0f)] private float bazookaDamageMultiplier = 3f;
+
         [Header("표시")]
         [SerializeField] private Color baseColor = new Color(0.85f, 0.85f, 0.85f, 1f);
         [SerializeField] private Color hitFlashColor = new Color(1f, 0.3f, 0.3f, 1f);
@@ -589,7 +593,8 @@ namespace NightmareTeddy.Enemies
         public void TakeDamage(DamageInfo info)
         {
             if (!ContactActive) return;
-            Health = Mathf.Max(0f, Health - info.Amount);
+            float amount = info.Weapon == WeaponKind.Bazooka ? info.Amount * bazookaDamageMultiplier : info.Amount;
+            Health = Mathf.Max(0f, Health - amount);
             bool railHit = info.Kind == AttackKind.Rail;
             if (!info.SuppressImpactEffects) Flash(hitFlashColor, hitFlashTime);
             OnHealthChanged?.Invoke(Health, MaxHealth);

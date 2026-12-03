@@ -164,15 +164,18 @@ namespace NightmareTeddy.UI
             bossTalkDone = true;
         }
 
-        internal IEnumerator PlayTimed(string line, float hold, string speakerName = null)
+        internal IEnumerator PlayTimed(string line, float hold, string speakerName = null, bool keepVisible = false, Sprite speakerFace = null)
         {
             nameLabel.text = speakerName ?? speaker;
+            face.sprite = speakerFace != null ? speakerFace : portrait;
+            face.enabled = face.sprite != null;
             body.text = string.Empty;
             nextMark.gameObject.SetActive(false);
             layer.gameObject.SetActive(true);
             yield return Fade(0f, 1f);
             yield return TypeLine(line, null);
             yield return new WaitForSecondsRealtime(hold);
+            if (keepVisible) yield break;
             yield return Fade(1f, 0f);
             layer.gameObject.SetActive(false);
         }

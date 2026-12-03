@@ -36,7 +36,8 @@ namespace NightmareTeddy.Core
             }
         }
 
-        public static void Load(string scene, FadeColor color = FadeColor.Black, float fadeTime = RoomFade)
+        public static void Load(string scene, FadeColor color = FadeColor.Black, float fadeTime = RoomFade,
+            float? revealTime = null)
         {
             if (IsBusy) return;
             if (!Application.CanStreamedLevelBeLoaded(scene))
@@ -44,10 +45,10 @@ namespace NightmareTeddy.Core
                 Debug.LogWarning($"[SceneFlow] 빌드 설정에 없는 씬: {scene}");
                 return;
             }
-            Instance.StartCoroutine(Instance.Run(scene, color, fadeTime));
+            Instance.StartCoroutine(Instance.Run(scene, color, fadeTime, revealTime ?? fadeTime));
         }
 
-        private IEnumerator Run(string scene, FadeColor color, float fadeTime)
+        private IEnumerator Run(string scene, FadeColor color, float fadeTime, float revealTime)
         {
             IsBusy = true;
             Time.timeScale = 1f;
@@ -58,7 +59,7 @@ namespace NightmareTeddy.Core
             var op = SceneManager.LoadSceneAsync(scene);
             while (!op.isDone) yield return null;
 
-            yield return Fade(1f, 0f, fadeTime);
+            yield return Fade(1f, 0f, revealTime);
             overlay.raycastTarget = false;
             IsBusy = false;
         }

@@ -493,5 +493,17 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 20:49 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 20:49 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
 | 2026-12-03 20:49 | Claude Code (Edit) | `Assets/_Project/03.Script/UI/TitleScreen.cs` |
+| 2026-12-03 | Codex (코드·씬 조사 및 연출 제안) | 우정 요청으로 현행 보스 처치·구출·타이틀 전환 흐름을 확인하고, 승리에서 새장으로 이어지는 연출과 테디가 악몽에 남는 이유, 입력으로 닫는 엔딩 화면을 제안했다. |
+| 2026-12-03 | Codex (ImageGen, PNG 정렬·검증) | `Assets/_Project/05.Art/Tiles/RoomBackgrounds/`의 Boss 및 Stage1~3 배경을 수정하고 Castle 스프라이트 참조를 확인했다. |
 | 2026-12-03 | Codex + ImageGen (타이틀 연출) | 플레이어 FBX에서 구운 스프라이트와 Stage 1 배경을 참조해 타이틀 아트를 생성하고, 우정의 확인 후 큰 장난감 총과 핏자국을 추가했다. Codex가 픽셀 로고 14글자의 독립 부유 애니메이션과 씬 연결을 구현했다. |
 | 2026-12-03 | Codex (타이틀 로고 조정) | 우정 요청에 따라 각 줄이 수평을 유지한 채 작게 떠다니도록 바꾸고, 로고를 기준 해상도에서 10px 내렸다. |
+| 2026-12-04 | Codex (ImageGen, 부분 합성·검증) | Stage1.png에서 병정 두 개의 가로 비율과 벽 하단의 황동 몰딩을 보정했다. 수정 영역 밖 픽셀은 원본과 일치함을 확인했다. |
+| 2026-12-04 | Codex (ImageGen, Unity 구현·검증) | Castle의 Stage 1~6 전환 문과 보스방 사망 연출용 문으로 쓸 정면 아트 7종을 생성했다. 기존 문 메시를 나눠 텍스처를 연결하고 스크립트 컴파일과 방 배경 합성 미리보기를 확인했다. |
+| 2026-12-04 01:37 | Claude Code (Write) | `tools/elevenlabs/plan_bgm_area2.json` |
+| 2026-12-04 | Codex (엔딩 연출·Unity 검증·Notion) | 우정이 정한 증강과 악몽 잠식 설정을 구출 엔딩에 구현했다. 아이가 깨어난 뒤 테디의 무장 또는 레일과 보랏빛 잠식이 드러나며 귀환문이 닫힌다. 두 독백과 4초 암전을 연결했다. Unity C# 컴파일과 격리 Castle Play Mode의 레일 미획득·획득 분기, 암전 중 마지막 자막 유지 및 타이틀 복귀를 확인했다. |
+| 2026-12-04 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/ChaseMover.cs` |
+| 2026-12-04 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/ChaseMover.cs` |
+| 2026-12-04 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/ChaseMover.cs` |
+| 2026-12-04 01:46 | Claude Code (Edit) | `Assets/_Project/03.Script/Enemies/ChaseMover.cs` |
+| 2026-12-04 | Codex (엔딩 독백 후속 수정) | 우정 요청으로 귀환 불가, 악몽 잠식, 감사 인사 순으로 엔딩 독백을 재배치하고 코드에서 순서를 확인했다. |
+| 2026-12-04 | Codex (엔딩 연출 후속 수정) | 우정 요청으로 테디가 보라색으로 물드는 연출을 첫 독백 뒤로 옮기고, 연출이 끝난 뒤 두 번째 독백이 시작되는 순서를 코드에서 확인했다. |

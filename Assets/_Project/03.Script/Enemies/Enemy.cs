@@ -294,6 +294,9 @@ namespace NightmareTeddy.Enemies
                 if (frames != null && frames.Length > 0)
                 {
                     int frame = clip.fps > 0f ? (int)(clipTime * clip.fps) % frames.Length : 0;
+                    // 발레리나 돌진: 다리를 든 프레임에 멈춰 기울인 채 미끄러진다 (기울기는 ChaseMover)
+                    if (clip == walkSprite && chase != null && chase.IsDashing && data.spinWhileMoving)
+                        frame = Mathf.Clamp(chase.DashPoseFrame, 0, frames.Length - 1);
                     if (frames[frame] != null) spriteRenderer.sprite = frames[frame];
                     spriteRenderer.flipX = false;
                     return;

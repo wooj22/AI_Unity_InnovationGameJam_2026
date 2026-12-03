@@ -13,6 +13,8 @@ namespace NightmareTeddy.Core
         [SerializeField] private Texture2D rescueArt;
         [SerializeField] private Texture2D childEndingScenery;
         [SerializeField] private SpriteAnimationSet childAnimations;
+        [Tooltip("대화창에서 아이가 말할 때 쓰는 초상화")]
+        [SerializeField] private Sprite childPortrait;
         [SerializeField] private AudioClip cageSound;
         [SerializeField] private AudioClip endingMusic;
         [SerializeField, Min(0.1f)] private float interactRadius = 1.45f;
@@ -20,6 +22,7 @@ namespace NightmareTeddy.Core
         [SerializeField, Min(0.05f)] private float cameraBlendTime = 0.65f;
         [SerializeField, Min(0f)] private float wakeHold = 1.55f;
         [SerializeField, Min(0f)] private float monologueHold = 2f;
+        [SerializeField, Min(0.1f)] private float farewellFadeOut = 4f;
 
         private Sprite closedCage, openCage, doorway, bedroomArt, nightmareStain, joinedHands;
         private SpriteRenderer child;
@@ -66,7 +69,7 @@ namespace NightmareTeddy.Core
             var focus = new GameObject("Rescue camera focus").transform;
             focus.SetParent(transform, false);
             focus.position = Vector3.Lerp(player.transform.position, cage + (Vector3)doorwayOffset, 0.5f);
-            var camera = CameraIntroFocus.Approach(focus, 0.77f, cameraBlendTime);
+            CameraIntroFocus.Approach(focus, 0.77f, cameraBlendTime);
 
             var cageRenderer = GetComponent<SpriteRenderer>();
             cageRenderer.sprite = openCage;
@@ -85,7 +88,7 @@ namespace NightmareTeddy.Core
             yield return WalkChild(childByTeddy, 0.6f);
             childAnimation.Face(player.transform.position - childByTeddy);
             childAnimation.Play("reach");
-            yield return dialogue.PlayTimed("테디…?", 0.55f, "아이");
+            yield return dialogue.PlayTimed("테디…?", 0.55f, "아이", speakerFace: childPortrait);
             yield return dialogue.PlayTimed("데리러 왔어.", 0.55f);
 
             Vector3 doorFoot = cage + (Vector3)doorwayOffset;
@@ -108,7 +111,6 @@ namespace NightmareTeddy.Core
             stain.transform.localScale = new Vector3(1.1f, 0.58f, 1f);
             SetOpacity(stain, 0f);
             player.Facing.UpdateFrom(Direction8.ToGround(doorFoot - player.transform.position));
-            yield return Fade(stain, 0f, 1f, 0.4f);
             childAnimation.Face(player.transform.position - childStop);
             childAnimation.Play("reach");
             yield return dialogue.PlayTimed("눈 떠. 괜찮아.", 0.45f);
@@ -116,6 +118,7 @@ namespace NightmareTeddy.Core
             yield return WalkChild(doorFoot, 0.6f);
             yield return WalkChild(doorInside, 0.32f, fadeOut: true);
             child.gameObject.SetActive(false);
+            bool railUnlocked = GameSession.RailModeUnlocked;
             StartEndingMusic();
 
             // Keep the view through the door behind Teddy, with the child above the bed.
@@ -133,21 +136,45 @@ namespace NightmareTeddy.Core
             GameAudio.Play(Sfx.ChildWake);
             GameSession.CompleteGame();
             yield return new WaitForSecondsRealtime(wakeHold);
-            portal.enabled = false;
             yield return Fade(bedroom, 1f, 0f, 0.6f, wakingChild);
-            yield return Fade(stain, 1f, 0.32f, 0.32f);
 
-            camera?.Release(cameraBlendTime);
             player.Facing.UpdateFrom(new Vector2(0f, -1f));
-            yield return new WaitForSecondsRealtime(0.5f);
-            yield return dialogue.PlayTimed("……나는 이제 돌아갈 수 없구나.", monologueHold);
-            SceneFlow.Load(GameSession.TitleScene, SceneFlow.FadeColor.Black, endingFade);
-            if (music != null)
-                for (float elapsed = 0f; elapsed < endingFade; elapsed += Time.unscaledDeltaTime)
-                {
-                    music.volume = 0.5f * (1f - elapsed / endingFade);
-                    yield return null;
-                }
+            yield return dialogue.PlayTimed("난 돌아갈 수 없구나...", monologueHold);
+            yield return RevealNightmare(player.GetComponent<PlayerVisual>(), portal, stain, railUnlocked);
+            yield return dialogue.PlayTimed("널 구하려고 싸울수록… 나도 악몽의 일부가 되어 갔어.", monologueHold);
+            yield return dialogue.PlayTimed("주인님.. 그동안 고마웠어...", 1.2f, keepVisible: true);
+            SceneFlow.Load(GameSession.TitleScene, SceneFlow.FadeColor.Black, farewellFadeOut, revealTime: endingFade);
+            if (music == null) yield break;
+            float volume = music.volume;
+            for (float elapsed = 0f; elapsed < farewellFadeOut; elapsed += Time.unscaledDeltaTime)
+            {
+                music.volume = volume * (1f - elapsed / farewellFadeOut);
+                yield return null;
+            }
+        }
+
+        private IEnumerator RevealNightmare(PlayerVisual visual, SpriteRenderer portal, SpriteRenderer stain, bool railUnlocked)
+        {
+            var smoke = new BossPatternEffects.Smoke(transform);
+            Vector2 foot = stain.transform.position;
+            const float duration = 2.3f;
+            GameAudio.Play(Sfx.BossSmokeOut);
+            for (float elapsed = 0f;; elapsed += Time.unscaledDeltaTime)
+            {
+                float progress = Mathf.Clamp01(elapsed / duration);
+                float corruption = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 0.75f, progress));
+                float billow = Mathf.Sin(progress * Mathf.PI);
+                visual.RescueCorruption = corruption;
+                visual.RescueRailDeployment = railUnlocked ? corruption : 0f;
+                stain.transform.localScale = new Vector3(1.1f + corruption, 0.58f + corruption * 0.45f, 1f);
+                SetOpacity(stain, corruption);
+                SetOpacity(portal, 1f - corruption);
+                smoke.Draw(foot + Vector2.up * (0.55f * billow), 0.2f + corruption * 0.52f,
+                    0.16f + billow * 0.2f, billow * 0.85f, progress * 5f, 0.5f + billow * 0.6f);
+                if (progress >= 1f) break;
+                yield return null;
+            }
+            smoke.Finish();
         }
 
         private void CreateSprites()

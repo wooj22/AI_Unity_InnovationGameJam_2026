@@ -40,6 +40,8 @@ namespace NightmareTeddy.Player
         private SortingGroup actorGroup;
         private Texture2D oneArmAtlas;
         internal bool HoldArmRestoration { private get; set; }
+        internal float RescueCorruption { private get; set; }
+        internal float RescueRailDeployment { private get; set; }
         private readonly Dictionary<Sprite, Sprite> oneArmFrames = new Dictionary<Sprite, Sprite>();
 
         private void Awake()
@@ -122,10 +124,14 @@ namespace NightmareTeddy.Player
             spriteRenderer.sprite = lostArm ? WithOneArm(frame) : frame;
             spriteRenderer.flipX = flipX;
             var rail = controller.Rail;
-            if (rail.Engaged && spriteRenderer.sprite != null)
+            bool showRail = rail.Engaged || RescueRailDeployment > 0f;
+            if (RescueCorruption > 0f)
+                spriteRenderer.color = Color.Lerp(Color.white, new Color32(118, 72, 159, 255), RescueCorruption);
+            if (showRail && spriteRenderer.sprite != null)
             {
                 railVisual ??= new RailModeVisual(spriteRenderer);
-                railVisual.Show(spriteRenderer.sprite, flipX, visualFacing, rail.Deployment,
+                railVisual.Show(spriteRenderer.sprite, flipX, visualFacing,
+                    rail.Engaged ? rail.Deployment : RescueRailDeployment,
                     rail.Driving && controller.Input.Move.sqrMagnitude > 0.0001f);
             }
             else railVisual?.Hide();
@@ -135,7 +141,8 @@ namespace NightmareTeddy.Player
                 || Mathf.FloorToInt(Time.time / blinkInterval) % 2 == 0;
             if (state != null)
                 controller.Gun.ShowWeapon(attackAim ?? Direction8.ToGroundVector(visualFacing),
-                    spriteRenderer.enabled && !rolling && !rail.Engaged && !controller.Input.MovementOnly && state is not DeadState,
+                    spriteRenderer.enabled && !rolling && !showRail
+                    && (!controller.Input.MovementOnly || RescueCorruption > 0f) && state is not DeadState,
                     visualFacing is Dir8.NE or Dir8.N or Dir8.NW, !lostArm);
         }
 

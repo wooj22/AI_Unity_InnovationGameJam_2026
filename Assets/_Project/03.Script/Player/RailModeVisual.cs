@@ -70,6 +70,7 @@ namespace NightmareTeddy.Player
 
             root.SetActive(true);
             source.forceRenderingOff = true;
+            torso.color = legs.color = housing.color = firstTrack.color = secondTrack.color = source.color;
             float fold = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(deployment / 0.65f));
             float unfold = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 1f, deployment));
             torso.sprite = body.Torso;

@@ -25,6 +25,16 @@ namespace NightmareTeddy.Enemies
         [Tooltip("태엽 감기·돌진 조준 중 스프라이트 떨림 폭 (유닛)")]
         [SerializeField] private float windUpShake = 0.04f;
 
+        [Header("돌진 자세 (ChaseDash)")]
+        [Tooltip("돌진하는 동안 고정해 보여 줄 walk 클립 프레임 (다리를 가장 높이 든 장면)")]
+        [SerializeField] private int dashPoseFrame = 3;
+        [Tooltip("돌진 방향으로 몸을 기울이는 최대 각도 (도, 발 기준 회전)")]
+        [SerializeField] private float dashLean = 30f;
+        [Tooltip("돌진 중 몸이 떠오르는 높이 (유닛)")]
+        [SerializeField] private float dashLift = 0.1f;
+        [Tooltip("돌진 시작·끝에서 기울기가 붙고 풀리는 구간 비율 (0~0.5)")]
+        [SerializeField, Range(0.01f, 0.5f)] private float dashLeanEase = 0.2f;
+
         private Enemy enemy;
         private float repathLeft;
         private Vector2 direction;
@@ -36,6 +46,7 @@ namespace NightmareTeddy.Enemies
 
         /// <summary>돌진 중이면 Enemy가 walk(다리 들기) 클립을 쓴다.</summary>
         public bool IsDashing => phase == Phase.Dash && enabled;
+        public int DashPoseFrame => dashPoseFrame;
 
         private void Awake()
         {
@@ -77,6 +88,7 @@ namespace NightmareTeddy.Enemies
             if (phase == Phase.Dash)
             {
                 enemy.Body.linearVelocity = direction * d.dashSpeed;
+                UpdateDashPose(d);
                 return;
             }
 
@@ -119,6 +131,11 @@ namespace NightmareTeddy.Enemies
                     Enter(Phase.Sprint, d.sprintTime);
                     repathLeft = 0f; // 질주 시작 순간 플레이어 쪽으로 다시 꺾는다
                     break;
+                case Phase.Dash:
+                    ResetVisuals();
+                    repathLeft = 0f;
+                    Enter(Phase.Walk, d.patternInterval);
+                    break;
                 case Phase.Aim:
                     ResetVisuals();
                     direction = Direction8.SnapWorld(toTarget);
@@ -147,11 +164,25 @@ namespace NightmareTeddy.Enemies
             r.transform.localPosition = rendererBasePosition + (Vector3)(Random.insideUnitCircle * windUpShake);
         }
 
+        /// <summary>다리 든 프레임(Enemy가 고정)을 발 기준으로 돌진 방향에 기울이고 살짝 띄운다. 시작·끝에서 부드럽게 붙고 풀린다.</summary>
+        private void UpdateDashPose(EnemyData d)
+        {
+            var r = enemy.Renderer;
+            if (r == null) return;
+            visualsDirty = true;
+            float p = d.dashTime > 0f ? 1f - Mathf.Clamp01(phaseLeft / d.dashTime) : 1f;
+            float k = Mathf.Clamp01(p / dashLeanEase) * Mathf.Clamp01((1f - p) / dashLeanEase);
+            k = Mathf.SmoothStep(0f, 1f, k);
+            r.transform.localRotation = Quaternion.Euler(0f, 0f, -dashLean * direction.x * k);
+            r.transform.localPosition = rendererBasePosition + Vector3.up * (dashLift * k);
+        }
+
         private void ResetVisuals()
         {
             if (!visualsDirty || enemy == null || enemy.Renderer == null) return;
             visualsDirty = false;
             enemy.Renderer.transform.localPosition = rendererBasePosition;
+            enemy.Renderer.transform.localRotation = Quaternion.identity;
         }
     }
 }
