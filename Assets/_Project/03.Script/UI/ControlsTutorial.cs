@@ -32,6 +32,8 @@ namespace NightmareTeddy.UI
         [SerializeField, Min(0.5f)] private float showDuration = 2f;
         [Tooltip("팝업이 사라진 뒤 다음 팝업까지 게임이 진행되는 시간. 방에 들어와 첫 팝업까지도 이만큼 기다린다.")]
         [SerializeField, Min(0f)] private float stepGap = 1.5f;
+        [Tooltip("Begin 후 첫 팝업까지 게임이 진행되는 시간 (stepGap 대신)")]
+        [SerializeField, Min(0f)] private float firstDelay = 0.3f;
         [Tooltip("선이 그려지는 시간")]
         [SerializeField, Min(0.01f)] private float lineDuration = 0.22f;
         [Tooltip("팝업이 튀어나오는 시간")]
@@ -65,6 +67,7 @@ namespace NightmareTeddy.UI
         private float savedTimeScale = 1f;
         private bool savedInput;
         private bool restoreInputNextFrame;
+        private bool shownHere;
 
         public void Setup(Font hudFont, RectTransform canvasRoot, CanvasScaler canvasScaler, PlayerController owner,
             RectTransform dash, RectTransform ammo)
@@ -97,7 +100,7 @@ namespace NightmareTeddy.UI
             layer.gameObject.SetActive(false);
         }
 
-        /// <summary>페이드 인이 끝나고 입력이 풀린 뒤 stepGap만큼 지나면 첫 팝업을 띄운다.</summary>
+        /// <summary>입력이 풀려 있으면 firstDelay 뒤 첫 팝업을 띄운다. 이후 팝업 사이는 stepGap.</summary>
         public void Begin()
         {
             if (layer == null || !Pending) return;
@@ -127,7 +130,7 @@ namespace NightmareTeddy.UI
                 case Phase.Waiting:
                     // 페이드 인·사망·다른 연출로 입력이 막혔거나 시간이 이미 멈춰 있으면 그동안 기다린다.
                     if (SceneFlow.IsBusy || !player.Input.Enabled || Time.timeScale == 0f) phaseStart = Time.unscaledTime;
-                    else if (elapsed >= stepGap) ShowStep();
+                    else if (elapsed >= (shownHere ? stepGap : firstDelay)) ShowStep();
                     break;
                 case Phase.Show:
                     bool skipped = player.Input.SkipPressed;
@@ -210,6 +213,7 @@ namespace NightmareTeddy.UI
                     popupOffset = new Vector2(-80f, 72f);
                     break;
             }
+            shownHere = true;
             layer.gameObject.SetActive(true);
             Pause();
             SetPhase(Phase.Show);

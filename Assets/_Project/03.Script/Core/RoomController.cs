@@ -41,6 +41,8 @@ namespace NightmareTeddy.Core
 
         [Header("타이밍 (문서 08 §6-4)")]
         [SerializeField] private float firstWaveDelay = 1f;
+        [Tooltip("첫 웨이브 전에 더 기다리는 시간 (모든 Stage 공통). 배너가 사라진 뒤 이만큼 더 지나서 몬스터가 나온다.")]
+        [SerializeField, Min(0f)] private float extraFirstWaveDelay = 3f;
         [SerializeField] private float nextWaveDelay = 1f;
         [SerializeField] private float spawnStagger = 0.08f;
         [SerializeField, Min(1)] private int enemiesPerSpawn = 1;
@@ -71,12 +73,17 @@ namespace NightmareTeddy.Core
         public Func<IEnumerator> ExitInterlude { get; set; }
         /// <summary>이어진 맵(StageSequence)에서 다음 Stage로 걸어가는 전환. 없으면 다음 방 씬을 불러온다.</summary>
         public Action StageExit { get; set; }
+        /// <summary>입장 직후 입력을 막은 채 끼워 넣는 연출 (Stage 1 독백). 끝나면 입력을 풀고 OnEntered를 부른다.</summary>
+        public Func<IEnumerator> EntryInterlude { get; set; }
+        /// <summary>입장 후 첫 웨이브까지 최소 대기 (중앙 지역 이름 배너가 사라질 때까지). firstWaveDelay와 큰 쪽을 쓴다.</summary>
+        public float EntryHold { get; set; }
 
         private readonly HashSet<Enemy> alive = new HashSet<Enemy>();
         private PlayerInputReader input;
         private PlayerArsenal gun;
         private CombatEffects combatEffects;
         private LayerMask spawnBlockers;
+        private LayerMask wallMask;
         private Coroutine deathRoutine;
         private bool stopped;
         private bool leaving;
@@ -88,6 +95,7 @@ namespace NightmareTeddy.Core
             gun = player.GetComponent<PlayerArsenal>();
             combatEffects = player.GetComponent<CombatEffects>();
             spawnBlockers = LayerMask.GetMask("Wall", "Enemy");
+            wallMask = LayerMask.GetMask("Wall");
         }
 
         private void OnEnable()
@@ -131,6 +139,8 @@ namespace NightmareTeddy.Core
             input.SetEnabled(false);
             while (SceneFlow.IsBusy) yield return null; // 페이드 인이 끝나면 입력 허용
             if (stopped) yield break;
+            if (EntryInterlude != null) yield return EntryInterlude();
+            if (stopped) yield break;
             input.SetEnabled(true);
             OnEntered?.Invoke();
             // The boss encounter starts independently of the ordinary waves.
@@ -141,7 +151,7 @@ namespace NightmareTeddy.Core
                 if (e.mode == SpawnMode.Hidden) SpawnGroup(e);
             WaveIndex = 0;
 
-            yield return new WaitForSeconds(firstWaveDelay);
+            yield return new WaitForSeconds(Mathf.Max(firstWaveDelay, EntryHold) + extraFirstWaveDelay);
 
             for (int w = 0; w < waves.Length; w++)
             {
@@ -167,10 +177,8 @@ namespace NightmareTeddy.Core
         {
             if (entry.data == null || entry.data.prefab == null || entry.point == null) return;
 
-            Vector2 pos = entry.point.position;
             Vector2 center = transform.position;
-            float dist = Direction8.ToGround((Vector2)player.transform.position - pos).magnitude;
-            if (dist < safeSpawnDistance) pos = center - (pos - center); // 반대편 (−u, −v)
+            Vector2 pos = SafeAnchor(entry.point.position, entry.data.bodyRadius);
 
             Spawn(entry, pos);
             Vector2 inward = (center - pos).normalized;
@@ -184,20 +192,53 @@ namespace NightmareTeddy.Core
             float side = index % 2 == 1 ? 1f : -1f;
             float spacing = formationSpacing * ((index + 1) / 2);
             Vector2 preferred = anchor + (Vector2)(Quaternion.Euler(0f, 0f, side * 65f) * inward) * spacing;
-            Vector2 fallback = anchor;
-            float safeDistanceSquared = safeSpawnDistance * safeSpawnDistance;
             for (int attempt = 0; attempt < 5; attempt++)
             {
                 Vector2 candidate = preferred + inward * (attempt * formationSpacing * 0.5f);
-                Vector2 bodyCenter = candidate + Vector2.up * (radius - 0.1f);
-                if (Physics2D.OverlapCircle(bodyCenter, radius + 0.04f, spawnBlockers) != null) continue;
-                fallback = candidate;
-                if (Direction8.ToGround(candidate - (Vector2)player.transform.position).sqrMagnitude >= safeDistanceSquared)
-                    return candidate;
+                if (IsSafeFromPlayer(candidate) && IsOpen(candidate, radius)) return candidate;
             }
 
-            return fallback;
+            // 안전한 빈자리가 없으면 플레이어 가까이에 내지 않고 안전한 기준점에 겹쳐 낸다 (물리로 서로 밀려난다).
+            return anchor;
         }
+
+        /// <summary>
+        /// 플레이어 반경(safeSpawnDistance, 바닥 거리) 밖의 스폰 기준점. 원래 지점 → 방 중심 반대편 →
+        /// 플레이어에게서 바깥으로 밀어낸 지점(여러 방향) 순으로 방 안의 빈자리를 찾는다.
+        /// </summary>
+        private Vector2 SafeAnchor(Vector2 desired, float radius)
+        {
+            if (IsSafeFromPlayer(desired)) return desired;
+            Vector2 center = transform.position;
+            Vector2 mirrored = center - (desired - center); // 반대편 (−u, −v)
+            if (IsSafeFromPlayer(mirrored) && IsInsideRoom(mirrored) && IsOpen(mirrored, radius)) return mirrored;
+
+            Vector2 playerPos = player.transform.position;
+            Vector2 away = Direction8.ToGround(desired - playerPos);
+            if (away.sqrMagnitude < 0.0001f) away = Direction8.ToGround(center - playerPos);
+            if (away.sqrMagnitude < 0.0001f) away = Vector2.right;
+            away.Normalize();
+            float distance = safeSpawnDistance + 0.5f;
+            for (int i = 0; i < 16; i++)
+            {
+                // 0, +22.5, −22.5, +45, … 순으로 원래 방향에서 점점 벌어진다 (바닥 좌표 기준).
+                float angle = (i + 1) / 2 * 22.5f * (i % 2 == 1 ? 1f : -1f);
+                Vector2 ground = (Vector2)(Quaternion.Euler(0f, 0f, angle) * away) * distance;
+                Vector2 candidate = playerPos + Direction8.ToScreen(ground);
+                if (IsInsideRoom(candidate) && IsOpen(candidate, radius)) return candidate;
+            }
+            return mirrored;
+        }
+
+        private bool IsSafeFromPlayer(Vector2 position) =>
+            Direction8.ToGround(position - (Vector2)player.transform.position).sqrMagnitude >= safeSpawnDistance * safeSpawnDistance;
+
+        private bool IsOpen(Vector2 foot, float radius) =>
+            Physics2D.OverlapCircle(foot + Vector2.up * (radius - 0.1f), radius + 0.04f, spawnBlockers) == null;
+
+        /// <summary>방 중심에서 그 지점까지 벽을 지나지 않으면 방 안이다.</summary>
+        private bool IsInsideRoom(Vector2 position) =>
+            Physics2D.Linecast(transform.position, position, wallMask).collider == null;
 
         private void Spawn(SpawnEntry entry, Vector2 pos)
         {

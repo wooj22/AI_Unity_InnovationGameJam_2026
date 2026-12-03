@@ -100,6 +100,10 @@ namespace NightmareTeddy.Effects
             Vector2 target = Confine(basePosition + lead * (1f - focusBlend), half);
             appliedLead = lead.sqrMagnitude > 0f ? target - Confine(basePosition, half) : Vector2.zero;
 
+            // 오프닝 독백 확대: 방 경계 대신 플레이어(약간 아래)를 화면 가운데에 둔다.
+            if (CameraIntroFocus.TryGetFocus(out Vector2 introPoint, out float introWeight))
+                target = Vector2.Lerp(target, introPoint, introWeight);
+
             state.PositionCorrection += new Vector3(target.x - position.x, target.y - position.y, 0f);
         }
 
