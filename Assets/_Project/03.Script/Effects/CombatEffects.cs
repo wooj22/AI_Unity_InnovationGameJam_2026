@@ -61,7 +61,7 @@ namespace NightmareTeddy.Effects
         [SerializeField, Min(0.1f)] private float bloodyTrackCarryDistance = 1.5f;
         [Header("Player footprints")]
         [SerializeField, Min(0.05f)] private float footprintSpacing = 0.47f;
-        [SerializeField, Min(0.05f)] private float footprintLifetime = 1.4f;
+        [SerializeField, Min(0.05f)] private float footprintLifetime = 0.47f;
         [SerializeField] private Color footprintColor = new Color32(154, 131, 130, 152);
         [SerializeField] private Color bloodyFootprintColor = new Color32(207, 48, 76, 228);
 

@@ -98,7 +98,8 @@ namespace NightmareTeddy.Player
             Motor.Tick(dt);
             Rail.TickCooldown(dt);
             if (Input.CheatPressed) CheatMode.Toggle();
-            bool enteringRail = dt > 0f && Input.RailPressed && Rail.CanStart
+            // 튜토리얼 팝업이 Ctrl로 닫힌 프레임은 deltaTime이 0일 수 있어 dt 대신 timeScale로 일시 정지를 거른다.
+            bool enteringRail = Time.timeScale > 0f && Input.RailPressed && Rail.CanStart
                 && (Machine.Current == States.Idle || Machine.Current == States.Move || Machine.Current == States.Fire);
             if (enteringRail) Machine.ChangeState(States.Rail);
 

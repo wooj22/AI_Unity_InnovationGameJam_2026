@@ -352,3 +352,5 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-03 12:55 | Claude Code (Edit) | `AGENTS.md` |
 | 2026-12-03 | Codex (Edit) | 보스 부하 구덩이 소환을 어두운 바닥 그림자 예고와 스테이지별 등장 연출로 교체. 소환 간격을 줄이고 체력 ⅔·⅓을 기준으로 병정, 깜짝 상자, 발레리나가 단계별로 등장하도록 구현. |
 | 2026-12-03 | Codex (검증) | Unity 6000.6.11f1 Direct3D 11의 Castle Stage 7 Play Mode에서 세 페이즈의 체력 경계·소환 구성·대기 시간, 그림자 예고부터 몬스터별 등장과 전투 판정 복귀까지, 부하 8마리 상한과 보스 격파 시 정리를 확인. |
+| 2026-12-03 13:14 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerInputReader.cs` |
+| 2026-12-03 13:14 | Claude Code (Edit) | `Assets/_Project/03.Script/Player/PlayerController.cs` |
