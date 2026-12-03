@@ -25,6 +25,7 @@ namespace NightmareTeddy.Core
             public Transform ExitHint;
             public Rect Bounds;
             public SpriteRenderer Background;
+            public Texture2D GateArtwork;
             public CastleGate Gate;
             public WallOverlay Overlay;
             public Vector2 GateCenter;
@@ -81,6 +82,8 @@ namespace NightmareTeddy.Core
             for (int i = 0; i < stages.Length; i++)
             {
                 parts[i] = Collect(stages[i]);
+                string gateArtworkName = i < stages.Length - 1 ? $"Stage{i + 1}" : "Boss";
+                parts[i].GateArtwork = Resources.Load<Texture2D>($"CastleGates/{gateArtworkName}");
                 if (i < stages.Length - 1) BuildGate(parts[i]);
             }
 
@@ -189,7 +192,7 @@ namespace NightmareTeddy.Core
             gateObject.transform.position = Vector3.zero;
             part.Gate = gateObject.AddComponent<CastleGate>();
             part.Gate.Build(part.GateCenter, b - a, OutwardNormal(part, part.ExitSegment), halfWidth, gateHeight, gateFrame,
-                gateMaterial, part.Background.sortingLayerID, gateSortingOrder);
+                gateMaterial, part.Background.sortingLayerID, gateSortingOrder, part.GateArtwork);
             part.Overlay = WallOverlay.Create(part.Background, world, part.Gate, gateSortingOrder + 3);
 
             // 예전 문(그림·막는 충돌체·통과 트리거·화살표)은 쓰지 않는다. 카드는 웨이브를 모두 깨면 바로 뜬다.

@@ -5,13 +5,16 @@ using UnityEngine;
 namespace NightmareTeddy.Effects
 {
     /// <summary>
-    /// 북동쪽 벽의 대문 (임시 그림, 코드로 그린다). 벽 평면에 문틀(기둥 2·상인방)·어두운 문 안쪽·문짝 2장을 메시로 깐다.
+    /// 북동쪽 벽의 대문. 정면에서 그린 대문 텍스처를 문틀과 두 문짝에 나눠 입힌다.
     /// Open()은 두 문짝이 경첩을 축으로 다음 방 쪽으로 90° 돌아 열리는 아이소메트릭 연출이다(바닥 좌표에서 회전 후 화면으로 변환).
-    /// 혜빈 그림이 오면 leafSprite·frameSprite만 바꾸면 된다(텍스처 전체를 사각형에 맞춰 늘린다).
     /// </summary>
     public sealed class CastleGate : MonoBehaviour
     {
         private const float PixelsPerUnit = 32f;
+        // 192×160 대문 그림에서 기둥은 양옆 16px, 상인방은 위쪽 12px을 사용한다.
+        private const float JambUvWidth = 16f / 192f;
+        private const float LeafUvHeight = 148f / 160f;
+        private static readonly Rect FullTexture = new Rect(0f, 0f, 1f, 1f);
 
         private Vector2 center;
         private Vector2 along;   // 벽을 따라가는 단위 벡터 (화면)
@@ -23,8 +26,9 @@ namespace NightmareTeddy.Effects
 
         private Mesh[] leaves;
         private Mesh frame, opening;
-        private readonly Texture2D[] textures = new Texture2D[4];
+        private readonly Texture2D[] generatedTextures = new Texture2D[4];
         private int textureCount;
+        private bool hasArtwork;
         private float alpha = 1f;
         private float openAmount;
 
@@ -38,7 +42,7 @@ namespace NightmareTeddy.Effects
 
         /// <summary>문 바닥 가운데(벽 선 위), 벽 방향, 바깥 방향, 크기로 문을 만들고 각 메시의 재질을 지정한다.</summary>
         public void Build(Vector2 bottomCenter, Vector2 wallDirection, Vector2 outwardDirection, float gateHalfWidth,
-            float gateHeight, float frameWidth, Material material, int sortingLayerId, int sortingOrder)
+            float gateHeight, float frameWidth, Material material, int sortingLayerId, int sortingOrder, Texture2D artwork = null)
         {
             center = bottomCenter;
             along = wallDirection.normalized;
@@ -47,15 +51,16 @@ namespace NightmareTeddy.Effects
             frameThickness = frameWidth;
             openingHalfWidth = Mathf.Max(0.3f, gateHalfWidth - frameWidth);
             height = gateHeight;
+            hasArtwork = artwork != null;
 
             opening = NewPart("Gate opening", MakeTexture(8, 8, (_, _, _, _) => new Color32(12, 7, 16, 255)),
                 material, sortingLayerId, sortingOrder);
             leaves = new[]
             {
-                NewPart("Gate leaf A", LeafTexture(false), material, sortingLayerId, sortingOrder + 1),
-                NewPart("Gate leaf B", LeafTexture(true), material, sortingLayerId, sortingOrder + 1),
+                NewPart("Gate leaf A", hasArtwork ? artwork : LeafTexture(false), material, sortingLayerId, sortingOrder + 1),
+                NewPart("Gate leaf B", hasArtwork ? artwork : LeafTexture(true), material, sortingLayerId, sortingOrder + 1),
             };
-            frame = NewPart("Gate frame", FrameTexture(), material, sortingLayerId, sortingOrder + 2);
+            frame = NewPart("Gate frame", hasArtwork ? artwork : FrameTexture(), material, sortingLayerId, sortingOrder + 2);
             Rebuild();
         }
 
@@ -89,20 +94,26 @@ namespace NightmareTeddy.Effects
             Vector2 a = center - along * openingHalfWidth; // 문짝 A 경첩
             Vector2 b = center + along * openingHalfWidth; // 문짝 B 경첩
 
-            SetQuad(opening, a, along * (openingHalfWidth * 2f), up * height, false);
+            SetQuad(opening, a, along * (openingHalfWidth * 2f), up * height, FullTexture);
 
             float angle = openAmount * 90f * Mathf.Deg2Rad;
-            SetQuad(leaves[0], a, LeafVector(along, angle), up * height, false);
-            SetQuad(leaves[1], b, LeafVector(-along, angle), up * height, true);
+            float leafUvWidth = 0.5f - JambUvWidth;
+            Rect leftLeaf = hasArtwork ? new Rect(JambUvWidth, 0f, leafUvWidth, LeafUvHeight) : FullTexture;
+            Rect rightLeaf = hasArtwork ? new Rect(0.5f, 0f, leafUvWidth, LeafUvHeight) : FullTexture;
+            SetQuad(leaves[0], a, LeafVector(along, angle), up * height, leftLeaf);
+            SetQuad(leaves[1], b, LeafVector(-along, angle), up * height, rightLeaf, true);
 
             // 문틀: 왼 기둥, 오른 기둥, 상인방을 한 메시로
             var vertices = new Vector3[12];
             var uvs = new Vector2[12];
             var tris = new int[18];
             float lintel = frameThickness * 1.3f;
-            AddQuad(vertices, uvs, tris, 0, center - along * halfWidth, along * frameThickness, up * (height + lintel));
-            AddQuad(vertices, uvs, tris, 1, center + along * openingHalfWidth, along * frameThickness, up * (height + lintel));
-            AddQuad(vertices, uvs, tris, 2, center - along * openingHalfWidth + up * height, along * (openingHalfWidth * 2f), up * lintel);
+            Rect leftJamb = hasArtwork ? new Rect(0f, 0f, JambUvWidth, 1f) : FullTexture;
+            Rect rightJamb = hasArtwork ? new Rect(1f - JambUvWidth, 0f, JambUvWidth, 1f) : FullTexture;
+            Rect lintelUv = hasArtwork ? new Rect(JambUvWidth, LeafUvHeight, 1f - 2f * JambUvWidth, 1f - LeafUvHeight) : FullTexture;
+            AddQuad(vertices, uvs, tris, 0, center - along * halfWidth, along * frameThickness, up * (height + lintel), leftJamb);
+            AddQuad(vertices, uvs, tris, 1, center + along * openingHalfWidth, along * frameThickness, up * (height + lintel), rightJamb);
+            AddQuad(vertices, uvs, tris, 2, center - along * openingHalfWidth + up * height, along * (openingHalfWidth * 2f), up * lintel, lintelUv);
             ApplyMesh(frame, vertices, uvs, tris);
         }
 
@@ -118,28 +129,29 @@ namespace NightmareTeddy.Effects
             return Direction8.ToScreen(ground);
         }
 
-        private void SetQuad(Mesh mesh, Vector2 origin, Vector2 width, Vector2 up, bool flipU)
+        private void SetQuad(Mesh mesh, Vector2 origin, Vector2 width, Vector2 up, Rect uvRect, bool flipU = false)
         {
             var vertices = new Vector3[4];
             var uvs = new Vector2[4];
             var tris = new int[6];
-            AddQuad(vertices, uvs, tris, 0, origin, width, up);
-            if (flipU)
-                for (int i = 0; i < 4; i++) uvs[i].x = 1f - uvs[i].x;
+            AddQuad(vertices, uvs, tris, 0, origin, width, up, uvRect, flipU);
             ApplyMesh(mesh, vertices, uvs, tris);
         }
 
-        private void AddQuad(Vector3[] vertices, Vector2[] uvs, int[] tris, int index, Vector2 origin, Vector2 width, Vector2 up)
+        private void AddQuad(Vector3[] vertices, Vector2[] uvs, int[] tris, int index, Vector2 origin, Vector2 width, Vector2 up,
+            Rect uvRect, bool flipU = false)
         {
             int v = index * 4;
             vertices[v] = transform.InverseTransformPoint(origin);
             vertices[v + 1] = transform.InverseTransformPoint(origin + width);
             vertices[v + 2] = transform.InverseTransformPoint(origin + width + up);
             vertices[v + 3] = transform.InverseTransformPoint(origin + up);
-            uvs[v] = new Vector2(0f, 0f);
-            uvs[v + 1] = new Vector2(1f, 0f);
-            uvs[v + 2] = new Vector2(1f, 1f);
-            uvs[v + 3] = new Vector2(0f, 1f);
+            float nearU = flipU ? uvRect.xMax : uvRect.xMin;
+            float farU = flipU ? uvRect.xMin : uvRect.xMax;
+            uvs[v] = new Vector2(nearU, uvRect.yMin);
+            uvs[v + 1] = new Vector2(farU, uvRect.yMin);
+            uvs[v + 2] = new Vector2(farU, uvRect.yMax);
+            uvs[v + 3] = new Vector2(nearU, uvRect.yMax);
             int t = index * 6;
             tris[t] = v; tris[t + 1] = v + 2; tris[t + 2] = v + 1;
             tris[t + 3] = v; tris[t + 4] = v + 3; tris[t + 5] = v + 2;
@@ -160,7 +172,6 @@ namespace NightmareTeddy.Effects
 
         private Mesh NewPart(string partName, Texture2D texture, Material material, int sortingLayerId, int sortingOrder)
         {
-            textures[textureCount++] = texture;
             var go = new GameObject(partName);
             go.transform.SetParent(transform, false);
             var mesh = new Mesh { name = partName };
@@ -175,13 +186,14 @@ namespace NightmareTeddy.Effects
             return mesh;
         }
 
-        // ---------------------------------------------------------------- 임시 그림 (픽셀)
+        // ---------------------------------------------------------------- 그림이 없는 방의 기본 텍스처
 
         private delegate Color32 PixelFunc(int x, int y, int w, int h);
 
-        private static Texture2D MakeTexture(int w, int h, PixelFunc pixel)
+        private Texture2D MakeTexture(int w, int h, PixelFunc pixel)
         {
             var texture = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            generatedTextures[textureCount++] = texture;
             var data = new Color32[w * h];
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
@@ -222,7 +234,7 @@ namespace NightmareTeddy.Effects
             });
         }
 
-        private static Texture2D FrameTexture()
+        private Texture2D FrameTexture()
         {
             var stoneA = new Color32(112, 100, 114, 255);
             var stoneB = new Color32(92, 82, 96, 255);
@@ -245,7 +257,7 @@ namespace NightmareTeddy.Effects
             Destroy(frame);
             if (leaves != null)
                 foreach (var leaf in leaves) Destroy(leaf);
-            for (int i = 0; i < textureCount; i++) Destroy(textures[i]);
+            for (int i = 0; i < textureCount; i++) Destroy(generatedTextures[i]);
         }
     }
 }
