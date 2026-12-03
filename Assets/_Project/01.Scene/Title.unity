@@ -163,8 +163,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e6a7ec296945059aca43324394d192, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::NightmareTeddy.UI.TitleScreen
-  logo: {fileID: 2800000, guid: 7b0cf6eeebdf60b488f5890024d7a621, type: 3}
-  background: {fileID: 2800000, guid: 1739ae23a1294cefa2910a9708c6c193, type: 3}
+  logo: {fileID: 2800000, guid: d7ca2f5dfd6d4a1ca50b62f11c6899bf, type: 3}
+  background: {fileID: 2800000, guid: c2ec54721ff64cb4a9f6ab7511452828, type: 3}
   font: {fileID: 12800000, guid: e203fc7d8bb74cf2b9a3d512e9a66b9d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

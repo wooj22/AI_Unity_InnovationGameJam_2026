@@ -32,19 +32,21 @@ namespace NightmareTeddy.UI
             float phase = frame * (2f * Mathf.PI / FramesPerLoop);
             float breath = Mathf.Sin(phase);
             float sway = Mathf.Sin(phase + 0.8f);
+            var headCenter = new Vector2(0.50f, 0.46f);
+            var torsoCenter = new Vector2(0.50f, 0.28f);
+            var headRadius = new Vector2(0.105f, 0.16f);
+            var torsoRadius = new Vector2(0.070f, 0.125f);
 
             for (int y = 0; y <= Rows; y++)
             {
                 for (int x = 0; x <= Columns; x++)
                 {
                     var uv = new Vector2((float)x / Columns, (float)y / Rows);
-                    // Pin the castle and screen edges while the muzzle, shoulders and paws move.
-                    float head = Influence(uv, new Vector2(0.49f, 0.73f), new Vector2(0.26f, 0.34f));
-                    float body = Influence(uv, new Vector2(0.46f, 0.26f), new Vector2(0.45f, 0.32f));
-                    float edge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(
-                        Mathf.Min(uv.y, 1f - uv.y) * 8f));
-                    float dx = (head * sway * 0.013f + body * (uv.x - 0.46f) * breath * 0.018f) * edge;
-                    float dy = (head * breath * 0.011f + body * sway * 0.018f) * edge;
+                    // Keep the castle and feet fixed while the head and torso move.
+                    float head = Influence(uv, headCenter, headRadius);
+                    float torso = Influence(uv, torsoCenter, torsoRadius);
+                    float dx = head * sway * 0.0035f;
+                    float dy = (head * 0.0045f + torso * 0.004f) * breath;
                     var position = new Vector3(rect.xMin + (uv.x + dx) * rect.width,
                         rect.yMin + (uv.y + dy) * rect.height);
                     mesh.AddVert(position, color, uv);

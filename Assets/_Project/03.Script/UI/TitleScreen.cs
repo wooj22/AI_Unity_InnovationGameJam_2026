@@ -10,12 +10,17 @@ namespace NightmareTeddy.UI
     {
         private static readonly Color Amber = new Color32(255, 153, 63, 255);
         private static readonly Color Violet = new Color32(137, 65, 199, 255);
-        private static readonly Color Blood = new Color32(196, 22, 48, 255);
+        private const int TopLineLetters = 9;
+        private const int BottomLineLetters = 5;
         [SerializeField] private Texture2D logo;
         [SerializeField] private Texture2D background;
         [SerializeField] private Font font;
-        [SerializeField] private float logoWidth = 540f;
-        [SerializeField] private float logoHeightOffset = 119f;
+        [SerializeField] private float logoWidth = 420f;
+        [SerializeField] private float logoHeightOffset = 166f;
+        [SerializeField, Min(0f)] private float logoFloatHeight = 6f;
+        [SerializeField, Min(0.1f)] private float logoFloatPeriod = 2.8f;
+        [Tooltip("메인 메뉴의 가로 위치 (기준 해상도 960×540, 0이 화면 중앙)")]
+        [SerializeField] private float buttonsOffsetX = 296f;
         [Tooltip("첫 메뉴 버튼 중심 높이 (기준 해상도 960×540, 0이 화면 중앙)")]
         [SerializeField] private float buttonsTopY = -70f;
 
@@ -26,10 +31,9 @@ namespace NightmareTeddy.UI
         private Texture2D glowTexture;
         private RectTransform main;
         private RectTransform settingsPage;
-        private RectTransform logoRect;
-        private RawImage logoImage;
-        private RawImage logoGlow;
-        private RectTransform logoRule;
+        private CanvasGroup logoEntrance;
+        private readonly (RectTransform rect, Vector2 restPosition)[] logoLetters =
+            new (RectTransform, Vector2)[TopLineLetters + BottomLineLetters];
         private CanvasGroup settingsEntrance;
         private MenuButtonEffects[] buttonEffects;
         private Image[] embers;
@@ -46,7 +50,7 @@ namespace NightmareTeddy.UI
             camera.cullingMask = 0;
 
             menu = new MenuView(transform, font, 10);
-            var art = MenuView.Place(menu.Root, "Teddy background", Vector2.zero, Vector2.zero);
+            var art = MenuView.Place(menu.Root, "Toy castle backdrop", Vector2.zero, Vector2.zero);
             backdrop = art.gameObject.AddComponent<TitleBackdrop>();
             backdropSprite = Sprite.Create(background, new Rect(0, 0, background.width, background.height),
                 Vector2.one * 0.5f, 100f, 0, SpriteMeshType.FullRect);
@@ -55,28 +59,18 @@ namespace NightmareTeddy.UI
             var aspect = art.gameObject.AddComponent<AspectRatioFitter>();
             aspect.aspectRatio = (float)background.width / background.height;
             aspect.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-            menu.Dim(0.28f);
+            menu.Dim(0.14f);
             glowTexture = CreateGlowTexture();
             BuildEmbers();
 
             main = menu.Page("Title");
-            var logoCenter = new Vector2(0f, logoHeightOffset);
-            logoGlow = Glow(main, "Logo backlight", logoCenter, new Vector2(690f, 277f), Blood);
-            logoRule = MenuView.Place(main, "Logo light streak", logoCenter + Vector2.down * 85f,
-                new Vector2(300f, 2f));
-            Solid(logoRule, new Color32(230, 70, 80, 220));
-            logoRect = MenuView.Place(main, "Nightmare Teddy logo", logoCenter,
-                new Vector2(logoWidth, logoWidth * logo.height / logo.width));
-            logoImage = logoRect.gameObject.AddComponent<RawImage>();
-            logoImage.texture = logo;
-            logoImage.raycastTarget = false;
-            var shadow = logoRect.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = new Color(0.05f, 0.015f, 0.08f, 0.85f);
-            shadow.effectDistance = new Vector2(3f, -4f);
+            BuildLogo();
 
             (RectTransform page, Selectable first) settings = default;
             buttons = menu.ButtonsFrom(main, buttonsTopY, ("게임 시작", StartGame),
                 ("설정", () => ShowPage(settings.page, settings.first)), ("종료", Quit));
+            foreach (Button button in buttons)
+                ((RectTransform)button.transform).anchoredPosition += Vector2.right * buttonsOffsetX;
             settings = menu.SettingsPage(() => ShowPage(main, buttons[1]));
             settingsPage = settings.page;
             settingsEntrance = settingsPage.gameObject.AddComponent<CanvasGroup>();
@@ -113,13 +107,7 @@ namespace NightmareTeddy.UI
 
             if (main.gameObject.activeSelf)
             {
-                float reveal = Ease(pageTime / 0.52f);
-                logoRect.anchoredPosition = new Vector2(0f,
-                    logoHeightOffset + (1f - reveal) * 28f + Mathf.Sin(time * 1.8f) * 2f);
-                logoRect.localScale = Vector3.one * Mathf.Lerp(1.13f, 1f, reveal);
-                logoImage.color = WithAlpha(Color.white, reveal);
-                logoGlow.color = WithAlpha(Blood, reveal * (0.55f + Mathf.Sin(time * 2f) * 0.12f));
-                logoRule.localScale = new Vector3(reveal * (0.94f + 0.06f * Mathf.Sin(time * 2.4f)), 1f, 1f);
+                AnimateLogo(pageTime, time);
             }
             else
             {
@@ -130,6 +118,46 @@ namespace NightmareTeddy.UI
 
             foreach (MenuButtonEffects effect in buttonEffects)
                 effect.Animate(pageTime, time);
+        }
+
+        private void BuildLogo()
+        {
+            var rect = MenuView.Place(main, "Nightmare Teddy logo",
+                new Vector2(0f, logoHeightOffset), Vector2.zero);
+            logoEntrance = rect.gameObject.AddComponent<CanvasGroup>();
+            BuildLogoLine(rect, "NIGHTMARE", 0, 21f, 16f, 0.5f);
+            BuildLogoLine(rect, "TEDDY", TopLineLetters, 34f, -16f, 0f);
+        }
+
+        private void BuildLogoLine(RectTransform parent, string word, int start, float spacing, float y, float uvY)
+        {
+            // Each row of the atlas uses nine equal cells, ordered left to right.
+            float scale = logoWidth / 190f;
+            float uvWidth = 1f / TopLineLetters;
+            var size = new Vector2(logo.width * uvWidth, logo.height * 0.5f) * scale;
+            for (int i = 0; i < word.Length; i++)
+            {
+                var center = new Vector2((i - (word.Length - 1) * 0.5f) * spacing, y) * scale;
+                RectTransform letter = MenuView.Place(parent, word[i].ToString(), center, size);
+                var image = letter.gameObject.AddComponent<RawImage>();
+                image.texture = logo;
+                image.uvRect = new Rect(i * uvWidth, uvY, uvWidth, 0.5f);
+                image.raycastTarget = false;
+                logoLetters[start + i] = (letter, center);
+            }
+        }
+
+        private void AnimateLogo(float pageTime, float time)
+        {
+            logoEntrance.alpha = Ease(pageTime / 0.44f);
+            float phase = time * (2f * Mathf.PI / logoFloatPeriod);
+            for (int i = 0; i < logoLetters.Length; i++)
+            {
+                (RectTransform letter, Vector2 center) = logoLetters[i];
+                float letterPhase = phase + i * 1.17f;
+                letter.anchoredPosition = center + Vector2.up * (Mathf.Sin(letterPhase) * logoFloatHeight);
+                letter.localRotation = Quaternion.Euler(0f, 0f, Mathf.Cos(letterPhase) * 1.6f);
+            }
         }
 
         private MenuButtonEffects[] BuildButtonEffects()
