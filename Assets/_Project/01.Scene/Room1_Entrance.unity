@@ -505,10 +505,38 @@ MonoBehaviour:
     - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
       point: {fileID: 1965312558}
       mode: 0
+  - entries:
+    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+      point: {fileID: 1994460823}
+      mode: 0
+    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+      point: {fileID: 1992228947}
+      mode: 0
+    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+      point: {fileID: 866937608}
+      mode: 0
+    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+      point: {fileID: 1228674834}
+      mode: 0
+    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+      point: {fileID: 1164490446}
+      mode: 0
+    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+      point: {fileID: 306901900}
+      mode: 0
+    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+      point: {fileID: 1628663599}
+      mode: 0
+    - data: {fileID: 11400000, guid: 46f46a38efa8c04438c631fadd813814, type: 2}
+      point: {fileID: 198238481}
+      mode: 0
+    - data: {fileID: 11400000, guid: 7059da739279f794c93ade6012b57aa6, type: 2}
+      point: {fileID: 1965312558}
+      mode: 0
   exitDoor: {fileID: 1607207877}
   player: {fileID: 4793756123624605566}
   firstWaveDelay: 1
-  nextWaveDelay: 1
+  nextWaveDelay: 1.5
   spawnStagger: 0.08
   enemiesPerSpawn: 3
   safeSpawnDistance: 3
