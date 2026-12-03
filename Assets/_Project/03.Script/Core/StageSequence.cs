@@ -339,6 +339,7 @@ namespace NightmareTeddy.Core
         {
             if (part.Gate != null) part.Gate.SetAlpha(alpha);
             if (part.Overlay != null) part.Overlay.SetStageAlpha(alpha);
+            part.Room.FadeDetachedArm(alpha);
             for (int i = 0; i < part.Renderers.Length; i++)
             {
                 var renderer = part.Renderers[i];

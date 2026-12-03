@@ -80,6 +80,7 @@ namespace NightmareTeddy.UI
         private RectTransform railTarget;
         private bool MyPending => railOnly ? RailPending : Pending;
         private RectTransform popup;
+        private Vector2 headerSize;
         private RectTransform lineOut;
         private RectTransform lineMain;
         private RectTransform dot;
@@ -330,12 +331,17 @@ namespace NightmareTeddy.UI
             }
             popup.sizeDelta = new Vector2(Mathf.Round(x - keyGap + pad), height);
 
-            var headerRect = Place(popup, "Header", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(60f, 10f));
-            headerRect.pivot = new Vector2(0f, 0f);
             string title = railOnly ? "새 능력 · 레일 모드" : $"조작 {nextStep + 1}/{StepCount}";
             string hint = !railOnly && nextStep == 0 ? "Space 건너뛰기" : "키를 눌러 해 보기 / Space 건너뛰기";
-            var header = Label(headerRect, $"{title} · {hint}", Trim, 9);
+            var header = Label(popup, $"{title} · {hint}", Trim, 9);
+            header.name = "Header";
             header.alignment = TextAnchor.LowerLeft;
+            var headerRect = header.rectTransform;
+            headerRect.anchorMin = headerRect.anchorMax = new Vector2(0f, 1f);
+            headerRect.pivot = Vector2.zero;
+            headerRect.anchoredPosition = Vector2.one;
+            headerSize = new Vector2(Mathf.Ceil(header.preferredWidth), Mathf.Ceil(header.preferredHeight));
+            headerRect.sizeDelta = headerSize;
         }
 
         // ---------- 연출 ----------
@@ -365,17 +371,31 @@ namespace NightmareTeddy.UI
         {
             Vector2 canvasSize = layer.rect.size;
             Vector2 target = TargetPoint();
-            Vector2 half = popup.sizeDelta * 0.5f;
+            float lineT = Mathf.Clamp01(elapsed / lineDuration);
+            float popT = Mathf.Clamp01((elapsed - lineDuration) / popDuration);
+            float fadeT = Mathf.Clamp01((elapsed - (showDuration - fadeDuration)) / fadeDuration);
+            float animatedScale = EaseOutBack(popT) * (1f + 0.12f * fadeT);
+            float layoutScale = Mathf.Max(1f, animatedScale);
+
             const float margin = 8f;
+            Vector2 panelHalf = popup.sizeDelta * 0.5f;
+            // 왼쪽에 맞춘 머리 문구가 상자보다 길면 오른쪽 경계에 그 너비까지 포함한다.
+            float left = panelHalf.x + 1f;
+            float right = Mathf.Max(left, headerSize.x - panelHalf.x + 2f);
+            float fitScale = Mathf.Clamp01((canvasSize.x - 2f * margin) / ((left + right) * layoutScale));
+            layoutScale *= fitScale;
+            Vector2 half = panelHalf * layoutScale;
+
             Vector2 center = target + popupOffset;
-            center.x = Mathf.Clamp(center.x, half.x + margin, canvasSize.x - half.x - margin);
+            float minX = margin + left * layoutScale;
+            float maxX = canvasSize.x - margin - right * layoutScale;
+            center.x = minX <= maxX ? Mathf.Clamp(Mathf.Round(center.x), minX, maxX) : (minX + maxX) * 0.5f;
             // 위쪽 HUD(초상화·체력바·지역 이름) 아래, 아래쪽 HUD(탄창·다이얼) 위 사이에만 놓는다.
             float bottomHud = Mathf.Max(TopOf(dashTarget, scaler.scaleFactor).y, TopOf(ammoTarget, scaler.scaleFactor).y);
             if (railTarget != null) bottomHud = Mathf.Max(bottomHud, TopOf(railTarget, scaler.scaleFactor).y);
-            float minY = Mathf.Max(margin + 10f, bottomHud + bottomHudClearance) + half.y;
-            float maxY = canvasSize.y - topHudReserve - half.y;
-            center.y = minY <= maxY ? Mathf.Clamp(center.y, minY, maxY) : (minY + maxY) * 0.5f;
-            center = new Vector2(Mathf.Round(center.x), Mathf.Round(center.y));
+            float minY = Mathf.Max(margin + 10f, bottomHud + bottomHudClearance) + half.y + layoutScale;
+            float maxY = canvasSize.y - topHudReserve - half.y - (headerSize.y + 2f) * layoutScale;
+            center.y = minY <= maxY ? Mathf.Clamp(Mathf.Round(center.y), minY, maxY) : (minY + maxY) * 0.5f;
 
             // 팝업 가장자리에서 짧게 뻗은 뒤 대상까지 곧게: 대상이 위아래로 더 멀면 아랫변/윗변, 아니면 옆변에서 나간다.
             Vector2 delta = target - center;
@@ -383,19 +403,16 @@ namespace NightmareTeddy.UI
             if (Mathf.Abs(delta.y) - half.y > Mathf.Abs(delta.x) - half.x)
             {
                 float side = Mathf.Sign(delta.y);
-                start = center + new Vector2(Mathf.Clamp(delta.x, -half.x + 6f, half.x - 6f), side * (half.y + 1f));
+                float edgeInset = 6f * layoutScale;
+                start = center + new Vector2(Mathf.Clamp(delta.x, -half.x + edgeInset, half.x - edgeInset), side * (half.y + layoutScale));
                 elbow = start + new Vector2(0f, side * 8f);
             }
             else
             {
                 float side = Mathf.Sign(delta.x);
-                start = center + new Vector2(side * (half.x + 1f), 0f);
+                start = center + new Vector2(side * (half.x + layoutScale), 0f);
                 elbow = start + new Vector2(side * 8f, 0f);
             }
-
-            float lineT = Mathf.Clamp01(elapsed / lineDuration);
-            float popT = Mathf.Clamp01((elapsed - lineDuration) / popDuration);
-            float fadeT = Mathf.Clamp01((elapsed - (showDuration - fadeDuration)) / fadeDuration);
 
             // 선은 대상 쪽에서 팝업 쪽으로 그려진다.
             float mainLength = Vector2.Distance(target, elbow);
@@ -411,7 +428,7 @@ namespace NightmareTeddy.UI
             pulseImage.color = new Color(Light.r, Light.g, Light.b, 0.7f * (1f - cycle));
 
             popup.anchoredPosition = center;
-            popup.localScale = Vector3.one * (EaseOutBack(popT) * (1f + 0.12f * fadeT));
+            popup.localScale = Vector3.one * (animatedScale * fitScale);
             popup.gameObject.SetActive(popT > 0f);
             group.alpha = popupGroup.alpha = 1f - fadeT;
         }

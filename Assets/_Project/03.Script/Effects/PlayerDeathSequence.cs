@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace NightmareTeddy.Effects
 {
-    /// <summary>사망한 테디를 솜과 여섯 파츠로 흩뜨리고, 살아 있는 적이 하나씩 운반한다.</summary>
+    /// <summary>사망한 테디를 솜과 남아 있는 파츠로 흩뜨리고, 살아 있는 적이 운반한다.</summary>
     internal sealed class PlayerDeathSequence : MonoBehaviour
     {
         private const int LeftArmIndex = 2;
@@ -65,8 +65,9 @@ namespace NightmareTeddy.Effects
         private Transform playerRoot;
         private Part? detachedArm;
         private Coroutine armFall;
+        private bool burstComplete;
 
-        internal void DropArm(PlayerHealth player, LayerMask walls, bool animate, Vector2 impactDirection = default)
+        internal void DropArm(PlayerHealth player, LayerMask walls, Vector2 impactDirection)
         {
             if (detachedArm.HasValue) return;
             var source = player.GetComponentInChildren<PlayerVisual>()?.Renderer;
@@ -74,16 +75,9 @@ namespace NightmareTeddy.Effects
             Vector2 left = Direction8.ToScreen(leftOnGround);
             Vector2 foot = player.transform.position;
             Vector2 joint = ShoulderOffset(left);
-            Vector2 launch = animate
-                ? Direction8.ToScreen((leftOnGround + Direction8.ToGround(impactDirection).normalized * 0.48f).normalized * 3.8f)
-                : left * 1.04f;
+            Vector2 launch = Direction8.ToScreen((leftOnGround + Direction8.ToGround(impactDirection).normalized * 0.48f).normalized * 3.8f);
             detachedArm = CreatePart(LeftArmIndex, foot, joint, launch, walls, source, transform);
             if (!detachedArm.HasValue) return;
-            if (!animate)
-            {
-                DrawPart(detachedArm.Value, 1f);
-                return;
-            }
 
             var effects = player.GetComponent<CombatEffects>();
             effects?.PlayerArmBurst(foot + joint, launch.normalized);
@@ -101,14 +95,18 @@ namespace NightmareTeddy.Effects
 
         private static Vector2 ShoulderOffset(Vector2 left) => left * 0.24f + Vector2.up * LeftShoulderHeight;
 
-        internal bool RemoveDetachedArm()
+        internal void FadeDetachedArm(float alpha)
         {
-            if (!detachedArm.HasValue) return false;
+            if (detachedArm is Part arm) SetOpacity(arm.Renderer, alpha);
+        }
+
+        internal void RemoveDetachedArm()
+        {
+            if (!detachedArm.HasValue) return;
             if (armFall != null) StopCoroutine(armFall);
             armFall = null;
             Destroy(detachedArm.Value.Renderer.gameObject);
             detachedArm = null;
-            return true;
         }
 
         private IEnumerator Fall(Part arm, CombatEffects effects, Vector2 direction)
@@ -155,7 +153,6 @@ namespace NightmareTeddy.Effects
 
             if (player.HasLostArm)
             {
-                DropArm(player, walls, animate: false);
                 if (armFall != null) StopCoroutine(armFall);
                 armFall = null;
             }
@@ -163,13 +160,15 @@ namespace NightmareTeddy.Effects
 
             for (int i = 0; i < Layout.Length; i++)
             {
-                if (i == LeftArmIndex && detachedArm.HasValue) continue;
+                if (i == LeftArmIndex && player.HasLostArm) continue;
                 var slot = Layout[i];
                 var part = CreatePart(i, foot, slot.Joint, slot.Scatter, walls, source, group);
                 if (part.HasValue) parts.Add(part.Value);
             }
 
-            if (parts.Count + (detachedArm.HasValue ? 1 : 0) == Layout.Length) visual?.HideForDeathSequence();
+            int expectedParts = player.HasLostArm ? Layout.Length - 1 : Layout.Length;
+            burstComplete = parts.Count == expectedParts;
+            if (burstComplete) visual?.HideForDeathSequence();
             else group.gameObject.SetActive(false);
             gameObject.AddComponent<DeathCottonBurst>().Emit(foot + Vector2.up * 0.2f, material);
 
@@ -225,7 +224,7 @@ namespace NightmareTeddy.Effects
 
         internal IEnumerator Carry(Enemy[] enemies, Exit exit, float collectSpeed, float carrySpeed)
         {
-            if (parts.Count != Layout.Length) yield break;
+            if (!burstComplete) yield break;
             Vector2 origin = playerRoot.position;
             Array.Sort(enemies, (first, second) => Distance(first.transform.position, origin)
                 .CompareTo(Distance(second.transform.position, origin)));

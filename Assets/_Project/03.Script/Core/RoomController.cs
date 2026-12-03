@@ -101,6 +101,7 @@ namespace NightmareTeddy.Core
         private bool leaving;
         private bool continuesWithPlayer;
         private bool showingExitInterlude;
+        private bool armLossHandled;
         private bool armRestorePending;
         private bool finalWaveSpawned;
         private bool ownsClearSlow;
@@ -120,6 +121,7 @@ namespace NightmareTeddy.Core
 
         private void OnEnable()
         {
+            armLossHandled = player.HasLostArm;
             player.Died += OnPlayerDied;
             player.Damaged += OnPlayerDamaged;
             player.OnChanged += OnPlayerHealthChanged;
@@ -149,15 +151,17 @@ namespace NightmareTeddy.Core
             if (!continuesWithPlayer)
             {
                 player.Set(GameSession.Health);
+                armLossHandled = player.HasLostArm;
                 gun.Restore(GameSession.MagazineRounds, GameSession.WeaponSlot, GameSession.OwnedWeapons,
                     GameSession.MagazineUpgrades, GameSession.ReloadUpgrades);
             }
-            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: false);
             StartCoroutine(Run());
         }
 
         private PlayerDeathSequence DeathSequence => deathSequence != null
             ? deathSequence : deathSequence = gameObject.AddComponent<PlayerDeathSequence>();
+
+        internal void FadeDetachedArm(float alpha) => deathSequence?.FadeDetachedArm(alpha);
 
         internal void EnterWithCurrentPlayer()
         {
@@ -423,12 +427,16 @@ namespace NightmareTeddy.Core
         {
             Vector2 position = player.transform.position;
             combatEffects?.PlayerHit(position, position - from);
-            if (player.HasLostArm) DeathSequence.DropArm(player, wallMask, animate: true, impactDirection: position - from);
+            if (!player.HasLostArm || armLossHandled) return;
+            armLossHandled = true;
+            DeathSequence.DropArm(player, wallMask, position - from);
         }
 
         private void OnPlayerHealthChanged(int current, int max)
         {
-            if (current <= max / 2 || deathSequence == null || !deathSequence.RemoveDetachedArm()) return;
+            if (player.HasLostArm || !armLossHandled) return;
+            armLossHandled = false;
+            deathSequence?.RemoveDetachedArm();
             if (showingExitInterlude)
             {
                 armRestorePending = true;
