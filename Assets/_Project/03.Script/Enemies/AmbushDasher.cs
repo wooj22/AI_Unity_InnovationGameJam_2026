@@ -138,7 +138,7 @@ namespace NightmareTeddy.Enemies
                     if (dashDirection == Vector2.zero) dashDirection = Direction8.ToVector(enemy.Facing);
                     enemy.FaceMovement(dashDirection);
                     break;
-                case Phase.Dash: timer = d.dashTime; break;
+                case Phase.Dash: timer = d.dashTime; GameAudio.Play(Sfx.BoxDash); break;
                 case Phase.Rest: timer = d.restTime; break;
             }
         }

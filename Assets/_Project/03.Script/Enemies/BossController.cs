@@ -361,6 +361,7 @@ namespace NightmareTeddy.Enemies
                     var enemy = room.SpawnSummon(group.data, point, summonWarningTime);
                     if (enemy == null) continue;
                     summonPositions.Add(point);
+                    GameAudio.Play(Sfx.BossShadow); // minInterval로 한 시전에 한 번만 들린다
                     minions.Add(enemy);
                     enemy.Died += OnMinionDied;
                 }

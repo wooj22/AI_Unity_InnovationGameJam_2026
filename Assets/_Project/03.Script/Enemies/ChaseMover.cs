@@ -98,7 +98,7 @@ namespace NightmareTeddy.Enemies
             switch (phase)
             {
                 case Phase.Walk:
-                    if (d.movePattern == EnemyData.MovePattern.WindUpSprint) Enter(Phase.WindUp, d.windUpTime);
+                    if (d.movePattern == EnemyData.MovePattern.WindUpSprint) { Enter(Phase.WindUp, d.windUpTime); GameAudio.Play(Sfx.SoldierWindup); }
                     else Enter(Phase.BlinkWarn, d.blinkWarnTime);
                     UpdateWarningVisuals();
                     break;
@@ -110,6 +110,7 @@ namespace NightmareTeddy.Enemies
                 case Phase.BlinkWarn:
                     ResetVisuals();
                     Teleport(d, toTarget);
+                    GameAudio.Play(Sfx.DollBlink);
                     Enter(Phase.Walk, d.patternInterval);
                     break;
                 default:
