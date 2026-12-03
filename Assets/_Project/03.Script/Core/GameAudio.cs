@@ -32,6 +32,7 @@ namespace NightmareTeddy.Core
         private bool ducked;
         private float duckLevel = 1f;
         private readonly Dictionary<Sfx, float> lastPlayed = new Dictionary<Sfx, float>();
+        private readonly Dictionary<SoundBank.SfxEntry, AudioClip> trimmed = new Dictionary<SoundBank.SfxEntry, AudioClip>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Boot()
@@ -84,8 +85,35 @@ namespace NightmareTeddy.Core
             var source = instance.sfxSources[instance.nextSource];
             instance.nextSource = (instance.nextSource + 1) % instance.sfxSources.Length;
             source.pitch = Random.Range(e.pitch.x, e.pitch.y);
-            source.PlayOneShot(e.clip, e.volume * instance.bank.sfxVolume * volumeScale);
+            source.PlayOneShot(instance.Trimmed(e), e.volume * instance.bank.sfxVolume * volumeScale);
             return true;
+        }
+
+        /// <summary>trimStart·trimLength를 준 항목은 그 구간만 잘라 짧은 페이드를 입힌 사본을 한 번 만들어 쓴다.</summary>
+        private AudioClip Trimmed(SoundBank.SfxEntry e)
+        {
+            if (e.trimStart <= 0f && e.trimLength <= 0f) return e.clip;
+            if (trimmed.TryGetValue(e, out var cached)) return cached;
+            var clip = e.clip;
+            int ch = clip.channels, rate = clip.frequency;
+            int start = Mathf.Clamp(Mathf.RoundToInt(e.trimStart * rate), 0, clip.samples - 1);
+            int length = e.trimLength > 0f ? Mathf.RoundToInt(e.trimLength * rate) : clip.samples - start;
+            length = Mathf.Clamp(length, 1, clip.samples - start);
+            var data = new float[length * ch];
+            if (!clip.GetData(data, start)) return trimmed[e] = clip;
+            int fade = Mathf.Min(length / 4, Mathf.RoundToInt(0.004f * rate));
+            for (int i = 0; i < fade; i++)
+            {
+                float k = (float)i / fade;
+                for (int c = 0; c < ch; c++)
+                {
+                    data[i * ch + c] *= k;
+                    data[(length - 1 - i) * ch + c] *= k;
+                }
+            }
+            var copy = AudioClip.Create(clip.name + " (trim)", length, ch, rate, false);
+            copy.SetData(data, 0);
+            return trimmed[e] = copy;
         }
 
         /// <summary>곡을 본편으로 튼다 (도입부가 있는 곡이면 비트 구간부터). 볼륨 줄임도 푼다.</summary>

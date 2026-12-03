@@ -13,6 +13,7 @@ namespace NightmareTeddy.Core
         StageClear, GateOpen, CardPick, UiClick,
         // 새 id는 끝에만 붙인다 (SoundBank 에셋이 정수로 저장한다).
         CardAppear, CardFlip, CardHover,
+        DialogueBlip, DialogueNext,
     }
 
     /// <summary>BGM id. 파일 이름은 bgm_ + snake_case. Area1 = Stage 1·2, Area2 = 3·4, Area3 = 5·6.</summary>
@@ -35,6 +36,10 @@ namespace NightmareTeddy.Core
             public float minInterval = 0.03f;
             [Tooltip("재생마다 피치를 이 범위 안에서 흔든다")]
             public Vector2 pitch = new Vector2(0.95f, 1.05f);
+            [Tooltip("앞에서 잘라 낼 시간 (초). 생성음 앞의 무음을 없앤다")]
+            [Min(0f)] public float trimStart;
+            [Tooltip("trimStart부터 쓸 길이 (초). 0이면 끝까지. 잘린 끝은 짧게 페이드한다")]
+            [Min(0f)] public float trimLength;
         }
 
         [Serializable]

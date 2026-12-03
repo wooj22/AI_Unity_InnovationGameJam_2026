@@ -1,4 +1,5 @@
 using System.Collections;
+using NightmareTeddy.Core;
 using NightmareTeddy.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -173,6 +174,7 @@ namespace NightmareTeddy.UI
                     nextMark.anchoredPosition = new Vector2(-8f, 5f + (blink < 0.4f ? 0f : -1f));
                     yield return null;
                 }
+                GameAudio.Play(Sfx.DialogueNext);
             }
 
             nextMark.gameObject.SetActive(false);
@@ -188,6 +190,8 @@ namespace NightmareTeddy.UI
             {
                 body.text = line.Substring(0, i);
                 char c = line[i - 1];
+                // 글자마다 타이핑음 (공백·문장 부호는 소리 없이 쉰다).
+                if (!char.IsWhiteSpace(c) && !char.IsPunctuation(c) && c != '…') GameAudio.Play(Sfx.DialogueBlip);
                 wait += charInterval + (c == ',' || c == '.' || c == '…' || c == '?' || c == '!' ? punctuationPause : 0f);
                 while (wait > 0f)
                 {

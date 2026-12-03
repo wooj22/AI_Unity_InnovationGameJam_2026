@@ -115,8 +115,8 @@ UI는 레트로 신스 질감으로 짧고 단단하게. 반짝이·뿅 소리�
 | sfx_ui_click | 1 | 0.3 | 메뉴 결정 | Solid retro UI confirm, short punchy synth hit |
 | sfx_ui_pause | 3 | 0.4 | Esc 일시 정지 | Muffled low pause whoosh |
 | sfx_tutorial_pop | 3 | 0.3 | 튜토리얼 팝업 | Short low retro UI notification |
-| sfx_dialogue_blip | 2 | 0.1 | 독백 타이핑 한 글자 | Tiny low retro text blip |
-| sfx_dialogue_next | 3 | 0.3 | 대사 넘김 [Space] | Short low retro UI click |
+| sfx_dialogue_blip | 1 | 0.5 (0.05초부터 0.08초만 사용) | 독백 타이핑 한 글자 (대화창 공용: 독백·온다·구출 대사) | Single extremely short low retro 8-bit text typing blip, one tiny muted square-wave tick lasting about 30 milliseconds followed by silence, dark and soft, not cheerful, not cute, no melody, no reverb tail |
+| sfx_dialogue_next | 1 | 0.5 | 대사 넘김 [Space] | Short low dark retro 8-bit dialogue advance sound, a muted low two-step descending blip, soft and gloomy, not cheerful, not cute, no bell |
 
 ## 앰비언스
 
