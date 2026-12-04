@@ -1,16 +1,31 @@
 <section id="ai-sim" class="light">
 <p class="eyebrow">AI 활용 · 밸런스</p>
-<h2>같은 30개 시드로 세 버전을 검증했다</h2>
-<p class="body">30판 자동 전투로 난이도를 검증하고, 실행 중 발견한 버그를 수정했다.</p>
+<h2>Codex로 적 난이도와 무기 4종을 조정했다</h2>
+<div class="row" style="flex:1; min-height:0; gap:40px;">
+<div class="col" style="flex:1.25; min-width:0; gap:18px;">
+<h3>무기 4종 상향</h3>
 <table>
-<tr><th>자동 전투 결과</th><th>기준 30판</th><th>상자 조정 30판</th><th>보스까지 조정한 30판</th></tr>
-<tr><td>Stage 3~4 사망</td><td>15</td><td>13</td><td><b>10</b></td></tr>
-<tr><td>보스 진입</td><td>7</td><td>8</td><td><b>12</b></td></tr>
-<tr><td>보스 처치</td><td>2</td><td>0</td><td><b>4</b></td></tr>
+<tr><th>무기</th><th>변경 전</th><th>변경 후</th></tr>
+<tr><td><b>AR</b></td><td>탄환 피해 3</td><td><b>피해 4</b></td></tr>
+<tr><td><b>SMG</b></td><td>장전 1.536초<br>사격 이동 65%</td><td><b>장전 1.28초<br>사격 이동 72%</b></td></tr>
+<tr><td><b>샷건</b></td><td>발사 간격 0.75초<br>장전 1.152초</td><td><b>발사 간격 0.65초<br>장전 0.95초</b></td></tr>
+<tr><td><b>바주카</b></td><td>폭발 피해 14<br>폭발 반경 2.4<br>장전 1.408초</td><td><b>폭발 피해 15<br>폭발 반경 2.6<br>장전 1.2초</b></td></tr>
 </table>
-<div class="list" style="gap:12px;">
-<div class="item"><p class="k">난이도 조정</p><p class="v">보라 상자 첫 조준 0.40→0.55초. 보스 체력 3,000→2,550.</p></div>
-<div class="item"><p class="k">발견한 버그</p><p class="v">문 연출이나 일시 정지 때 입력이 잠기면 재장전이 취소됐다. 입력과 장전 진행을 분리해 수정했다.</p></div>
+<p class="cap">후속 작업에서 장전 포함 이론 화력을 계산하고, Unity 프리팹과 기본값을 맞췄다.</p>
 </div>
-<p class="cap evidence"><a href="https://app.notion.com/p/42b6c921e70a815494ebebea3589d1d9">90판 로그와 회귀 검증 기록</a>　자동 전투는 대사와 일부 연출을 건너뛰었다.</p>
+<div class="col" style="flex:0.75; min-width:0; gap:18px;">
+<h3>적 난이도 조정</h3>
+<div class="card" style="flex:0; padding:24px 28px; gap:10px;">
+<p class="tag">보라 상자</p><p class="body">첫 조준 <b>0.40 → 0.55초</b><br>돌진 속도 <b>10 → 9</b></p>
+</div>
+<div class="card" style="flex:0; padding:24px 28px; gap:10px;">
+<p class="tag">장난감 왕</p><p class="body">보스 체력 <b>3,000 → 2,550</b></p>
+</div>
+<div class="card" style="flex:0; padding:24px 28px; gap:10px;">
+<p class="tag">동일 시드 자동 전투 · 30판 × 3버전</p>
+<p class="body">Stage 3~4 사망 <b>15 → 10판</b><br>보스 진입 <b>7 → 12판</b></p>
+</div>
+</div>
+</div>
+<p class="cap evidence"><a href="https://app.notion.com/p/42b6c921e70a815494ebebea3589d1d9">Notion 밸런스 기록</a>　<a href="https://github.com/wooj22/AI_Unity_InnovationGameJam_2026/commit/9d6ddac">무기 4종 변경 커밋</a></p>
 </section>

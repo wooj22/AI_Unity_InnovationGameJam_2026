@@ -2,7 +2,7 @@
 
 최종 제출(12-04)용 발표 자료.
 
-- **발표·제출용 파일 `presentation.pdf`** (22장, 1920×1080). `presentation.html`은 그림과 글꼴을 포함한 브라우저용 파일이다.
+- **발표·제출용 파일 `presentation.pdf`** (23장, 1920×1080). `presentation.html`은 그림과 글꼴을 포함한 브라우저용 파일이다.
 - 레포 루트에서 `bash docs/presentation/build.sh`로 다시 만든다. Windows에서 Git Bash, Node.js, Microsoft Edge를 사용한다.
 
 - 풀 클리어 플레이 영상(2편)과 스크린샷 16장: [`gameplay/`](gameplay/README.md)
@@ -12,7 +12,7 @@
 
 - 보기·편집·PDF/PPTX 내보내기: https://claude.ai/artifact/EbKvo55ZeQ66hWEZaRCQ4J
 - `deck.json`: 슬라이드 순서와 섹션, `deck.css`: 공용 스타일, `slides/<id>.html`: 슬라이드 한 장씩
-- 구성은 소개 2장, 플레이 4장, 혁신 1장, 사용 AI 1장, AI 운영 워크플로우 2장, 주제별 AI 활용 11장, 시연 1장이다.
+- 구성은 소개 2장, 플레이 4장, 혁신 1장, 사용 AI 1장, AI 운영 워크플로우 2장, 주제별 AI 활용 12장, 시연 1장이다.
 - 최종본의 내용 근거와 요청 예시는 [AI 활용 소스 묶음](sources/ai-usage-sources.md)에 있다.
 - `images/notion-dev-board.png`는 우정이 첨부한 Notion 개발 보드다. `images/notion-sound-1.png`와 `notion-sound-2.png`는 [사운드 개선 AI 활용](https://app.notion.com/p/42b6c921e70a8042a389f2addf2f03e7) 카드의 원본 첨부다. `images/teddy-8directions.png`는 Unity 플레이어 아틀라스의 대표 프레임을 방향별로 배치한 시트다.
 - 게임 소개·플레이·혁신·시연의 플레이 화면은 `gameplay/screenshots/`의 최종 빌드 기록을 사용한다. Claude Code가 만든 봇이 일반 입력으로 한 번에 클리어한 녹화의 스크린샷이다.
