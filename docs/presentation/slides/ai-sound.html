@@ -1,10 +1,14 @@
 <section id="ai-sound">
-<p class="eyebrow">AI 활용 ⑦ 사운드</p>
-<h2>듣고, 별로면 다시 만들게 했다</h2>
-<div class="cards">
-<div class="card rise"><p class="tag">스테이지 BGM</p><h3>3번 만에 확정</h3><p class="body">v1 “클럽 같음” → v2 “방향은 괜찮은데 너무 디지털” → v3 오르골·어쿠스틱·라이브 드럼으로 확정</p></div>
-<div class="card rise d1"><p class="tag">증강 카드 효과음</p><h3>“너무 화사하고 귀엽다”</h3><p class="body">AI가 원인을 카드와 함께 울리는 승리 화음으로 짚고, 어두운 레트로 신스로 다시 생성</p></div>
-<div class="card rise d2"><p class="tag">대사 타이핑음</p><h3>소리가 글자보다 길다</h3><p class="body">생성음 앞 무음과 꼬리가 글자 간격(0.045초)보다 길어, 0.05초부터 0.08초만 잘라 재생</p></div>
+<p class="eyebrow">AI 활용 · 사운드</p>
+<h2>소리를 듣고 체크하면 Claude가 다시 물었다</h2>
+<div class="row" style="flex:1; min-height:0; align-items:stretch;">
+<div class="col" style="flex:0.9; min-width:0;"><img src="images/notion-sound-1.png" alt="효과음을 직접 듣고 교체 대상을 체크한 Claude 청취 화면" class="fit evidence-img" style="height:515px;"><p class="cap">씬별로 듣고 교체할 효과음 선택</p></div>
+<div class="col" style="flex:0.9; min-width:0;"><img src="images/notion-sound-2.png" alt="교체가 필요하다고 체크한 효과음 26개 목록" class="fit evidence-img" style="height:515px;"><p class="cap">체크한 26개를 Claude에 전달</p></div>
+<div class="col" style="flex:0.95; min-width:0;">
+<div class="card"><p class="tag">청취 후 요청</p><p class="body">“체크 완료 했어. 내가 어떤 느낌을 원하는지 파악하기 위한 질문을 해줘”</p></div>
+<div class="card"><p class="tag">질문하고 재생성</p><p class="body">상자가 열릴 때 금속 용수철이 튀는 소리를 요청했다. Claude가 ElevenLabs로 후보를 만들고, 청취 후 확정한 클립을 적용했다.</p></div>
+<p class="cap evidence"><a href="https://app.notion.com/p/42b6c921e70a8042a389f2addf2f03e7">사운드 개선 캡처 원본</a></p>
 </div>
-<p class="cap">ElevenLabs MCP를 앱이 불러오지 못해 API 직접 호출 스크립트로 전환했다. 첫 묶음에 크레딧 약 3,100 사용.</p>
+</div>
+<p class="cap">Claude에서 ElevenLabs MCP 연결을 설정해 시작했고, 생성 호출은 앱의 MCP 로딩 문제로 ElevenLabs API 스크립트로 이어갔다.</p>
 </section>

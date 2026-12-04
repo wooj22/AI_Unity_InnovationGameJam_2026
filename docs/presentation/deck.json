@@ -1,1 +1,77 @@
-{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-04T03:00:00Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Nightmare Teddy 발표 자료","cover":"cover","order":["cover","intro","play-loop","play-combat","play-enemies","play-feel","innovation","ai-tools","ai-harness","ai-notion","ai-bg","ai-teddy","ai-bugs","ai-sound","ai-sim","ai-verify","numbers","end"],"sections":{"s1":{"description":"게임 소개","start":"cover"},"s2":{"description":"플레이 4장: 진행, 전투, 적과 보스, 연출","start":"play-loop"},"s3":{"description":"게임잼 주제 혁신을 어떻게 표현했나","start":"innovation"},"s4":{"description":"AI 활용: 사용 AI, 하네스와 전환, 노션 기록, 수정 요청 사례, 사운드, 시뮬레이션, 검증, 숫자","start":"ai-tools"},"s5":{"description":"시연과 마무리","start":"end"}},"faces":{"do-hyeon":{"family":"Do Hyeon","href":"https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap"},"noto-sans-kr":{"family":"Noto Sans KR","href":"https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"}},"designSystems":[]}
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T03:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Nightmare Teddy 발표 자료",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "intro",
+    "play-loop",
+    "play-combat",
+    "play-enemies",
+    "play-feel",
+    "innovation",
+    "ai-tools",
+    "ai-harness",
+    "ai-notion",
+    "ai-sprite-concept",
+    "ai-sprite-bake",
+    "ai-sound",
+    "ai-gore",
+    "ai-bg",
+    "ai-teddy",
+    "ai-bugs",
+    "ai-self-fixes",
+    "ai-sim",
+    "ai-verify",
+    "numbers",
+    "end"
+  ],
+  "sections": {
+    "s1": {
+      "start": "cover",
+      "description": "게임 소개"
+    },
+    "s2": {
+      "start": "play-loop",
+      "description": "플레이 4장"
+    },
+    "s3": {
+      "start": "innovation",
+      "description": "게임잼 주제 · 혁신"
+    },
+    "s4": {
+      "start": "ai-tools",
+      "description": "사용한 AI"
+    },
+    "s5": {
+      "start": "ai-harness",
+      "description": "AI 운영 워크플로우와 주제별 활용"
+    },
+    "s6": {
+      "start": "end",
+      "description": "플레이 시연"
+    }
+  },
+  "faces": {
+    "do-hyeon": {
+      "family": "Do Hyeon",
+      "href": "https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap"
+    },
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

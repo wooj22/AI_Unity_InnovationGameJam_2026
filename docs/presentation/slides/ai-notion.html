@@ -1,22 +1,16 @@
 <section id="ai-notion" class="light">
-<p class="eyebrow">AI 활용 ③ 기록</p>
-<h2>요청 하나마다 노션 테스크 하나</h2>
-<div class="row" style="flex:1; align-items:stretch;">
-<div class="col" style="flex:0 0 440px;">
-<div class="card rise"><p class="stat">76</p><p class="body">개발 테스크 (완료 70)</p></div>
-<div class="card rise d1"><p class="stat">52</p><p class="body">AI가 직접 작성·갱신한 테스크 본문</p></div>
+<p class="eyebrow">AI 활용 · 워크플로우 2/2</p>
+<h2>Markdown으로 기준을 정하고 Notion으로 추적했다</h2>
+<div class="row" style="flex:1; min-height:0;">
+<div class="col" style="flex:1; min-width:0;">
+<div class="card"><p class="tag">Markdown · 무엇을 기준으로 만들까</p><p class="body"><code>AGENTS.md</code>에서 작업 규칙을 확인하고, <code>CLAUDE.md</code>에서 현재 게임 사양을 읽는다. 사양이 바뀌면 구현에 맞춰 갱신한다.</p></div>
+<div class="card"><p class="tag">Notion · 어디까지 했나</p><p class="body">요청과 계획을 올리고, 구현·실패·검증·커밋을 같은 카드에 기록한다. 이어지는 작은 수정은 기존 카드에 추가한다.</p></div>
+<div class="card"><p class="tag">Git과 AI 활용 로그 · 무엇이 바뀌었나</p><p class="body"><code>ai-usage-log.md</code>의 훅·수동 기록을 작업 카드와 커밋에 연결한다.</p></div>
 </div>
-<div class="col" style="flex:1;">
-<p class="body rise d1">AI가 작업을 시작할 때 테스크를 만들고, 끝나면 본문을 채운다.</p>
-<div class="list rise d2">
-<div class="item"><p class="k">요청</p><p class="v">우정이 말한 내용과 날짜</p></div>
-<div class="item"><p class="k">문제와 해결</p><p class="v">막힌 점과 푼 방법</p></div>
-<div class="item"><p class="k">결과 / 검증</p><p class="v">컴파일·캡처·플레이 확인, 못 한 것은 못 했다고</p></div>
-<div class="item"><p class="k">AI 활용</p><p class="v">AI가 한 일과 사람이 지시·검토한 일을 나눠 적음</p></div>
-<div class="item"><p class="k">커밋</p><p class="v">해시와 메시지</p></div>
-</div>
-<p class="cap rise d3">예: “우정이 재현 증상을 전달하고 수정·검증 결과 기록과 커밋을 승인했다. Codex가 원인 분석, 수정, 플레이 테스트를 수행했다.”</p>
+<div class="col" style="flex:1.1; min-width:0;">
+<img src="images/notion-dev-board.png" alt="실제 Notion 개발 테스크 보드" class="fit evidence-img" style="height:434px;">
+<p class="cap evidence"><a href="https://app.notion.com/p/4296c921e70a806fa172e21ecf92b043">실제 개발 테스크 보드</a>　캡처 시점 완료 72건</p>
+<div class="card" style="flex:0; padding:16px 22px; gap:8px;"><p class="tag evidence"><a href="https://app.notion.com/p/42b6c921e70a81c895a4c0e49a4336fc">실제 테스크 · 조준점 명중·처치 표시</a></p><p class="body">발사당 한 번만 표시하도록 구현하고 피해 처리 자동 검증 10건을 기록했다.</p></div>
 </div>
 </div>
-<aside>52는 노션 보드에서 본문을 읽어 온 테스크 수. 숫자는 발표 직전에 보드에서 다시 확인.</aside>
 </section>

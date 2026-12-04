@@ -1,12 +1,15 @@
 <section id="ai-bugs" class="light">
-<p class="eyebrow">AI 활용 ⑥ 버그 수정 요청</p>
-<h2>내가 증상을 말하면, AI가 원인을 찾았다</h2>
-<table>
-<tr><th>우정이 본 증상</th><th>AI가 찾은 원인</th><th>수정</th></tr>
-<tr><td>다음 방에 들어가면 바꾼 무기와 재장전이 사라짐</td><td>카드 고를 때 저장한 상태를 문 통과 뒤 다시 복원</td><td>같은 플레이어 전환은 초기화하지 않음</td></tr>
-<tr><td>보스가 연기로 변할 때 상반신만 투명</td><td>연기 높이를 발 위 1유닛 충돌체로 계산</td><td>스프라이트 높이 기준으로 덮음</td></tr>
-<tr><td>레일 한 번에 보스 체력이 크게 깎임</td><td>0.05초마다 피해가 들어감</td><td>보스 전용 타격 간격</td></tr>
-<tr><td>보스 체력바 오른쪽이 붉게 남음 (화면 첨부)</td><td>체력 계산이 아니라 프레임 그림의 장식</td><td>붉은 픽셀 48개만 제거</td></tr>
-<tr><td>레일로 몬스터에 막혀 답답함</td><td>일반 적과 보스가 같은 충돌 처리</td><td>일반은 통과하며 베기, 보스는 연속 타격</td></tr>
-</table>
+<p class="eyebrow">AI 활용 · 버그 수정</p>
+<h2>체력바 끝에 왜 빨간색이 남았을까</h2>
+<div class="row" style="flex:1; min-height:0;">
+<div class="col" style="flex:1.25; min-width:0;">
+<img class="fit evidence-img" src="images/boss_hit.png" alt="보스전과 체력바를 확인한 Unity 캡처" style="height:480px;">
+<p class="cap">Unity 보스전 캡처</p>
+</div>
+<div class="col" style="flex:0.75; min-width:0;">
+<div class="card"><p class="tag">플레이 중 제보된 증상</p><p class="body">체력이 줄어도 체력바 오른쪽 끝이 붉게 남는다. 문제 화면이 첨부됐다.</p></div>
+<div class="card"><p class="tag">AI가 확인한 원인과 수정</p><p class="body">체력바 프레임 그림의 장식이 채워진 체력처럼 보였다. 해당 부분의 붉은 픽셀 48개를 제거했다.</p></div>
+<p class="cap evidence"><a href="https://app.notion.com/p/42b6c921e70a81949a31d688e0bd7a69">보스 체력바 수정 기록</a></p>
+</div>
+</div>
 </section>
