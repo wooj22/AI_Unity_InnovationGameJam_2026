@@ -5,6 +5,8 @@
 - **발표·제출용 파일: `presentation.pdf`** (18장, 1920×1080). 브라우저로 보려면 `presentation.html` (그림은 `images/`)
 - 슬라이드를 고친 뒤 다시 만들기: 레포 루트에서 `bash docs/presentation/build.sh` (Edge로 PDF 출력)
 
+- 풀 클리어 플레이 영상(2편)과 스크린샷 16장: [`gameplay/`](gameplay/README.md)
+
 원본은 claude.ai 아티팩트이고, 아래 `slides/` 등은 그 사본이다(2026-12-04 기준).
 
 - 보기·편집·PDF/PPTX 내보내기: https://claude.ai/artifact/EbKvo55ZeQ66hWEZaRCQ4J
