@@ -28,7 +28,7 @@ namespace NightmareTeddy.UI
         private static int nextStep;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay()
+        internal static void ResetOnPlay()
         {
             nextStep = 0;
             railShown = false;

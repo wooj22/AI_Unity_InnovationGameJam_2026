@@ -386,6 +386,9 @@ namespace NightmareTeddy.UI
                 return;
             }
             GameSession.NewGame();
+            // 타이틀에서 시작한 새 게임은 오프닝·튜토리얼·보스 대화를 처음부터 다시 보여 준다 (사망 재시작은 타이틀을 거치지 않아 계속 생략).
+            IntroMonologue.ResetOnPlay();
+            ControlsTutorial.ResetOnPlay();
             foreach (Button button in buttons) button.interactable = false;
             GameAudio.Play(Sfx.GameStart);
             GameAudio.DuckBgm(); // 시작음이 들리게 타이틀곡을 줄인 채 Castle로 넘어간다.

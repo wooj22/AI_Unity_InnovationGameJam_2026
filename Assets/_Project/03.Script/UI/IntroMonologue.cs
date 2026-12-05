@@ -23,7 +23,7 @@ namespace NightmareTeddy.UI
         private static bool done;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetOnPlay()
+        internal static void ResetOnPlay()
         {
             done = false;
             cueDone = false;
