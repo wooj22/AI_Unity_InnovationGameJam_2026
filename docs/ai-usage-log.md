@@ -536,3 +536,12 @@ Claude Code가 파일을 만들거나 수정할 때마다 훅이 자동으로 �
 | 2026-12-04 07:19 | Claude Code (Write) | `docs/presentation/README.md` |
 | 2026-12-04 | Codex (치트 피격 처리 · Unity Windows 빌드 · Notion) | 우정 요청으로 치트 모드가 HP 차감만 건너뛰고 피격 반응과 HUD 점멸을 적용하게 수정했다. Unity에서 치트 중 치명타, 피격 후 무적, 치트 해제 후 HP 차감·사망을 검증하고 바탕화면에 새 Windows 빌드를 생성했다. |
 | 2026-12-04 | Codex (최종 빌드 패키징 · Git · Notion) | 우정 요청으로 바탕화면의 최종 Windows 빌드를 ZIP으로 저장소에 추가했다. 실행에 필요한 파일 208개의 SHA-256을 원본과 대조하고 AGENTS.md에 실행 경로와 치트 사양을 기록했다. |
+| 2026-12-06 01:18 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:18 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:18 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:20 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:21 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:23 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:23 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:23 | Claude Code (Edit) | `README.md` |
+| 2026-12-06 01:23 | Claude Code (Edit) | `README.md` |
