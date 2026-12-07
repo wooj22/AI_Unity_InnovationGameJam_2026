@@ -11,7 +11,7 @@ AI 게임잼 출품작. 악몽의 장난감 성에 갇힌 아이를 구하러 �
 
 ![타이틀](docs/presentation/gameplay/screenshots/01-title.png)
 
-▶ **[시연 영상 (YouTube)](https://youtu.be/J255dxkrLfM)** · 📑 **[발표 자료 PDF](docs/presentation/presentation.pdf)** · 💾 **[Windows 빌드](releases/NightmareTeddy-Windows-x64.zip)**
+▶ **[시연 영상 (YouTube)](https://youtu.be/J255dxkrLfM)** · 📑 **[발표 자료 PDF](docs/presentation/presentation.pdf)** · 💾 **[Windows 빌드 (GitHub Releases)](https://github.com/wooj22/AI_Unity_InnovationGameJam_2026/releases/tag/v1.0.0)**
 
 ## AI로 어떻게 만들었나
 
@@ -93,7 +93,7 @@ Notion MCP로 기획과 작업을 기록하고, Unity MCP로 에디터 작업과
 
 ## 실행과 조작
 
-- **빌드:** [`releases/NightmareTeddy-Windows-x64.zip`](releases/NightmareTeddy-Windows-x64.zip)의 압축을 풀고 `NightmareTeddy/NightmareTeddy.exe`를 실행한다.
+- **빌드:** [GitHub Releases v1.0.0](https://github.com/wooj22/AI_Unity_InnovationGameJam_2026/releases/tag/v1.0.0)에서 `NightmareTeddy-Windows-x64.zip`을 받아 압축을 풀고 `NightmareTeddy/NightmareTeddy.exe`를 실행한다.
 - **에디터:** Unity Hub에서 Unity **6000.6.11f1**로 열고 `Assets/_Project/01.Scene/Title.unity`에서 Play.
 
 | 입력 | 동작 |
